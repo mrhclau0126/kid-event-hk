@@ -97,7 +97,7 @@
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T17:44:18.284Z"
+    "syncedAt": "2026-11-28T18:01:30.355Z"
   },
   "events": [
     {
@@ -3808,7 +3808,13 @@
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–18:00"
+      "primaryTime": "11:00–18:00",
+      "imageUrl": "./official-photos/klook-citybus-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.klook.com/zh-HK/activity/96948-rickshaw-sightseeing-bus-open-top-night-bus-tour/",
+      "imageGallery": [
+        "./official-photos/klook-citybus-2.jpg"
+      ]
     },
     {
       "id": "香港-big-bus-隨上隨下開篷觀光巴士-日遊-聖誕燈飾夜遊-from-klook",
@@ -3856,7 +3862,13 @@
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–18:00"
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/klook-bigbus-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.bigbustours.com/en/hong-kong/hong-kong-bus-tours",
+      "imageGallery": [
+        "./official-photos/klook-nightbus-2.jpg"
+      ]
     },
     {
       "id": "香港開篷觀光巴士夜遊-維港夜景-廟街夜市-from-klook",
@@ -3904,7 +3916,14 @@
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/klook-bigbus-2.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.klook.com/zh-HK/activity/122582-open-top-bus-hong-kong/",
+      "imageGallery": [
+        "./official-photos/klook-nightbus-1.jpg",
+        "./official-photos/klook-nightbus-2.jpg"
+      ]
     },
     {
       "id": "香港馬灣公園挪亞方舟-螢幻智激聖誕之旅-from-klook",

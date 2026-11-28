@@ -602,5 +602,36 @@
       "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
       "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
     ]
+  },
+  "觀光城巴-隨上隨下開篷巴士-h1-懷舊之旅-h2k-落日飛車-from-klook": {
+    "url": "./official-photos/klook-citybus-1.jpg",
+    "source": "https://www.klook.com/zh-HK/activity/96948-rickshaw-sightseeing-bus-open-top-night-bus-tour/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Klook City Sightseeing H2K open-top bus activity photos saved locally",
+    "gallery": [
+      "./official-photos/klook-citybus-2.jpg"
+    ]
+  },
+  "香港-big-bus-隨上隨下開篷觀光巴士-日遊-聖誕燈飾夜遊-from-klook": {
+    "url": "./official-photos/klook-bigbus-1.jpg",
+    "source": "https://www.bigbustours.com/en/hong-kong/hong-kong-bus-tours",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Big Bus Tours Hong Kong Peninsula photo + harbour deck view saved locally",
+    "gallery": [
+      "./official-photos/klook-nightbus-2.jpg"
+    ]
+  },
+  "香港開篷觀光巴士夜遊-維港夜景-廟街夜市-from-klook": {
+    "url": "./official-photos/klook-bigbus-2.jpg",
+    "source": "https://www.klook.com/zh-HK/activity/122582-open-top-bus-hong-kong/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Klook HK open-top Christmas lights & night bus tour photos (TW 2523) saved locally",
+    "gallery": [
+      "./official-photos/klook-nightbus-1.jpg",
+      "./official-photos/klook-nightbus-2.jpg"
+    ]
   }
 }
