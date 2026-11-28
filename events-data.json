@@ -89,7 +89,7 @@
       {
         "name": "新增-2026-11-29.md",
         "updated": "2026年11月29日",
-        "count": 6
+        "count": 12
       },
       {
         "name": "活動清單.md",
@@ -97,7 +97,7 @@
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T18:01:30.355Z"
+    "syncedAt": "2026-11-28T18:16:48.726Z"
   },
   "events": [
     {
@@ -4052,6 +4052,355 @@
         "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
         "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
       ]
+    },
+    {
+      "id": "元朗朗壹廣場-one-north-聖誕小鎮-壹-號車站-及聖誕小火車",
+      "title": "元朗朗壹廣場 One North「聖誕小鎮『壹』號車站」及聖誕小火車",
+      "tags": [
+        "商場活動",
+        "免費",
+        "要報名／預約"
+      ],
+      "dateText": "2026年11月21日至2027年1月3日。聖誕小火車開放時間：星期一至五 14:30–18:30；星期六、日及公眾假期 12:00–19:00",
+      "location": "元朗康業街 8 號朗壹廣場地下中庭（港鐵朗屏站步行約 8 分鐘）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "朗壹廣場停車場約 $25/小時（B2 層設 Tesla Supercharger 及充電位；S⁺ REWARDS 會員電子消費可換領免費泊車）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$25/小時）",
+      "costAge": "免費參觀 5 米炫亮聖誕樹及冬日幻像鏡屋；聖誕小火車適合 3–12 歲（身高 80–150cm，須家長陪同），S⁺ REWARDS 會員憑 1 點數或即日單一電子消費滿 $100 換領參加證（每開出一班商場捐 $5 予願望成真基金）",
+      "costSummary": "免費入場（部分項目 $100 起）",
+      "summary": "歐陸童話聖誕小火車圍繞 5 米聖誕樹繞行，穿梭冬日鏡屋及聖誕候車小屋，室內舒適不怕寒風。",
+      "links": [
+        {
+          "label": "朗壹廣場 One North 官網",
+          "url": "https://www.onenorth.com.hk/tc/whats-on/happenings/"
+        },
+        {
+          "label": "U Community 實測",
+          "url": "https://www.ulifestyle.com.hk/community/detailpost/94bdf37c-a2e5-4e76-8989-f35ba3d0dfd7/%E7%AF%80%E6%97%A5%E9%99%90%E5%AE%9A/tintin.tinny/654002"
+        }
+      ],
+      "sourceLabel": "朗壹廣場 One North 官網、U Community 實測",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-21",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–18:30",
+      "imageUrl": "./official-photos/onenorth-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.onenorth.com.hk/tc/whats-on/happenings/"
+    },
+    {
+      "id": "西九文化區-香港地-巨型充氣嘉年華",
+      "title": "西九文化區《「香港地」巨型充氣嘉年華》",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月18日至2027年1月3日，09:15–23:00（分時段入場，每節 90 分鐘；設幼童專場、大童場及夜間場次）",
+      "location": "西九龍博物館道 18 號西九文化區藝術公園大草坪（港鐵九龍站／柯士甸站步行約 10–15 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園停車場（設時租泊車；週末假日車位較緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動，須購票。早鳥票（至 12 月 17 日）幼童及大童場 $165 起；標準票（12 月 18 日起）$179 起（每票包 90 分鐘通行證及 3 枚攤位代幣；陪同家長須各自購票）",
+      "costSummary": "$165–$179",
+      "summary": "佔地 10 萬呎全港首個香港主題戶外巨型充氣彈床樂園，設「美食街」雞蛋仔／菠蘿包／蛋撻彈床、「交通里」雙層巴士／渡輪滑梯及包山障礙賽。戶外草坪，天氣敏感。",
+      "links": [
+        {
+          "label": "西九「香港地」巨型充氣嘉年華（旅發局）",
+          "url": "https://www.discoverhongkong.com/tc/what-s-new/events.html"
+        },
+        {
+          "label": "Trip.com 指定售票平台",
+          "url": "https://www.trip.com"
+        }
+      ],
+      "sourceLabel": "西九「香港地」巨型充氣嘉年華（旅發局）、Trip.com 指定售票平台",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-18",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:15–23:00",
+      "imageUrl": "./official-photos/westk-hkland-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.discoverhongkong.com/tc/what-s-new/events.html",
+      "imageGallery": [
+        "./official-photos/westk-hkland-2.jpg"
+      ]
+    },
+    {
+      "id": "啟德體育園-merry-balloon-hong-kong-大型-ip-氣球市集及巡遊-from-klook",
+      "title": "啟德體育園「Merry Balloon Hong Kong」大型 IP 氣球市集及巡遊〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "戶外",
+        "市集",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月18日至12月27日，10:00–20:00（Balloon Park 氣球市集）。12月27日 11:00–14:00 氣球展示、15:00–16:30 壓軸大型 IP 氣球巡遊（免費觀賞）",
+      "location": "啟德體育園東營（氣球市集）及美食海灣（氣球巡遊）（港鐵啟德站／宋皇臺站步行約 10 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "啟德體育園及鄰近啟德零售館／AIRSIDE 停車場（大型活動日建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook／快達票）。氣球市集 120 分鐘門票：小童（3–11 歲）$40、一般門票（12 歲或以上）$60、80cm 以下免費（另設連彈床及遊戲代幣套票）；12 月 27 日氣球巡遊免費觀賞",
+      "costSummary": "免費入場（部分項目 $40 起）",
+      "summary": "雲集近 20 個超人氣 IP（Snoopy、Cookie Monster、LINE FRIENDS、海綿寶寶、大富翁、麥兜等），設 7 米高巨型滑梯、聖誕充氣彈床及逾 40 間美食文創攤位，12 月 27 日更有大型飛行氣球巡遊。戶外場地，天氣敏感。（from Klook）",
+      "links": [
+        {
+          "label": "啟德體育園官網",
+          "url": "https://www.kaitaksportspark.com.hk/tc/events"
+        },
+        {
+          "label": "Klook 購票（from Klook）",
+          "url": "https://www.klook.com/zh-HK/"
+        }
+      ],
+      "sourceLabel": "啟德體育園官網、Klook 購票（from Klook）",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-27",
+          "note": "11:00–14:00 氣球展示 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–20:00",
+      "imageUrl": "./official-photos/kaitak-balloon-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kaitaksportspark.com.hk/tc/events",
+      "imageGallery": [
+        "./official-photos/kaitak-balloon-2.jpg"
+      ]
+    },
+    {
+      "id": "葵芳新都會廣場-冰藍樂園-rolling-xmas-及戶外滾軸溜冰場",
+      "title": "葵芳新都會廣場「冰藍樂園 Rolling Xmas」及戶外滾軸溜冰場",
+      "tags": [
+        "商場活動",
+        "戶外",
+        "免費"
+      ],
+      "dateText": "2026年11月21日至2027年1月3日，10:00–22:00。12月25日、26日、27日 16:00–19:00 設「Santa Surprise!」聖誕老人快閃見面會（L3 中庭）",
+      "location": "葵芳興芳路 223 號新都會廣場 L4 露天廣場（港鐵葵芳站 E 出口直達）",
+      "district": "葵涌",
+      "region": "葵青",
+      "lat": 22.3612,
+      "lng": 114.1292,
+      "parking": "新都會廣場停車場，平日約 $20/小時、週末及公眾假期約 $25/小時（The Point 會員消費滿指定金額可換領免費泊車）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "L4 冰藍聖誕森林及 4 大打卡位免費參觀；戶外滾軸溜冰場須 The Point 會員即日電子消費滿 $300 換雙人 30 分鐘體驗證（限身高 130cm 或以上，現場免費借用滾軸溜冰鞋及護具）",
+      "costSummary": "免費入場（部分項目 $300 起）",
+      "summary": "近 2,000 呎全港最大商場戶外聖誕滾軸溜冰場，配極光冰藍燈飾打卡森林及聖誕老人快閃見面會。戶外露天廣場，天氣敏感。",
+      "links": [
+        {
+          "label": "新都會廣場官網",
+          "url": "https://www.metroplaza.com.hk/"
+        }
+      ],
+      "sourceLabel": "新都會廣場官網",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-21",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-25",
+          "note": "角色見面會 16:00–19:00"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "角色見面會 16:00–19:00"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "角色見面會 16:00–19:00"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/metroplaza-roller-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.metroplaza.com.hk/"
+    },
+    {
+      "id": "上水廣場-snoopy-聖誕夢幻小鎮",
+      "title": "上水廣場 × Snoopy「聖誕夢幻小鎮」",
+      "tags": [
+        "商場活動",
+        "免費"
+      ],
+      "dateText": "即日至2027年1月5日，10:00–22:00。12月15日起限定店開售限量 PEANUTS 聖誕珍藏金屬幣",
+      "location": "上水龍琛路 39 號上水廣場 1 期 2 樓中庭及 2 期地下（港鐵上水站 A4 出口直達）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "上水廣場停車場，設時租泊車及商場消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費打卡及入場，適合各年齡小朋友及 Snoopy 粉絲",
+      "costSummary": "免費",
+      "summary": "歐陸 Snoopy 聖誕村設 3 米高發光熱氣球、巨型禮物屋、夜間戶外光影花園及逾 200 款 PEANUTS 主題期間限定店。",
+      "links": [
+        {
+          "label": "上水廣場 Landmark North 官網",
+          "url": "https://www.landmarknorth.com.hk/"
+        }
+      ],
+      "sourceLabel": "上水廣場 Landmark North 官網",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-01-05"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-15",
+          "note": "起限定店開售限量 PEANUTS 聖誕珍藏金屬幣"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/landmarknorth-snoopy-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.landmarknorth.com.hk/"
+    },
+    {
+      "id": "全城傳承交通安全日-2026-旺角麥花臣",
+      "title": "全城傳承交通安全日 2026（旺角麥花臣）",
+      "tags": [
+        "NGO／社區",
+        "戶外",
+        "免費"
+      ],
+      "dateText": "2026年12月12日 14:30–17:00（典禮 14:30–15:00；嘉年華 15:00–17:00）",
+      "location": "旺角奶路臣街 38 號麥花臣硬地足球場（港鐵旺角站 E2 出口步行約 5 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "鄰近朗豪坊、始創中心或洗衣街一帶停車場（旺角假日車位緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（即場或憑票入場），適合各年齡小朋友及家庭",
+      "costSummary": "免費",
+      "summary": "香港交通安全隊主辦大型親子同樂日，現場有威風警犬示範表演、交通警車及宣傳車打卡、模擬駕駛體驗、爆旋陀螺挑戰賽及海陸空交通安全攤位集印花換禮品。戶外球場，天氣敏感。",
+      "links": [
+        {
+          "label": "香港交通安全隊官網",
+          "url": "https://rsa.org.hk/"
+        }
+      ],
+      "sourceLabel": "香港交通安全隊官網",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–17:00",
+      "imageUrl": "./official-photos/roadsafety-2026-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://rsa.org.hk/"
     }
   ]
 }

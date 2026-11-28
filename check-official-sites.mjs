@@ -42,6 +42,12 @@ const WATCH_SOURCES = [
   { id: 'afcd', tier: 'official', kind: 'html', name: '漁護署郊野公園活動', url: 'https://www.afcd.gov.hk/tc_chi/country/cou_wha/event_announancement.html' },
 
   // --- Major HK Malls ---
+  { id: 'onenorth', tier: 'official', kind: 'html', name: '元朗朗壹廣場 One North', url: 'https://www.onenorth.com.hk/tc/whats-on/happenings/' },
+  { id: 'goldcoast', tier: 'official', kind: 'html', name: '屯門黃金海岸商場', url: 'https://www.goldcoastpiazza.com.hk/tc/' },
+  { id: 'moko', tier: 'official', kind: 'html', name: '旺角 MOKO 新世紀廣場', url: 'https://www.moko.com.hk/zh-hk/happenings/' },
+  { id: 'megabox', tier: 'official', kind: 'html', name: '九龍灣 MegaBox', url: 'https://www.megabox.com.hk/tc/happening/' },
+  { id: 'newtownplaza', tier: 'official', kind: 'html', name: '沙田新城市廣場', url: 'https://www.newtownplaza.com.hk/tc/happenings/' },
+  { id: 'leegardens', tier: 'official', kind: 'html', name: '銅鑼灣利園區 Lee Gardens', url: 'https://www.leegardens.com.hk/happenings?lang=zh-HK' },
   { id: 'maritime', tier: 'official', kind: 'html', name: '青衣城 Maritime Square', url: 'https://www.maritimesquare.com/tch/promotions/' },
   { id: 'tmtp', tier: 'official', kind: 'html', name: '屯門市廣場 tmtplaza', url: 'https://www.tmtp.com.hk/tc/Promotion' },
   { id: 'ninamall', tier: 'official', kind: 'html', name: '如心廣場 NINA MALL', url: 'https://www.ninamall.com.hk/happening/' },
@@ -63,9 +69,12 @@ const WATCH_SOURCES = [
   { id: 'harbournorth', tier: 'official', kind: 'html', name: '北角匯 Harbour North', url: 'https://www.harbournorth.com.hk/zh/happenings-tc/' },
   { id: 'fortunemalls', tier: 'official', kind: 'html', name: '置富 Malls (+WOO 嘉湖等)', url: 'https://www.fortunemalls.com.hk/tc/events/' },
 
-  // --- Aggregator Radars (Lead discovery only; Bot MUST verify official poster/page) ---
+  // --- Aggregator & HK Parenting Media Radars (0-Token, NO IG Login Required; Bot MUST verify official poster/page) ---
   { id: 'playwhat_radar', tier: 'radar', kind: 'sitemap', name: 'Playwhat 活動線索雷達（須反查官網／單張核實）', url: 'https://playwhat.hk/sitemap.xml' },
-  { id: 'timable_family', tier: 'radar', kind: 'html', name: 'Timable 親子活動線索雷達（須反查官網／單張核實）', url: 'https://timable.com/zh-hk/hk/events?cat=family' }
+  { id: 'timable_family', tier: 'radar', kind: 'html', name: 'Timable 親子活動線索雷達（須反查官網／單張核實）', url: 'https://timable.com/zh-hk/hk/events?cat=family' },
+  { id: 'sundaykiss_radar', tier: 'radar', kind: 'html', name: 'SundayKiss 親子好去處（免登入媒體雷達）', url: 'https://www.sundaykiss.com/category/%E8%A6%AA%E5%AD%90%E5%A5%BD%E5%8E%BB%E8%99%95/' },
+  { id: 'weekendhk_radar', tier: 'radar', kind: 'html', name: 'WeekendHK 新假期親子好去處（免登入媒體雷達）', url: 'https://www.weekendhk.com/tag/%E8%A6%AA%E5%AD%90%E5%A5%BD%E5%8E%BB%E8%99%95/' },
+  { id: 'hk01_parenting', tier: 'radar', kind: 'html', name: 'HK01 親子頻道（免登入媒體雷達）', url: 'https://www.hk01.com/channel/310/%E8%A6%AA%E5%AD%90' }
 ];
 
 function loadJson(p, fallback) {
@@ -92,7 +101,10 @@ function extractHtmlSignals(html, baseUrl, isRadar) {
     if (!label || label.length < 4 || label.length > 100) continue;
     if (NOISE_RE.test(`${rawHref} ${label}`)) continue;
     if (!isRadar && !SIGNAL_RE.test(`${rawHref} ${label}`)) continue;
-    if (isRadar && !/\/event|\/events\//i.test(rawHref)) continue;
+    if (isRadar) {
+      const isEventUrl = /\/event|\/events\/|\/\d{6,}\/|親子|聖誕|市集|嘉年華|彈床|火車|好去處/i.test(`${rawHref} ${label}`);
+      if (!isEventUrl || /分享至|facebook|whatsapp|telegram|wechat|login|register|privacy/i.test(`${rawHref} ${label}`)) continue;
+    }
 
     let fullUrl = '';
     try {

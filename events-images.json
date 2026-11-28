@@ -633,5 +633,53 @@
       "./official-photos/klook-nightbus-1.jpg",
       "./official-photos/klook-nightbus-2.jpg"
     ]
+  },
+  "元朗朗壹廣場-one-north-聖誕小鎮-壹-號車站-及聖誕小火車": {
+    "url": "./official-photos/onenorth-xmas-1.jpg",
+    "source": "https://www.onenorth.com.hk/tc/whats-on/happenings/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official One North 2026 Christmas train KV saved locally"
+  },
+  "西九文化區-香港地-巨型充氣嘉年華": {
+    "url": "./official-photos/westk-hkland-1.jpg",
+    "source": "https://www.discoverhongkong.com/tc/what-s-new/events.html",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Sunlife Hong Kong Land inflatable carnival posters saved locally",
+    "gallery": [
+      "./official-photos/westk-hkland-2.jpg"
+    ]
+  },
+  "啟德體育園-merry-balloon-hong-kong-大型-ip-氣球市集及巡遊-from-klook": {
+    "url": "./official-photos/kaitak-balloon-1.jpg",
+    "source": "https://www.kaitaksportspark.com.hk/tc/events",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Kai Tak Sports Park Merry Balloon 2026 posters saved locally",
+    "gallery": [
+      "./official-photos/kaitak-balloon-2.jpg"
+    ]
+  },
+  "葵芳新都會廣場-冰藍樂園-rolling-xmas-及戶外滾軸溜冰場": {
+    "url": "./official-photos/metroplaza-roller-1.jpg",
+    "source": "https://www.metroplaza.com.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Metroplaza Rolling Xmas outdoor roller rink visual saved locally"
+  },
+  "上水廣場-snoopy-聖誕夢幻小鎮": {
+    "url": "./official-photos/landmarknorth-snoopy-1.jpg",
+    "source": "https://www.landmarknorth.com.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Landmark North Snoopy Christmas town press visual saved locally"
+  },
+  "全城傳承交通安全日-2026-旺角麥花臣": {
+    "url": "./official-photos/roadsafety-2026-1.jpg",
+    "source": "https://rsa.org.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Hong Kong Road Safety Patrol 2026 event banner saved locally"
   }
 }
