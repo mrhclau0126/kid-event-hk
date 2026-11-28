@@ -93,6 +93,103 @@
     return extra.length ? [cover, ...extra] : [];
   }
 
+  function renderZoomableHero(ev) {
+    const photo = renderEventPhoto(ev, 'detail-hero-photo', ev.title);
+    if (!photo) return '';
+    return `<button type="button" class="detail-hero-btn" data-zoom-photo aria-label="放大睇 ${esc(ev.title)} 嘅相片">${photo}<span class="detail-hero-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#glyph-search"></use></svg>放大</span></button>`;
+  }
+
+  // --- Full-size photo viewer ---
+  const lightbox = { photos: [], index: 0, title: '', returnFocus: null, touchX: null };
+
+  function showLightboxPhoto() {
+    const img = document.getElementById('lightboxImg');
+    const box = document.getElementById('photoLightbox');
+    if (!img || !box) return;
+    box.classList.remove('is-zoomed');
+    img.src = lightbox.photos[lightbox.index];
+    img.alt = `${lightbox.title}（第 ${lightbox.index + 1} 張）`;
+    const many = lightbox.photos.length > 1;
+    document.getElementById('lightboxCount').textContent = many ? `${lightbox.index + 1} / ${lightbox.photos.length}` : '';
+    document.getElementById('lightboxPrev').hidden = !many;
+    document.getElementById('lightboxNext').hidden = !many;
+  }
+
+  function openLightbox(photos, index, title) {
+    const box = document.getElementById('photoLightbox');
+    if (!box || !photos.length) return;
+    lightbox.photos = photos;
+    lightbox.index = Math.max(0, index);
+    lightbox.title = title || '';
+    lightbox.returnFocus = document.activeElement;
+    document.getElementById('lightboxTitle').textContent = lightbox.title;
+    showLightboxPhoto();
+    box.hidden = false;
+    document.body.classList.add('has-lightbox');
+    document.getElementById('lightboxClose')?.focus();
+  }
+
+  function closeLightbox() {
+    const box = document.getElementById('photoLightbox');
+    if (!box || box.hidden) return false;
+    box.hidden = true;
+    box.classList.remove('is-zoomed');
+    document.body.classList.remove('has-lightbox');
+    lightbox.returnFocus?.focus?.();
+    return true;
+  }
+
+  function stepLightbox(delta) {
+    if (lightbox.photos.length < 2) return;
+    lightbox.index = (lightbox.index + delta + lightbox.photos.length) % lightbox.photos.length;
+    showLightboxPhoto();
+  }
+
+  function bindLightbox() {
+    const box = document.getElementById('photoLightbox');
+    const stage = document.getElementById('lightboxStage');
+    const img = document.getElementById('lightboxImg');
+    if (!box || !stage || !img) return;
+    document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev')?.addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lightboxNext')?.addEventListener('click', () => stepLightbox(1));
+    // Click the photo to zoom in on small poster text; click the dark area around it to close.
+    stage.addEventListener('click', (e) => {
+      if (e.target !== img) {
+        closeLightbox();
+        return;
+      }
+      const rect = img.getBoundingClientRect();
+      const fx = (e.clientX - rect.left) / rect.width;
+      const fy = (e.clientY - rect.top) / rect.height;
+      const zoomed = box.classList.toggle('is-zoomed');
+      if (zoomed) {
+        stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
+        stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
+      }
+    });
+    stage.addEventListener('touchstart', (e) => {
+      lightbox.touchX = e.touches.length === 1 && !box.classList.contains('is-zoomed') ? e.touches[0].clientX : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (lightbox.touchX == null) return;
+      const dx = e.changedTouches[0].clientX - lightbox.touchX;
+      lightbox.touchX = null;
+      if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'Tab') {
+        // Keep keyboard focus inside the viewer.
+        const items = [...box.querySelectorAll('button:not([hidden])')];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus();
+      }
+    });
+  }
+
   function renderEventGallery(ev) {
     const photos = getEventGallery(ev);
     if (!photos.length) return '';
@@ -1868,7 +1965,7 @@
     }
 
     content.innerHTML = `
-      ${renderEventPhoto(ev, 'detail-hero-photo', ev.title)}
+      ${renderZoomableHero(ev)}
       ${renderEventGallery(ev)}
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
@@ -2717,6 +2814,18 @@
       if (rail) rail.scrollBy({ left: 400, behavior: 'smooth' });
     });
 
+    // Open the full-size viewer from the detail photo.
+    document.addEventListener('click', (e) => {
+      const zoomBtn = e.target.closest?.('[data-zoom-photo]');
+      if (!zoomBtn) return;
+      const ev = getAllEvents().find((item) => item.id === state.activeEventId);
+      if (!ev) return;
+      const shown = zoomBtn.querySelector('img')?.getAttribute('src');
+      const photos = getEventGallery(ev).length ? getEventGallery(ev) : [getEventPhoto(ev)].filter(Boolean);
+      openLightbox(photos, Math.max(0, photos.indexOf(shown)), ev.title);
+    });
+    bindLightbox();
+
     // Swap the detail photo when a gallery thumbnail is chosen.
     document.addEventListener('click', (e) => {
       const btn = e.target.closest?.('[data-gallery-src]');
@@ -2976,6 +3085,7 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (closeLightbox()) return;
         if (state.activeEventId) closeDetail();
         if (syncBackdrop && !syncBackdrop.hidden) closeSync();
         if (importBackdrop && !importBackdrop.hidden) closeImport();
