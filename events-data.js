@@ -93,7 +93,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T11:00:02.990Z"
+    "syncedAt": "2026-11-28T12:46:19.114Z"
   },
   "events": [
     {
@@ -207,7 +207,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.tmtp.com.hk/storage/800/img/Promotion/image_list/457/20261125170808_f7595d4f6a35f25f1a18a93fbd98d56c.png",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.tmtp.com.hk/tc/Promotion/457"
     },
     {
       "id": "朗豪坊-hello-kitty-bowtiful-christmas",
@@ -255,7 +256,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://media.langhamplace.com.hk/cms/store/8tMV63qkMAr8GvY4zkujpJjBUhYqDNjd8qtSDPev.jpeg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.langhamplace.com.hk/shopping/692"
     },
     {
       "id": "popcorn-姆明冬日暖心物語及飄雪",
@@ -341,7 +343,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.popcorntko.com.hk/v3/assets/blt8bcfaa71fdb930ca/blt5f494e563230b68f/6af68bc4814d5c27a551b1ab/Moomin_Xmas_KV_Website_Banner_1500x968.png",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.popcorntko.com.hk/en/promotions/2026xmas"
     },
     {
       "id": "香港科學館兒童天地",
@@ -465,7 +468,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://resources.festivalwalk.com.hk/happening/Z0PJPVuZwLzHuvaP.jpeg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.festivalwalk.com.hk/zh-hk/happenings/pokemons-30-years-of-joy-at-festival-walk"
     },
     {
       "id": "奧海城-teddy-lulu-見面會",
@@ -517,7 +521,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "14:30–17:00",
       "imageUrl": "https://www.olympiancity.com.hk/images/mainSite/landing/heroImg/20181115/Hero_Family.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.olympiancity.com.hk/tc/"
     },
     {
       "id": "青衣城-sho-time-燦子百貨聖誕狂想曲",
@@ -595,7 +600,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "12:00–21:00",
       "imageUrl": "https://www.maritimesquare.com/v3/assets/blt5ed02e814e78b7c4/bltf2771d282cffeef4/6af54936371a1834696125e4/112026_MS_Xmas_Deco_webbanner_1500x968_reszie.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.maritimesquare.com/tch/promotions/MS_Xmas2026"
     },
     {
       "id": "k11-art-mall-little-treats-週末市集及費列羅金莎聖誕樹",
@@ -661,7 +667,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "14:00–18:00",
       "imageUrl": "https://media.k11.com/images/mall_event_images/image/22665.large.jpg?1790577914",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://hk.k11.com/zh-hk/happenings/make-it-gold-this-christmas-with-ferrero-rocher-at-k11-art-mall"
     },
     {
       "id": "the-hive-poho-聖誕市集",
@@ -842,7 +849,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–19:00",
       "imageUrl": "https://www.goldcoastpiazza.com.hk/wp-content/uploads/2021/06/section1_banner1.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.goldcoastpiazza.com.hk/tc/"
     },
     {
       "id": "唞一唞-嘉年華會-x-市集-粉嶺",
@@ -1076,7 +1084,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "13:00–20:00",
       "imageUrl": "https://webprod.mrm.hk/harbourNorth/storage/img/Promotion/thumbnail/490/20260710190454_cf11aeb50b1fda949cb4b6c6aa29d0d9.jpeg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.harbournorth.com.hk/zh/happenings-tc/"
     },
     {
       "id": "載遇-站見-鐵路展",
@@ -1236,7 +1245,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "12:00–20:00",
       "imageUrl": "https://whitexmasstreetfair2026.com/images/xmasTreeHero_1024.png?v=a5b76eaf7a718e06d9557b374fe75e206ad24a0c29a3b0eabc21e8b1fbf07ae7",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://whitexmasstreetfair2026.com/"
     },
     {
       "id": "利東街北歐聖誕市集",
@@ -1659,7 +1669,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "10:30–22:00",
       "imageUrl": "https://ifc.com.hk/assets/www/images/ifc-og-img.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://ifc.com.hk/tc/mall/"
     },
     {
       "id": "woo-嘉湖-teteum-熊-心壯志聖誕挑戰站",
@@ -1767,7 +1778,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.ninamall.com.hk/uploads/2026/11/Nina-Xmas2026_1080x1080.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.ninamall.com.hk/happening/paw-fect-christmas-premiere/"
     },
     {
       "id": "荃新天地-art-zoo-星願聖誕",
@@ -1829,7 +1841,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://www.citywalk.com.hk/images/mainSite/landing/heroImg/20261029/Herobanner_Home.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.citywalk.com.hk/tc/"
     },
     {
       "id": "荃灣廣場-the-coolest-xmas-零度冰雪樂園",
@@ -1871,7 +1884,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.tsuenwanplaza.com.hk/wp-content/uploads/2026/11/%E3%80%8CThe-Coolest-Xmas-%E9%9B%B6%E5%BA%A6%E5%86%B0%E9%9B%AA%E6%A8%82%E5%9C%92%E3%80%8D-750-x-500-px-4.jpg.jpeg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.tsuenwanplaza.com.hk/"
     },
     {
       "id": "d-park-冬日飄雪小鎮",
@@ -1913,7 +1927,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "12:00–20:00",
       "imageUrl": "https://media.dpark.com.hk/assets/home_banners/banners/000/000/223/Digital_POSM_-_Website_Website_Home_Banner-large.jpg?1794542648",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.dpark.com.hk/tc/"
     },
     {
       "id": "yoho-fluffmas-garden-抱抱-毛-限聖誕村",
@@ -1961,7 +1976,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://cms.yohomall.hk/uploads/YOHO_Xmas2026_e_Poster_1080_Wx1920px_H_v2_jpg_2_417c593f61.jpeg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.yohomall.hk/zh-hk/events/3125/YOHO%E3%80%8AFluffmas%20Garden%EF%BC%9A%E6%8A%B1%E6%8A%B2%E3%80%8C%E6%AF%9B%E3%80%8D%E9%99%90%E8%81%96%E8%AA%95%E6%9D%91%E3%80%8B"
     },
     {
       "id": "airside-pixar-聖誕奇趣之旅",
@@ -2009,7 +2025,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://m1.airside.com.hk/assets/model-happenings/2026_Pixar_Web_2000x2000-1.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic"
     },
     {
       "id": "apm-princesses-christmas-club-聖誕主題展",
@@ -2109,7 +2126,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://www.telford-plaza.com/v3/assets/blte5e6ece6e81816eb/blt1df2c93b350fb9f8/6af6c0c6b660c712bf4eaadf/112026_TP_Xmas_Deco_R3_webbanner_CHI_1500x968.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.telford-plaza.com/tch/promotions/tp_linefriends_winter_holiday_2026"
     },
     {
       "id": "荷里活廣場-麵包超人-冬日星際之旅",
@@ -2157,7 +2175,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": true,
       "primaryTime": "",
       "imageUrl": "https://www.plazahollywood.com.hk/wp-content/uploads/2026/11/WhatsOn-1024x312.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.plazahollywood.com.hk/tc/whats-on-tc/"
     },
     {
       "id": "太古城中心-festival-of-wonders",
@@ -2248,7 +2267,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.pacificplace.com.hk/-/media/images/pacificplace2/happenings/2026/christmas-2026/website_happenings_thumbnail_20261008_1440x500.ashx?rev=-1&hash=2f763fe0379035775ea6c3b9df6cb696",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.pacificplace.com.hk/zh-hk/entertainment/happenings/christmas-2026"
     },
     {
       "id": "海港城聖誕火車站大堂及-lcx-pingu-小鎮",
@@ -2296,7 +2316,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.harbourcity.com.hk/media/IMG_1628.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.harbourcity.com.hk/en/article/christmas-togetherness-harbour-city/"
     },
     {
       "id": "新城市廣場星願水晶殿",
@@ -2339,7 +2360,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.newtownplaza.com.hk/wp-content/uploads/2022/09/NTP_WebsiteThumbnail_800Wx800H_SC.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.newtownplaza.com.hk/zh-hant/"
     },
     {
       "id": "冬日小鎮-中環",
@@ -2750,7 +2772,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.mostown.com.hk/assets/images/index_shopping.png",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.mostown.com.hk/tc/"
     },
     {
       "id": "megabox-戴帽子的貓-打卡-電影",
@@ -2954,7 +2977,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://www.citygateoutlets.com.hk/-/media/Images/SwireCitygate/SiteImages/PROD-Content-20200120/20210305_Parking_Website_Banner_v2.ashx?rev=-1",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.citygateoutlets.com.hk/zh-hk/"
     },
     {
       "id": "薯蛋頭夫婦-薯-不簡單聖誕狂想曲",
@@ -3197,7 +3221,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.miraplace.com.hk/wp-content/uploads/2020/09/HOY_thumbnail.jpg",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.miraplace.com.hk/tc/"
     },
     {
       "id": "昂坪360-黑白-港味聖誕之旅",
@@ -3244,7 +3269,8 @@ window.__KID_EVENTS_DATA__ = {
       "needsConfirm": false,
       "primaryTime": "",
       "imageUrl": "https://www.np360.com.hk/media/q3rn4uxp/00_cable_car_kv-1.png?v=1da60f7709f5610",
-      "imageKind": "official"
+      "imageKind": "official",
+      "mainPageUrl": "https://www.np360.com.hk/tc/"
     },
     {
       "id": "香港仔中心-fishmas-海鮮盛宴-企鵝波波巡遊",

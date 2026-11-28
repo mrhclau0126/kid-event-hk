@@ -1769,7 +1769,15 @@
                 ? `<div class="link-list">${ev.links
                     .map((l) => `<a class="ext-link-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>${esc(l.label)}</span></a>`)
                     .join('')}</div>`
-                : `<span>${esc(ev.sourceLabel || '見原活動記錄')}</span>`
+                : `<div class="link-list">
+                    ${
+                      ev.mainPageUrl
+                        ? `<a class="ext-link-btn" href="${esc(ev.mainPageUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>前往官方主頁</span></a>`
+                        : ''
+                    }
+                    <a class="ext-link-btn" href="${esc(`https://www.google.com/search?q=${encodeURIComponent(`${ev.title} 香港`)}`)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>搜尋活動資訊</span></a>
+                  </div>
+                  ${ev.sourceLabel ? `<span class="dir-subtext">${esc(ev.sourceLabel)}</span>` : ''}`
             }
           </div>
         </div>
@@ -1912,6 +1920,17 @@
 
     // Delegated clicks
     document.addEventListener('click', async (e) => {
+      const backHome = e.target.closest('[data-back-home]');
+      if (backHome) {
+        e.preventDefault();
+        state.activeEventId = null;
+        state.view = 'calendar';
+        renderDetailDrawer();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       const viewBtn = e.target.closest('[data-view]');
       if (viewBtn) {
         state.view = viewBtn.dataset.view;

@@ -68,6 +68,9 @@ function run() {
         if (hit && hit.url) {
           ev.imageUrl = hit.url;
           ev.imageKind = hit.kind || 'official';
+          if (hit.source && /^https?:\/\//i.test(hit.source)) {
+            ev.mainPageUrl = hit.source;
+          }
         }
       }
     } catch (_) {}
