@@ -98,7 +98,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T17:28:41.963Z"
+    "syncedAt": "2026-11-28T17:41:59.619Z"
   },
   "events": [
     {
@@ -3764,10 +3764,11 @@ window.__KID_EVENTS_DATA__ = {
       ]
     },
     {
-      "id": "觀光城巴-隨上隨下開篷巴士-h1-懷舊之旅-h2k-落日飛車夜賞香港",
-      "title": "「觀光城巴」隨上隨下開篷巴士（H1 懷舊之旅／H2K 落日飛車夜賞香港）",
+      "id": "觀光城巴-隨上隨下開篷巴士-h1-懷舊之旅-h2k-落日飛車-from-klook",
+      "title": "「觀光城巴」隨上隨下開篷巴士（H1 懷舊之旅／H2K 落日飛車）〔from Klook〕",
       "tags": [
         "收費活動",
+        "Klook",
         "戶外",
         "要報名／預約"
       ],
@@ -3811,10 +3812,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "11:00–18:00"
     },
     {
-      "id": "香港-big-bus-隨上隨下開篷觀光巴士-日遊-聖誕燈飾夜遊",
-      "title": "香港 Big Bus 隨上隨下開篷觀光巴士（日遊／聖誕燈飾夜遊）",
+      "id": "香港-big-bus-隨上隨下開篷觀光巴士-日遊-聖誕燈飾夜遊-from-klook",
+      "title": "香港 Big Bus 隨上隨下開篷觀光巴士（日遊／聖誕燈飾夜遊）〔from Klook〕",
       "tags": [
         "收費活動",
+        "Klook",
         "戶外",
         "要報名／預約"
       ],
@@ -3858,10 +3860,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:00–18:00"
     },
     {
-      "id": "香港開篷觀光巴士夜遊-維港夜景-廟街夜市",
-      "title": "香港開篷觀光巴士夜遊（維港夜景＋廟街夜市）",
+      "id": "香港開篷觀光巴士夜遊-維港夜景-廟街夜市-from-klook",
+      "title": "香港開篷觀光巴士夜遊（維港夜景＋廟街夜市）〔from Klook〕",
       "tags": [
         "收費活動",
+        "Klook",
         "戶外",
         "要報名／預約"
       ],
@@ -3905,10 +3908,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": ""
     },
     {
-      "id": "香港馬灣公園挪亞方舟-螢幻智激聖誕之旅",
-      "title": "香港馬灣公園挪亞方舟「螢幻智激聖誕之旅」",
+      "id": "香港馬灣公園挪亞方舟-螢幻智激聖誕之旅-from-klook",
+      "title": "香港馬灣公園挪亞方舟「螢幻智激聖誕之旅」〔from Klook〕",
       "tags": [
         "收費活動",
+        "Klook",
         "戶外",
         "大自然",
         "展覽",
@@ -3976,10 +3980,11 @@ window.__KID_EVENTS_DATA__ = {
       ]
     },
     {
-      "id": "kiztopia-香港兒童室內遊樂場-將軍澳中心-沙田新城市-灣仔合和",
-      "title": "Kiztopia 香港兒童室內遊樂場（將軍澳中心／沙田新城市／灣仔合和）",
+      "id": "kiztopia-香港兒童室內遊樂場-將軍澳-沙田-灣仔-from-klook",
+      "title": "Kiztopia 香港兒童室內遊樂場（將軍澳／沙田／灣仔）〔from Klook〕",
       "tags": [
         "收費活動",
+        "Klook",
         "商場活動",
         "要報名／預約"
       ],
@@ -4020,15 +4025,7 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–20:00",
-      "imageUrl": "./official-photos/gallery-f92ad39d4404-43eb6d99.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://kiztopia.com.hk/",
-      "imageGallery": [
-        "./official-photos/gallery-f92ad39d4404-33373f17.jpg",
-        "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
-        "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
-      ]
+      "primaryTime": "11:00–20:00"
     }
   ]
 };
