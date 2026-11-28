@@ -12,7 +12,8 @@ import { execFileSync, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SUPABASE_REF = 'rdbmzrygedprxbjmfnlm';
+// Own project, separate from the company HKM-ENGINEERING database.
+const SUPABASE_REF = 'kzffxoaqjexgelhhhmyq';
 const LOG_PATH = path.join(__dirname, 'auto-push.log');
 const args = new Set(process.argv.slice(2));
 

@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://rdbmzrygedprxbjmfnlm.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkYm16cnlnZWRwcnhiam1mbmxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMzAwMTUsImV4cCI6MjEwMzkwNjAxNX0.y9f0BeSMnf5WaEtx5svZSx_cGAdXHBDdrQOpd56ibmc';
+  const SUPABASE_URL = 'https://kzffxoaqjexgelhhhmyq.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZmZ4b2FxamV4Z2VsaGhobXlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzkzODEsImV4cCI6MjExMTQ1NTM4MX0.uKN_hM-cUVExBhCes6SimKduhGev7jBIqbEzzko81BY';
 
   const STORAGE_KEYS = {
     theme: 'kidEventHk.theme',

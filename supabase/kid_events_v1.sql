@@ -1,4 +1,4 @@
--- Kid Event HK — Supabase Schema v1 (HKM-ENGINEERING)
+-- Kid Event HK — Supabase Schema v1 (own project kid-event-hk, separate from HKM-ENGINEERING)
 -- Security: RLS enabled on all tables, zero anon write access.
 
 create table if not exists public.kid_events_dataset (
@@ -18,13 +18,9 @@ create policy "kid_events_dataset_read_all"
   to anon, authenticated
   using (true);
 
+-- No client write policy: only auto-push.mjs (Supabase CLI, database owner) updates the shared event list,
+-- so a signed-up visitor cannot overwrite it.
 drop policy if exists "kid_events_dataset_write_auth" on public.kid_events_dataset;
-create policy "kid_events_dataset_write_auth"
-  on public.kid_events_dataset
-  for all
-  to authenticated
-  using (true)
-  with check (true);
 
 create table if not exists public.kid_user_state (
   user_id uuid primary key references auth.users(id) on delete cascade,
