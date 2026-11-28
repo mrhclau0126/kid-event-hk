@@ -7,12 +7,22 @@
   "屯門市廣場-芝麻街-寶貝聖誕派對": {
     "url": "https://www.tmtp.com.hk/storage/800/img/Promotion/image_list/457/20261125170808_f7595d4f6a35f25f1a18a93fbd98d56c.png",
     "source": "https://www.tmtp.com.hk/tc/Promotion/457",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-a3f1da50e25f-1fb58846.jpg",
+      "./official-photos/gallery-a3f1da50e25f-07e27f1e.jpg",
+      "./official-photos/gallery-a3f1da50e25f-5e0a0f32.jpg",
+      "./official-photos/gallery-a3f1da50e25f-5f903138.jpg",
+      "./official-photos/gallery-a3f1da50e25f-b63cb23a.jpg"
+    ]
   },
   "朗豪坊-hello-kitty-bowtiful-christmas": {
     "url": "https://media.langhamplace.com.hk/cms/store/8tMV63qkMAr8GvY4zkujpJjBUhYqDNjd8qtSDPev.jpeg",
     "source": "https://www.langhamplace.com.hk/shopping/692",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg"
+    ]
   },
   "popcorn-姆明冬日暖心物語及飄雪": {
     "url": "https://www.popcorntko.com.hk/v3/assets/blt8bcfaa71fdb930ca/blt5f494e563230b68f/6af68bc4814d5c27a551b1ab/Moomin_Xmas_KV_Website_Banner_1500x968.png",
@@ -22,17 +32,33 @@
   "香港科學館兒童天地": {
     "url": "https://hk.science.museum/image/Exhibition/Permanent-Exhibition/Childrens-Gallery/CG-Header.jpg",
     "source": "https://hk.science.museum/tc/web/scm/exhibition/cg.html",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-e65c6550c0ba-d5a8bc2a.jpg",
+      "./official-photos/gallery-e65c6550c0ba-1082bf0a.jpg",
+      "./official-photos/gallery-e65c6550c0ba-6a1710a3.jpg",
+      "./official-photos/gallery-e65c6550c0ba-f67bd40b.jpg",
+      "./official-photos/gallery-e65c6550c0ba-7b7e3308.jpg"
+    ]
   },
   "又一城-pok-mon-見面會及展區": {
     "url": "https://resources.festivalwalk.com.hk/happening/Z0PJPVuZwLzHuvaP.jpeg",
     "source": "https://www.festivalwalk.com.hk/zh-hk/happenings/pokemons-30-years-of-joy-at-festival-walk",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-83a674a5772e-99ed7104.jpg",
+      "./official-photos/gallery-83a674a5772e-b247f300.jpg",
+      "./official-photos/gallery-83a674a5772e-74d2617c.jpg"
+    ]
   },
   "奧海城-teddy-lulu-見面會": {
     "url": "https://www.olympiancity.com.hk/storage/800/img/Promotion/image_list/722/20261106192049_0588ca6cdd906139d2d12e06c8649f38.jpeg",
     "source": "https://www.olympiancity.com.hk/tc/Promotion/722",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-c183b046fed9-69d4a6fb.jpg",
+      "./official-photos/gallery-c183b046fed9-d98c87b3.jpg"
+    ]
   },
   "青衣城-sho-time-燦子百貨聖誕狂想曲": {
     "url": "https://www.maritimesquare.com/v3/assets/blt5ed02e814e78b7c4/bltf2771d282cffeef4/6af54936371a1834696125e4/112026_MS_Xmas_Deco_webbanner_1500x968_reszie.jpg",
@@ -42,47 +68,98 @@
   "載遇-站見-鐵路展": {
     "url": "https://d9o6r1yg21ljj.cloudfront.net/upload/huhgallery/files/landing%20page/v2_banner_desktop_chi.jpg.jpeg?2026-05-08-113017",
     "source": "https://stationrailvoyage.mtr.com.hk",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-2519c85b03fa-b57350bf.jpg",
+      "./official-photos/gallery-2519c85b03fa-e6b0f0b8.jpg",
+      "./official-photos/gallery-2519c85b03fa-a7b9cd32.jpg",
+      "./official-photos/gallery-2519c85b03fa-ecbe18dd.jpg"
+    ]
   },
   "太古坊白色聖誕市集": {
     "url": "https://whitexmasstreetfair2026.com/images/xmasTreeHero_1024.png?v=a5b76eaf7a718e06d9557b374fe75e206ad24a0c29a3b0eabc21e8b1fbf07ae7",
     "source": "https://whitexmasstreetfair2026.com/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-25ba8702c900-7de000d1.jpg"
+    ]
   },
   "利東街北歐聖誕市集": {
     "url": "https://images.squarespace-cdn.com/content/v1/674fb46beeaa7a31aa00624d/b69d7893-70ee-47b7-ab04-56a220a2b051/83BF2B21-A227-45D7-9E89-6180FEB1AD90-6546-000000E69E06CDC5.jpeg",
     "source": "https://www.swedcham.com.hk/nordicchristmasmarket",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-1c2be9007ae6-86fe2c14.jpg",
+      "./official-photos/gallery-1c2be9007ae6-d82f6c7d.jpg",
+      "./official-photos/gallery-1c2be9007ae6-90bb400e.jpg",
+      "./official-photos/gallery-1c2be9007ae6-44fd55b1.jpg",
+      "./official-photos/gallery-1c2be9007ae6-232e04cf.jpg",
+      "./official-photos/gallery-1c2be9007ae6-a1117410.jpg"
+    ]
   },
   "如心廣場-搶鏡聖誕首映禮": {
     "url": "https://www.ninamall.com.hk/uploads/2026/11/Nina-Xmas2026_1080x1080.jpg",
     "source": "https://www.ninamall.com.hk/happening/paw-fect-christmas-premiere/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-2600f121f583-eab49167.jpg",
+      "./official-photos/gallery-2600f121f583-7fa4d14d.jpg",
+      "./official-photos/gallery-2600f121f583-8345b187.jpg",
+      "./official-photos/gallery-2600f121f583-1fbec866.jpg",
+      "./official-photos/gallery-2600f121f583-639920b8.jpg",
+      "./official-photos/gallery-2600f121f583-21206f05.jpg"
+    ]
   },
   "荃新天地-art-zoo-星願聖誕": {
     "url": "https://www.citywalk.com.hk/storage/800/img/Promotion/image_list/480/20261117155835_c963d26afe4368776bd57e22fd135900.jpeg",
     "source": "https://www.citywalk.com.hk/tc/Promotion/480",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-625fcae7142a-21b1612b.jpg"
+    ]
   },
   "荃灣廣場-the-coolest-xmas-零度冰雪樂園": {
     "url": "https://www.tsuenwanplaza.com.hk/wp-content/uploads/2026/11/%E3%80%8CThe-Coolest-Xmas-%E9%9B%B6%E5%BA%A6%E5%86%B0%E9%9B%AA%E6%A8%82%E5%9C%92%E3%80%8D-750-x-500-px-4.jpg.jpeg",
     "source": "https://www.tsuenwanplaza.com.hk/happening/%f0%9f%a7%8a-tsuen-wan-plaza-a-christmas-presentation-the-coolest-xmas-zero-degree-ice-snow-park/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-973c047b12dd-f7143b0d.jpg"
+    ]
   },
   "d-park-冬日飄雪小鎮": {
     "url": "https://media.dpark.com.hk/assets/meta_data/og_images/000/003/689/Web_thumbnails--original-og.jpg?1795766593",
     "source": "https://www.dpark.com.hk/tc/events/christmas-2026",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-f07cd98030cf-6b5c1022.jpg",
+      "./official-photos/gallery-f07cd98030cf-4bcd4e5f.jpg",
+      "./official-photos/gallery-f07cd98030cf-92468633.jpg",
+      "./official-photos/gallery-f07cd98030cf-cedf8435.jpg",
+      "./official-photos/gallery-f07cd98030cf-a54319e7.jpg",
+      "./official-photos/gallery-f07cd98030cf-f7f25123.jpg"
+    ]
   },
   "yoho-fluffmas-garden-抱抱-毛-限聖誕村": {
     "url": "https://cms.yohomall.hk/uploads/YOHO_Xmas2026_e_Poster_1080_Wx1920px_H_v2_jpg_2_417c593f61.jpeg",
     "source": "https://www.yohomall.hk/zh-hk/events/3125/YOHO%E3%80%8AFluffmas%20Garden%EF%BC%9A%E6%8A%B1%E6%8A%B2%E3%80%8C%E6%AF%9B%E3%80%8D%E9%99%90%E8%81%96%E8%AA%95%E6%9D%91%E3%80%8B",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-8af792b543d8-bd9e2b76.jpg"
+    ]
   },
   "airside-pixar-聖誕奇趣之旅": {
     "url": "https://m1.airside.com.hk/assets/model-happenings/2026_Pixar_Web_2000x2000-1.jpg",
     "source": "https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-947783c0128b-becf2aa4.jpg",
+      "./official-photos/gallery-947783c0128b-eb433b15.jpg",
+      "./official-photos/gallery-947783c0128b-352e9035.jpg",
+      "./official-photos/gallery-947783c0128b-8c6ae4e7.jpg",
+      "./official-photos/gallery-947783c0128b-8eb607a7.jpg",
+      "./official-photos/gallery-947783c0128b-c9b34b64.jpg",
+      "./official-photos/gallery-947783c0128b-6bb126da.jpg"
+    ]
   },
   "apm-princesses-christmas-club-聖誕主題展": {
     "url": "https://www.hkapm.com.hk/cccms/lib/uploads/system/application_20261123_E72hr.jpg",
@@ -97,22 +174,48 @@
   "荷里活廣場-麵包超人-冬日星際之旅": {
     "url": "https://www.plazahollywood.com.hk/wp-content/uploads/2026/11/F01CF070-70BC-F111-AAAF-002248190DED_202610300912097165-1024x576.jpg",
     "source": "https://www.plazahollywood.com.hk/tc/whats-on/%e8%8d%b7%e9%87%8c%e6%b4%bb%e5%bb%a3%e5%a0%b4-x-%e9%ba%b5%e5%8c%85%e8%b6%85%e4%ba%ba%e3%80%8c%e5%86%ac%e6%97%a5%e6%98%9f%e9%9a%9b%e4%b9%8b%e6%97%85%e3%80%8d-4/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-666b96917fd4-4ab6dea1.jpg"
+    ]
   },
   "太古廣場-聖誕夜之夢": {
-    "url": "https://www.pacificplace.com.hk/-/media/images/pacificplace2/happenings/2026/christmas-2026/website_happenings_thumbnail_20261008_1440x500.ashx?rev=-1&hash=2f763fe0379035775ea6c3b9df6cb696",
+    "url": "./official-photos/gallery-5d3312f495bb-c9888669.jpg",
     "source": "https://www.pacificplace.com.hk/zh-hk/entertainment/happenings/christmas-2026",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "https://www.pacificplace.com.hk/-/media/images/pacificplace2/happenings/2026/christmas-2026/website_happenings_thumbnail_20261008_1440x500.ashx?rev=-1&hash=2f763fe0379035775ea6c3b9df6cb696",
+      "./official-photos/gallery-5d3312f495bb-0b5b6903.jpg",
+      "./official-photos/gallery-5d3312f495bb-0cf0fc29.jpg",
+      "./official-photos/gallery-5d3312f495bb-d11771a7.jpg"
+    ],
+    "via": "manual-capture",
+    "note": "resized copy of a photo from the organizer page"
   },
   "海港城聖誕火車站大堂及-lcx-pingu-小鎮": {
     "url": "https://www.harbourcity.com.hk/media/IMG_1628.jpg",
     "source": "https://www.harbourcity.com.hk/en/article/christmas-togetherness-harbour-city/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-58ae217f71c7-eb44989a.jpg",
+      "./official-photos/gallery-58ae217f71c7-c33c6978.jpg",
+      "./official-photos/gallery-58ae217f71c7-0c2b2e27.jpg",
+      "./official-photos/gallery-58ae217f71c7-8582b3c8.jpg",
+      "./official-photos/gallery-58ae217f71c7-ccfe09fe.jpg",
+      "./official-photos/gallery-58ae217f71c7-9c389900.jpg",
+      "./official-photos/gallery-58ae217f71c7-57b13124.jpg"
+    ]
   },
   "冬日小鎮-銅鑼灣": {
     "url": "./official-photos/causeway-bay-winter-wonderland.jpg",
     "source": "https://www.hysan.com.hk/app/uploads/2026/11/Press-Release_Hysan-Presents-Hong-Kong-Winter-Wonderland-In-Causeway-Bay-Elves-on-the-Loose_Final.pdf",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-984447429974-0732c5c2.jpg",
+      "./official-photos/gallery-984447429974-1f424d52.jpg",
+      "./official-photos/gallery-984447429974-f61c5ec3.jpg",
+      "./official-photos/gallery-984447429974-99e0c567.jpg"
+    ]
   },
   "the-hive-poho-聖誕市集": {
     "url": "./official-photos/social-3ce81aeb7f68.jpg",
@@ -224,17 +327,42 @@
   "woo-嘉湖-teteum-熊-心壯志聖誕挑戰站": {
     "url": "https://app.fortunemalls.com.hk/api/image/4a5566e0-d0f9-11f1-b627-6bde2a9757fb.jpg",
     "source": "https://www.fortunemalls.com.hk/tc/events/18/1",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-a50b0a1b81df-2ca28546.jpg"
+    ]
   },
   "冬日小鎮-中環": {
-    "url": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.thumb.800.480.png?ck=1795666012",
+    "url": "./official-photos/gallery-6b56421a4a57-d346af5a.jpg",
     "source": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.thumb.800.480.png?ck=1795666012",
+      "./official-photos/gallery-6b56421a4a57-94bcb87a.jpg",
+      "./official-photos/gallery-6b56421a4a57-f9cbdadb.jpg",
+      "./official-photos/gallery-6b56421a4a57-ad217306.jpg",
+      "./official-photos/gallery-6b56421a4a57-1fc5c5d7.jpg",
+      "./official-photos/gallery-6b56421a4a57-00e65286.jpg",
+      "./official-photos/gallery-6b56421a4a57-ddf41a97.jpg"
+    ],
+    "via": "manual-capture",
+    "note": "resized copy of a photo from the organizer page"
   },
   "冬日小鎮-尖沙咀": {
-    "url": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.thumb.800.480.png?ck=1795666677",
+    "url": "./official-photos/gallery-c9f157dd9995-f45bb2ff.jpg",
     "source": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.thumb.800.480.png?ck=1795666677",
+      "./official-photos/gallery-c9f157dd9995-71a8b032.jpg",
+      "./official-photos/gallery-c9f157dd9995-3fb4d7c5.jpg",
+      "./official-photos/gallery-c9f157dd9995-44a732a9.jpg",
+      "./official-photos/gallery-c9f157dd9995-cbe5cf33.jpg",
+      "./official-photos/gallery-c9f157dd9995-c842ae93.jpg",
+      "./official-photos/gallery-c9f157dd9995-fc1ac995.jpg"
+    ],
+    "via": "manual-capture",
+    "note": "resized copy of a photo from the organizer page"
   },
   "新城市廣場星願水晶殿": {
     "url": "https://www.newtownplaza.com.hk/wp-content/uploads/2026/11/1200x750.jpg",
@@ -247,12 +375,30 @@
   "ifc-mall-santa-central-terminal": {
     "url": "https://cdn.prod.website-files.com/6ae46582f50559e54b9e6e34/6afe72a3fc9c099043f6656a_Xmas_og%20v3.jpg",
     "source": "https://ifc.com.hk/xmas2026/tc",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-f8a7e675cc47-0b362211.jpg",
+      "./official-photos/gallery-f8a7e675cc47-c1b99cbe.jpg",
+      "./official-photos/gallery-f8a7e675cc47-88d4eccf.jpg",
+      "./official-photos/gallery-f8a7e675cc47-ac51980d.jpg",
+      "./official-photos/gallery-f8a7e675cc47-ccbd1d8a.jpg",
+      "./official-photos/gallery-f8a7e675cc47-f24c7f92.jpg",
+      "./official-photos/gallery-f8a7e675cc47-7b895649.jpg"
+    ]
   },
   "太古城中心-festival-of-wonders": {
     "url": "https://www.cityplaza.com/-/media/images/cityplaza/website/what-hot/events/2026/festival-of-wonders/thumbnail.ashx?bc=white&as=0&db=web&mh=300&mw=480&vs=1&rev=-1&hash=db8d794279092f43ee13c19bf26a08e7&format=webp",
     "source": "https://www.cityplaza.com/zh-hk/whatshot/events/2026/festival-of-wonders",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-4caebd19367e-2cff37ad.jpg",
+      "./official-photos/gallery-4caebd19367e-df37f22a.jpg",
+      "./official-photos/gallery-4caebd19367e-09760c99.jpg",
+      "./official-photos/gallery-4caebd19367e-29ba0667.jpg",
+      "./official-photos/gallery-4caebd19367e-198c834d.jpg",
+      "./official-photos/gallery-4caebd19367e-9e847749.jpg",
+      "./official-photos/gallery-4caebd19367e-a96de03d.jpg"
+    ]
   },
   "mira-place-groovy-christmas-town": {
     "url": "https://s3-ap-southeast-1.amazonaws.com/img.miraplace.com.hk/wp-content/uploads/2026/11/AM3851_MP_-Christmas-Campaign-2026_20_Web-banner_r1_Front-page-top-banner1.jpg",
@@ -262,7 +408,13 @@
   "昂坪360-黑白-港味聖誕之旅": {
     "url": "https://www.np360.com.hk/media/trcfjlxi/tc-xmas-2026_800x600.png",
     "source": "https://www.np360.com.hk/tc/featured-event/ngong-ping-360-x-black-white/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-65be3efd84f6-d6886757.jpg",
+      "./official-photos/gallery-65be3efd84f6-e1474f61.jpg",
+      "./official-photos/gallery-65be3efd84f6-e98ab511.jpg",
+      "./official-photos/gallery-65be3efd84f6-bfd3e365.jpg"
+    ]
   },
   "facesss-x-sonny-angel-cat-christmas": {
     "url": "https://www.harbourcity.com.hk/media/SonnyAngel_KV-01.jpg",
@@ -272,7 +424,15 @@
   "高田明美世界名作展香港站": {
     "url": "https://www.harbourcity.com.hk/media/1028_gallery_00187-1-scaled.jpg",
     "source": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-48a3cee43156-3a429662.jpg",
+      "./official-photos/gallery-48a3cee43156-f0c8ac95.jpg",
+      "./official-photos/gallery-48a3cee43156-94c3fe51.jpg",
+      "./official-photos/gallery-48a3cee43156-7b1531cf.jpg",
+      "./official-photos/gallery-48a3cee43156-77354344.jpg",
+      "./official-photos/gallery-48a3cee43156-c447272b.jpg"
+    ]
   },
   "megabox-聖誕兒童市集": {
     "url": "./official-photos/social-0d2cbecd7ebd.jpg",
@@ -288,7 +448,12 @@
     "url": "./official-photos/social-b1095979853e.jpg",
     "source": "https://www.instagram.com/k11artmall/reel/DgRUlIzTlEq/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-b1095979853e-638ac937.jpg",
+      "./official-photos/gallery-b1095979853e-2ddd2a37.jpg",
+      "./official-photos/gallery-b1095979853e-a66849ef.jpg"
+    ]
   },
   "大館-simple-gifts-of-joy-聖誕樹亮燈": {
     "url": "./official-photos/social-29668030341f.jpg",
@@ -367,7 +532,11 @@
     "source": "https://wetlandpark.gov.hk/tc/",
     "kind": "official-event",
     "gallery": [
-      "./official-photos/gallery-fe1ff22145d3-ac012185.jpg"
+      "./official-photos/gallery-fe1ff22145d3-ac012185.jpg",
+      "./official-photos/gallery-fe1ff22145d3-48ec21ed.jpg",
+      "./official-photos/gallery-fe1ff22145d3-d3941907.jpg",
+      "./official-photos/gallery-fe1ff22145d3-95982da2.jpg",
+      "./official-photos/gallery-fe1ff22145d3-0b9aea61.jpg"
     ]
   },
   "go-park-aqua-深涌草原主題探索團及尊尚海景露營燒烤盛宴": {

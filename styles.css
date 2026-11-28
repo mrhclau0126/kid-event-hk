@@ -1428,8 +1428,10 @@ a:hover {
 
 .detail-gallery {
   display: flex;
+  flex-shrink: 0;
   gap: var(--space-2);
   overflow-x: auto;
+  overflow-y: hidden;
   padding: var(--space-1) 0 var(--space-2);
   scroll-snap-type: x proximity;
 }
@@ -3206,6 +3208,7 @@ a:hover {
 /* Detail photo opens the full-size viewer */
 .detail-hero-btn {
   position: relative;
+  flex-shrink: 0;
   display: block;
   width: 100%;
   padding: 0;

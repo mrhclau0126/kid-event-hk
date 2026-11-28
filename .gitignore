@@ -8,3 +8,4 @@ supabase/.temp
 *.tmp
 Thumbs.db
 .DS_Store
+.last-supabase-hash

@@ -1,9 +1,15 @@
 #!/usr/bin/env node
 /**
- * Zero-Token Official HK Kid/Mall Event Change Monitor
- * Fetches official HK mall & government event listing pages directly via HTTP (0 AI tokens),
- * compares extracted headings/links against official-watch-state.json & events-data.json,
- * and writes a tiny 待查新變動.md so any AI bot only inspects pages that actually changed.
+ * Zero-Token Official HK Family Event + Aggregator Radar Monitor (v2)
+ * Part of the gokids-event-scout Skill pipeline.
+ *
+ * Scans:
+ *  1. Official HK malls, cultural landmarks, parks & museums (HTML pages)
+ *  2. Aggregator radars (Playwhat XML sitemap, Timable Family category)
+ *
+ * Filters out non-family promo noise (credit cards, beauty auctions, tenant coupons),
+ * diffs against official-watch-state.json & events-data.json,
+ * and writes a concise 待查新變動.md so any AI scout spends tokens ONLY on real new leads.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,29 +23,49 @@ const DATA_PATH = path.join(__dirname, 'events-data.json');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
+// Filter out mall retail/credit-card/beauty noise so AI scout only sees real family leads.
+const NOISE_RE = /(美妝|點數拍賣|印花賞|餐飲賞|迎新禮券|禮券包|AlipayHK|Mastercard|Citi|Visa|UnionPay|住戶優惠|住戶專享|泊車獎賞|午市泊車|消費獎賞|會員賞|大抽獎|立減高達|粵車南下|coupon|beauty\s*world|beauty\s*me|rebate|cashback|credit\s*card|wedding|婚宴|婚紗)/i;
+const SIGNAL_RE = /(event|promo|happen|what|xmas|christmas|kid|child|family|market|workshop|camp|aqua|carnival|exhibit|museum|市集|聖誕|冬日|新年|親子|兒童|小朋友|見面|工作坊|展|嘉年華|同樂|露營|探索|導賞|體驗|農莊|科學|太空|巴士|海洋|樂園)/i;
+
 const WATCH_SOURCES = [
-  { id: 'maritime', name: '青衣城 Maritime Square', url: 'https://www.maritimesquare.com/tch/promotions/' },
-  { id: 'tmtp', name: '屯門市廣場 tmtplaza', url: 'https://www.tmtp.com.hk/tc/Promotion' },
-  { id: 'ninamall', name: '如心廣場 NINA MALL', url: 'https://www.ninamall.com.hk/happening/' },
-  { id: 'dpark', name: 'D·PARK 愉景新城', url: 'https://www.dpark.com.hk/tc/' },
-  { id: 'tsuenwanplaza', name: '荃灣廣場', url: 'https://www.tsuenwanplaza.com.hk/' },
-  { id: 'citywalk', name: '荃新天地 Citywalk', url: 'https://www.citywalk.com.hk/tc/' },
-  { id: 'festivalwalk', name: '又一城 Festival Walk', url: 'https://www.festivalwalk.com.hk/zh-hk/happenings/' },
-  { id: 'langham', name: '朗豪坊 Langham Place', url: 'https://www.langhamplace.com.hk/shopping' },
-  { id: 'olympian', name: '奧海城 Olympian City', url: 'https://www.olympiancity.com.hk/tc/' },
-  { id: 'airside', name: '啟德 AIRSIDE', url: 'https://www.airside.com.hk/zh-hk/happenings' },
-  { id: 'popcorn', name: '將軍澳 PopCorn', url: 'https://www.popcorntko.com.hk/tch/promotions/' },
-  { id: 'telford', name: '德福廣場 Telford Plaza', url: 'https://www.telford-plaza.com/tch/promotions/' },
-  { id: 'plazahollywood', name: '荷里活廣場', url: 'https://www.plazahollywood.com.hk/tc/whats-on-tc/' },
-  { id: 'yoho', name: 'YOHO MALL', url: 'https://www.yohomall.hk/zh-hk/events' },
-  { id: 'k11', name: 'K11 Art Mall', url: 'https://hk.k11.com/zh-hk/happenings/' },
-  { id: 'harbourcity', name: '海港城 Harbour City', url: 'https://www.harbourcity.com.hk/tc/happening/' },
-  { id: 'pacificplace', name: '太古廣場 Pacific Place', url: 'https://www.pacificplace.com.hk/zh-hk/entertainment/happenings' },
-  { id: 'cityplaza', name: '太古城中心 Cityplaza', url: 'https://www.cityplaza.com/zh-hk/' },
-  { id: 'harbournorth', name: '北角匯 Harbour North', url: 'https://www.harbournorth.com.hk/zh/happenings-tc/' },
-  { id: 'fortunemalls', name: '置富 Malls (+WOO 嘉湖等)', url: 'https://www.fortunemalls.com.hk/tc/events/' },
-  { id: 'science', name: '香港科學館', url: 'https://hk.science.museum/tc/web/scm/exhibition/cg.html' },
-  { id: 'afcd', name: '漁護署郊野公園活動', url: 'https://www.afcd.gov.hk/tc_chi/country/cou_wha/event_announancement.html' }
+  // --- New / Major Family Landmarks & Parks (Previously Blind Spots!) ---
+  { id: 'goparksaisha', tier: 'official', kind: 'html', name: '西沙 GO PARK / GO PARK Aqua', url: 'https://www.goparksaisha.hk/tc/happenings/' },
+  { id: 'thewai', tier: 'official', kind: 'html', name: '圍方 The Wai', url: 'https://www.thewaimall.com/tch/promotions/' },
+  { id: 'k11musea', tier: 'official', kind: 'html', name: 'K11 MUSEA', url: 'https://www.k11musea.com/zh-hk/happenings/' },
+  { id: 'np360', tier: 'official', kind: 'html', name: '昂坪 360 Ngong Ping 360', url: 'https://www.np360.com.hk/tc/' },
+  { id: 'noahsark', tier: 'official', kind: 'html', name: '香港馬灣公園挪亞方舟', url: 'https://www.noahsark.com.hk/tra/' },
+  { id: 'wetland', tier: 'official', kind: 'html', name: '香港濕地公園', url: 'https://www.wetlandpark.gov.hk/tc/' },
+  { id: 'lcsd_cpo', tier: 'official', kind: 'html', name: '康文署文化節目組（親子節目）', url: 'https://www.lcsd.gov.hk/tc/cpo/index.html' },
+  { id: 'hkspace', tier: 'official', kind: 'html', name: '香港太空館', url: 'https://hk.space.museum/tc/web/spm/exhibitions.html' },
+  { id: 'hkhistory', tier: 'official', kind: 'html', name: '香港歷史博物館', url: 'https://hk.history.museum/tc/web/mh/index.html' },
+  { id: 'science', tier: 'official', kind: 'html', name: '香港科學館', url: 'https://hk.science.museum/tc/web/scm/exhibition/cg.html' },
+  { id: 'afcd', tier: 'official', kind: 'html', name: '漁護署郊野公園活動', url: 'https://www.afcd.gov.hk/tc_chi/country/cou_wha/event_announancement.html' },
+
+  // --- Major HK Malls ---
+  { id: 'maritime', tier: 'official', kind: 'html', name: '青衣城 Maritime Square', url: 'https://www.maritimesquare.com/tch/promotions/' },
+  { id: 'tmtp', tier: 'official', kind: 'html', name: '屯門市廣場 tmtplaza', url: 'https://www.tmtp.com.hk/tc/Promotion' },
+  { id: 'ninamall', tier: 'official', kind: 'html', name: '如心廣場 NINA MALL', url: 'https://www.ninamall.com.hk/happening/' },
+  { id: 'dpark', tier: 'official', kind: 'html', name: 'D·PARK 愉景新城', url: 'https://www.dpark.com.hk/tc/' },
+  { id: 'tsuenwanplaza', tier: 'official', kind: 'html', name: '荃灣廣場', url: 'https://www.tsuenwanplaza.com.hk/' },
+  { id: 'citywalk', tier: 'official', kind: 'html', name: '荃新天地 Citywalk', url: 'https://www.citywalk.com.hk/tc/' },
+  { id: 'festivalwalk', tier: 'official', kind: 'html', name: '又一城 Festival Walk', url: 'https://www.festivalwalk.com.hk/zh-hk/happenings/' },
+  { id: 'langham', tier: 'official', kind: 'html', name: '朗豪坊 Langham Place', url: 'https://www.langhamplace.com.hk/shopping' },
+  { id: 'olympian', tier: 'official', kind: 'html', name: '奧海城 Olympian City', url: 'https://www.olympiancity.com.hk/tc/' },
+  { id: 'airside', tier: 'official', kind: 'html', name: '啟德 AIRSIDE', url: 'https://www.airside.com.hk/zh-hk/happenings' },
+  { id: 'popcorn', tier: 'official', kind: 'html', name: '將軍澳 PopCorn', url: 'https://www.popcorntko.com.hk/tch/promotions/' },
+  { id: 'telford', tier: 'official', kind: 'html', name: '德福廣場 Telford Plaza', url: 'https://www.telford-plaza.com/tch/promotions/' },
+  { id: 'plazahollywood', tier: 'official', kind: 'html', name: '荷里活廣場', url: 'https://www.plazahollywood.com.hk/tc/whats-on-tc/' },
+  { id: 'yoho', tier: 'official', kind: 'html', name: 'YOHO MALL', url: 'https://www.yohomall.hk/zh-hk/events' },
+  { id: 'k11', tier: 'official', kind: 'html', name: 'K11 Art Mall', url: 'https://hk.k11.com/zh-hk/happenings/' },
+  { id: 'harbourcity', tier: 'official', kind: 'html', name: '海港城 Harbour City', url: 'https://www.harbourcity.com.hk/tc/happening/' },
+  { id: 'pacificplace', tier: 'official', kind: 'html', name: '太古廣場 Pacific Place', url: 'https://www.pacificplace.com.hk/zh-hk/entertainment/happenings' },
+  { id: 'cityplaza', tier: 'official', kind: 'html', name: '太古城中心 Cityplaza', url: 'https://www.cityplaza.com/zh-hk/' },
+  { id: 'harbournorth', tier: 'official', kind: 'html', name: '北角匯 Harbour North', url: 'https://www.harbournorth.com.hk/zh/happenings-tc/' },
+  { id: 'fortunemalls', tier: 'official', kind: 'html', name: '置富 Malls (+WOO 嘉湖等)', url: 'https://www.fortunemalls.com.hk/tc/events/' },
+
+  // --- Aggregator Radars (Lead discovery only; Bot MUST verify official poster/page) ---
+  { id: 'playwhat_radar', tier: 'radar', kind: 'sitemap', name: 'Playwhat 活動線索雷達（須反查官網／單張核實）', url: 'https://playwhat.hk/sitemap.xml' },
+  { id: 'timable_family', tier: 'radar', kind: 'html', name: 'Timable 親子活動線索雷達（須反查官網／單張核實）', url: 'https://timable.com/zh-hk/hk/events?cat=family' }
 ];
 
 function loadJson(p, fallback) {
@@ -50,7 +76,7 @@ function loadJson(p, fallback) {
   }
 }
 
-function extractSignals(html, baseUrl) {
+function extractHtmlSignals(html, baseUrl, isRadar) {
   const cleaned = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -62,11 +88,12 @@ function extractSignals(html, baseUrl) {
   let m;
   while ((m = aRe.exec(cleaned)) !== null) {
     const rawHref = m[1].trim();
-    const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!label || label.length < 4 || label.length > 90) continue;
-    if (!/(event|promo|happen|what|xmas|christmas|kid|family|market|workshop|市集|聖誕|親子|見面|工作坊|展|嘉年華|同樂)/i.test(`${rawHref} ${label}`)) {
-      continue;
-    }
+    const label = m[2].replace(/<[^>]+>/g, ' ').replace(/&#\d+;|&amp;|&quot;|&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!label || label.length < 4 || label.length > 100) continue;
+    if (NOISE_RE.test(`${rawHref} ${label}`)) continue;
+    if (!isRadar && !SIGNAL_RE.test(`${rawHref} ${label}`)) continue;
+    if (isRadar && !/\/event|\/events\//i.test(rawHref)) continue;
+
     let fullUrl = '';
     try {
       fullUrl = new URL(rawHref, baseUrl).href;
@@ -82,25 +109,48 @@ function extractSignals(html, baseUrl) {
 
   const fingerprintSource = links.map((l) => `${l.label}|${l.url}`).sort().join('\n');
   const hash = crypto.createHash('sha1').update(fingerprintSource || cleaned.slice(0, 4000)).digest('hex').slice(0, 12);
-  return { hash, links: links.slice(0, 25) };
+  return { hash, links: links.slice(0, 35) };
+}
+
+function extractSitemapSignals(xml) {
+  const links = [];
+  const seen = new Set();
+  const re = /<loc>([^<]+)<\/loc>/gi;
+  let m;
+  while ((m = re.exec(xml)) !== null) {
+    const url = m[1].trim();
+    // Focus on zh/events/<id> entries (dedupe /en/ duplicates)
+    if (!/\/zh\/events\/[^/]+$/i.test(url)) continue;
+    if (!seen.has(url)) {
+      seen.add(url);
+      const slug = url.split('/').pop();
+      links.push({ label: `Playwhat event ${slug}`, url });
+    }
+  }
+  const fingerprintSource = links.map((l) => l.url).sort().join('\n');
+  const hash = crypto.createHash('sha1').update(fingerprintSource).digest('hex').slice(0, 12);
+  // Keep up to 300 sitemap event URLs in state so only truly new event pages trigger a diff
+  return { hash, links: links.slice(-300) };
 }
 
 async function checkSite(site) {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 8000);
+  const t = setTimeout(() => ctrl.abort(), 9000);
   try {
     const res = await fetch(site.url, {
       signal: ctrl.signal,
       redirect: 'follow',
       headers: {
         'User-Agent': UA,
-        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+        Accept: site.kind === 'sitemap' ? 'application/xml,text/xml,*/*;q=0.8' : 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
         'Accept-Language': 'zh-HK,zh-TW;q=0.9,en;q=0.8'
       }
     });
     if (!res.ok) return { ...site, ok: false, status: res.status };
-    const html = await res.text();
-    const sig = extractSignals(html, res.url || site.url);
+    const body = await res.text();
+    const sig = site.kind === 'sitemap'
+      ? extractSitemapSignals(body)
+      : extractHtmlSignals(body, res.url || site.url, site.tier === 'radar');
     return { ...site, ok: true, hash: sig.hash, links: sig.links };
   } catch (err) {
     return { ...site, ok: false, error: err.name || 'fetch_error' };
@@ -119,21 +169,26 @@ async function main() {
 
   const results = await Promise.all(WATCH_SOURCES.map(checkSite));
   const nextSites = { ...(prevState.sites || {}) };
-  const changed = [];
+  const changedOfficial = [];
+  const changedRadar = [];
   let okCount = 0;
 
   for (const r of results) {
     if (!r.ok) continue;
     okCount++;
     const prev = prevState.sites && prevState.sites[r.id];
+    const isNewSource = !prev;
     const prevLinkSet = new Set(((prev && prev.links) || []).map((l) => l.url));
     const newLinks = r.links.filter((l) => !prevLinkSet.has(l.url) && !existingUrls.has(l.url));
 
-    if (!isBaseline && prev && prev.hash !== r.hash && newLinks.length > 0) {
-      changed.push({ name: r.name, url: r.url, newLinks: newLinks.slice(0, 6) });
+    if (!isBaseline && !isNewSource && prev.hash !== r.hash && newLinks.length > 0) {
+      const entry = { name: r.name, url: r.url, newLinks: newLinks.slice(0, 10) };
+      if (r.tier === 'radar') changedRadar.push(entry);
+      else changedOfficial.push(entry);
     }
     nextSites[r.id] = {
       name: r.name,
+      tier: r.tier,
       hash: r.hash,
       links: r.links,
       checkedAt: new Date().toISOString()
@@ -143,32 +198,41 @@ async function main() {
   const nowIso = new Date().toISOString();
   fs.writeFileSync(STATE_PATH, JSON.stringify({ checkedAt: nowIso, sites: nextSites }, null, 2), 'utf8');
 
+  const totalChanged = changedOfficial.length + changedRadar.length;
   const lines = [
-    '# 官方網站 0-Token 變動監察報告',
+    '# 官方網站＋線索雷達 0-Token 變動監察報告',
     '',
     `- 檢查時間：${nowIso}`,
-    `- 成功掃描：${okCount} / ${WATCH_SOURCES.length} 個官方頁面`,
-    `- 發現新變動：${changed.length} 個商場／機構`,
+    `- 成功掃描：${okCount} / ${WATCH_SOURCES.length} 個來源（官網＋Playwhat／Timable 雷達）`,
+    `- 發現新變動：${changedOfficial.length} 個官方源、${changedRadar.length} 個整合線索雷達`,
     ''
   ];
 
   if (isBaseline) {
-    lines.push('首次建立基線完成。下次執行時只會列出「真正出現新活動連結」嘅網站，無變動時唔需要開 AI 搜尋。');
-  } else if (changed.length === 0) {
-    lines.push('今日沒有發現官方活動頁新增項目，**無須開 AI 重掃官網（0 Token）**。');
+    lines.push('首次建立基線完成。下次執行時只會列出「真正出現新活動連結」嘅來源，無變動時唔需要開 AI 重掃官網。');
+  } else if (totalChanged === 0) {
+    lines.push('今日未發現官方頁或雷達新增項目（新加入嘅監察源已自動建立基線）。若屬每週定期補底日，可按 `gokids-event-scout` Skill 執行 Google HK / Klook / IG 補底搜尋。');
   } else {
-    lines.push('以下網站出現未收錄嘅新連結，請只針對呢幾個連結整理新增活動（寫入 `新增-YYYY-MM-DD.md`）：', '');
-    for (const c of changed) {
-      lines.push(`## ${c.name}`);
-      for (const l of c.newLinks) {
-        lines.push(`- [${l.label}](${l.url})`);
+    if (changedOfficial.length > 0) {
+      lines.push('## 一、官方網站新變動（高優先）', '');
+      for (const c of changedOfficial) {
+        lines.push(`### ${c.name}`);
+        for (const l of c.newLinks) lines.push(`- [${l.label}](${l.url})`);
+        lines.push('');
       }
-      lines.push('');
+    }
+    if (changedRadar.length > 0) {
+      lines.push('## 二、整合平台線索雷達（須反查主辦方官網／官方單張核實；收費項加 `收費活動` 標籤）', '');
+      for (const c of changedRadar) {
+        lines.push(`### ${c.name}`);
+        for (const l of c.newLinks) lines.push(`- [${l.label}](${l.url})`);
+        lines.push('');
+      }
     }
   }
 
   fs.writeFileSync(REPORT_PATH, lines.join('\n') + '\n', 'utf8');
-  console.log(`Official monitor: ${okCount}/${WATCH_SOURCES.length} reachable, ${changed.length} site(s) with new links (${isBaseline ? 'baseline created' : 'diff ready'}).`);
+  console.log(`Official+Radar monitor: ${okCount}/${WATCH_SOURCES.length} reachable, ${changedOfficial.length} official + ${changedRadar.length} radar site(s) with new links.`);
 }
 
 main();

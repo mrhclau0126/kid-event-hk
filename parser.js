@@ -89,12 +89,14 @@
       { key: '屯門', group: '新界西', lat: 22.3916, lng: 113.9771, patterns: ['屯門', '黃金海岸'] },
       { key: '元朗', group: '新界西', lat: 22.4445, lng: 114.0347, patterns: ['元朗', 'YOHO'] },
       { key: '天水圍', group: '新界西', lat: 22.4601, lng: 114.0038, patterns: ['天水圍', '濕地公園', '嘉湖'] },
+      { key: '馬鞍山', group: '新界東', lat: 22.4246, lng: 114.2318, patterns: ['馬鞍山', 'MOSTown', '新港城'] },
       { key: '沙田', group: '新界東', lat: 22.3818, lng: 114.1887, patterns: ['沙田', '新城市'] },
       { key: '大埔', group: '新界東', lat: 22.4508, lng: 114.1642, patterns: ['大埔', '西沙', 'GO PARK', '深涌'] },
       { key: '北區', group: '新界東', lat: 22.4947, lng: 114.1381, patterns: ['粉嶺', '上水', '古洞'] },
       { key: '將軍澳', group: '新界東', lat: 22.3075, lng: 114.2597, patterns: ['將軍澳', 'PopCorn'] },
       { key: '西貢', group: '新界東', lat: 22.3814, lng: 114.2705, patterns: ['西貢'] },
-      { key: '尖沙咀／佐敦', group: '九龍西', lat: 22.2988, lng: 114.1722, patterns: ['尖沙咀', '佐敦', '海港城', 'K11', '科學館', '文化中心'] },
+      { key: '西九龍／九龍站', group: '九龍西', lat: 22.3044, lng: 114.1617, patterns: ['天璽', '天Mall', '圓方', 'ELEMENTS', '西九文化區', '九龍站'] },
+      { key: '尖沙咀／佐敦', group: '九龍西', lat: 22.2988, lng: 114.1722, patterns: ['尖沙咀', '佐敦', '海港城', 'K11', '科學館', '文化中心', 'iSQUARE', '中港城', '廣東道', '尖東', 'Mira Place'] },
       { key: '旺角／奧運', group: '九龍西', lat: 22.3186, lng: 114.1686, patterns: ['旺角', '朗豪坊', '奧海城', '大角咀'] },
       { key: '九龍塘／長沙灣', group: '九龍西', lat: 22.3372, lng: 114.1746, patterns: ['又一城', '九龍塘', '長沙灣'] },
       { key: '紅磡', group: '九龍西', lat: 22.3033, lng: 114.1818, patterns: ['紅磡'] },
@@ -103,7 +105,11 @@
       { key: '中環／金鐘', group: '港島', lat: 22.2819, lng: 114.1588, patterns: ['中環', '大館', 'ifc', '金鐘', '太古廣場', '西營盤', '皇后像廣場'] },
       { key: '灣仔／銅鑼灣', group: '港島', lat: 22.2783, lng: 114.1795, patterns: ['灣仔', '利東街', '銅鑼灣', '利園'] },
       { key: '港島東', group: '港島', lat: 22.2882, lng: 114.2121, patterns: ['北角', '鰂魚涌', '太古坊', '太古城'] },
-      { key: '港島南', group: '港島', lat: 22.2484, lng: 114.1552, patterns: ['香港仔', '薄扶林', '海洋公園'] }
+      { key: '港島南', group: '港島', lat: 22.2484, lng: 114.1552, patterns: ['香港仔', '薄扶林', '海洋公園'] },
+      { key: '昂坪', group: '大嶼山', lat: 22.2567, lng: 113.9013, patterns: ['昂坪'] },
+      { key: '東涌／大嶼山', group: '大嶼山', lat: 22.2893, lng: 113.9416, patterns: ['東涌', '東薈城', '大嶼山'] },
+      // 民坊 runs across many estates in different districts, so do not pin it to one place.
+      { key: '全港多區', group: '其他地區', lat: 22.3193, lng: 114.1694, patterns: ['民坊'] }
     ];
     for (const d of districts) {
       if (d.patterns.some((p) => loc.includes(p))) {
@@ -325,7 +331,30 @@
     if (/Art Jam/.test(clean)) return 'Art Jam 工作坊';
     if (/亮燈/.test(clean)) return '聖誕樹亮燈 18:30–19:30';
     if (/兒童遊樂區/.test(clean)) return '週末限定兒童遊樂區';
-    return clean.slice(0, 28);
+    return trimHighlightText(clean);
+  }
+
+  // Keep whole activity segments; never stop in the middle of a name.
+  function trimHighlightText(text, limit = 34) {
+    const t = text
+      .trim()
+      .replace(/^(?:另|並|及|官方已確認|官方帖寫|帖寫)\s*/, '')
+      .replace(/^[^：:]{0,12}(?:場次|日子|重點)[^：:]{0,8}[：:]\s*/, '')
+      .replace(/^(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日(?:\s*[及、–—-]\s*(?:\d{1,2}\s*月\s*)?\d{1,2}\s*日?)*\s*(?:（[^）]*）)?\s*[，,：:]?\s*/, '')
+      .trim();
+    if (t.length <= limit) return t;
+    const parts = t.split(/[、；;，,／]/).map((s) => s.trim()).filter(Boolean);
+    let out = '';
+    let used = 0;
+    for (const part of parts) {
+      const next = out ? `${out}、${part}` : part;
+      if (next.length > limit) break;
+      out = next;
+      used++;
+    }
+    if (out) return used < parts.length ? `${out} 等 ${parts.length} 項` : out;
+    const cut = Math.max(t.lastIndexOf(' ', limit), t.lastIndexOf('（', limit));
+    return `${t.slice(0, cut > 8 ? cut : limit).trim()}…`;
   }
 
   /**
@@ -692,6 +721,45 @@
    * Merge multiple parsed markdown files (oldest -> newest).
    * Newer files override events with the same normalized title while preserving unique older events.
    */
+  function normalizeTitle(title) {
+    return String(title || '')
+      .toLowerCase()
+      .replace(/[\s·．・‧•「」『』《》〈〉（）()【】\[\]、，,。.!！?？:：;；'"“”‘’\-–—／/|＋+×&＃#®™]/g, '');
+  }
+
+  function sharesSchedule(a, b) {
+    const datesA = new Set(a.dates || []);
+    if ((b.dates || []).some((d) => datesA.has(d))) return true;
+    return Boolean(a.ongoingRange && b.ongoingRange && a.ongoingRange.start === b.ongoingRange.start);
+  }
+
+  // Same venue, overlapping dates and one title extending the other = one event listed twice.
+  // Keep the fuller entry, carry over the other's links, and remember the dropped id as an alias.
+  function dedupeEvents(events) {
+    const kept = [];
+    for (const ev of events) {
+      const key = normalizeTitle(ev.title);
+      const twin = kept.find((k) => {
+        const other = normalizeTitle(k.title);
+        const shorter = key.length < other.length ? key : other;
+        const longer = shorter === key ? other : key;
+        return shorter.length >= 6 && longer.startsWith(shorter) && k.district === ev.district && sharesSchedule(k, ev);
+      });
+      if (!twin) {
+        kept.push(ev);
+        continue;
+      }
+      const [keep, drop] = normalizeTitle(ev.title).length > normalizeTitle(twin.title).length ? [ev, twin] : [twin, ev];
+      const links = [...(keep.links || [])];
+      for (const l of drop.links || []) if (!links.some((x) => x.url === l.url)) links.push(l);
+      keep.links = links;
+      keep.tags = Array.from(new Set([...(keep.tags || []), ...(drop.tags || [])]));
+      keep.aliases = Array.from(new Set([...(keep.aliases || []), drop.id, ...(drop.aliases || [])]));
+      kept[kept.indexOf(twin)] = keep;
+    }
+    return kept;
+  }
+
   function mergeParsedFiles(parsedList) {
     if (!parsedList || !parsedList.length) {
       return { meta: { title: '香港親子活動資料庫', files: [] }, events: [] };
@@ -716,7 +784,7 @@
         ...latestMeta,
         files
       },
-      events: Array.from(eventMap.values())
+      events: dedupeEvents(Array.from(eventMap.values()))
     };
   }
 

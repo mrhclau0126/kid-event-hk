@@ -744,6 +744,32 @@
     return [...state.customEvents, ...base];
   }
 
+  // A duplicate merged by the parser keeps its old id as an alias; point old references at the kept event.
+  function resolveEventAliases() {
+    const alias = new Map();
+    for (const ev of getAllEvents()) for (const a of ev.aliases || []) alias.set(a, ev.id);
+    if (!alias.size) return;
+    let changed = false;
+    for (const p of state.plans) {
+      if (alias.has(p.eventId)) {
+        p.eventId = alias.get(p.eventId);
+        changed = true;
+      }
+    }
+    for (const id of [...state.savedIds]) {
+      if (alias.has(id)) {
+        state.savedIds.delete(id);
+        state.savedIds.add(alias.get(id));
+        changed = true;
+      }
+    }
+    if (state.activeEventId && alias.has(state.activeEventId)) state.activeEventId = alias.get(state.activeEventId);
+    if (changed) {
+      savePlans();
+      saveBookmarks();
+    }
+  }
+
   function matchesFilter(ev) {
     if (state.filter !== 'all') {
       if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
@@ -2476,6 +2502,7 @@
   }
 
   function renderAll() {
+    resolveEventAliases();
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);
     if (state.view === 'calendar') {

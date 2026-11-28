@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -188,17 +189,27 @@ function main() {
   const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
   const eventsChanged = prevEventsKey !== JSON.stringify(merged.events || []);
 
-  // 2. Push latest events dataset to Supabase only when events actually changed (or --force)
+  // 2. Push the dataset to Supabase when it differs from the last successful upload (or --force).
+  //    Comparing with events-data.json before this run is not enough: an earlier manual
+  //    sync-events run already rewrites that file, which used to hide real changes.
   let syncedSupabase = true;
-  if (!args.has('--no-supabase') && (eventsChanged || args.has('--force'))) {
+  const supabaseHashPath = path.join(__dirname, '.last-supabase-hash');
+  const datasetHash = crypto.createHash('sha256').update(JSON.stringify({ meta: merged.meta, events: merged.events })).digest('hex');
+  let lastUploadedHash = '';
+  try {
+    lastUploadedHash = fs.readFileSync(supabaseHashPath, 'utf8').trim();
+  } catch {}
+  const supabaseStale = datasetHash !== lastUploadedHash;
+  if (!args.has('--no-supabase') && (supabaseStale || args.has('--force'))) {
     try {
       uploadToSupabase(merged);
+      fs.writeFileSync(supabaseHashPath, datasetHash + '\n');
     } catch (err) {
       syncedSupabase = false;
       log(`Supabase upload error: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
     }
-  } else if (!eventsChanged) {
-    log('Events unchanged, skipped redundant Supabase upload.');
+  } else if (!supabaseStale) {
+    log('Supabase already has this dataset, skipped upload.');
   }
 
   // 3. Git commit & push to GitHub (skips if working tree unchanged)

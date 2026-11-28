@@ -98,7 +98,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T16:55:29.735Z"
+    "syncedAt": "2026-11-28T17:07:43.042Z"
   },
   "events": [
     {
@@ -216,7 +216,14 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.tmtp.com.hk/storage/800/img/Promotion/image_list/457/20261125170808_f7595d4f6a35f25f1a18a93fbd98d56c.png",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.tmtp.com.hk/tc/Promotion/457"
+      "imageSourceUrl": "https://www.tmtp.com.hk/tc/Promotion/457",
+      "imageGallery": [
+        "./official-photos/gallery-a3f1da50e25f-1fb58846.jpg",
+        "./official-photos/gallery-a3f1da50e25f-07e27f1e.jpg",
+        "./official-photos/gallery-a3f1da50e25f-5e0a0f32.jpg",
+        "./official-photos/gallery-a3f1da50e25f-5f903138.jpg",
+        "./official-photos/gallery-a3f1da50e25f-b63cb23a.jpg"
+      ]
     },
     {
       "id": "朗豪坊-hello-kitty-bowtiful-christmas",
@@ -266,7 +273,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://media.langhamplace.com.hk/cms/store/8tMV63qkMAr8GvY4zkujpJjBUhYqDNjd8qtSDPev.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.langhamplace.com.hk/shopping/692"
+      "imageSourceUrl": "https://www.langhamplace.com.hk/shopping/692",
+      "imageGallery": [
+        "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg"
+      ]
     },
     {
       "id": "popcorn-姆明冬日暖心物語及飄雪",
@@ -405,7 +415,14 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:00–21:00",
       "imageUrl": "https://hk.science.museum/image/Exhibition/Permanent-Exhibition/Childrens-Gallery/CG-Header.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/exhibition/cg.html"
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/exhibition/cg.html",
+      "imageGallery": [
+        "./official-photos/gallery-e65c6550c0ba-d5a8bc2a.jpg",
+        "./official-photos/gallery-e65c6550c0ba-1082bf0a.jpg",
+        "./official-photos/gallery-e65c6550c0ba-6a1710a3.jpg",
+        "./official-photos/gallery-e65c6550c0ba-f67bd40b.jpg",
+        "./official-photos/gallery-e65c6550c0ba-7b7e3308.jpg"
+      ]
     },
     {
       "id": "又一城-pok-mon-見面會及展區",
@@ -482,7 +499,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://resources.festivalwalk.com.hk/happening/Z0PJPVuZwLzHuvaP.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.festivalwalk.com.hk/zh-hk/happenings/pokemons-30-years-of-joy-at-festival-walk"
+      "imageSourceUrl": "https://www.festivalwalk.com.hk/zh-hk/happenings/pokemons-30-years-of-joy-at-festival-walk",
+      "imageGallery": [
+        "./official-photos/gallery-83a674a5772e-99ed7104.jpg",
+        "./official-photos/gallery-83a674a5772e-b247f300.jpg",
+        "./official-photos/gallery-83a674a5772e-74d2617c.jpg"
+      ]
     },
     {
       "id": "奧海城-teddy-lulu-見面會",
@@ -536,7 +558,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "14:30–17:00",
       "imageUrl": "https://www.olympiancity.com.hk/storage/800/img/Promotion/image_list/722/20261106192049_0588ca6cdd906139d2d12e06c8649f38.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.olympiancity.com.hk/tc/Promotion/722"
+      "imageSourceUrl": "https://www.olympiancity.com.hk/tc/Promotion/722",
+      "imageGallery": [
+        "./official-photos/gallery-c183b046fed9-69d4a6fb.jpg",
+        "./official-photos/gallery-c183b046fed9-d98c87b3.jpg"
+      ]
     },
     {
       "id": "青衣城-sho-time-燦子百貨聖誕狂想曲",
@@ -583,7 +609,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-12-05",
-          "note": "戶外花園由 12 月 5 日起 9:00–21:00（2／泡泡光影秀（17:00–21:00 每小時）／青協無伴奏合唱 Gala 16:00–18:00"
+          "note": "戶外花園由 12 月 5 日起 9:00–21:00（2 期 2…／泡泡光影秀（17:00–21:00 每小時）／青協無伴奏合唱 Gala 16:00–18:00"
         },
         {
           "date": "2026-12-06",
@@ -684,7 +710,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "14:00–18:00",
       "imageUrl": "./official-photos/social-b1095979853e.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/k11artmall/reel/DgRUlIzTlEq/"
+      "imageSourceUrl": "https://www.instagram.com/k11artmall/reel/DgRUlIzTlEq/",
+      "imageGallery": [
+        "./official-photos/gallery-b1095979853e-638ac937.jpg",
+        "./official-photos/gallery-b1095979853e-2ddd2a37.jpg",
+        "./official-photos/gallery-b1095979853e-a66849ef.jpg"
+      ]
     },
     {
       "id": "the-hive-poho-聖誕市集",
@@ -1171,7 +1202,13 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://d9o6r1yg21ljj.cloudfront.net/upload/huhgallery/files/landing%20page/v2_banner_desktop_chi.jpg.jpeg?2026-05-08-113017",
       "imageKind": "official",
-      "imageSourceUrl": "https://stationrailvoyage.mtr.com.hk"
+      "imageSourceUrl": "https://stationrailvoyage.mtr.com.hk",
+      "imageGallery": [
+        "./official-photos/gallery-2519c85b03fa-b57350bf.jpg",
+        "./official-photos/gallery-2519c85b03fa-e6b0f0b8.jpg",
+        "./official-photos/gallery-2519c85b03fa-a7b9cd32.jpg",
+        "./official-photos/gallery-2519c85b03fa-ecbe18dd.jpg"
+      ]
     },
     {
       "id": "大館-simple-gifts-of-joy-聖誕樹亮燈",
@@ -1283,7 +1320,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–20:00",
       "imageUrl": "https://whitexmasstreetfair2026.com/images/xmasTreeHero_1024.png?v=a5b76eaf7a718e06d9557b374fe75e206ad24a0c29a3b0eabc21e8b1fbf07ae7",
       "imageKind": "official",
-      "imageSourceUrl": "https://whitexmasstreetfair2026.com/"
+      "imageSourceUrl": "https://whitexmasstreetfair2026.com/",
+      "imageGallery": [
+        "./official-photos/gallery-25ba8702c900-7de000d1.jpg"
+      ]
     },
     {
       "id": "利東街北歐聖誕市集",
@@ -1329,7 +1369,15 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–20:00",
       "imageUrl": "https://images.squarespace-cdn.com/content/v1/674fb46beeaa7a31aa00624d/b69d7893-70ee-47b7-ab04-56a220a2b051/83BF2B21-A227-45D7-9E89-6180FEB1AD90-6546-000000E69E06CDC5.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.swedcham.com.hk/nordicchristmasmarket"
+      "imageSourceUrl": "https://www.swedcham.com.hk/nordicchristmasmarket",
+      "imageGallery": [
+        "./official-photos/gallery-1c2be9007ae6-86fe2c14.jpg",
+        "./official-photos/gallery-1c2be9007ae6-d82f6c7d.jpg",
+        "./official-photos/gallery-1c2be9007ae6-90bb400e.jpg",
+        "./official-photos/gallery-1c2be9007ae6-44fd55b1.jpg",
+        "./official-photos/gallery-1c2be9007ae6-232e04cf.jpg",
+        "./official-photos/gallery-1c2be9007ae6-a1117410.jpg"
+      ]
     },
     {
       "id": "青商太空人體驗日",
@@ -1625,29 +1673,34 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://www.facebook.com/events/2955425248153652"
     },
     {
-      "id": "megabox-聖誕兒童市集",
-      "title": "MegaBox 聖誕兒童市集",
+      "id": "megabox-聖誕兒童市集-l5-聖誕音樂館-l18-mega-sky",
+      "title": "MegaBox 聖誕兒童市集／L5 聖誕音樂館／L18 Mega Sky",
       "tags": [
         "商場活動",
         "市集",
         "戶外",
         "免費"
       ],
-      "dateText": "市集 2026年12月5–6日及 12–13日 13:00–20:00（L9）。同場 L5 聖誕音樂廳 12:00–22:00；L18 Mega Sky 戶外金色聖誕叢林週末 11:00–22:00，會隨天氣調整",
-      "location": "九龍灣 MegaBox",
+      "dateText": "市集 2026年12月5–6日及 12–13日 13:00–20:00（L9）。L5 聖誕音樂館 12:00–22:00；L18 Mega Sky 平日 13:00–22:00，週末及公眾假期 11:00–22:00，會隨天氣調整",
+      "location": "九龍灣宏照道 38 號 MegaBox",
       "district": "觀塘／九龍灣",
       "region": "九龍東",
       "lat": 22.3155,
       "lng": 114.2175,
-      "parking": "MegaBox 商場停車場；今次未打開泊車收費官方頁，不處理費用",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場。由幼稚園及小學生擔當檔主",
+      "parking": "MegaBox 商場停車場；今次未打開泊車收費官方頁，不處理費用。Instagram 聖誕音樂館帖無寫停車場。買兩張《戴帽子的貓》戲飛的兩小時免費泊車優惠只在該電影帖出現，不要當成整個 MegaBox 聖誕裝置都有免費泊車",
+      "parkingLevel": "partial",
+      "parkingShort": "附近有車場（須自查）",
+      "costAge": "兒童市集免費入場，由幼稚園及小學生擔當檔主",
       "costSummary": "免費",
-      "summary": "兒童市集，賣手作及玩遊戲。由青衣出發屬東九龍。",
-      "links": [],
-      "sourceLabel": "MegaBox 商場活動資料",
-      "sourceFile": "活動清單-2026-11-28.md",
+      "summary": "兒童市集賣手作及玩遊戲。L5 聖誕音樂館有 6 米音樂聖誕樹、鐘樓、哥基 Mochi，可帶毛孩。限量迷你 Mochi 聖誕黑膠唱片由 2026年11月28日起至送完即止，逢星期六、日及公眾假期 12:00–21:00 於 L5，憑即日電子貨幣消費收據並完成指定 Instagram 任務。由青衣出發屬東九龍。",
+      "links": [
+        {
+          "label": "MegaBox 聖誕音樂館（Instagram）",
+          "url": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
+        }
+      ],
+      "sourceLabel": "MegaBox 商場活動資料；MegaBox 聖誕音樂館（Instagram）",
+      "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": true,
       "isFree": true,
@@ -1668,12 +1721,15 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "13:00–20:00",
+      "aliases": [
+        "megabox-聖誕兒童市集"
+      ],
       "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
       "imageGallery": [
-        "./official-photos/gallery-4905bd5f46bd-c887b7ba.jpg",
-        "./official-photos/gallery-4905bd5f46bd-20b67a23.jpg"
+        "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
+        "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
       ]
     },
     {
@@ -1728,7 +1784,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:30–22:00",
       "imageUrl": "https://cdn.prod.website-files.com/6ae46582f50559e54b9e6e34/6afe72a3fc9c099043f6656a_Xmas_og%20v3.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://ifc.com.hk/xmas2026/tc"
+      "imageSourceUrl": "https://ifc.com.hk/xmas2026/tc",
+      "imageGallery": [
+        "./official-photos/gallery-f8a7e675cc47-0b362211.jpg",
+        "./official-photos/gallery-f8a7e675cc47-c1b99cbe.jpg",
+        "./official-photos/gallery-f8a7e675cc47-88d4eccf.jpg",
+        "./official-photos/gallery-f8a7e675cc47-ac51980d.jpg",
+        "./official-photos/gallery-f8a7e675cc47-ccbd1d8a.jpg",
+        "./official-photos/gallery-f8a7e675cc47-f24c7f92.jpg",
+        "./official-photos/gallery-f8a7e675cc47-7b895649.jpg"
+      ]
     },
     {
       "id": "woo-嘉湖-teteum-熊-心壯志聖誕挑戰站",
@@ -1785,7 +1850,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://app.fortunemalls.com.hk/api/image/4a5566e0-d0f9-11f1-b627-6bde2a9757fb.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.fortunemalls.com.hk/tc/events/18/1"
+      "imageSourceUrl": "https://www.fortunemalls.com.hk/tc/events/18/1",
+      "imageGallery": [
+        "./official-photos/gallery-a50b0a1b81df-2ca28546.jpg"
+      ]
     },
     {
       "id": "如心廣場-搶鏡聖誕首映禮",
@@ -1840,7 +1908,15 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.ninamall.com.hk/uploads/2026/11/Nina-Xmas2026_1080x1080.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.ninamall.com.hk/happening/paw-fect-christmas-premiere/"
+      "imageSourceUrl": "https://www.ninamall.com.hk/happening/paw-fect-christmas-premiere/",
+      "imageGallery": [
+        "./official-photos/gallery-2600f121f583-eab49167.jpg",
+        "./official-photos/gallery-2600f121f583-7fa4d14d.jpg",
+        "./official-photos/gallery-2600f121f583-8345b187.jpg",
+        "./official-photos/gallery-2600f121f583-1fbec866.jpg",
+        "./official-photos/gallery-2600f121f583-639920b8.jpg",
+        "./official-photos/gallery-2600f121f583-21206f05.jpg"
+      ]
     },
     {
       "id": "荃新天地-art-zoo-星願聖誕",
@@ -1904,7 +1980,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://www.citywalk.com.hk/storage/800/img/Promotion/image_list/480/20261117155835_c963d26afe4368776bd57e22fd135900.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.citywalk.com.hk/tc/Promotion/480"
+      "imageSourceUrl": "https://www.citywalk.com.hk/tc/Promotion/480",
+      "imageGallery": [
+        "./official-photos/gallery-625fcae7142a-21b1612b.jpg"
+      ]
     },
     {
       "id": "荃灣廣場-the-coolest-xmas-零度冰雪樂園",
@@ -1948,7 +2027,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.tsuenwanplaza.com.hk/wp-content/uploads/2026/11/%E3%80%8CThe-Coolest-Xmas-%E9%9B%B6%E5%BA%A6%E5%86%B0%E9%9B%AA%E6%A8%82%E5%9C%92%E3%80%8D-750-x-500-px-4.jpg.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.tsuenwanplaza.com.hk/happening/%f0%9f%a7%8a-tsuen-wan-plaza-a-christmas-presentation-the-coolest-xmas-zero-degree-ice-snow-park/"
+      "imageSourceUrl": "https://www.tsuenwanplaza.com.hk/happening/%f0%9f%a7%8a-tsuen-wan-plaza-a-christmas-presentation-the-coolest-xmas-zero-degree-ice-snow-park/",
+      "imageGallery": [
+        "./official-photos/gallery-973c047b12dd-f7143b0d.jpg"
+      ]
     },
     {
       "id": "d-park-冬日飄雪小鎮",
@@ -1992,7 +2074,15 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–20:00",
       "imageUrl": "https://media.dpark.com.hk/assets/meta_data/og_images/000/003/689/Web_thumbnails--original-og.jpg?1795766593",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.dpark.com.hk/tc/events/christmas-2026"
+      "imageSourceUrl": "https://www.dpark.com.hk/tc/events/christmas-2026",
+      "imageGallery": [
+        "./official-photos/gallery-f07cd98030cf-6b5c1022.jpg",
+        "./official-photos/gallery-f07cd98030cf-4bcd4e5f.jpg",
+        "./official-photos/gallery-f07cd98030cf-92468633.jpg",
+        "./official-photos/gallery-f07cd98030cf-cedf8435.jpg",
+        "./official-photos/gallery-f07cd98030cf-a54319e7.jpg",
+        "./official-photos/gallery-f07cd98030cf-f7f25123.jpg"
+      ]
     },
     {
       "id": "yoho-fluffmas-garden-抱抱-毛-限聖誕村",
@@ -2042,7 +2132,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://cms.yohomall.hk/uploads/YOHO_Xmas2026_e_Poster_1080_Wx1920px_H_v2_jpg_2_417c593f61.jpeg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.yohomall.hk/zh-hk/events/3125/YOHO%E3%80%8AFluffmas%20Garden%EF%BC%9A%E6%8A%B1%E6%8A%B2%E3%80%8C%E6%AF%9B%E3%80%8D%E9%99%90%E8%81%96%E8%AA%95%E6%9D%91%E3%80%8B"
+      "imageSourceUrl": "https://www.yohomall.hk/zh-hk/events/3125/YOHO%E3%80%8AFluffmas%20Garden%EF%BC%9A%E6%8A%B1%E6%8A%B2%E3%80%8C%E6%AF%9B%E3%80%8D%E9%99%90%E8%81%96%E8%AA%95%E6%9D%91%E3%80%8B",
+      "imageGallery": [
+        "./official-photos/gallery-8af792b543d8-bd9e2b76.jpg"
+      ]
     },
     {
       "id": "airside-pixar-聖誕奇趣之旅",
@@ -2092,7 +2185,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "11:00–21:00",
       "imageUrl": "https://m1.airside.com.hk/assets/model-happenings/2026_Pixar_Web_2000x2000-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic"
+      "imageSourceUrl": "https://www.airside.com.hk/zh-hk/happenings/pixar-airside-holiday-magic",
+      "imageGallery": [
+        "./official-photos/gallery-947783c0128b-becf2aa4.jpg",
+        "./official-photos/gallery-947783c0128b-eb433b15.jpg",
+        "./official-photos/gallery-947783c0128b-352e9035.jpg",
+        "./official-photos/gallery-947783c0128b-8c6ae4e7.jpg",
+        "./official-photos/gallery-947783c0128b-8eb607a7.jpg",
+        "./official-photos/gallery-947783c0128b-c9b34b64.jpg",
+        "./official-photos/gallery-947783c0128b-6bb126da.jpg"
+      ]
     },
     {
       "id": "apm-princesses-christmas-club-聖誕主題展",
@@ -2246,7 +2348,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.plazahollywood.com.hk/wp-content/uploads/2026/11/F01CF070-70BC-F111-AAAF-002248190DED_202610300912097165-1024x576.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.plazahollywood.com.hk/tc/whats-on/%e8%8d%b7%e9%87%8c%e6%b4%bb%e5%bb%a3%e5%a0%b4-x-%e9%ba%b5%e5%8c%85%e8%b6%85%e4%ba%ba%e3%80%8c%e5%86%ac%e6%97%a5%e6%98%9f%e9%9a%9b%e4%b9%8b%e6%97%85%e3%80%8d-4/"
+      "imageSourceUrl": "https://www.plazahollywood.com.hk/tc/whats-on/%e8%8d%b7%e9%87%8c%e6%b4%bb%e5%bb%a3%e5%a0%b4-x-%e9%ba%b5%e5%8c%85%e8%b6%85%e4%ba%ba%e3%80%8c%e5%86%ac%e6%97%a5%e6%98%9f%e9%9a%9b%e4%b9%8b%e6%97%85%e3%80%8d-4/",
+      "imageGallery": [
+        "./official-photos/gallery-666b96917fd4-4ab6dea1.jpg"
+      ]
     },
     {
       "id": "太古城中心-festival-of-wonders",
@@ -2290,7 +2395,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–21:00",
       "imageUrl": "https://www.cityplaza.com/-/media/images/cityplaza/website/what-hot/events/2026/festival-of-wonders/thumbnail.ashx?bc=white&as=0&db=web&mh=300&mw=480&vs=1&rev=-1&hash=db8d794279092f43ee13c19bf26a08e7&format=webp",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.cityplaza.com/zh-hk/whatshot/events/2026/festival-of-wonders"
+      "imageSourceUrl": "https://www.cityplaza.com/zh-hk/whatshot/events/2026/festival-of-wonders",
+      "imageGallery": [
+        "./official-photos/gallery-4caebd19367e-2cff37ad.jpg",
+        "./official-photos/gallery-4caebd19367e-df37f22a.jpg",
+        "./official-photos/gallery-4caebd19367e-09760c99.jpg",
+        "./official-photos/gallery-4caebd19367e-29ba0667.jpg",
+        "./official-photos/gallery-4caebd19367e-198c834d.jpg",
+        "./official-photos/gallery-4caebd19367e-9e847749.jpg",
+        "./official-photos/gallery-4caebd19367e-a96de03d.jpg"
+      ]
     },
     {
       "id": "太古廣場-聖誕夜之夢",
@@ -2339,9 +2453,15 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "",
-      "imageUrl": "https://www.pacificplace.com.hk/-/media/images/pacificplace2/happenings/2026/christmas-2026/website_happenings_thumbnail_20261008_1440x500.ashx?rev=-1&hash=2f763fe0379035775ea6c3b9df6cb696",
+      "imageUrl": "./official-photos/gallery-5d3312f495bb-c9888669.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.pacificplace.com.hk/zh-hk/entertainment/happenings/christmas-2026"
+      "imageSourceUrl": "https://www.pacificplace.com.hk/zh-hk/entertainment/happenings/christmas-2026",
+      "imageGallery": [
+        "https://www.pacificplace.com.hk/-/media/images/pacificplace2/happenings/2026/christmas-2026/website_happenings_thumbnail_20261008_1440x500.ashx?rev=-1&hash=2f763fe0379035775ea6c3b9df6cb696",
+        "./official-photos/gallery-5d3312f495bb-0b5b6903.jpg",
+        "./official-photos/gallery-5d3312f495bb-0cf0fc29.jpg",
+        "./official-photos/gallery-5d3312f495bb-d11771a7.jpg"
+      ]
     },
     {
       "id": "海港城聖誕火車站大堂及-lcx-pingu-小鎮",
@@ -2391,7 +2511,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.harbourcity.com.hk/media/IMG_1628.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.harbourcity.com.hk/en/article/christmas-togetherness-harbour-city/"
+      "imageSourceUrl": "https://www.harbourcity.com.hk/en/article/christmas-togetherness-harbour-city/",
+      "imageGallery": [
+        "./official-photos/gallery-58ae217f71c7-eb44989a.jpg",
+        "./official-photos/gallery-58ae217f71c7-c33c6978.jpg",
+        "./official-photos/gallery-58ae217f71c7-0c2b2e27.jpg",
+        "./official-photos/gallery-58ae217f71c7-8582b3c8.jpg",
+        "./official-photos/gallery-58ae217f71c7-ccfe09fe.jpg",
+        "./official-photos/gallery-58ae217f71c7-9c389900.jpg",
+        "./official-photos/gallery-58ae217f71c7-57b13124.jpg"
+      ]
     },
     {
       "id": "新城市廣場星願水晶殿",
@@ -2487,9 +2616,18 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "16:00–23:30",
-      "imageUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.thumb.800.480.png?ck=1795666012",
+      "imageUrl": "./official-photos/gallery-6b56421a4a57-d346af5a.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html"
+      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html",
+      "imageGallery": [
+        "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.thumb.800.480.png?ck=1795666012",
+        "./official-photos/gallery-6b56421a4a57-94bcb87a.jpg",
+        "./official-photos/gallery-6b56421a4a57-f9cbdadb.jpg",
+        "./official-photos/gallery-6b56421a4a57-ad217306.jpg",
+        "./official-photos/gallery-6b56421a4a57-1fc5c5d7.jpg",
+        "./official-photos/gallery-6b56421a4a57-00e65286.jpg",
+        "./official-photos/gallery-6b56421a4a57-ddf41a97.jpg"
+      ]
     },
     {
       "id": "冬日小鎮-尖沙咀",
@@ -2537,9 +2675,18 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "18:00–23:00",
-      "imageUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.thumb.800.480.png?ck=1795666677",
+      "imageUrl": "./official-photos/gallery-c9f157dd9995-f45bb2ff.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html"
+      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html",
+      "imageGallery": [
+        "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.thumb.800.480.png?ck=1795666677",
+        "./official-photos/gallery-c9f157dd9995-71a8b032.jpg",
+        "./official-photos/gallery-c9f157dd9995-3fb4d7c5.jpg",
+        "./official-photos/gallery-c9f157dd9995-44a732a9.jpg",
+        "./official-photos/gallery-c9f157dd9995-cbe5cf33.jpg",
+        "./official-photos/gallery-c9f157dd9995-c842ae93.jpg",
+        "./official-photos/gallery-c9f157dd9995-fc1ac995.jpg"
+      ]
     },
     {
       "id": "冬日小鎮-銅鑼灣",
@@ -2586,7 +2733,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-28",
-          "note": "戶外精靈酒吧 11 月 28 日起 17:30–22:0"
+          "note": "戶外精靈酒吧 11 月 28 日起 17:30–22:00"
         }
       ],
       "closedWeekdays": [],
@@ -2595,7 +2742,13 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "18:00–22:00",
       "imageUrl": "./official-photos/causeway-bay-winter-wonderland.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.hysan.com.hk/app/uploads/2026/11/Press-Release_Hysan-Presents-Hong-Kong-Winter-Wonderland-In-Causeway-Bay-Elves-on-the-Loose_Final.pdf"
+      "imageSourceUrl": "https://www.hysan.com.hk/app/uploads/2026/11/Press-Release_Hysan-Presents-Hong-Kong-Winter-Wonderland-In-Causeway-Bay-Elves-on-the-Loose_Final.pdf",
+      "imageGallery": [
+        "./official-photos/gallery-984447429974-0732c5c2.jpg",
+        "./official-photos/gallery-984447429974-1f424d52.jpg",
+        "./official-photos/gallery-984447429974-f61c5ec3.jpg",
+        "./official-photos/gallery-984447429974-99e0c567.jpg"
+      ]
     },
     {
       "id": "香港濕地公園",
@@ -2643,7 +2796,11 @@ window.__KID_EVENTS_DATA__ = {
       "imageKind": "official",
       "imageSourceUrl": "https://wetlandpark.gov.hk/tc/",
       "imageGallery": [
-        "./official-photos/gallery-fe1ff22145d3-ac012185.jpg"
+        "./official-photos/gallery-fe1ff22145d3-ac012185.jpg",
+        "./official-photos/gallery-fe1ff22145d3-48ec21ed.jpg",
+        "./official-photos/gallery-fe1ff22145d3-d3941907.jpg",
+        "./official-photos/gallery-fe1ff22145d3-95982da2.jpg",
+        "./official-photos/gallery-fe1ff22145d3-0b9aea61.jpg"
       ]
     },
     {
@@ -2692,63 +2849,6 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": ""
     },
     {
-      "id": "megabox-聖誕兒童市集-l5-聖誕音樂館-l18-mega-sky",
-      "title": "MegaBox 聖誕兒童市集／L5 聖誕音樂館／L18 Mega Sky",
-      "tags": [
-        "商場活動",
-        "市集",
-        "戶外",
-        "免費"
-      ],
-      "dateText": "市集 2026年12月5–6日及 12–13日 13:00–20:00（L9）。L5 聖誕音樂館 12:00–22:00；L18 Mega Sky 平日 13:00–22:00，週末及公眾假期 11:00–22:00，會隨天氣調整",
-      "location": "九龍灣宏照道 38 號 MegaBox",
-      "district": "觀塘／九龍灣",
-      "region": "九龍東",
-      "lat": 22.3155,
-      "lng": 114.2175,
-      "parking": "MegaBox 商場停車場；今次未打開泊車收費官方頁，不處理費用。Instagram 聖誕音樂館帖無寫停車場。買兩張《戴帽子的貓》戲飛的兩小時免費泊車優惠只在該電影帖出現，不要當成整個 MegaBox 聖誕裝置都有免費泊車",
-      "parkingLevel": "partial",
-      "parkingShort": "附近有車場（須自查）",
-      "costAge": "兒童市集免費入場，由幼稚園及小學生擔當檔主",
-      "costSummary": "免費",
-      "summary": "兒童市集賣手作及玩遊戲。L5 聖誕音樂館有 6 米音樂聖誕樹、鐘樓、哥基 Mochi，可帶毛孩。限量迷你 Mochi 聖誕黑膠唱片由 2026年11月28日起至送完即止，逢星期六、日及公眾假期 12:00–21:00 於 L5，憑即日電子貨幣消費收據並完成指定 Instagram 任務。由青衣出發屬東九龍。",
-      "links": [
-        {
-          "label": "MegaBox 聖誕音樂館（Instagram）",
-          "url": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
-        }
-      ],
-      "sourceLabel": "MegaBox 商場活動資料；MegaBox 聖誕音樂館（Instagram）",
-      "sourceFile": "活動清單.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": true,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-05",
-        "2026-12-06",
-        "2026-12-12",
-        "2026-12-13"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "13:00–20:00",
-      "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
-      "imageGallery": [
-        "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
-        "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
-      ]
-    },
-    {
       "id": "中港城-start-from-zero-車尾箱聖誕市集",
       "title": "中港城 • START FROM ZERO 車尾箱聖誕市集",
       "tags": [
@@ -2758,10 +2858,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "2026年12月11–13、19–20、24–27日；14:00–21:00（12 月 24 日 16:00–23:00）。窗口內主要是 12 月 11–13 日（12 日肯定在約 12 日內；13 日稍後）。12 月 19 日起在窗口外。主辦寫明保留最終安排權",
       "location": "海濱市集：中港城海豚池平台／平台花園（室外）；好物市集：中港城 2 樓 26–35 號舖（客運碼頭入境大堂旁，室內）",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -2824,10 +2924,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "即日起至 2027 年 1 月 3 日，10:00–22:00（L2 天幕廣場）。週末／假期有梳毛體驗（12:00–20:00）等活動。另「環保再造：貓咪玩具工作坊」11 月 28 日及 12 月 12 日（15:00–16:00 魚造型電動玩具；16:00–17:00 DIY 逗貓棒），L2",
       "location": "馬鞍山鞍祿街 18 號 MOSTown L2 天幕廣場／L2",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -2862,11 +2962,11 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-28",
-          "note": "另「環保再造：貓咪玩具工作坊」11 月 28 日及 12"
+          "note": "「環保再造：貓咪玩具工作坊」11 月 28 日及 12 月 12 日…"
         },
         {
           "date": "2026-12-12",
-          "note": "另「環保再造：貓咪玩具工作坊」11 月 28 日及 12"
+          "note": "「環保再造：貓咪玩具工作坊」11 月 28 日及 12 月 12 日…"
         }
       ],
       "closedWeekdays": [],
@@ -2920,7 +3020,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-12-03",
-          "note": "電影：12 月 3 日，CineArt MegaBox "
+          "note": "電影：12 月 3 日、CineArt MegaBox L11 等 3 項"
         }
       ],
       "closedWeekdays": [],
@@ -2940,10 +3040,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "時間 12:00–20:00。11 月 21 日官方帖寫即日起至 2027 年 1 月 3 日（逢週末及公眾假期）；11 月 28 日帖只寫即日起至 2027 年 1 月 3 日，沒有再寫「只限週末」。平日是否開放，兩則官方帖不完全一致。若仍是週末制，窗口內至少包括 11 月 28–29、12 月 5–6、12 月 12 日（12 月 13 日是星期日）",
       "location": "天璽‧天Mall B1",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -2978,19 +3078,19 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-21",
-          "note": "11 月 21 日官方帖寫即日起至 2027 年 1 月"
+          "note": "官方帖寫即日起至 2027 年 1 月 3 日（逢週末及公眾假期）"
         },
         {
           "date": "2026-11-28",
-          "note": "11 月 28 日帖只寫即日起至 2027 年 1 月 "
+          "note": "帖只寫即日起至 2027 年 1 月 3 日，沒有再寫「只限週末」"
         },
         {
           "date": "2026-12-12",
-          "note": "若仍是週末制，窗口內至少包括 11 月 28–29、12"
+          "note": "若仍是週末制、窗口內至少包括 11 月 28–29、12 月 5–6 等 4 項"
         },
         {
           "date": "2026-12-13",
-          "note": "若仍是週末制，窗口內至少包括 11 月 28–29、12"
+          "note": "若仍是週末制、窗口內至少包括 11 月 28–29、12 月 5–6 等 4 項"
         }
       ],
       "closedWeekdays": [],
@@ -3013,10 +3113,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "裝置及互動遊戲即日起至 2027 年 1 月 3 日，每日 11:00–21:00。Bunny Churros x SKIPPY 於露天廣場 Town Square：2026年11月28–29、12月5–6、12–13、19–20、25–27日及 2027年1月1–3日，14:00–18:00。窗口內 Churros 日子：11 月 28–29、12 月 5–6、12 月 12–13 日",
       "location": "東涌達東路 20 號（帖上英文地址為 20 Tat Tung Road, Tung Chung；東薈城名店倉庫頁）",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -3051,35 +3151,35 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-25",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         },
         {
           "date": "2026-11-26",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         },
         {
           "date": "2026-11-27",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         },
         {
           "date": "2026-12-12",
-          "note": "窗口內 Churros 日子：11 月 28–29、12"
+          "note": "11 月 28–29、12 月 5–6、12 月 12–13 日"
         },
         {
           "date": "2026-12-13",
-          "note": "窗口內 Churros 日子：11 月 28–29、12"
+          "note": "11 月 28–29、12 月 5–6、12 月 12–13 日"
         },
         {
           "date": "2027-01-01",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         },
         {
           "date": "2027-01-02",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         },
         {
           "date": "2027-01-03",
-          "note": "Bunny Churros x SKIPPY 於露天廣場"
+          "note": "Bunny Churros x SKIPPY 於露天廣場 Town…"
         }
       ],
       "closedWeekdays": [],
@@ -3155,7 +3255,7 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "Playwhat 11 月 26 日帖寫即日至 2027 年 1 月 1 日",
       "location": "愛定商場 H.A.N.D.S／石籬商場等 23 個民坊商場（其餘名稱未全列）",
-      "district": "香港",
+      "district": "全港多區",
       "region": "其他地區",
       "lat": 22.3193,
       "lng": 114.1694,
@@ -3189,7 +3289,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-26",
-          "note": "Playwhat 11 月 26 日帖寫即日至 2027"
+          "note": "Playwhat 11 月 26 日帖寫即日至 2027 年 1 月…"
         }
       ],
       "closedWeekdays": [],
@@ -3259,10 +3359,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "2026年11月15日至 2027 年 1 月 4 日",
       "location": "iSQUARE",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -3357,10 +3457,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "2026年11月3日至 2027 年 1 月 10 日。指定日子有奶茶示範及免費派茶（日子未列），日期／派茶日有不確定",
       "location": "東涌／昂坪360",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "昂坪",
+      "region": "大嶼山",
+      "lat": 22.2567,
+      "lng": 113.9013,
       "parking": "活動頁無寫停車場。東涌／昂坪360 可開車到達，不像南丫或愉景灣訪客車限制；頁上無寫停車場位置",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -3395,7 +3495,13 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.np360.com.hk/media/trcfjlxi/tc-xmas-2026_800x600.png",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.np360.com.hk/tc/featured-event/ngong-ping-360-x-black-white/"
+      "imageSourceUrl": "https://www.np360.com.hk/tc/featured-event/ngong-ping-360-x-black-white/",
+      "imageGallery": [
+        "./official-photos/gallery-65be3efd84f6-d6886757.jpg",
+        "./official-photos/gallery-65be3efd84f6-e1474f61.jpg",
+        "./official-photos/gallery-65be3efd84f6-e98ab511.jpg",
+        "./official-photos/gallery-65be3efd84f6-bfd3e365.jpg"
+      ]
     },
     {
       "id": "香港仔中心-fishmas-海鮮盛宴-企鵝波波巡遊",
@@ -3441,7 +3547,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-12-13",
-          "note": "官方已確認 12 月 13 日 14:00–17:00 "
+          "note": "14:00–17:00 企鵝波波巡遊"
         }
       ],
       "closedWeekdays": [],
@@ -3501,7 +3607,7 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-11-05",
-          "note": "Playwhat 11 月 5 日帖寫即日起至 11 月／並寫 11 月 5 日全日不對外開放（已過去）"
+          "note": "Playwhat 11 月 5 日帖寫即日起至 11 月 29 日／寫 11 月 5 日全日不對外開放（已過去）"
         },
         {
           "date": "2026-11-28",
@@ -3518,7 +3624,15 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.harbourcity.com.hk/media/1028_gallery_00187-1-scaled.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/"
+      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/",
+      "imageGallery": [
+        "./official-photos/gallery-48a3cee43156-3a429662.jpg",
+        "./official-photos/gallery-48a3cee43156-f0c8ac95.jpg",
+        "./official-photos/gallery-48a3cee43156-94c3fe51.jpg",
+        "./official-photos/gallery-48a3cee43156-7b1531cf.jpg",
+        "./official-photos/gallery-48a3cee43156-77354344.jpg",
+        "./official-photos/gallery-48a3cee43156-c447272b.jpg"
+      ]
     },
     {
       "id": "go-park-aqua-深涌草原主題探索團及尊尚海景露營燒烤盛宴",
@@ -3578,31 +3692,31 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-12-05",
-          "note": "12月重點週末場次：12月5日 10:00–15:00 "
+          "note": "10:00–15:00 深涌大埔漁村生態發現之旅 等 2 項"
         },
         {
           "date": "2026-12-06",
-          "note": "12月6日 10:00–13:30 深涌非遺客家文化滋味"
+          "note": "10:00–13:30 深涌非遺客家文化滋味行 等 2 項"
         },
         {
           "date": "2026-12-12",
-          "note": "12月12日 10:00–13:30 深涌非遺客家文化滋"
+          "note": "10:00–13:30 深涌非遺客家文化滋味行 等 2 項"
         },
         {
           "date": "2026-12-19",
-          "note": "12月19日 10:00–15:00 深涌大埔漁村生態發"
+          "note": "10:00–15:00 深涌大埔漁村生態發現之旅 等 2 項"
         },
         {
           "date": "2026-12-20",
-          "note": "12月20日 10:00–13:30 深涌非遺客家文化滋"
+          "note": "10:00–13:30 深涌非遺客家文化滋味行"
         },
         {
           "date": "2026-12-26",
-          "note": "12月26日 10:00–15:00 深涌大埔漁村生態發"
+          "note": "10:00–15:00 深涌大埔漁村生態發現之旅"
         },
         {
           "date": "2026-12-27",
-          "note": "12月27日 11:00–16:00 深涌原野 BBQ"
+          "note": "11:00–16:00 深涌原野 BBQ"
         }
       ],
       "closedWeekdays": [],
