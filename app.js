@@ -2071,7 +2071,7 @@
         if (navigator.share) {
           try {
             await navigator.share({
-              title: 'KidsWeekend-HK — 香港親子週末活動日曆',
+              title: 'GO KIDS HK：香港親子週末活動日曆',
               text: '全港親子週末好去處日曆，支援自選出發點、搭車／駕車路線同活動詳情',
               url: shareUrl
             });
@@ -2080,7 +2080,7 @@
         }
         try {
           await navigator.clipboard.writeText(shareUrl);
-          showToast('已複製 KidsWeekend-HK 分享連結');
+          showToast('已複製 GO KIDS HK 分享連結');
         } catch (_) {
           showToast(shareUrl);
         }

@@ -1,7 +1,7 @@
 {
-  "name": "KidsWeekend-HK",
-  "short_name": "KidsWeekend",
-  "description": "KidsWeekend-HK 香港親子週末與假期活動日曆，支援全港自選出發點、搭車及駕車路線與家庭行程同步",
+  "name": "GO KIDS HK",
+  "short_name": "GO KIDS HK",
+  "description": "GO KIDS HK 香港親子週末與假期活動日曆，支援全港自選出發點、搭車及駕車路線與家庭行程同步",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

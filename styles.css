@@ -283,6 +283,14 @@ a:hover {
   color: var(--accent-ink);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);
+  overflow: hidden;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-title {
