@@ -2,6 +2,8 @@
 .env
 .env.*
 auto-push.log
+official-watch-state.json
+待查新變動.md
 supabase/.temp
 *.tmp
 Thumbs.db

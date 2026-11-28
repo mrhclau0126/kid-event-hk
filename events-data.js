@@ -93,7 +93,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T15:05:04.858Z"
+    "syncedAt": "2026-11-28T15:19:44.619Z"
   },
   "events": [
     {
@@ -3034,7 +3034,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/social-05c055cab402.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://playwhat.hk/zh/events/2666439"
     },
     {
       "id": "民坊-恆香-冬日港味-聖誕傳情",
@@ -3085,7 +3088,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/social-a60fbb8528c2.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://playwhat.hk/zh/events/2652298"
     },
     {
       "id": "facesss-x-sonny-angel-cat-christmas",
@@ -3329,7 +3335,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–17:00"
+      "primaryTime": "14:00–17:00",
+      "imageUrl": "./official-photos/social-c5a0cbe0a02a.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://playwhat.hk/zh/events/2666440"
     },
     {
       "id": "高田明美世界名作展香港站",
