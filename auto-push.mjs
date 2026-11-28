@@ -113,46 +113,85 @@ function deployVercel() {
 
 function main() {
   log('--- Auto-push started ---');
-  // 1. Parse all markdown files
+  const prevEventsKey = (() => {
+    try {
+      return JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8')).events || []);
+    } catch {
+      return '';
+    }
+  })();
+
+  // 1. Parse all markdown files + refresh compact index (已知活動索引.txt)
   const syncOut = execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], {
     cwd: __dirname,
     encoding: 'utf8'
   });
   log(syncOut.trim());
 
-  // 1b. Save cover images from organizers' own Facebook / Instagram posts for new events
-  try {
-    const socialOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-social-images.mjs')], {
-      cwd: __dirname,
-      encoding: 'utf8'
-    });
-    const summary = socialOut.trim().split('\n').pop();
-    log(summary);
-    if (!/^Added 0 /.test(summary)) {
-      log(execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], { cwd: __dirname, encoding: 'utf8' }).trim());
+  // 1b. Fetch official web og:images for any newly added events
+  if (fs.existsSync(path.join(__dirname, 'fetch-images.mjs'))) {
+    try {
+      const imgOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-images.mjs')], {
+        cwd: __dirname,
+        encoding: 'utf8'
+      });
+      log(imgOut.trim());
+    } catch (err) {
+      log(`Web photo step skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
     }
-  } catch (err) {
-    log(`Social photo step skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+  }
+
+  // 1c. Save cover images from organizers' own Facebook / Instagram posts for new events
+  if (fs.existsSync(path.join(__dirname, 'fetch-social-images.mjs'))) {
+    try {
+      const socialOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-social-images.mjs')], {
+        cwd: __dirname,
+        encoding: 'utf8'
+      });
+      const summary = socialOut.trim().split('\n').pop();
+      log(summary);
+    } catch (err) {
+      log(`Social photo step skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    }
+  }
+
+  // Re-sync events-data.js/json after photo enrichment
+  execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], { cwd: __dirname, encoding: 'utf8' });
+
+  // 1d. Run 0-token official website monitor -> writes 待查新變動.md
+  if (fs.existsSync(path.join(__dirname, 'check-official-sites.mjs')) && !args.has('--no-monitor')) {
+    try {
+      const monOut = execFileSync(process.execPath, [path.join(__dirname, 'check-official-sites.mjs')], {
+        cwd: __dirname,
+        encoding: 'utf8'
+      });
+      log(monOut.trim());
+    } catch (err) {
+      log(`Official monitor skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    }
   }
 
   const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
+  const eventsChanged = prevEventsKey !== JSON.stringify(merged.events || []);
 
-  // 2. Push latest events dataset to Supabase
+  // 2. Push latest events dataset to Supabase only when events actually changed (or --force)
   let syncedSupabase = true;
-  if (!args.has('--no-supabase')) {
+  if (!args.has('--no-supabase') && (eventsChanged || args.has('--force'))) {
     try {
       uploadToSupabase(merged);
     } catch (err) {
       syncedSupabase = false;
       log(`Supabase upload error: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
     }
+  } else if (!eventsChanged) {
+    log('Events unchanged, skipped redundant Supabase upload.');
   }
 
-  // 3. Git commit & push to GitHub
+  // 3. Git commit & push to GitHub (skips if working tree unchanged)
   const pushedGit = !args.has('--no-git') ? gitCommitAndPush() : false;
 
-  // 4. Deploy to Vercel if explicitly requested or if GitHub remote isn't pushed yet
-  const shouldDeploy = args.has('--vercel') || (!pushedGit && !args.has('--no-vercel'));
+  // 4. Deploy to Vercel only when explicitly requested or when GitHub push wasn't available
+  const shouldDeploy = args.has('--vercel') || (!pushedGit && !args.has('--no-vercel') && eventsChanged);
   const deployedVercel = !shouldDeploy || deployVercel();
 
   log('--- Auto-push finished ---');
