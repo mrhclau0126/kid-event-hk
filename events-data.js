@@ -98,7 +98,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T17:41:59.619Z"
+    "syncedAt": "2026-11-28T17:42:57.452Z"
   },
   "events": [
     {
@@ -4025,7 +4025,15 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–20:00"
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/gallery-f92ad39d4404-43eb6d99.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://kiztopia.com.hk/",
+      "imageGallery": [
+        "./official-photos/gallery-f92ad39d4404-33373f17.jpg",
+        "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
+        "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
+      ]
     }
   ]
 };
