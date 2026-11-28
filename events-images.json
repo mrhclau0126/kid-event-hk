@@ -21,7 +21,8 @@
     "source": "https://www.langhamplace.com.hk/shopping/692",
     "kind": "official-event",
     "gallery": [
-      "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg"
+      "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg",
+      "./official-photos/gallery-8a90f6fb445e-4655ec13.jpg"
     ]
   },
   "popcorn-姆明冬日暖心物語及飄雪": {
@@ -278,7 +279,8 @@
     "via": "social-post",
     "gallery": [
       "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
-      "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
+      "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg",
+      "./official-photos/gallery-0d2cbecd7ebd-b65e7173.jpg"
     ]
   },
   "中港城-start-from-zero-車尾箱聖誕市集": {
@@ -296,7 +298,12 @@
     "url": "./official-photos/social-86cda046fef1.jpg",
     "source": "https://www.instagram.com/mostownhk/p/DgM69WQFcNA/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-86cda046fef1-68d29fa6.jpg",
+      "./official-photos/gallery-86cda046fef1-fce5e54a.jpg",
+      "./official-photos/gallery-86cda046fef1-6214a4bd.jpg"
+    ]
   },
   "megabox-戴帽子的貓-打卡-電影": {
     "url": "./official-photos/social-5410bf51843a.jpg",
@@ -317,7 +324,16 @@
     "url": "./official-photos/social-8acbbf02d01e.jpg",
     "source": "https://www.instagram.com/citygateoutlets/reel/DgHnQAEMVDP/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-8acbbf02d01e-6b975378.jpg",
+      "./official-photos/gallery-8acbbf02d01e-08c17f58.jpg",
+      "./official-photos/gallery-8acbbf02d01e-d7561df5.jpg",
+      "./official-photos/gallery-8acbbf02d01e-df361769.jpg",
+      "./official-photos/gallery-8acbbf02d01e-179787ae.jpg",
+      "./official-photos/gallery-8acbbf02d01e-288dee38.jpg",
+      "./official-photos/gallery-8acbbf02d01e-711c9398.jpg"
+    ]
   },
   "北角匯-黑白配-美食市集": {
     "url": "https://webprod.mrm.hk/harbourNorth/storage/img/Promotion/thumbnail/507/20261116102831_32a4662a42936a58488d1987040fa68f.jpeg",
@@ -403,7 +419,16 @@
   "mira-place-groovy-christmas-town": {
     "url": "https://s3-ap-southeast-1.amazonaws.com/img.miraplace.com.hk/wp-content/uploads/2026/11/AM3851_MP_-Christmas-Campaign-2026_20_Web-banner_r1_Front-page-top-banner1.jpg",
     "source": "https://www.miraplace.com.hk/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-bec5f2ff1fe1-8441ecc9.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-a8895392.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-9718b2a5.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-3c5ad599.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-9ee6e75d.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-f506e204.jpg",
+      "./official-photos/gallery-bec5f2ff1fe1-fbf82c6e.jpg"
+    ]
   },
   "昂坪360-黑白-港味聖誕之旅": {
     "url": "https://www.np360.com.hk/media/trcfjlxi/tc-xmas-2026_800x600.png",
@@ -465,7 +490,12 @@
     "url": "./official-photos/social-cbcdf969ea75.jpg",
     "source": "https://www.instagram.com/isquarehk/reel/Df6tY6miYsw/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-cbcdf969ea75-0ebdab9c.jpg",
+      "./official-photos/gallery-cbcdf969ea75-56efad14.jpg",
+      "./official-photos/gallery-cbcdf969ea75-b68ef93a.jpg"
+    ]
   },
   "香港仔中心-fishmas-海鮮盛宴-企鵝波波巡遊": {
     "url": "./official-photos/social-c5a0cbe0a02a.jpg",
@@ -551,11 +581,26 @@
     ]
   },
   "香港馬灣公園挪亞方舟-螢幻智激聖誕之旅": {
-    "url": "https://www.noahsark.com.hk/tra/images/promo_box9.jpg",
+    "url": "./official-photos/gallery-6d42bb7f04ee-9e02c1f1.jpg",
     "source": "https://www.noahsark.com.hk/tra/newsurprises2026.jsp",
     "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official 2026 event poster from noahsark.com.hk resized to JPEG",
     "gallery": [
+      "https://www.noahsark.com.hk/tra/images/promo_box9.jpg",
       "https://www.noahsark.com.hk/tra/images/promo_box2.jpg"
+    ]
+  },
+  "kiztopia-香港兒童室內遊樂場-將軍澳中心-沙田新城市-灣仔合和": {
+    "url": "./official-photos/gallery-f92ad39d4404-43eb6d99.jpg",
+    "source": "https://kiztopia.com.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official festive event banners from kiztopia.com.hk resized to JPEG",
+    "gallery": [
+      "./official-photos/gallery-f92ad39d4404-33373f17.jpg",
+      "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
+      "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
     ]
   }
 }

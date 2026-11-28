@@ -98,7 +98,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T17:12:04.558Z"
+    "syncedAt": "2026-11-28T17:28:41.963Z"
   },
   "events": [
     {
@@ -275,7 +275,8 @@ window.__KID_EVENTS_DATA__ = {
       "imageKind": "official",
       "imageSourceUrl": "https://www.langhamplace.com.hk/shopping/692",
       "imageGallery": [
-        "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg"
+        "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg",
+        "./official-photos/gallery-8a90f6fb445e-4655ec13.jpg"
       ]
     },
     {
@@ -1729,7 +1730,8 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
       "imageGallery": [
         "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
-        "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
+        "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg",
+        "./official-photos/gallery-0d2cbecd7ebd-b65e7173.jpg"
       ]
     },
     {
@@ -2975,7 +2977,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/social-86cda046fef1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/mostownhk/p/DgM69WQFcNA/"
+      "imageSourceUrl": "https://www.instagram.com/mostownhk/p/DgM69WQFcNA/",
+      "imageGallery": [
+        "./official-photos/gallery-86cda046fef1-68d29fa6.jpg",
+        "./official-photos/gallery-86cda046fef1-fce5e54a.jpg",
+        "./official-photos/gallery-86cda046fef1-6214a4bd.jpg"
+      ]
     },
     {
       "id": "megabox-戴帽子的貓-打卡-電影",
@@ -3040,10 +3047,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "時間 12:00–20:00。11 月 21 日官方帖寫即日起至 2027 年 1 月 3 日（逢週末及公眾假期）；11 月 28 日帖只寫即日起至 2027 年 1 月 3 日，沒有再寫「只限週末」。平日是否開放，兩則官方帖不完全一致。若仍是週末制，窗口內至少包括 11 月 28–29、12 月 5–6、12 月 12 日（12 月 13 日是星期日）",
       "location": "天璽‧天Mall B1",
-      "district": "西九龍／九龍站",
-      "region": "九龍西",
-      "lat": 22.3044,
-      "lng": 114.1617,
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
       "parking": "活動頁無寫停車場",
       "parkingLevel": "unknown",
       "parkingShort": "未列泊車資料",
@@ -3188,7 +3195,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "11:00–21:00",
       "imageUrl": "./official-photos/social-8acbbf02d01e.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/citygateoutlets/reel/DgHnQAEMVDP/"
+      "imageSourceUrl": "https://www.instagram.com/citygateoutlets/reel/DgHnQAEMVDP/",
+      "imageGallery": [
+        "./official-photos/gallery-8acbbf02d01e-6b975378.jpg",
+        "./official-photos/gallery-8acbbf02d01e-08c17f58.jpg",
+        "./official-photos/gallery-8acbbf02d01e-d7561df5.jpg",
+        "./official-photos/gallery-8acbbf02d01e-df361769.jpg",
+        "./official-photos/gallery-8acbbf02d01e-179787ae.jpg",
+        "./official-photos/gallery-8acbbf02d01e-288dee38.jpg",
+        "./official-photos/gallery-8acbbf02d01e-711c9398.jpg"
+      ]
     },
     {
       "id": "薯蛋頭夫婦-薯-不簡單聖誕狂想曲",
@@ -3397,7 +3413,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "./official-photos/social-cbcdf969ea75.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/isquarehk/reel/Df6tY6miYsw/"
+      "imageSourceUrl": "https://www.instagram.com/isquarehk/reel/Df6tY6miYsw/",
+      "imageGallery": [
+        "./official-photos/gallery-cbcdf969ea75-0ebdab9c.jpg",
+        "./official-photos/gallery-cbcdf969ea75-56efad14.jpg",
+        "./official-photos/gallery-cbcdf969ea75-b68ef93a.jpg"
+      ]
     },
     {
       "id": "mira-place-groovy-christmas-town",
@@ -3446,7 +3467,16 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://s3-ap-southeast-1.amazonaws.com/img.miraplace.com.hk/wp-content/uploads/2026/11/AM3851_MP_-Christmas-Campaign-2026_20_Web-banner_r1_Front-page-top-banner1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.miraplace.com.hk/"
+      "imageSourceUrl": "https://www.miraplace.com.hk/",
+      "imageGallery": [
+        "./official-photos/gallery-bec5f2ff1fe1-8441ecc9.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-a8895392.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-9718b2a5.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-3c5ad599.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-9ee6e75d.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-f506e204.jpg",
+        "./official-photos/gallery-bec5f2ff1fe1-fbf82c6e.jpg"
+      ]
     },
     {
       "id": "昂坪360-黑白-港味聖誕之旅",
@@ -3937,10 +3967,11 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "needsConfirm": false,
       "primaryTime": "10:00–18:00",
-      "imageUrl": "https://www.noahsark.com.hk/tra/images/promo_box9.jpg",
+      "imageUrl": "./official-photos/gallery-6d42bb7f04ee-9e02c1f1.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.noahsark.com.hk/tra/newsurprises2026.jsp",
       "imageGallery": [
+        "https://www.noahsark.com.hk/tra/images/promo_box9.jpg",
         "https://www.noahsark.com.hk/tra/images/promo_box2.jpg"
       ]
     },
@@ -3989,7 +4020,15 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–20:00"
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/gallery-f92ad39d4404-43eb6d99.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://kiztopia.com.hk/",
+      "imageGallery": [
+        "./official-photos/gallery-f92ad39d4404-33373f17.jpg",
+        "./official-photos/gallery-f92ad39d4404-58519de4.jpg",
+        "./official-photos/gallery-f92ad39d4404-72505a61.jpg"
+      ]
     }
   ]
 };
