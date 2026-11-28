@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+/**
+ * Daily Auto-Push pipeline for Kid Event HK:
+ * 1. Scans all Markdown (.md) files in this Dropbox folder -> events-data.js & events-data.json
+ * 2. Uploads parsed dataset to Supabase (public.kid_events_dataset)
+ * 3. Commits & pushes to GitHub (origin main) if changes exist
+ * 4. Deploys to Vercel production if GitHub push isn't connected yet or --vercel is set
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync, execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SUPABASE_REF = 'rdbmzrygedprxbjmfnlm';
+const LOG_PATH = path.join(__dirname, 'auto-push.log');
+const args = new Set(process.argv.slice(2));
+
+function log(msg) {
+  const line = `[${new Date().toISOString()}] ${msg}`;
+  console.log(line);
+  try {
+    fs.appendFileSync(LOG_PATH, line + '\n', 'utf8');
+  } catch (_) {}
+}
+
+function runCmd(cmd, opts = {}) {
+  return execSync(cmd, {
+    cwd: __dirname,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    ...opts
+  });
+}
+
+function uploadToSupabase(merged) {
+  const tag = `kidevt_${Date.now()}`;
+  const metaJson = JSON.stringify(merged.meta || {});
+  const eventsJson = JSON.stringify(merged.events || []);
+  const sql = `
+insert into public.kid_events_dataset (id, meta, events, synced_at, updated_by)
+values (
+  'main',
+  $${tag}$${metaJson}$${tag}$::jsonb,
+  $${tag}$${eventsJson}$${tag}$::jsonb,
+  now(),
+  'auto-push'
+)
+on conflict (id) do update set
+  meta = excluded.meta,
+  events = excluded.events,
+  synced_at = excluded.synced_at,
+  updated_by = excluded.updated_by;
+`;
+  const tmpSql = path.join(__dirname, `.tmp-sync-${Date.now()}.sql`);
+  fs.writeFileSync(tmpSql, sql, 'utf8');
+  try {
+    runCmd(`cmd /c "npx --yes supabase --yes db query --remote=${SUPABASE_REF} -f "${tmpSql}""`);
+    log(`Supabase synced (${merged.events.length} events).`);
+  } finally {
+    try {
+      fs.unlinkSync(tmpSql);
+    } catch (_) {}
+  }
+}
+
+function gitCommitAndPush() {
+  if (!fs.existsSync(path.join(__dirname, '.git'))) {
+    log('Git repo not initialized, skipping git push.');
+    return false;
+  }
+
+  runCmd('git add -A');
+  const status = runCmd('git status --porcelain').trim();
+  if (!status) {
+    log('No file changes detected for git commit.');
+  } else {
+    const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    execFileSync('git', ['commit', '-m', `chore: daily kid events sync ${stamp}`], {
+      cwd: __dirname,
+      stdio: 'pipe'
+    });
+    log(`Committed changes: ${stamp}`);
+  }
+
+  try {
+    const remotes = runCmd('git remote').trim();
+    if (!remotes.includes('origin')) {
+      log('No git origin remote configured yet.');
+      return false;
+    }
+    runCmd('git push -u origin main');
+    log('Pushed to GitHub origin/main.');
+    return true;
+  } catch (err) {
+    log(`Git push skipped/failed (verify GitHub repo exists): ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    return false;
+  }
+}
+
+function deployVercel() {
+  try {
+    const out = runCmd('cmd /c "npx --yes vercel --prod --yes"');
+    const urlMatch = out.match(/https:\/\/[^\s]+vercel\.app/);
+    log(`Vercel deployed${urlMatch ? ': ' + urlMatch[0] : '.'}`);
+    return true;
+  } catch (err) {
+    log(`Vercel deploy failed: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    return false;
+  }
+}
+
+function main() {
+  log('--- Auto-push started ---');
+  // 1. Parse all markdown files
+  const syncOut = execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], {
+    cwd: __dirname,
+    encoding: 'utf8'
+  });
+  log(syncOut.trim());
+
+  const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
+
+  // 2. Push latest events dataset to Supabase
+  if (!args.has('--no-supabase')) {
+    try {
+      uploadToSupabase(merged);
+    } catch (err) {
+      log(`Supabase upload error: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    }
+  }
+
+  // 3. Git commit & push to GitHub
+  const pushedGit = !args.has('--no-git') ? gitCommitAndPush() : false;
+
+  // 4. Deploy to Vercel if explicitly requested or if GitHub remote isn't pushed yet
+  if (args.has('--vercel') || (!pushedGit && !args.has('--no-vercel'))) {
+    deployVercel();
+  }
+
+  log('--- Auto-push finished ---');
+}
+
+main();

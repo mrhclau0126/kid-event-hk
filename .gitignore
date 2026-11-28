@@ -1,0 +1,8 @@
+.vercel
+.env
+.env.*
+auto-push.log
+supabase/.temp
+*.tmp
+Thumbs.db
+.DS_Store

@@ -1,0 +1,11 @@
+{
+  "name": "香港親子活動日曆",
+  "short_name": "親子日曆",
+  "description": "香港親子週末與假期活動日曆，支援自選出發點、泊車查詢與家庭行程同步",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#b04320",
+  "lang": "zh-HK"
+}

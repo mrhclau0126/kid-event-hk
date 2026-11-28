@@ -1,0 +1,2125 @@
+(function () {
+  'use strict';
+
+  const SUPABASE_URL = 'https://rdbmzrygedprxbjmfnlm.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkYm16cnlnZWRwcnhiam1mbmxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzMzAwMTUsImV4cCI6MjEwMzkwNjAxNX0.y9f0BeSMnf5WaEtx5svZSx_cGAdXHBDdrQOpd56ibmc';
+
+  const STORAGE_KEYS = {
+    theme: 'kidEventHk.theme',
+    plans: 'kidEventHk.plans.v1',
+    saved: 'kidEventHk.saved.v1',
+    customEvents: 'kidEventHk.customEvents.v1',
+    importedDataset: 'kidEventHk.importedDataset.v1',
+    originKey: 'kidEventHk.originKey.v1',
+    originCustom: 'kidEventHk.originCustom.v1'
+  };
+
+  const ORIGINS = {
+    'tsing-yi': { label: '青衣', query: '香港青衣', lat: 22.3526, lng: 114.1066 },
+    'tsuen-wan': { label: '荃灣', query: '香港荃灣', lat: 22.3713, lng: 114.1135 },
+    'kwai-chung': { label: '葵涌／葵芳', query: '香港葵芳', lat: 22.3575, lng: 114.1277 },
+    'tuen-mun': { label: '屯門', query: '香港屯門', lat: 22.3916, lng: 113.9771 },
+    'yuen-long': { label: '元朗', query: '香港元朗', lat: 22.4445, lng: 114.0347 },
+    'tin-shui-wai': { label: '天水圍', query: '香港天水圍', lat: 22.4601, lng: 114.0038 },
+    'sha-tin': { label: '沙田', query: '香港沙田', lat: 22.3818, lng: 114.1887 },
+    'tai-po': { label: '大埔', query: '香港大埔', lat: 22.4508, lng: 114.1642 },
+    'north': { label: '粉嶺／上水', query: '香港粉嶺', lat: 22.4947, lng: 114.1381 },
+    'tseung-kwan-o': { label: '將軍澳', query: '香港將軍澳', lat: 22.3075, lng: 114.2597 },
+    'sai-kung': { label: '西貢', query: '香港西貢', lat: 22.3814, lng: 114.2705 },
+    'tst': { label: '尖沙咀／佐敦', query: '香港尖沙咀', lat: 22.2988, lng: 114.1722 },
+    'mong-kok': { label: '旺角／奧運', query: '香港旺角', lat: 22.3186, lng: 114.1686 },
+    'kowloon-tong': { label: '九龍塘／長沙灣', query: '香港九龍塘', lat: 22.3372, lng: 114.1746 },
+    'kwun-tong': { label: '觀塘／九龍灣／啟德', query: '香港觀塘', lat: 22.3155, lng: 114.2175 },
+    'central': { label: '中環／金鐘', query: '香港中環', lat: 22.2819, lng: 114.1588 },
+    'wan-chai': { label: '灣仔／銅鑼灣', query: '香港銅鑼灣', lat: 22.2799, lng: 114.1849 },
+    'island-east': { label: '太古／北角／港島東', query: '香港太古城', lat: 22.2864, lng: 114.2178 },
+    'island-south': { label: '香港仔／港島南', query: '香港香港仔', lat: 22.2484, lng: 114.1552 },
+    'custom': { label: '自訂出發點', query: '香港', lat: null, lng: null }
+  };
+
+  const WEEKDAYS_ZH = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+  const state = {
+    dataset: null,
+    datasetSource: 'local', // 'supabase' | 'local' | 'imported'
+    customEvents: [],
+    plans: [], // [{ id, eventId, date, note, done }]
+    savedIds: new Set(),
+    originKey: 'tsing-yi',
+    originCustom: '',
+    view: 'calendar',
+    filter: 'all',
+    search: '',
+    dirType: 'all',
+    dirSort: 'default',
+    currentMonth: { year: 2026, month: 11 },
+    selectedDate: '2026-11-28',
+    showOngoingInAgenda: false,
+    activeEventId: null,
+    user: null,
+    syncState: 'idle' // 'idle' | 'syncing' | 'synced' | 'error'
+  };
+
+  let sbClient = null;
+  let cloudSaveTimer = null;
+
+  const ICONS = {
+    mapPin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+    nav: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>',
+    car: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>',
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
+    bookmark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
+    bookmarkFilled: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
+    check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+    chevronDown: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+    chevronUp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
+    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>',
+    calendarPlus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>'
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function toIso(y, m, d) {
+    return `${y}-${pad2(m)}-${pad2(d)}`;
+  }
+
+  function parseIso(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function addDays(iso, delta) {
+    const dt = parseIso(iso);
+    dt.setDate(dt.getDate() + delta);
+    return toIso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+  }
+
+  function formatZhDate(iso) {
+    const dt = parseIso(iso);
+    return `${dt.getMonth() + 1} 月 ${dt.getDate()} 日 ${WEEKDAYS_ZH[dt.getDay()]}`;
+  }
+
+  function formatShortDate(iso) {
+    const dt = parseIso(iso);
+    return `${dt.getMonth() + 1}/${dt.getDate()}`;
+  }
+
+  function getTodayIso() {
+    const now = new Date();
+    return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => {
+      el.hidden = true;
+    }, 2800);
+  }
+
+  // --- Origin & Distance Calculations ---
+  function getActiveOrigin() {
+    const preset = ORIGINS[state.originKey] || ORIGINS['tsing-yi'];
+    if (state.originKey === 'custom') {
+      const customLabel = state.originCustom.trim();
+      // Try matching custom text to a known HK district for distance calculation
+      const inferred = inferOriginCoords(customLabel);
+      return {
+        key: 'custom',
+        label: customLabel || '自訂出發點',
+        query: customLabel ? `${customLabel} 香港` : '',
+        lat: inferred ? inferred.lat : null,
+        lng: inferred ? inferred.lng : null
+      };
+    }
+    return { key: state.originKey, ...preset };
+  }
+
+  function inferOriginCoords(text) {
+    if (!text) return null;
+    for (const [k, v] of Object.entries(ORIGINS)) {
+      if (k === 'custom') continue;
+      const parts = v.label.split('／');
+      if (parts.some((p) => text.includes(p))) return v;
+    }
+    return null;
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function getEventDistanceKm(ev) {
+    const origin = getActiveOrigin();
+    if (origin.lat == null || origin.lng == null || ev.lat == null || ev.lng == null) {
+      return null;
+    }
+    return haversineKm(origin.lat, origin.lng, ev.lat, ev.lng);
+  }
+
+  function formatDistanceLabel(ev) {
+    const km = getEventDistanceKm(ev);
+    if (km == null) return '';
+    if (km <= 2.2) return '同區';
+    return `約 ${km.toFixed(1)} km`;
+  }
+
+  function isNearActiveOrigin(ev) {
+    const km = getEventDistanceKm(ev);
+    if (km != null) return km <= 7.0;
+    const origin = getActiveOrigin();
+    if (origin.label && (ev.location || '').includes(origin.label)) return true;
+    return false;
+  }
+
+  function googleMapsUrl(ev) {
+    const origin = getActiveOrigin();
+    const dest = `${ev.location || ev.title} 香港`;
+    if (origin.query) {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin.query)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+    }
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`;
+  }
+
+  // --- Supabase Client & Sync ---
+  function initSupabaseClient() {
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true
+        }
+      });
+    }
+  }
+
+  async function pullDatasetFromSupabase() {
+    if (!sbClient) return;
+    try {
+      const { data, error } = await sbClient
+        .from('kid_events_dataset')
+        .select('meta, events, synced_at')
+        .eq('id', 'main')
+        .maybeSingle();
+
+      if (error || !data || !Array.isArray(data.events) || data.events.length === 0) return;
+
+      const cloudTime = data.synced_at ? new Date(data.synced_at).getTime() : 0;
+      const localTime =
+        state.dataset && state.dataset.meta && state.dataset.meta.syncedAt
+          ? new Date(state.dataset.meta.syncedAt).getTime()
+          : 0;
+
+      // Use cloud dataset whenever it is newer or equal (or local has no events)
+      if (state.datasetSource !== 'imported' && (cloudTime >= localTime || !state.dataset || !state.dataset.events.length)) {
+        state.dataset = {
+          meta: { ...(data.meta || {}), syncedAt: data.synced_at },
+          events: data.events
+        };
+        state.datasetSource = 'supabase';
+        renderAll();
+      }
+    } catch (_) {
+      // Keep local fallback silently
+    }
+  }
+
+  async function pushDatasetToSupabase(dataset) {
+    if (!sbClient || !state.user) return false;
+    try {
+      const { error } = await sbClient.from('kid_events_dataset').upsert({
+        id: 'main',
+        meta: dataset.meta || {},
+        events: dataset.events || [],
+        synced_at: new Date().toISOString(),
+        updated_by: state.user.email || 'web'
+      });
+      if (error) throw error;
+      state.datasetSource = 'supabase';
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function pullUserStateFromSupabase() {
+    if (!sbClient || !state.user) return;
+    state.syncState = 'syncing';
+    renderSyncUi();
+    try {
+      const { data, error } = await sbClient
+        .from('kid_user_state')
+        .select('*')
+        .eq('user_id', state.user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (data) {
+        if (data.origin_key && ORIGINS[data.origin_key]) {
+          state.originKey = data.origin_key;
+          state.originCustom = data.origin_custom || '';
+          saveOriginLocal();
+        }
+        // Merge plans by eventId+date
+        const planMap = new Map();
+        for (const p of [...(data.plans || []), ...state.plans]) {
+          planMap.set(`${p.eventId}::${p.date}`, p);
+        }
+        state.plans = Array.from(planMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+        savePlansLocal();
+
+        // Union saved IDs
+        const mergedSaved = new Set([...(data.saved_ids || []), ...Array.from(state.savedIds)]);
+        state.savedIds = mergedSaved;
+        saveBookmarksLocal();
+
+        // Merge custom events by id
+        const customMap = new Map();
+        for (const ev of [...(data.custom_events || []), ...state.customEvents]) {
+          customMap.set(ev.id, ev);
+        }
+        state.customEvents = Array.from(customMap.values());
+        saveCustomEventsLocal();
+      } else {
+        // First time signing in -> push local state to cloud
+        await pushUserStateNow();
+      }
+      state.syncState = 'synced';
+      syncOriginInputs();
+      renderAll();
+    } catch (_) {
+      state.syncState = 'error';
+      renderSyncUi();
+    }
+  }
+
+  async function pushUserStateNow() {
+    if (!sbClient || !state.user) return;
+    state.syncState = 'syncing';
+    renderSyncUi();
+    try {
+      const { error } = await sbClient.from('kid_user_state').upsert({
+        user_id: state.user.id,
+        origin_key: state.originKey,
+        origin_custom: state.originCustom,
+        plans: state.plans,
+        saved_ids: Array.from(state.savedIds),
+        custom_events: state.customEvents,
+        updated_at: new Date().toISOString()
+      });
+      if (error) throw error;
+      state.syncState = 'synced';
+    } catch (_) {
+      state.syncState = 'error';
+    }
+    renderSyncUi();
+  }
+
+  function scheduleCloudSave() {
+    if (!state.user) return;
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(() => {
+      pushUserStateNow();
+    }, 500);
+  }
+
+  async function initAuthSession() {
+    if (!sbClient) return;
+    try {
+      const { data } = await sbClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        state.user = data.session.user;
+        await pullUserStateFromSupabase();
+      }
+      sbClient.auth.onAuthStateChange(async (_event, session) => {
+        state.user = session ? session.user : null;
+        if (state.user) {
+          await pullUserStateFromSupabase();
+        } else {
+          state.syncState = 'idle';
+          renderSyncUi();
+        }
+      });
+    } catch (_) {}
+  }
+
+  // --- Local Persistence ---
+  function loadLocalState() {
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      const oKey = localStorage.getItem(STORAGE_KEYS.originKey);
+      if (oKey && ORIGINS[oKey]) state.originKey = oKey;
+      const oCustom = localStorage.getItem(STORAGE_KEYS.originCustom);
+      if (oCustom) state.originCustom = oCustom;
+
+      const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
+      if (plansRaw) state.plans = JSON.parse(plansRaw);
+
+      const savedRaw = localStorage.getItem(STORAGE_KEYS.saved);
+      if (savedRaw) state.savedIds = new Set(JSON.parse(savedRaw));
+
+      const customRaw = localStorage.getItem(STORAGE_KEYS.customEvents);
+      if (customRaw) state.customEvents = JSON.parse(customRaw);
+
+      const importedRaw = localStorage.getItem(STORAGE_KEYS.importedDataset);
+      if (importedRaw) {
+        const parsed = JSON.parse(importedRaw);
+        if (parsed && Array.isArray(parsed.events) && parsed.events.length > 0) {
+          state.dataset = parsed;
+          state.datasetSource = 'imported';
+        }
+      }
+    } catch (_) {}
+
+    if (!state.dataset) {
+      if (window.__KID_EVENTS_DATA__ && Array.isArray(window.__KID_EVENTS_DATA__.events)) {
+        state.dataset = window.__KID_EVENTS_DATA__;
+        state.datasetSource = 'local';
+      } else {
+        state.dataset = {
+          meta: { title: '香港親子活動資料庫', windowStart: getTodayIso(), windowEnd: addDays(getTodayIso(), 14), files: [] },
+          events: []
+        };
+      }
+    }
+  }
+
+  function saveOriginLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.originKey, state.originKey);
+      localStorage.setItem(STORAGE_KEYS.originCustom, state.originCustom);
+    } catch (_) {}
+  }
+
+  function savePlansLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.plans, JSON.stringify(state.plans));
+    } catch (_) {}
+  }
+
+  function saveBookmarksLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.saved, JSON.stringify(Array.from(state.savedIds)));
+    } catch (_) {}
+  }
+
+  function saveCustomEventsLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.customEvents, JSON.stringify(state.customEvents));
+    } catch (_) {}
+  }
+
+  function savePlans() {
+    savePlansLocal();
+    scheduleCloudSave();
+  }
+
+  function saveBookmarks() {
+    saveBookmarksLocal();
+    scheduleCloudSave();
+  }
+
+  function saveCustomEvents() {
+    saveCustomEventsLocal();
+    scheduleCloudSave();
+  }
+
+  function syncOriginInputs() {
+    const sel = document.getElementById('originSelect');
+    const customInput = document.getElementById('originCustomInput');
+    if (sel) sel.value = state.originKey;
+    if (customInput) {
+      customInput.value = state.originCustom;
+      customInput.hidden = state.originKey !== 'custom';
+    }
+  }
+
+  // --- URL State ---
+  function readUrlState() {
+    const params = new URLSearchParams(window.location.search);
+    const view = params.get('view');
+    if (['calendar', 'weekends', 'directory', 'plan'].includes(view)) {
+      state.view = view;
+    }
+    const origin = params.get('from');
+    if (origin && ORIGINS[origin]) {
+      state.originKey = origin;
+    }
+    const date = params.get('date');
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      state.selectedDate = date;
+      const [y, m] = date.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+    } else {
+      const today = getTodayIso();
+      const winStart = (state.dataset && state.dataset.meta && state.dataset.meta.windowStart) || today;
+      const winEnd = (state.dataset && state.dataset.meta && state.dataset.meta.windowEnd) || addDays(winStart, 14);
+      state.selectedDate = today >= winStart && today <= winEnd ? today : winStart;
+      const [y, m] = state.selectedDate.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+    }
+    const filter = params.get('filter');
+    if (filter) state.filter = filter;
+    const q = params.get('q');
+    if (q) {
+      state.search = q;
+      const input = document.getElementById('searchInput');
+      if (input) input.value = q;
+    }
+  }
+
+  function writeUrlState() {
+    if (window.location.protocol === 'file:') return;
+    const params = new URLSearchParams();
+    if (state.view !== 'calendar') params.set('view', state.view);
+    if (state.originKey && state.originKey !== 'tsing-yi') params.set('from', state.originKey);
+    if (state.selectedDate) params.set('date', state.selectedDate);
+    if (state.filter !== 'all') params.set('filter', state.filter);
+    if (state.search.trim()) params.set('q', state.search.trim());
+    const qs = params.toString();
+    const next = qs ? `?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', next);
+  }
+
+  // --- Data Queries ---
+  function getAllEvents() {
+    const base = (state.dataset && state.dataset.events) || [];
+    return [...state.customEvents, ...base];
+  }
+
+  function matchesFilter(ev) {
+    if (state.filter !== 'all') {
+      if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
+      else if (state.filter === 'parking' && ev.parkingLevel !== 'confirmed') return false;
+      else if (state.filter === 'free' && !ev.isFree) return false;
+      else if (state.filter === 'saved' && !state.savedIds.has(ev.id)) return false;
+      else if (!['near', 'parking', 'free', 'saved'].includes(state.filter)) {
+        const hasTag = (ev.tags || []).includes(state.filter);
+        const bookingFallback = state.filter === '要報名／預約' && ev.needsBooking;
+        if (!hasTag && !bookingFallback) return false;
+      }
+    }
+
+    const q = state.search.trim().toLowerCase();
+    if (q) {
+      const hay = [
+        ev.title,
+        ev.location,
+        ev.district,
+        ev.region,
+        ev.parking,
+        ev.summary,
+        ev.costAge,
+        (ev.tags || []).join(' ')
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function getFilteredEvents() {
+    return getAllEvents().filter(matchesFilter);
+  }
+
+  function isOngoingOpenOnDate(ev, dateIso) {
+    if (ev.scheduleType !== 'ongoing' || !ev.ongoingRange) return false;
+    if (dateIso < ev.ongoingRange.start || dateIso > ev.ongoingRange.end) return false;
+    const dow = parseIso(dateIso).getDay();
+    if (ev.closedWeekdays && ev.closedWeekdays.includes(dow)) return false;
+    if (ev.onlyWeekdays && ev.onlyWeekdays.length > 0 && dateIso <= '2026-12-15') {
+      if (!ev.onlyWeekdays.includes(dow)) return false;
+    }
+    return true;
+  }
+
+  function isClosedNoticeOnDate(ev, dateIso) {
+    if (ev.scheduleType !== 'ongoing' || !ev.ongoingRange) return false;
+    if (dateIso < ev.ongoingRange.start || dateIso > ev.ongoingRange.end) return false;
+    const dow = parseIso(dateIso).getDay();
+    return Boolean(ev.closedWeekdays && ev.closedWeekdays.includes(dow));
+  }
+
+  function getDayBucket(dateIso, filteredEvents) {
+    const dated = [];
+    const ongoing = [];
+    const closed = [];
+
+    for (const ev of filteredEvents) {
+      if (ev.scheduleType === 'dated') {
+        if (ev.dates && ev.dates.includes(dateIso)) {
+          const sp = (ev.specialDates || []).find((s) => s.date === dateIso);
+          dated.push({ event: ev, highlight: sp ? sp.note : '' });
+        }
+      } else if (ev.scheduleType === 'ongoing') {
+        const sp = (ev.specialDates || []).find((s) => s.date === dateIso);
+        if (sp) {
+          dated.push({ event: ev, highlight: sp.note, isSpecialOnOngoing: true });
+        } else if (isOngoingOpenOnDate(ev, dateIso)) {
+          ongoing.push(ev);
+        } else if (isClosedNoticeOnDate(ev, dateIso)) {
+          closed.push(ev);
+        }
+      }
+    }
+
+    const plansForDay = state.plans.filter((p) => p.date === dateIso);
+    const upcomingNotes = ((state.dataset && state.dataset.meta && state.dataset.meta.upcoming) || []).filter(
+      (u) => u.dates && u.dates.includes(dateIso)
+    );
+
+    return { dated, ongoing, closed, plansForDay, upcomingNotes };
+  }
+
+  function isPlanned(eventId, dateIso) {
+    return state.plans.some((p) => p.eventId === eventId && (!dateIso || p.date === dateIso));
+  }
+
+  function togglePlan(eventId, dateIso, note) {
+    const existingIdx = state.plans.findIndex((p) => p.eventId === eventId && p.date === dateIso);
+    if (existingIdx >= 0) {
+      state.plans.splice(existingIdx, 1);
+      savePlans();
+      renderAll();
+      showToast('已從當日行程移除');
+      return false;
+    }
+    state.plans.push({
+      id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      eventId,
+      date: dateIso,
+      note: (note || '').trim(),
+      done: false
+    });
+    state.plans.sort((a, b) => a.date.localeCompare(b.date));
+    savePlans();
+    renderAll();
+    showToast(`已加入 ${formatShortDate(dateIso)} 家庭行程`);
+    return true;
+  }
+
+  function toggleSaved(eventId) {
+    if (state.savedIds.has(eventId)) {
+      state.savedIds.delete(eventId);
+      showToast('已取消收藏');
+    } else {
+      state.savedIds.add(eventId);
+      showToast('已加入收藏');
+    }
+    saveBookmarks();
+    renderAll();
+  }
+
+  function exportSingleOrAllIcs(items) {
+    if (!items.length) {
+      showToast('尚未有可匯出嘅行程');
+      return;
+    }
+    const allMap = new Map(getAllEvents().map((e) => [e.id, e]));
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Kid Event HK//Family Planner//ZH',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH'
+    ];
+
+    for (const item of items) {
+      const ev = allMap.get(item.eventId);
+      if (!ev) continue;
+      const dtCompact = item.date.replace(/-/g, '');
+      const nextCompact = addDays(item.date, 1).replace(/-/g, '');
+      const descParts = [
+        ev.dateText ? `時間：${ev.dateText}` : '',
+        ev.parking ? `泊車：${ev.parking}` : '',
+        ev.costAge ? `費用／年齡：${ev.costAge}` : '',
+        item.note ? `家庭備忘：${item.note}` : '',
+        ev.links && ev.links[0] ? `連結：${ev.links[0].url}` : ''
+      ].filter(Boolean);
+
+      const safeDesc = descParts.join('\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+      const safeTitle = ev.title.replace(/,/g, '\\,').replace(/;/g, '\\;');
+      const safeLoc = (ev.location || '').replace(/,/g, '\\,').replace(/;/g, '\\;');
+
+      lines.push('BEGIN:VEVENT');
+      lines.push(`UID:${item.id}@kideventhk.local`);
+      lines.push(`DTSTART;VALUE=DATE:${dtCompact}`);
+      lines.push(`DTEND;VALUE=DATE:${nextCompact}`);
+      lines.push(`SUMMARY:${safeTitle}`);
+      if (safeLoc) lines.push(`LOCATION:${safeLoc}`);
+      if (safeDesc) lines.push(`DESCRIPTION:${safeDesc}`);
+      if (ev.links && ev.links[0]) lines.push(`URL:${ev.links[0].url}`);
+      lines.push('END:VEVENT');
+    }
+
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `kid-event-hk-${state.selectedDate}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`已下載 .ics 行事曆（共 ${items.length} 項）`);
+  }
+
+  // --- Rendering ---
+  function renderSyncUi() {
+    const btnLabel = document.getElementById('syncBtnLabel');
+    if (btnLabel) {
+      if (state.user) {
+        const shortEmail = (state.user.email || '').split('@')[0];
+        btnLabel.textContent = state.syncState === 'syncing' ? '同步中…' : shortEmail || '已同步';
+      } else {
+        btnLabel.textContent = '雲端同步';
+      }
+    }
+
+    const cloudStatusText = document.getElementById('cloudStatusText');
+    if (cloudStatusText) {
+      const dsTag =
+        state.datasetSource === 'supabase'
+          ? 'Supabase 雲端最新資料'
+          : state.datasetSource === 'imported'
+            ? '本機匯入 Markdown'
+            : '內置同步資料';
+      const userTag = state.user ? `已登入 ${state.user.email}` : '未登入（行程暫存於本機）';
+      cloudStatusText.textContent = `${dsTag} — ${userTag}`;
+    }
+
+    const modalBody = document.getElementById('syncModalBody');
+    const syncBackdrop = document.getElementById('syncBackdrop');
+    if (modalBody && syncBackdrop && !syncBackdrop.hidden) {
+      renderSyncModalBody();
+    }
+  }
+
+  function renderSyncModalBody() {
+    const body = document.getElementById('syncModalBody');
+    if (!body) return;
+    if (state.user) {
+      body.innerHTML = `
+        <p class="modal-desc">已登入帳號 <strong>${esc(state.user.email)}</strong>，你嘅出發點、家庭行程、收藏及自訂活動會自動同步至 Supabase，手機與電腦即時互通。</p>
+        <div class="import-info-block">
+          <p class="info-label">同步狀態</p>
+          <p class="info-text">${state.syncState === 'syncing' ? '正在同步…' : state.syncState === 'error' ? '上次同步失敗，請按立即同步重試。' : '已與雲端保持同步。'}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="text-btn" id="signOutBtn">登出帳號</button>
+          <div class="modal-btn-group">
+            <button type="button" class="btn btn-secondary" id="manualSyncNowBtn">立即同步</button>
+            <button type="button" class="btn btn-primary" id="closeSyncDoneBtn">完成</button>
+          </div>
+        </div>
+      `;
+    } else {
+      body.innerHTML = `
+        <p class="modal-desc">使用現有 HKM Supabase 帳號（或註冊家庭電郵）登入，即可跨手機及電腦同步家庭行程、收藏與自訂活動。不登入亦可直接瀏覽全港活動。</p>
+        <form class="form-stack" id="authLoginForm">
+          <div class="form-row">
+            <label class="field-label" for="authEmail">電郵地址</label>
+            <input type="email" id="authEmail" class="text-input" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="authPassword">密碼</label>
+            <input type="password" id="authPassword" class="text-input" required autocomplete="current-password" placeholder="輸入密碼">
+          </div>
+          <p class="info-text" id="authErrorMsg" hidden></p>
+          <div class="modal-footer">
+            <button type="button" class="text-btn" id="authSignUpBtn">建立新家庭帳號</button>
+            <button type="submit" class="btn btn-primary" id="authSignInBtn">登入並同步</button>
+          </div>
+        </form>
+      `;
+    }
+  }
+
+  function renderHeaderAndStats(filteredEvents) {
+    const meta = (state.dataset && state.dataset.meta) || {};
+    const origin = getActiveOrigin();
+    const brandMeta = document.getElementById('brandMeta');
+    if (brandMeta) {
+      brandMeta.textContent = `由${origin.label}出發 — 查泊車、距離與週末限定場次`;
+    }
+
+    const nearChip = document.getElementById('nearFilterChip');
+    if (nearChip) {
+      nearChip.textContent = `近${origin.label}`;
+    }
+
+    const navPlanCount = document.getElementById('navPlanCount');
+    if (navPlanCount) navPlanCount.textContent = String(state.plans.length);
+
+    const resultCount = document.getElementById('resultCount');
+    if (resultCount) {
+      resultCount.textContent = `顯示 ${filteredEvents.length} / ${getAllEvents().length} 項活動`;
+    }
+
+    const clearBtn = document.getElementById('clearFilterBtn');
+    if (clearBtn) {
+      clearBtn.hidden = state.filter === 'all' && !state.search.trim();
+    }
+
+    const sourceStamp = document.getElementById('sourceStamp');
+    if (sourceStamp) {
+      const files = (meta.files || []).map((f) => f.name).join('、') || meta.sourceFile || '活動清單.md';
+      const updated = meta.updated ? `更新：${meta.updated}` : '';
+      sourceStamp.textContent = updated ? `${files} — ${updated}` : files;
+    }
+
+    renderSyncUi();
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      const active = btn.dataset.view === state.view;
+      btn.classList.toggle('is-active', active);
+      if (btn.getAttribute('role') === 'tab') {
+        btn.setAttribute('aria-selected', String(active));
+      }
+    });
+
+    const viewMap = {
+      calendar: 'viewCalendar',
+      weekends: 'viewWeekends',
+      directory: 'viewDirectory',
+      plan: 'viewPlan'
+    };
+    Object.entries(viewMap).forEach(([k, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.hidden = state.view !== k;
+    });
+
+    document.querySelectorAll('#filterStrip .chip').forEach((chip) => {
+      chip.classList.toggle('is-active', chip.dataset.filter === state.filter);
+    });
+  }
+
+  function renderCalendarGrid(filteredEvents) {
+    const { year, month } = state.currentMonth;
+    const monthLabel = document.getElementById('monthLabel');
+    if (monthLabel) monthLabel.textContent = `${year} 年 ${month} 月`;
+
+    const grid = document.getElementById('calendarGrid');
+    if (!grid) return;
+
+    const firstDay = new Date(year, month - 1, 1);
+    const startOffset = (firstDay.getDay() + 6) % 7;
+    const gridStart = new Date(year, month - 1, 1 - startOffset);
+    const todayIso = getTodayIso();
+
+    const cellsHtml = [];
+    for (let i = 0; i < 42; i++) {
+      const dt = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+      const iso = toIso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+      const isCurrentMonth = dt.getMonth() + 1 === month;
+      const dow = dt.getDay();
+      const isWeekend = dow === 0 || dow === 6;
+      const isSelected = iso === state.selectedDate;
+      const isToday = iso === todayIso;
+
+      const bucket = getDayBucket(iso, filteredEvents);
+      const classes = ['day-cell'];
+      if (!isCurrentMonth) classes.push('is-outside');
+      if (isWeekend) classes.push('is-weekend');
+      if (isSelected) classes.push('is-selected');
+      if (isToday) classes.push('is-today');
+
+      const visibleDated = bucket.dated.slice(0, 3);
+      const overflowCount = bucket.dated.length - visibleDated.length;
+
+      const pillsHtml = visibleDated
+        .map(({ event, highlight }) => {
+          const planned = isPlanned(event.id, iso);
+          const pillCls = ['day-event-pill'];
+          if (planned) pillCls.push('is-planned');
+          else if (event.isAlert || event.needsConfirm) pillCls.push('is-alert');
+          const label = highlight ? `${event.title} ${highlight}` : event.title;
+          return `<div class="${pillCls.join(' ')}" title="${esc(label)}">${esc(event.title)}</div>`;
+        })
+        .join('');
+
+      const upcomingPill =
+        visibleDated.length < 3 && bucket.upcomingNotes.length > 0
+          ? `<div class="day-event-pill is-upcoming">提早留意 ${bucket.upcomingNotes.length} 項</div>`
+          : '';
+
+      const planBadge =
+        bucket.plansForDay.length > 0
+          ? `<span class="day-plan-badge">已排 ${bucket.plansForDay.length}</span>`
+          : '';
+
+      const footLeft =
+        overflowCount > 0 ? `<span class="day-more">+${overflowCount} 場</span>` : '<span></span>';
+      const footRight =
+        bucket.ongoing.length > 0 ? `<span>長駐 ${bucket.ongoing.length}</span>` : '';
+
+      cellsHtml.push(`
+        <button type="button" class="${classes.join(' ')}" data-select-date="${iso}" aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次，${bucket.ongoing.length} 項長駐展覽">
+          <div class="day-top">
+            <span class="day-num">${dt.getDate()}</span>
+            ${planBadge}
+          </div>
+          <div class="day-events">
+            ${pillsHtml}
+            ${upcomingPill}
+          </div>
+          <div class="day-foot">
+            ${footLeft}
+            ${footRight}
+          </div>
+        </button>
+      `);
+    }
+
+    grid.innerHTML = cellsHtml.join('');
+  }
+
+  function renderEventAgendaRow(ev, dateIso, highlightText) {
+    const planned = isPlanned(ev.id, dateIso);
+    const saved = state.savedIds.has(ev.id);
+    const firstLink = ev.links && ev.links[0];
+    const distLabel = formatDistanceLabel(ev);
+    const nearNow = isNearActiveOrigin(ev);
+
+    const badges = [];
+    if (nearNow && distLabel) badges.push(`<span class="tag tag-near">${esc(distLabel)}</span>`);
+    else if (distLabel) badges.push(`<span class="tag">${esc(distLabel)}</span>`);
+    if (ev.isFree) badges.push('<span class="tag tag-free">免費</span>');
+    if (ev.needsBooking) badges.push('<span class="tag tag-warn">要報名／預約</span>');
+    if (ev.needsConfirm) badges.push('<span class="tag tag-warn">日期待確認</span>');
+
+    return `
+      <article class="agenda-item">
+        <div class="agenda-item-top">
+          <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+          <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="${saved ? '取消收藏' : '收藏活動'}" title="${saved ? '取消收藏' : '收藏活動'}">
+            ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+          </button>
+        </div>
+        ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
+        <div class="item-meta-strip">
+          ${ev.primaryTime ? `<span class="meta-cell meta-mono">${ICONS.clock}<span>${esc(ev.primaryTime)}</span></span>` : ''}
+          ${ev.district ? `<span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district)}</span></span>` : ''}
+          <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+        </div>
+        ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
+        <div class="item-actions">
+          <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
+            ${planned ? ICONS.check : ICONS.plus}
+            <span>${planned ? '已排入當日' : '加入當日行程'}</span>
+          </button>
+          <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
+          ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>連結</span></a>` : ''}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderAgendaPane(filteredEvents) {
+    const dateIso = state.selectedDate;
+    const codeEl = document.getElementById('agendaDateCode');
+    const titleEl = document.getElementById('agendaDateTitle');
+    const summaryEl = document.getElementById('agendaSummary');
+    const bodyEl = document.getElementById('agendaBody');
+    if (!codeEl || !titleEl || !summaryEl || !bodyEl) return;
+
+    codeEl.textContent = dateIso;
+    titleEl.textContent = formatZhDate(dateIso);
+
+    const bucket = getDayBucket(dateIso, filteredEvents);
+    summaryEl.innerHTML = `
+      <span>限定場次 ${bucket.dated.length}</span>
+      <span>長駐開放 ${bucket.ongoing.length}</span>
+      <span>已排行程 ${bucket.plansForDay.length}</span>
+    `;
+
+    const allMap = new Map(getAllEvents().map((e) => [e.id, e]));
+    const sections = [];
+
+    if (bucket.plansForDay.length > 0) {
+      const planRows = bucket.plansForDay
+        .map((p) => {
+          const ev = allMap.get(p.eventId);
+          if (!ev) return '';
+          return `
+            <div class="agenda-item">
+              <div class="agenda-item-top">
+                <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                <span class="tag tag-free">已排行程</span>
+              </div>
+              ${p.note ? `<p class="dir-subtext">備忘：${esc(p.note)}</p>` : ''}
+              <div class="item-meta-strip">
+                <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
+                <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+              </div>
+              <div class="item-actions">
+                <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>路線導航</span></a>
+                <button type="button" class="btn btn-sm btn-quiet" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">移除</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      sections.push(`
+        <div class="agenda-group">
+          <div class="agenda-group-head">
+            <span class="agenda-group-title">當日家庭行程</span>
+            <span class="agenda-group-count">${bucket.plansForDay.length} 項</span>
+          </div>
+          ${planRows}
+        </div>
+      `);
+    }
+
+    if (bucket.dated.length > 0) {
+      sections.push(`
+        <div class="agenda-group">
+          <div class="agenda-group-head">
+            <span class="agenda-group-title">當日限定與特別場次</span>
+            <span class="agenda-group-count">${bucket.dated.length} 項</span>
+          </div>
+          ${bucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, dateIso, highlight)).join('')}
+        </div>
+      `);
+    } else {
+      sections.push(`
+        <div class="agenda-group">
+          <div class="agenda-group-head">
+            <span class="agenda-group-title">當日限定與特別場次</span>
+            <span class="agenda-group-count">0 項</span>
+          </div>
+          <div class="empty-state">
+            <p class="empty-title">這天沒有符合篩選的限定場次</p>
+            <p>可展開下方當日開放嘅長駐商場裝置或常設親子景點。</p>
+          </div>
+        </div>
+      `);
+    }
+
+    if (bucket.upcomingNotes.length > 0) {
+      sections.push(`
+        <div class="agenda-group">
+          <div class="agenda-group-head">
+            <span class="agenda-group-title">提早留意提示</span>
+            <span class="agenda-group-count">${bucket.upcomingNotes.length} 項</span>
+          </div>
+          ${bucket.upcomingNotes
+            .map((u) => `<div class="agenda-item"><p class="dir-subtext">${esc(u.text)}</p></div>`)
+            .join('')}
+        </div>
+      `);
+    }
+
+    const showOngoing = state.showOngoingInAgenda || bucket.dated.length === 0;
+    sections.push(`
+      <div class="agenda-group">
+        <button type="button" class="agenda-toggle-btn" id="toggleOngoingBtn" aria-expanded="${String(showOngoing)}">
+          <span>當日開放長駐／商場裝置（${bucket.ongoing.length} 項）</span>
+          ${showOngoing ? ICONS.chevronUp : ICONS.chevronDown}
+        </button>
+        ${
+          showOngoing
+            ? bucket.ongoing.length > 0
+              ? bucket.ongoing.map((ev) => renderEventAgendaRow(ev, dateIso, '')).join('')
+              : '<div class="empty-state"><p>沒有符合篩選的長駐活動</p></div>'
+            : ''
+        }
+      </div>
+    `);
+
+    if (bucket.closed.length > 0) {
+      sections.push(`
+        <div class="agenda-group">
+          <div class="agenda-group-head">
+            <span class="agenda-group-title">當日休館提醒</span>
+            <span class="agenda-group-count">${bucket.closed.length} 項</span>
+          </div>
+          ${bucket.closed
+            .map(
+              (ev) => `
+              <div class="agenda-item">
+                <div class="agenda-item-top">
+                  <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                  <span class="tag tag-warn">休館</span>
+                </div>
+                <p class="dir-subtext">${esc(ev.dateText)}</p>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      `);
+    }
+
+    bodyEl.innerHTML = sections.join('');
+  }
+
+  function renderWeekendView(filteredEvents) {
+    const container = document.getElementById('weekendList');
+    if (!container) return;
+
+    const startStr = (state.dataset && state.dataset.meta && state.dataset.meta.windowStart) || getTodayIso();
+    let cursor = startStr;
+    const weekends = [];
+    const seenSat = new Set();
+
+    for (let i = 0; i < 32; i++) {
+      const dt = parseIso(cursor);
+      if (dt.getDay() === 6 && !seenSat.has(cursor)) {
+        seenSat.add(cursor);
+        weekends.push({ sat: cursor, sun: addDays(cursor, 1) });
+      } else if (dt.getDay() === 0) {
+        const sat = addDays(cursor, -1);
+        if (!seenSat.has(sat)) {
+          seenSat.add(sat);
+          weekends.push({ sat, sun: cursor });
+        }
+      }
+      cursor = addDays(cursor, 1);
+    }
+
+    const html = weekends
+      .slice(0, 4)
+      .map((wk) => {
+        const satBucket = getDayBucket(wk.sat, filteredEvents);
+        const sunBucket = getDayBucket(wk.sun, filteredEvents);
+        const total = satBucket.dated.length + sunBucket.dated.length;
+
+        return `
+          <section class="weekend-block">
+            <div class="weekend-block-head">
+              <h3 class="weekend-block-title">${formatShortDate(wk.sat)}（六）至 ${formatShortDate(wk.sun)}（日）</h3>
+              <span class="mono-stat">共 ${total} 場限定活動</span>
+            </div>
+            <div class="weekend-cols">
+              <div class="weekend-day">
+                <div class="weekend-day-head">
+                  <span class="weekend-day-name">${formatZhDate(wk.sat)}</span>
+                  <span class="mono-stat">${satBucket.dated.length} 場限定</span>
+                </div>
+                ${
+                  satBucket.dated.length > 0
+                    ? satBucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, wk.sat, highlight)).join('')
+                    : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
+                }
+              </div>
+              <div class="weekend-day">
+                <div class="weekend-day-head">
+                  <span class="weekend-day-name">${formatZhDate(wk.sun)}</span>
+                  <span class="mono-stat">${sunBucket.dated.length} 場限定</span>
+                </div>
+                ${
+                  sunBucket.dated.length > 0
+                    ? sunBucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, wk.sun, highlight)).join('')
+                    : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
+                }
+              </div>
+            </div>
+          </section>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = html;
+  }
+
+  function renderDirectoryView(filteredEvents) {
+    const listEl = document.getElementById('directoryList');
+    const extraEl = document.getElementById('extraNotes');
+    if (!listEl) return;
+
+    let rows = filteredEvents.slice();
+    if (state.dirType !== 'all') {
+      rows = rows.filter((e) => e.scheduleType === state.dirType);
+    }
+
+    if (state.dirSort === 'near') {
+      rows.sort((a, b) => {
+        const da = getEventDistanceKm(a);
+        const db = getEventDistanceKm(b);
+        return (da == null ? 999 : da) - (db == null ? 999 : db);
+      });
+    } else if (state.dirSort === 'parking') {
+      const score = { confirmed: 2, partial: 1, unknown: 0 };
+      rows.sort((a, b) => (score[b.parkingLevel] || 0) - (score[a.parkingLevel] || 0));
+    } else if (state.dirSort === 'free') {
+      rows.sort((a, b) => Number(b.isFree) - Number(a.isFree));
+    }
+
+    if (rows.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <p class="empty-title">找不到符合條件的活動</p>
+          <p>請嘗試清除搜尋關鍵字或切換篩選分類。</p>
+        </div>
+      `;
+    } else {
+      const head = `
+        <div class="dir-row dir-head">
+          <div>活動名稱與標籤</div>
+          <div>日期與場次</div>
+          <div>地點、距離與泊車</div>
+          <div>操作</div>
+        </div>
+      `;
+
+      const body = rows
+        .map((ev) => {
+          const saved = state.savedIds.has(ev.id);
+          const planned = isPlanned(ev.id);
+          const defaultDate = (ev.dates && ev.dates[0]) || (ev.specialDates && ev.specialDates[0] && ev.specialDates[0].date) || state.selectedDate;
+          const firstLink = ev.links && ev.links[0];
+          const distLabel = formatDistanceLabel(ev);
+          const nearNow = isNearActiveOrigin(ev);
+          const typeBadge =
+            ev.scheduleType === 'dated'
+              ? '<span class="tag tag-accent">限定日期</span>'
+              : '<span class="tag">長駐檔期</span>';
+
+          const shortDates =
+            ev.dates && ev.dates.length > 0
+              ? ev.dates.map(formatShortDate).join('、')
+              : ev.ongoingRange
+                ? `${formatShortDate(ev.ongoingRange.start)} 至 ${formatShortDate(ev.ongoingRange.end)}`
+                : '詳見詳情';
+
+          return `
+            <div class="dir-row">
+              <div class="dir-col-stack">
+                <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                <div class="item-badges">
+                  ${typeBadge}
+                  ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
+                  ${ev.isFree ? '<span class="tag tag-free">免費</span>' : `<span class="tag">${esc(ev.costSummary)}</span>`}
+                  ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
+                </div>
+              </div>
+              <div class="dir-col-stack">
+                <span class="meta-mono">${esc(shortDates)}</span>
+                <span class="dir-subtext">${esc(ev.dateText.slice(0, 66))}${ev.dateText.length > 66 ? '…' : ''}</span>
+              </div>
+              <div class="dir-col-stack">
+                <span>${esc(ev.location || ev.district)}</span>
+                <span class="dir-subtext">${esc(ev.parkingShort)}</span>
+              </div>
+              <div class="dir-actions">
+                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
+                  ${planned ? ICONS.check : ICONS.plus}
+                  <span>${planned ? '已排' : '排入'}</span>
+                </button>
+                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="${saved ? '取消收藏' : '收藏'}">
+                  ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+                </button>
+                ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.innerHTML = head + body;
+    }
+
+    if (extraEl) {
+      const meta = (state.dataset && state.dataset.meta) || {};
+      const blocks = [];
+      if (meta.upcoming && meta.upcoming.length > 0) {
+        blocks.push(`
+          <details class="note-disclosure" open>
+            <summary>12 月中之後提早留意（${meta.upcoming.length} 項）</summary>
+            <ul class="note-list">
+              ${meta.upcoming.map((u) => `<li>${esc(u.text)}</li>`).join('')}
+            </ul>
+          </details>
+        `);
+      }
+      if (meta.unverified && meta.unverified.length > 0) {
+        blocks.push(`
+          <details class="note-disclosure">
+            <summary>今次未能證實、未收錄項目（${meta.unverified.length} 項）</summary>
+            <ul class="note-list">
+              ${meta.unverified.map((line) => `<li>${esc(line)}</li>`).join('')}
+            </ul>
+          </details>
+        `);
+      }
+      if (meta.notes && meta.notes.length > 0) {
+        blocks.push(`
+          <details class="note-disclosure">
+            <summary>資料來源及核實備註</summary>
+            <ul class="note-list">
+              ${meta.notes.map((line) => `<li>${esc(line)}</li>`).join('')}
+            </ul>
+          </details>
+        `);
+      }
+      extraEl.innerHTML = blocks.join('');
+    }
+  }
+
+  function renderPlanView() {
+    const container = document.getElementById('planContainer');
+    if (!container) return;
+
+    if (state.plans.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p class="empty-title">暫時未有已排定嘅家庭行程</p>
+          <p>在「月曆」或「週末精選」點擊「加入當日行程」，就可以整理成一家大細嘅出發時間表並匯出 .ics。</p>
+          <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
+        </div>
+      `;
+      return;
+    }
+
+    const allMap = new Map(getAllEvents().map((e) => [e.id, e]));
+    const byDate = new Map();
+    for (const p of state.plans) {
+      if (!byDate.has(p.date)) byDate.set(p.date, []);
+      byDate.get(p.date).push(p);
+    }
+
+    const origin = getActiveOrigin();
+    const groupsHtml = Array.from(byDate.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([dateIso, items]) => {
+        const rowsHtml = items
+          .map((p) => {
+            const ev = allMap.get(p.eventId);
+            if (!ev) return '';
+            const firstLink = ev.links && ev.links[0];
+            return `
+              <div class="plan-row${p.done ? ' is-done' : ''}">
+                <div class="plan-left">
+                  <input type="checkbox" class="plan-check" data-plan-done="${esc(p.id)}" ${p.done ? 'checked' : ''} aria-label="標記已完成">
+                  <div class="dir-col-stack">
+                    <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                    <div class="item-meta-strip">
+                      <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
+                      <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+                    </div>
+                    <input type="text" class="plan-note-input" data-plan-note="${esc(p.id)}" value="${esc(p.note)}" placeholder="加入時間或泊車備忘（例如：14:00 出發、泊一期車場）">
+                  </div>
+                </div>
+                <div class="dir-actions">
+                  <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>由${esc(origin.label)}導航</span></a>
+                  ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
+                  <button type="button" class="icon-btn" data-plan-remove="${esc(p.id)}" aria-label="移除行程">${ICONS.trash}</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="plan-day-group">
+            <div class="plan-day-head">
+              <span class="plan-day-title">${esc(formatZhDate(dateIso))}（${esc(dateIso)}）</span>
+              <span class="mono-stat">${items.length} 項活動</span>
+            </div>
+            ${rowsHtml}
+          </div>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = groupsHtml;
+  }
+
+  function renderDetailDrawer() {
+    const backdrop = document.getElementById('detailBackdrop');
+    const drawer = document.getElementById('detailDrawer');
+    const topMeta = document.getElementById('detailTopMeta');
+    const content = document.getElementById('detailContent');
+    if (!backdrop || !drawer || !topMeta || !content) return;
+
+    if (!state.activeEventId) {
+      backdrop.hidden = true;
+      drawer.hidden = true;
+      return;
+    }
+
+    const ev = getAllEvents().find((e) => e.id === state.activeEventId);
+    if (!ev) {
+      state.activeEventId = null;
+      backdrop.hidden = true;
+      drawer.hidden = true;
+      return;
+    }
+
+    backdrop.hidden = false;
+    drawer.hidden = false;
+
+    const saved = state.savedIds.has(ev.id);
+    const origin = getActiveOrigin();
+    const distLabel = formatDistanceLabel(ev);
+    const defaultPlanDate =
+      ev.dates && ev.dates.includes(state.selectedDate)
+        ? state.selectedDate
+        : (ev.dates && ev.dates[0]) || state.selectedDate;
+    const alreadyPlanned = isPlanned(ev.id, defaultPlanDate);
+
+    topMeta.innerHTML = `
+      <span class="tag ${ev.scheduleType === 'dated' ? 'tag-accent' : ''}">${ev.scheduleType === 'dated' ? '限定日期' : '長駐檔期'}</span>
+      ${distLabel ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
+      ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+      ${ev.needsBooking ? '<span class="tag tag-warn">要報名／預約</span>' : ''}
+    `;
+
+    const banners = [];
+    if (ev.needsConfirm) banners.push('此活動日期或場次標記為待確認，出發前請核實官方頁面。');
+    if (ev.weatherSensitive) banners.push('此為戶外或天氣敏感活動，出發前留意天氣狀況。');
+
+    const jumpDates = ev.dates && ev.dates.length > 0 ? ev.dates : (ev.specialDates || []).map((s) => s.date);
+
+    content.innerHTML = `
+      <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
+      ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
+
+      <div class="detail-kv-list">
+        <div class="detail-kv">
+          <div class="detail-k">日期時間</div>
+          <div class="detail-v">
+            <span>${esc(ev.dateText || '請見官方頁')}</span>
+            ${
+              jumpDates.length > 0
+                ? `<div class="date-chip-row">${jumpDates
+                    .slice(0, 10)
+                    .map((d) => `<button type="button" class="date-jump-chip" data-jump-date="${esc(d)}">${esc(formatShortDate(d))}</button>`)
+                    .join('')}</div>`
+                : ''
+            }
+          </div>
+        </div>
+
+        ${
+          ev.specialDates && ev.specialDates.length > 0
+            ? `
+            <div class="detail-kv">
+              <div class="detail-k">特別場次</div>
+              <div class="detail-v">
+                <div class="special-list">
+                  ${ev.specialDates
+                    .map(
+                      (s) => `
+                      <div class="special-row">
+                        <span class="special-date">${esc(formatShortDate(s.date))}</span>
+                        <span>${esc(s.note)}</span>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `
+            : ''
+        }
+
+        <div class="detail-kv">
+          <div class="detail-k">地點與路線</div>
+          <div class="detail-v">
+            <span>${esc(ev.location || ev.district)}</span>
+            <div class="link-list">
+              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>由${esc(origin.label)}駕車導航</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-kv">
+          <div class="detail-k">停車場</div>
+          <div class="detail-v">
+            <span>${esc(ev.parking || '未列停車場資料，出發前請自行查詢')}</span>
+          </div>
+        </div>
+
+        <div class="detail-kv">
+          <div class="detail-k">費用與年齡</div>
+          <div class="detail-v">
+            <span>${esc(ev.costAge || ev.costSummary)}</span>
+          </div>
+        </div>
+
+        <div class="detail-kv">
+          <div class="detail-k">活動內容</div>
+          <div class="detail-v">
+            <span>${esc(ev.summary || '暫無額外內容')}</span>
+          </div>
+        </div>
+
+        <div class="detail-kv">
+          <div class="detail-k">官方來源</div>
+          <div class="detail-v">
+            ${
+              ev.links && ev.links.length > 0
+                ? `<div class="link-list">${ev.links
+                    .map((l) => `<a class="ext-link-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>${esc(l.label)}</span></a>`)
+                    .join('')}</div>`
+                : `<span>${esc(ev.sourceLabel || '見原活動記錄')}</span>`
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-planner-box">
+        <p class="planner-box-title">排入家庭行程</p>
+        <div class="planner-controls">
+          <label for="detailPlanDate" class="sr-only">選擇出發日期</label>
+          <input type="date" id="detailPlanDate" class="text-input" value="${esc(defaultPlanDate)}">
+          <label for="detailPlanNote" class="sr-only">出發備忘</label>
+          <input type="text" id="detailPlanNote" class="text-input" placeholder="備忘（例如：14:30 到、帶替換衫）">
+        </div>
+        <div class="detail-footer-actions">
+          <button type="button" class="btn ${alreadyPlanned ? 'btn-planned' : 'btn-primary'}" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
+            ${alreadyPlanned ? ICONS.check : ICONS.calendarPlus}
+            <span>${alreadyPlanned ? '已排入此日期（按此移除）' : '加入此日期行程'}</span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}">
+            ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+            <span>${saved ? '已收藏' : '收藏'}</span>
+          </button>
+          <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}">下載 .ics</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLoadedFilesList() {
+    const el = document.getElementById('loadedFilesList');
+    if (!el) return;
+    const meta = (state.dataset && state.dataset.meta) || {};
+    const files = meta.files || [];
+    if (files.length === 0) {
+      el.innerHTML = '<span>未載入任何 Markdown 檔案</span>';
+      return;
+    }
+    el.innerHTML = files
+      .map((f) => `<span>${esc(f.name)}（${f.count} 項活動）</span>`)
+      .join('');
+  }
+
+  function renderAll() {
+    const filtered = getFilteredEvents();
+    renderHeaderAndStats(filtered);
+    if (state.view === 'calendar') {
+      renderCalendarGrid(filtered);
+      renderAgendaPane(filtered);
+    } else if (state.view === 'weekends') {
+      renderWeekendView(filtered);
+    } else if (state.view === 'directory') {
+      renderDirectoryView(filtered);
+    } else if (state.view === 'plan') {
+      renderPlanView();
+    }
+    if (state.activeEventId) {
+      renderDetailDrawer();
+    }
+    writeUrlState();
+  }
+
+  // --- Markdown Import Helpers ---
+  async function ingestMarkdownFiles(fileObjects) {
+    if (!window.KidEventParser) {
+      showToast('找不到解析器模組');
+      return;
+    }
+    const mdItems = [];
+    for (const f of fileObjects) {
+      if (!f.name.toLowerCase().endsWith('.md') && !f.name.toLowerCase().endsWith('.txt')) continue;
+      if (/^readme\.md$/i.test(f.name)) continue;
+      const text = await f.text();
+      const parsed = window.KidEventParser.parseMarkdown(text, f.name);
+      if (parsed.events.length > 0) {
+        mdItems.push({ name: f.name, lastModified: f.lastModified || 0, parsed });
+      }
+    }
+
+    if (mdItems.length === 0) {
+      showToast('檔案內沒有找到符合格式的 ### 活動條目');
+      return;
+    }
+
+    mdItems.sort((a, b) => {
+      const aMaster = a.name === '活動清單.md' ? 1 : 0;
+      const bMaster = b.name === '活動清單.md' ? 1 : 0;
+      if (aMaster !== bMaster) return aMaster - bMaster;
+      return a.lastModified - b.lastModified;
+    });
+
+    const merged = window.KidEventParser.mergeParsedFiles(mdItems.map((m) => m.parsed));
+    merged.meta.syncedAt = new Date().toISOString();
+    state.dataset = merged;
+    state.datasetSource = 'imported';
+    try {
+      localStorage.setItem(STORAGE_KEYS.importedDataset, JSON.stringify(merged));
+    } catch (_) {}
+
+    let pushedCloud = false;
+    if (state.user) {
+      pushedCloud = await pushDatasetToSupabase(merged);
+    }
+
+    renderLoadedFilesList();
+    renderAll();
+    showToast(
+      pushedCloud
+        ? `已匯入 ${merged.events.length} 項活動並同步至 Supabase`
+        : `已成功匯入 ${mdItems.length} 個檔案，共 ${merged.events.length} 項活動`
+    );
+  }
+
+  // --- Event Listeners ---
+  function bindEvents() {
+    // Origin picker
+    const originSelect = document.getElementById('originSelect');
+    const originCustomInput = document.getElementById('originCustomInput');
+    if (originSelect) {
+      originSelect.addEventListener('change', () => {
+        state.originKey = originSelect.value;
+        if (originCustomInput) {
+          originCustomInput.hidden = state.originKey !== 'custom';
+          if (state.originKey === 'custom') originCustomInput.focus();
+        }
+        saveOriginLocal();
+        scheduleCloudSave();
+        renderAll();
+        showToast(`出發點已切換為「${getActiveOrigin().label}」`);
+      });
+    }
+    if (originCustomInput) {
+      originCustomInput.addEventListener('input', () => {
+        state.originCustom = originCustomInput.value;
+        saveOriginLocal();
+        scheduleCloudSave();
+        renderAll();
+      });
+    }
+
+    // Delegated clicks
+    document.addEventListener('click', async (e) => {
+      const viewBtn = e.target.closest('[data-view]');
+      if (viewBtn) {
+        state.view = viewBtn.dataset.view;
+        renderAll();
+        return;
+      }
+
+      const jumpViewBtn = e.target.closest('[data-jump-view]');
+      if (jumpViewBtn) {
+        state.view = jumpViewBtn.dataset.jumpView;
+        renderAll();
+        return;
+      }
+
+      const filterChip = e.target.closest('#filterStrip .chip');
+      if (filterChip) {
+        state.filter = filterChip.dataset.filter;
+        renderAll();
+        return;
+      }
+
+      const dayBtn = e.target.closest('[data-select-date]');
+      if (dayBtn) {
+        state.selectedDate = dayBtn.dataset.selectDate;
+        const [y, m] = state.selectedDate.split('-').map(Number);
+        state.currentMonth = { year: y, month: m };
+        renderAll();
+        return;
+      }
+
+      const openEvBtn = e.target.closest('[data-open-event]');
+      if (openEvBtn) {
+        state.activeEventId = openEvBtn.dataset.openEvent;
+        renderDetailDrawer();
+        return;
+      }
+
+      const saveBtn = e.target.closest('[data-toggle-save]');
+      if (saveBtn) {
+        toggleSaved(saveBtn.dataset.toggleSave);
+        return;
+      }
+
+      const quickPlanBtn = e.target.closest('[data-quick-plan]');
+      if (quickPlanBtn) {
+        togglePlan(quickPlanBtn.dataset.quickPlan, quickPlanBtn.dataset.planDate || state.selectedDate);
+        return;
+      }
+
+      const toggleOngoing = e.target.closest('#toggleOngoingBtn');
+      if (toggleOngoing) {
+        state.showOngoingInAgenda = !state.showOngoingInAgenda;
+        renderAgendaPane(getFilteredEvents());
+        return;
+      }
+
+      const jumpDateBtn = e.target.closest('[data-jump-date]');
+      if (jumpDateBtn) {
+        const d = jumpDateBtn.dataset.jumpDate;
+        state.selectedDate = d;
+        const [y, m] = d.split('-').map(Number);
+        state.currentMonth = { year: y, month: m };
+        state.view = 'calendar';
+        state.activeEventId = null;
+        renderDetailDrawer();
+        renderAll();
+        return;
+      }
+
+      const detailPlanBtn = e.target.closest('#detailAddPlanBtn');
+      if (detailPlanBtn) {
+        const evId = detailPlanBtn.dataset.eventId;
+        const dateVal = (document.getElementById('detailPlanDate') || {}).value || state.selectedDate;
+        const noteVal = (document.getElementById('detailPlanNote') || {}).value || '';
+        togglePlan(evId, dateVal, noteVal);
+        return;
+      }
+
+      const detailIcsBtn = e.target.closest('#detailExportIcsBtn');
+      if (detailIcsBtn) {
+        const evId = detailIcsBtn.dataset.eventId;
+        const dateVal = (document.getElementById('detailPlanDate') || {}).value || state.selectedDate;
+        const noteVal = (document.getElementById('detailPlanNote') || {}).value || '';
+        exportSingleOrAllIcs([{ id: `single-${Date.now()}`, eventId: evId, date: dateVal, note: noteVal }]);
+        return;
+      }
+
+      const dirSeg = e.target.closest('[data-dir-type]');
+      if (dirSeg) {
+        state.dirType = dirSeg.dataset.dirType;
+        document.querySelectorAll('[data-dir-type]').forEach((b) => b.classList.toggle('is-active', b === dirSeg));
+        renderDirectoryView(getFilteredEvents());
+        return;
+      }
+
+      const removePlanBtn = e.target.closest('[data-plan-remove]');
+      if (removePlanBtn) {
+        const pid = removePlanBtn.dataset.planRemove;
+        state.plans = state.plans.filter((p) => p.id !== pid);
+        savePlans();
+        renderAll();
+        showToast('已刪除該行程');
+        return;
+      }
+
+      // Sync modal actions
+      if (e.target.closest('#closeSyncDoneBtn')) {
+        const b = document.getElementById('syncBackdrop');
+        if (b) b.hidden = true;
+        return;
+      }
+      if (e.target.closest('#manualSyncNowBtn')) {
+        await pushUserStateNow();
+        await pullDatasetFromSupabase();
+        showToast('已完成雲端同步');
+        return;
+      }
+      if (e.target.closest('#signOutBtn')) {
+        if (sbClient) await sbClient.auth.signOut();
+        state.user = null;
+        state.syncState = 'idle';
+        renderSyncModalBody();
+        renderSyncUi();
+        showToast('已登出雲端帳號');
+        return;
+      }
+      if (e.target.closest('#authSignUpBtn')) {
+        const email = (document.getElementById('authEmail') || {}).value?.trim();
+        const password = (document.getElementById('authPassword') || {}).value;
+        const errEl = document.getElementById('authErrorMsg');
+        if (!email || !password || password.length < 6) {
+          if (errEl) {
+            errEl.textContent = '請輸入有效電郵及最少 6 位密碼。';
+            errEl.hidden = false;
+          }
+          return;
+        }
+        if (!sbClient) return;
+        const { error } = await sbClient.auth.signUp({ email, password });
+        if (error) {
+          if (errEl) {
+            errEl.textContent = error.message;
+            errEl.hidden = false;
+          }
+        } else {
+          showToast('註冊成功，如須驗證請查看電郵');
+        }
+      }
+    });
+
+    // Auth Login submit
+    document.addEventListener('submit', async (e) => {
+      if (e.target && e.target.id === 'authLoginForm') {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const errEl = document.getElementById('authErrorMsg');
+        if (!sbClient) return;
+        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          if (errEl) {
+            errEl.textContent = '登入失敗：請檢查電郵或密碼。';
+            errEl.hidden = false;
+          }
+        } else {
+          const b = document.getElementById('syncBackdrop');
+          if (b) b.hidden = true;
+          showToast('已登入並開啟 Supabase 雲端同步');
+        }
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const doneCb = e.target.closest('[data-plan-done]');
+      if (doneCb) {
+        const p = state.plans.find((x) => x.id === doneCb.dataset.planDone);
+        if (p) {
+          p.done = doneCb.checked;
+          savePlans();
+          renderPlanView();
+        }
+        return;
+      }
+
+      if (e.target && e.target.id === 'dirSortSelect') {
+        state.dirSort = e.target.value;
+        renderDirectoryView(getFilteredEvents());
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const noteInput = e.target.closest('[data-plan-note]');
+      if (noteInput) {
+        const p = state.plans.find((x) => x.id === noteInput.dataset.planNote);
+        if (p) {
+          p.note = noteInput.value;
+          savePlans();
+        }
+      }
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        renderAll();
+      });
+    }
+
+    const clearBtn = document.getElementById('clearFilterBtn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.filter = 'all';
+        state.search = '';
+        if (searchInput) searchInput.value = '';
+        renderAll();
+      });
+    }
+
+    document.getElementById('prevMonthBtn')?.addEventListener('click', () => {
+      let { year, month } = state.currentMonth;
+      month -= 1;
+      if (month < 1) {
+        month = 12;
+        year -= 1;
+      }
+      state.currentMonth = { year, month };
+      renderAll();
+    });
+
+    document.getElementById('nextMonthBtn')?.addEventListener('click', () => {
+      let { year, month } = state.currentMonth;
+      month += 1;
+      if (month > 12) {
+        month = 1;
+        year += 1;
+      }
+      state.currentMonth = { year, month };
+      renderAll();
+    });
+
+    document.getElementById('jumpTodayBtn')?.addEventListener('click', () => {
+      const today = getTodayIso();
+      state.selectedDate = today;
+      const [y, m] = today.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+      renderAll();
+    });
+
+    document.getElementById('prevDayBtn')?.addEventListener('click', () => {
+      state.selectedDate = addDays(state.selectedDate, -1);
+      const [y, m] = state.selectedDate.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+      renderAll();
+    });
+
+    document.getElementById('nextDayBtn')?.addEventListener('click', () => {
+      state.selectedDate = addDays(state.selectedDate, 1);
+      const [y, m] = state.selectedDate.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+      renderAll();
+    });
+
+    document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, next);
+      } catch (_) {}
+    });
+
+    document.getElementById('exportIcsBtn')?.addEventListener('click', () => {
+      exportSingleOrAllIcs(state.plans);
+    });
+
+    const closeDetail = () => {
+      state.activeEventId = null;
+      renderDetailDrawer();
+    };
+    document.getElementById('closeDetailBtn')?.addEventListener('click', closeDetail);
+    document.getElementById('detailBackdrop')?.addEventListener('click', closeDetail);
+
+    // Sync modal open/close
+    const syncBackdrop = document.getElementById('syncBackdrop');
+    const openSync = () => {
+      renderSyncModalBody();
+      if (syncBackdrop) syncBackdrop.hidden = false;
+    };
+    const closeSync = () => {
+      if (syncBackdrop) syncBackdrop.hidden = true;
+    };
+    document.getElementById('openSyncBtn')?.addEventListener('click', openSync);
+    document.getElementById('closeSyncBtn')?.addEventListener('click', closeSync);
+    syncBackdrop?.addEventListener('click', (e) => {
+      if (e.target === syncBackdrop) closeSync();
+    });
+
+    // Import modal
+    const importBackdrop = document.getElementById('importBackdrop');
+    const openImport = () => {
+      renderLoadedFilesList();
+      if (importBackdrop) importBackdrop.hidden = false;
+    };
+    const closeImport = () => {
+      if (importBackdrop) importBackdrop.hidden = true;
+    };
+    document.getElementById('openImportBtn')?.addEventListener('click', openImport);
+    document.getElementById('closeImportBtn')?.addEventListener('click', closeImport);
+    document.getElementById('doneImportBtn')?.addEventListener('click', closeImport);
+    importBackdrop?.addEventListener('click', (e) => {
+      if (e.target === importBackdrop) closeImport();
+    });
+
+    document.getElementById('mdFileInput')?.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) await ingestMarkdownFiles(files);
+      e.target.value = '';
+    });
+
+    document.getElementById('pickFolderBtn')?.addEventListener('click', async () => {
+      if (typeof window.showDirectoryPicker !== 'function') {
+        showToast('此瀏覽器不支援資料夾讀取，請改用選擇 .md 檔案或拖曳');
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+        const files = [];
+        for await (const [, handle] of dirHandle.entries()) {
+          if (handle.kind === 'file' && handle.name.toLowerCase().endsWith('.md')) {
+            files.push(await handle.getFile());
+          }
+        }
+        await ingestMarkdownFiles(files);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('讀取資料夾時發生錯誤');
+        }
+      }
+    });
+
+    document.getElementById('resetImportedBtn')?.addEventListener('click', async () => {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.importedDataset);
+      } catch (_) {}
+      state.datasetSource = 'local';
+      if (window.__KID_EVENTS_DATA__) {
+        state.dataset = window.__KID_EVENTS_DATA__;
+      }
+      await pullDatasetFromSupabase();
+      renderLoadedFilesList();
+      renderAll();
+      showToast('已重新載入最新雲端／預設資料');
+    });
+
+    // Add Custom Event modal
+    const addBackdrop = document.getElementById('addEventBackdrop');
+    const openAdd = () => {
+      const dateInput = document.getElementById('customDate');
+      if (dateInput) dateInput.value = state.selectedDate;
+      if (addBackdrop) addBackdrop.hidden = false;
+      document.getElementById('customTitle')?.focus();
+    };
+    const closeAdd = () => {
+      if (addBackdrop) addBackdrop.hidden = true;
+    };
+    document.getElementById('openAddEventBtn')?.addEventListener('click', openAdd);
+    document.getElementById('closeAddEventBtn')?.addEventListener('click', closeAdd);
+    document.getElementById('cancelAddEventBtn')?.addEventListener('click', closeAdd);
+    addBackdrop?.addEventListener('click', (e) => {
+      if (e.target === addBackdrop) closeAdd();
+    });
+
+    document.getElementById('addEventForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('customTitle').value.trim();
+      const date = document.getElementById('customDate').value;
+      if (!title || !date) return;
+
+      const time = document.getElementById('customTime').value.trim();
+      const location = document.getElementById('customLocation').value.trim();
+      const parking = document.getElementById('customParking').value.trim();
+      const costAge = document.getElementById('customCost').value.trim();
+      const linkUrl = document.getElementById('customLink').value.trim();
+      const summary = document.getElementById('customNotes').value.trim();
+      const addToPlan = document.getElementById('customAddToPlan').checked;
+      const inferred = inferOriginCoords(location);
+
+      const id = `custom-${Date.now()}`;
+      const newEv = {
+        id,
+        title,
+        tags: ['自訂活動'],
+        dateText: time ? `${date} ${time}` : date,
+        location: location || '自訂地點',
+        district: inferred ? inferred.label : location || '香港',
+        region: '自訂',
+        lat: inferred ? inferred.lat : null,
+        lng: inferred ? inferred.lng : null,
+        parking: parking || '未列泊車資料',
+        parkingLevel: parking ? 'confirmed' : 'unknown',
+        parkingShort: parking ? parking.slice(0, 18) : '未列泊車資料',
+        costAge: costAge || '自訂活動',
+        costSummary: costAge.includes('免費') ? '免費' : '自訂',
+        summary,
+        links: linkUrl ? [{ label: '活動連結', url: linkUrl }] : [],
+        sourceLabel: '家長手動新增',
+        sourceFile: '自訂新增',
+        isAlert: false,
+        nearHome: false,
+        isFree: costAge.includes('免費'),
+        needsBooking: false,
+        isOutdoor: false,
+        weatherSensitive: false,
+        scheduleType: 'dated',
+        dates: [date],
+        ongoingRange: null,
+        specialDates: [],
+        closedWeekdays: [],
+        onlyWeekdays: null,
+        needsConfirm: false,
+        primaryTime: time
+      };
+
+      state.customEvents.unshift(newEv);
+      saveCustomEvents();
+      if (addToPlan) {
+        state.plans.push({
+          id: `plan-${Date.now()}`,
+          eventId: id,
+          date,
+          note: '',
+          done: false
+        });
+        savePlans();
+      }
+
+      e.target.reset();
+      closeAdd();
+      state.selectedDate = date;
+      const [y, m] = date.split('-').map(Number);
+      state.currentMonth = { year: y, month: m };
+      renderAll();
+      showToast('已儲存自訂親子活動');
+    });
+
+    // Global drag & drop .md files
+    const dropOverlay = document.getElementById('dropOverlay');
+    let dragCounter = 0;
+    window.addEventListener('dragenter', (e) => {
+      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+        dragCounter++;
+        if (dropOverlay) dropOverlay.hidden = false;
+      }
+    });
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+    });
+    window.addEventListener('dragleave', () => {
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0 && dropOverlay) dropOverlay.hidden = true;
+    });
+    window.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      if (dropOverlay) dropOverlay.hidden = true;
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+      if (files.length) await ingestMarkdownFiles(files);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.activeEventId) closeDetail();
+        if (syncBackdrop && !syncBackdrop.hidden) closeSync();
+        if (importBackdrop && !importBackdrop.hidden) closeImport();
+        if (addBackdrop && !addBackdrop.hidden) closeAdd();
+      }
+    });
+  }
+
+  async function init() {
+    initSupabaseClient();
+    loadLocalState();
+    readUrlState();
+    syncOriginInputs();
+    bindEvents();
+    renderAll();
+    await Promise.all([pullDatasetFromSupabase(), initAuthSession()]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
