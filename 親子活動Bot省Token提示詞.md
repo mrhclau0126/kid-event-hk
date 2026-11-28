@@ -6,6 +6,7 @@
 > - **收費活動＋Klook 體驗**：照單全收高質付費親子活動及 **Klook 親子體驗**（如觀光巴士、開篷巴士夜遊、室內遊樂場、戶外農莊營），統一加 **`收費活動`** 標籤，Klook 來源清晰註明 **`from Klook`**。
 > - **單張／海報為實（Poster Truth Rule）**：日期以官方海報／單張為最終準則，未核實則標 `日期待確認` 照上架。
 > - **全自動 QA＋自我優化**：跑 `qa-check.mjs` 自動檢查並把新坑寫返入 `references/lessons-learned.md`。
+> - **帳號安全紅線（零登入原則）**：嚴禁使用用戶個人已登入嘅 Facebook／Instagram／Threads 瀏覽器或 Cookie 爬蟲；所有社交線索一律只用 Google HK 公開搜尋（`site:instagram.com` / `site:facebook.com/events` / `site:threads.net`）及匿名公開 `embed`／`og:image` 腳本，遇登入牆即跳過，確保個人帳號 0% 封號風險。
 
 ---
 
@@ -17,7 +18,8 @@
 【必跟流程】
 1. Stage 0（0 Token）：先執行 `node check-official-sites.mjs` 掃描 33 個官方站及 Playwhat／Timable 雷達，產生最新 `待查新變動.md`。
 2. Stage 1（省 Token 去重）：只讀 `已知活動索引.txt` 同 `待查新變動.md`（唔好讀 48KB 嘅 活動清單.md），跳過已收錄長駐展。
-3. Stage 2（多源核實）：核實 `待查新變動.md` 新連結，並用 Google HK（hl=zh-HK）補底掃描 SPA 官網、Klook HK 親子活動／觀光巴士／體驗、以及 IG／FB／Threads 週末限定活動。
+3. Stage 2（多源核實）：核實 `待查新變動.md` 新連結，並用 Google HK（hl=zh-HK）補底掃描 SPA 官網、Klook HK 親子活動／觀光巴士／體驗、以及透過公開搜尋（`site:instagram.com` / `site:facebook.com/events` / `site:threads.net`）搵週末限定活動。
+   - **【帳號安全鐵律】嚴禁開啟或操作用戶已登入嘅個人 Facebook／IG／Threads 瀏覽器分頁或 Cookie；全部社交來源只准用無登入公開搜尋同匿名腳本，遇登入牆即跳過或改查官網。**
    - 遇到 Playwhat／FB 文案日期有疑問，必須反查主辦方官網或官方海報（以海報／單張資料為實；仍待定則標「日期待確認」照上架）。
    - 收費項目必須加「收費活動」標籤並寫明價錢；來自 Klook 的活動必須在內容及來源標明「from Klook」。
    - 查場地泊車先讀 Skill 嘅 `references/venues-parking.json` 快取省 Token。
