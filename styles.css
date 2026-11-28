@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: warm-editorial · v2.0.0 */
-/* Critique: a family field journal with a two-day ticket, terracotta ink and colour-coded outings. */
+/* Critique: family field journal with pressed ticket buttons and walking-out-the-door line icons. */
 
 :root {
   --bg: #f8f4ea;
@@ -17,6 +17,7 @@
 
   --accent: #9d3c26;
   --accent-hover: #81301e;
+  --accent-edge: #602418;
   --accent-soft: #f6e2d7;
   --accent-ink: #882f20;
   --ink-on-accent: #fffdf7;
@@ -80,6 +81,7 @@
 
   --accent: #ef9a77;
   --accent-hover: #ffb498;
+  --accent-edge: #a05236;
   --accent-soft: #402820;
   --accent-ink: #ffad90;
   --ink-on-accent: #211711;
@@ -133,6 +135,12 @@ h1, h2 {
 
 svg[width="18"][height="18"] {
   flex-shrink: 0;
+}
+
+.icon-library {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 button, input, select, textarea {
@@ -243,18 +251,15 @@ a:hover {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  background-color: var(--surface-raised);
-  padding: var(--space-1);
-  border-radius: var(--radius-md);
 }
 
 .nav-tab {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: 36px;
+  height: 40px;
   padding: 0 var(--space-3);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background-color: transparent;
   color: var(--ink-2);
@@ -276,6 +281,8 @@ a:hover {
 .nav-tab.is-active {
   background-color: var(--accent-soft);
   color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
 }
 
 .nav-count {
@@ -300,12 +307,17 @@ a:hover {
 }
 
 /* Controls & Buttons */
+.btn, .icon-btn, .nav-tab, .chip, .mobile-nav-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: 36px;
+  height: 40px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
@@ -319,7 +331,8 @@ a:hover {
   transform: scale(0.98);
 }
 
-.btn:disabled {
+.btn:disabled,
+.icon-btn:disabled {
   background-color: var(--disabled-bg);
   color: var(--disabled-ink);
   border-color: var(--border);
@@ -330,10 +343,25 @@ a:hover {
 .btn-primary {
   background-color: var(--accent);
   color: var(--ink-on-accent);
+  border-bottom-color: var(--accent-edge);
+  font-weight: 600;
 }
 
 .btn-primary:hover:not(:disabled) {
   background-color: var(--accent-hover);
+}
+
+.btn-primary,
+.btn-add-to-plan {
+  padding-block-start: var(--space-1);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--radius-xs);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-add-to-plan:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+  border-bottom-color: transparent;
 }
 
 .btn-secondary {
@@ -376,6 +404,19 @@ a:hover {
   font-size: 13px;
 }
 
+.btn-add-to-plan {
+  min-height: 36px;
+  background-color: var(--surface-weekend);
+  color: var(--ink);
+  border-bottom-color: var(--ticket-line);
+  font-weight: 600;
+}
+
+.btn-add-to-plan:hover:not(:disabled) {
+  background-color: var(--ticket-paper);
+  color: var(--ink);
+}
+
 .btn-planned {
   background-color: var(--green-soft);
   color: var(--green);
@@ -394,13 +435,13 @@ a:hover {
   justify-content: center;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background-color: var(--surface);
+  background-color: var(--surface-raised);
   color: var(--ink-2);
   transition: transform var(--dur-micro) var(--ease);
 }
 
 .icon-btn:hover:not(:disabled) {
-  background-color: var(--surface-raised);
+  background-color: var(--surface-hover);
   color: var(--ink);
 }
 
@@ -408,10 +449,19 @@ a:hover {
   transform: scale(0.98);
 }
 
-.icon-btn:disabled {
-  background-color: var(--disabled-bg);
-  color: var(--disabled-ink);
-  cursor: not-allowed;
+.topbar-actions .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+
+[data-toggle-save]:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+[data-toggle-save][aria-pressed="true"] svg {
+  fill: currentColor;
 }
 
 .text-btn {
@@ -537,10 +587,14 @@ a:hover {
 }
 
 .chip {
-  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 36px;
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-sm);
   background-color: var(--surface);
   color: var(--ink-2);
   font-size: 13px;
@@ -563,6 +617,7 @@ a:hover {
   background-color: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .chip[data-filter="見面會"],
@@ -594,7 +649,12 @@ a:hover {
   --category-paper: var(--green-soft);
 }
 
-.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="free"]):not(.is-active),
+.chip[data-filter="saved"] {
+  --category-ink: var(--accent-ink);
+  --category-paper: var(--surface-sunday);
+}
+
+.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="free"], [data-filter="saved"]):not(.is-active),
 .tag[data-category] {
   color: var(--category-ink);
   background-color: var(--category-paper);
@@ -660,7 +720,30 @@ a:hover {
   grid-area: action;
   justify-self: start;
   align-self: start;
-  min-height: var(--touch-target);
+  position: relative;
+  min-height: 48px;
+  padding-inline: var(--space-4);
+}
+
+.weekend-ticket-action::before,
+.weekend-ticket-action::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ticket-paper);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.weekend-ticket-action::before {
+  inset-inline-start: -4px;
+}
+
+.weekend-ticket-action::after {
+  inset-inline-end: -4px;
 }
 
 .weekend-ticket-dates {
@@ -2027,7 +2110,7 @@ a:hover {
 
   .topbar-actions .btn,
   .topbar-actions .icon-btn {
-    padding: 0;
+    padding-inline: 0;
     flex-shrink: 0;
   }
 
@@ -2186,7 +2269,7 @@ a:hover {
   }
 
   .mobile-nav-btn {
-    min-height: 48px;
+    min-height: 52px;
     border: 0;
     background-color: transparent;
     color: var(--ink-3);
@@ -2197,12 +2280,31 @@ a:hover {
     gap: var(--space-1);
     font-size: 11px;
     font-weight: 500;
+    line-height: 1.2;
     border-radius: var(--radius-sm);
+    transition: transform var(--dur-micro) var(--ease);
+  }
+
+  .mobile-nav-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 28px;
+    background-color: var(--surface-raised);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) var(--radius-xs);
   }
 
   .mobile-nav-btn.is-active {
     color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .mobile-nav-btn.is-active .mobile-nav-icon {
     background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
 
   .mobile-nav-btn:hover:not(.is-active) {
@@ -2240,7 +2342,7 @@ a:hover {
 
   .weekend-ticket-action {
     align-self: center;
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-3);
   }
 
   .brand-mark {

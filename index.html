@@ -16,19 +16,88 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
+  <svg class="icon-library" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="glyph-calendar" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="15" height="18" rx="2"></rect><path d="M5 8h15M3 6h4M3 12h4M3 18h4M10 12h1m4 0h1m-6 4h1m4 0h1"></path>
+    </symbol>
+    <symbol id="glyph-weekend" viewBox="0 0 24 24">
+      <path d="M3 20 12 7l9 13H3Zm5 0 4-6 4 6M12 7V3h5l-1.5 2L17 7h-5"></path>
+    </symbol>
+    <symbol id="glyph-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"></path>
+    </symbol>
+    <symbol id="glyph-backpack" viewBox="0 0 24 24">
+      <path d="M9 6V5a3 3 0 0 1 6 0v1M8 10h8"></path><rect x="4" y="6" width="16" height="15" rx="4"></rect><rect x="8" y="14" width="8" height="4" rx="1"></rect>
+    </symbol>
+    <symbol id="glyph-backpack-add" viewBox="0 0 24 24">
+      <path d="M8 6V5a3 3 0 0 1 6 0v1m4 4a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3M8 11h4m-4 6h4m2-3h8m-4-4v8"></path>
+    </symbol>
+    <symbol id="glyph-cloud" viewBox="0 0 24 24">
+      <path d="M7 19a5 5 0 0 1-.7-10 6 6 0 0 1 11.5 1.5A4.3 4.3 0 0 1 17.5 19H15M12 20v-7m-2.5 2.5L12 13l2.5 2.5"></path>
+    </symbol>
+    <symbol id="glyph-folder-in" viewBox="0 0 24 24">
+      <path d="M3 13V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2m5-5h8m-3-3 3 3-3 3"></path>
+    </symbol>
+    <symbol id="glyph-calendar-add" viewBox="0 0 24 24">
+      <path d="M5 8h15M3 6h4M3 12h4M3 18h4m2-4h7m-3.5-3.5v7"></path><rect x="5" y="3" width="15" height="18" rx="2"></rect>
+    </symbol>
+    <symbol id="glyph-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+    </symbol>
+    <symbol id="glyph-moon" viewBox="0 0 24 24">
+      <path d="M20.6 14.5a8.7 8.7 0 1 1-11.1-11 7 7 0 0 0 11.1 11Z"></path>
+    </symbol>
+    <symbol id="glyph-nav" viewBox="0 0 24 24">
+      <path d="m3 11 17-7-7 17-2.5-7.5L3 11Z"></path>
+    </symbol>
+    <symbol id="glyph-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6"></circle><path d="m15 15 4.5 4.5"></path>
+    </symbol>
+    <symbol id="glyph-ticket" viewBox="0 0 24 24">
+      <path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V17a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2.5a2.5 2.5 0 0 0 0-5V7Zm11-1v2m0 3v2m0 3v2"></path>
+    </symbol>
+    <symbol id="glyph-chevron-left" viewBox="0 0 24 24">
+      <path d="m14.5 6-6 6 6 6"></path>
+    </symbol>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24">
+      <path d="m9.5 6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24">
+      <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3m-8-12v12m-4-4 4 4 4-4"></path>
+    </symbol>
+    <symbol id="glyph-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="glyph-folder" viewBox="0 0 24 24">
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"></path>
+    </symbol>
+    <symbol id="glyph-file" viewBox="0 0 24 24">
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8m-8 4h5"></path>
+    </symbol>
+    <symbol id="glyph-outdoors" viewBox="0 0 24 24">
+      <path d="m2 19 7-11 4 6 3-5 6 10H2Z"></path><circle cx="16" cy="5" r="2"></circle>
+    </symbol>
+    <symbol id="glyph-meetup" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle><path d="M8 14a4 4 0 0 0 8 0m-7-4h.01m6 0h.01"></path>
+    </symbol>
+    <symbol id="glyph-market" viewBox="0 0 24 24">
+      <path d="M4 10 6 5h12l2 5m-16 0a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0M5 12v7h14v-7m-9 7v-3h4v3"></path>
+    </symbol>
+    <symbol id="glyph-workshop" viewBox="0 0 24 24">
+      <path d="m4 20 1.5-5.5L16 4a2.8 2.8 0 0 1 4 4L9.5 18.5 4 20Zm10-14 4 4M5.5 14.5l4 4"></path>
+    </symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24">
+      <path d="M20 6a4.6 4.6 0 0 0-6.5 0L12 7.5 10.5 6A4.6 4.6 0 0 0 4 12.5l8 8 8-8A4.6 4.6 0 0 0 20 6Z"></path>
+    </symbol>
+  </svg>
+
   <a href="#mainContent" class="skip-link">跳到主要內容</a>
 
   <header class="topbar" role="banner">
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
         </span>
         <div class="brand-text">
           <h1 class="brand-title">香港親子活動日曆</h1>
@@ -38,37 +107,19 @@
 
       <nav class="view-nav" aria-label="主要視圖" role="tablist">
         <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="calendar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
           <span>月曆</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="weekends">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="7" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="7" height="16" rx="1"></rect>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-weekend"></use></svg>
           <span>週末精選</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="directory">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
           <span>全部活動</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="plan">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 11l3 3L22 4"></path>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-backpack"></use></svg>
           <span>家庭行程</span>
           <span class="nav-count" id="navPlanCount">0</span>
         </button>
@@ -76,34 +127,19 @@
 
       <div class="topbar-actions">
         <button type="button" class="btn btn-outline" id="openSyncBtn" aria-labelledby="syncBtnLabel">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-cloud"></use></svg>
           <span id="syncBtnLabel">雲端同步</span>
         </button>
         <button type="button" class="icon-btn" id="openImportBtn" aria-label="匯入 Markdown 活動檔" title="匯入 .md 活動檔">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder-in"></use></svg>
         </button>
         <button type="button" class="btn btn-primary" id="openAddEventBtn" aria-label="新增活動">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar-add"></use></svg>
           <span>新增活動</span>
         </button>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="切換深淺色主題" title="切換深淺色主題">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sun"></use></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-moon"></use></svg>
         </button>
       </div>
     </div>
@@ -113,9 +149,7 @@
     <div class="toolbar-inner">
       <div class="origin-control">
         <label for="originSelect" class="origin-label">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-nav"></use></svg>
           <span>出發</span>
         </label>
         <select id="originSelect" class="select-input origin-select" aria-label="選擇出發地區">
@@ -145,27 +179,42 @@
       </div>
 
       <div class="search-field">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"></use></svg>
         <label for="searchInput" class="sr-only">搜尋活動</label>
         <input type="search" id="searchInput" class="search-input" placeholder="搜尋活動" autocomplete="off">
       </div>
 
       <div class="filter-strip" id="filterStrip" role="group" aria-label="活動分類篩選">
         <button type="button" class="chip is-active" data-filter="all">全部</button>
+        <button type="button" class="chip" data-filter="free">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-ticket"></use></svg>
+          <span>免費</span>
+        </button>
+        <button type="button" class="chip" data-filter="戶外">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outdoors"></use></svg>
+          <span>戶外</span>
+        </button>
+        <button type="button" class="chip" data-filter="見面會">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-meetup"></use></svg>
+          <span>見面會</span>
+        </button>
+        <button type="button" class="chip" data-filter="市集">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-market"></use></svg>
+          <span>市集</span>
+        </button>
+        <button type="button" class="chip" data-filter="工作坊">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-workshop"></use></svg>
+          <span>工作坊</span>
+        </button>
         <button type="button" class="chip" data-filter="near" id="nearFilterChip">近出發點</button>
         <button type="button" class="chip" data-filter="parking">明確泊車</button>
-        <button type="button" class="chip" data-filter="free">免費</button>
-        <button type="button" class="chip" data-filter="見面會">見面會</button>
-        <button type="button" class="chip" data-filter="市集">市集</button>
-        <button type="button" class="chip" data-filter="工作坊">工作坊</button>
-        <button type="button" class="chip" data-filter="戶外">戶外</button>
         <button type="button" class="chip" data-filter="商場活動">商場活動</button>
         <button type="button" class="chip" data-filter="展覽">展覽</button>
         <button type="button" class="chip" data-filter="要報名／預約">要預約</button>
-        <button type="button" class="chip" data-filter="saved">已收藏</button>
+        <button type="button" class="chip" data-filter="saved">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg>
+          <span>已收藏</span>
+        </button>
       </div>
 
       <div class="toolbar-meta">
@@ -182,10 +231,8 @@
         <h2 class="weekend-ticket-title" id="weekendTicketTitle">今個週末帶小朋友去邊？</h2>
         <div class="weekend-ticket-dates" id="weekendTicketDates"></div>
         <button type="button" class="btn btn-primary weekend-ticket-action" data-jump-view="weekends" id="weekendTicketBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-ticket"></use></svg>
           <span>睇週末精選</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14m-6-6 6 6-6 6"></path>
-          </svg>
         </button>
       </section>
 
@@ -196,15 +243,11 @@
               <h2 class="month-title" id="monthLabel">2026 年 11 月</h2>
               <div class="month-controls">
                 <button type="button" class="icon-btn" id="prevMonthBtn" aria-label="上一個月">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                  </svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
                 </button>
                 <button type="button" class="btn btn-quiet" id="jumpTodayBtn">回到今日</button>
                 <button type="button" class="icon-btn" id="nextMonthBtn" aria-label="下一個月">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
                 </button>
               </div>
             </div>
@@ -242,14 +285,10 @@
             </div>
             <div class="agenda-nav">
               <button type="button" class="icon-btn" id="prevDayBtn" aria-label="前一天">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
               </button>
               <button type="button" class="icon-btn" id="nextDayBtn" aria-label="後一天">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </button>
             </div>
           </div>
@@ -309,11 +348,7 @@
         </div>
         <div class="plan-actions">
           <button type="button" class="btn btn-primary" id="exportIcsBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-download"></use></svg>
             <span>匯出 .ics 行事曆</span>
           </button>
         </div>
@@ -326,37 +361,27 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="手機底部導覽">
     <button type="button" class="mobile-nav-btn is-active" data-view="calendar">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-        <line x1="16" y1="2" x2="16" y2="6"></line>
-        <line x1="8" y1="2" x2="8" y2="6"></line>
-        <line x1="3" y1="10" x2="21" y2="10"></line>
-      </svg>
+      <span class="mobile-nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+      </span>
       <span>月曆</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view="weekends">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="4" width="7" height="16" rx="1"></rect>
-        <rect x="14" y="4" width="7" height="16" rx="1"></rect>
-      </svg>
+      <span class="mobile-nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-weekend"></use></svg>
+      </span>
       <span>週末</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view="directory">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="8" y1="6" x2="21" y2="6"></line>
-        <line x1="8" y1="12" x2="21" y2="12"></line>
-        <line x1="8" y1="18" x2="21" y2="18"></line>
-        <line x1="3" y1="6" x2="3.01" y2="6"></line>
-        <line x1="3" y1="12" x2="3.01" y2="12"></line>
-        <line x1="3" y1="18" x2="3.01" y2="18"></line>
-      </svg>
-      <span>清單</span>
+      <span class="mobile-nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
+      </span>
+      <span>活動</span>
     </button>
     <button type="button" class="mobile-nav-btn" data-view="plan">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 11l3 3L22 4"></path>
-        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-      </svg>
+      <span class="mobile-nav-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-backpack"></use></svg>
+      </span>
       <span>行程</span>
     </button>
   </nav>
@@ -367,10 +392,7 @@
     <div class="drawer-head">
       <div class="drawer-meta-row" id="detailTopMeta"></div>
       <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="關閉詳情">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
       </button>
     </div>
     <div class="drawer-content" id="detailContent"></div>
@@ -382,10 +404,7 @@
       <div class="modal-head">
         <h2 class="modal-title" id="syncModalTitle">Supabase 雲端同步</h2>
         <button type="button" class="icon-btn" id="closeSyncBtn" aria-label="關閉視窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
         </button>
       </div>
       <div class="modal-body" id="syncModalBody"></div>
@@ -398,10 +417,7 @@
       <div class="modal-head">
         <h2 class="modal-title" id="importModalTitle">同步每日 Markdown 活動清單</h2>
         <button type="button" class="icon-btn" id="closeImportBtn" aria-label="關閉視窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
         </button>
       </div>
       <div class="modal-body">
@@ -409,17 +425,12 @@
 
         <div class="import-actions">
           <button type="button" class="btn btn-primary" id="pickFolderBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder"></use></svg>
             <span>讀取整個 kid event hk 資料夾</span>
           </button>
 
           <label class="btn btn-secondary file-label" for="mdFileInput">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-            </svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-file"></use></svg>
             <span>選擇一或多個 .md 檔案</span>
           </label>
           <input type="file" id="mdFileInput" accept=".md,.txt" multiple hidden>
@@ -449,10 +460,7 @@
       <div class="modal-head">
         <h2 class="modal-title" id="addEventModalTitle">新增自訂親子活動</h2>
         <button type="button" class="icon-btn" id="closeAddEventBtn" aria-label="關閉視窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
         </button>
       </div>
       <form class="modal-body form-stack" id="addEventForm">
@@ -511,11 +519,7 @@
   <!-- Drag & Drop Overlay -->
   <div class="drop-overlay" id="dropOverlay" hidden>
     <div class="drop-box">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="17 8 12 3 7 8"></polyline>
-        <line x1="12" y1="3" x2="12" y2="15"></line>
-      </svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder-in"></use></svg>
       <p class="drop-title">放開以匯入 Markdown 活動檔案</p>
       <p class="drop-sub">支援同時拖曳多個 .md 檔案，系統會自動合併去重</p>
     </div>

@@ -65,18 +65,16 @@
 
   const ICONS = {
     mapPin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
-    nav: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>',
+    nav: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-nav"></use></svg>',
     car: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>',
     clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
     ext: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
-    bookmark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
-    bookmarkFilled: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
+    heart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg>',
     check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
-    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+    addToPlan: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-backpack-add"></use></svg>',
     chevronDown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
     chevronUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
-    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>',
-    calendarPlus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>'
+    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>'
   };
 
   function esc(str) {
@@ -811,6 +809,8 @@
       btn.classList.toggle('is-active', active);
       if (btn.getAttribute('role') === 'tab') {
         btn.setAttribute('aria-selected', String(active));
+      } else {
+        btn.setAttribute('aria-current', active ? 'page' : 'false');
       }
     });
 
@@ -954,8 +954,8 @@
       <article class="agenda-item">
         <div class="agenda-item-top">
           <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-          <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="${saved ? '取消收藏' : '收藏活動'}" title="${saved ? '取消收藏' : '收藏活動'}">
-            ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+          <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
+            ${ICONS.heart}
           </button>
         </div>
         ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
@@ -966,8 +966,8 @@
         </div>
         ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
         <div class="item-actions">
-          <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
-            ${planned ? ICONS.check : ICONS.plus}
+          <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
+            ${planned ? ICONS.check : ICONS.addToPlan}
             <span>${planned ? '已排入當日' : '加入當日行程'}</span>
           </button>
           <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
@@ -1273,12 +1273,12 @@
                 <span class="dir-subtext">${esc(ev.parkingShort)}</span>
               </div>
               <div class="dir-actions">
-                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
-                  ${planned ? ICONS.check : ICONS.plus}
+                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
+                  ${planned ? ICONS.check : ICONS.addToPlan}
                   <span>${planned ? '已排' : '排入'}</span>
                 </button>
-                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="${saved ? '取消收藏' : '收藏'}">
-                  ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
+                  ${ICONS.heart}
                 </button>
                 ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
               </div>
@@ -1541,11 +1541,11 @@
         </div>
         <div class="detail-footer-actions">
           <button type="button" class="btn ${alreadyPlanned ? 'btn-planned' : 'btn-primary'}" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
-            ${alreadyPlanned ? ICONS.check : ICONS.calendarPlus}
+            ${alreadyPlanned ? ICONS.check : ICONS.addToPlan}
             <span>${alreadyPlanned ? '已排入此日期（按此移除）' : '加入此日期行程'}</span>
           </button>
-          <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}">
-            ${saved ? ICONS.bookmarkFilled : ICONS.bookmark}
+          <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
+            ${ICONS.heart}
             <span>${saved ? '已收藏' : '收藏'}</span>
           </button>
           <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}">下載 .ics</button>
