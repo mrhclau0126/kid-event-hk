@@ -194,7 +194,11 @@ function main() {
   //    sync-events run already rewrites that file, which used to hide real changes.
   let syncedSupabase = true;
   const supabaseHashPath = path.join(__dirname, '.last-supabase-hash');
-  const datasetHash = crypto.createHash('sha256').update(JSON.stringify({ meta: merged.meta, events: merged.events })).digest('hex');
+  // syncedAt changes on every run, so leave it out of the comparison.
+  const datasetHash = crypto
+    .createHash('sha256')
+    .update(JSON.stringify({ meta: { ...merged.meta, syncedAt: undefined }, events: merged.events }))
+    .digest('hex');
   let lastUploadedHash = '';
   try {
     lastUploadedHash = fs.readFileSync(supabaseHashPath, 'utf8').trim();

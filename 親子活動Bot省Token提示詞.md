@@ -1,42 +1,29 @@
-# 親子活動 Bot 省 Token 增量更新提示詞（節省 75–85% Token）
+# GO KIDS HK 活動 Bot 省 Token 提示詞（已升級為 `gokids-event-scout` Skill）
 
-> **點解之前會燒 Token？**
-> 每次叫 Bot 重寫成個 48KB 嘅 `活動清單.md`（連 40 個由 11 月去到 1 月 3 日嘅長駐聖誕商場展都逐一重查重寫），單次輸入＋輸出就好易食掉幾萬 Token。
->
-> **新做法（增量合併＋0-Token 監察）：**
-> 1. 日曆同步腳本 `sync-events.mjs` 已經自動輸出精簡版 **`已知活動索引.txt`**（只有 ~2KB），以及 `check-official-sites.mjs` 會用 **0 Token** 先幫你掃描 22 個官方活動頁並寫出 **`待查新變動.md`**。
-> 2. 建議將 Bot 排程改為 **每星期 2 次（例如逢星期三 20:00 及星期五 12:00）**，唔需要一日跑兩次。
-> 3. 直接將以下 Prompt 貼入你嘅親子活動 Bot 即可：
+> **最新架構**：完整流程已封裝為專屬 Skill **`gokids-event-scout`**（`C:\Users\info\.gemini\config\skills\gokids-event-scout\SKILL.md`）。
+> - **全港中性定位**：涵蓋 **0–12 歲親子家庭**，同時照顧**港鐵／巴士搭車**與**自駕泊車**，不再限死單一區或年齡。
+> - **擴大 0-Token 監察**：`check-official-sites.mjs` 現已覆蓋 **33 個來源**（全港主要商場＋西沙 GO PARK＋圍方＋K11 MUSEA＋康文署＋博物館＋濕地公園＋昂坪360＋挪亞方舟＋**Playwhat Sitemap／Timable 親子雷達**），並自動過濾美妝／信用卡噪音。
+> - **收費活動＋Klook 體驗**：照單全收高質付費親子活動及 **Klook 親子體驗**（如觀光巴士、開篷巴士夜遊、室內遊樂場、戶外農莊營），統一加 **`收費活動`** 標籤，Klook 來源清晰註明 **`from Klook`**。
+> - **單張／海報為實（Poster Truth Rule）**：日期以官方海報／單張為最終準則，未核實則標 `日期待確認` 照上架。
+> - **全自動 QA＋自我優化**：跑 `qa-check.mjs` 自動檢查並把新坑寫返入 `references/lessons-learned.md`。
 
 ---
 
-## 直接抄用嘅 Bot Prompt
+## 直接抄用嘅 Bot Prompt（排程建議：每週三 20:00 及每週五 12:00）
 
 ```text
-你是香港親子活動增量搜集助手，目標是用最少 token 只找出「尚未收錄的新親子活動」（對象：約 3 歲、適合一家大小及駕車泊車）。
+請載入並嚴格執行 Skill：`gokids-event-scout`（C:\Users\info\.gemini\config\skills\gokids-event-scout\SKILL.md），為 GO KIDS HK 進行增量香港親子活動搜集與發佈（全港中性定位，適合 0–12 歲一家大小，兼顧搭車與泊車）。
 
-【必讀省 Token 規則】
-1. 先只讀這兩個極短檔案（不要讀取整個 48KB 的 活動清單.md）：
-   - `已知活動索引.txt`（已收錄活動清單，凡名稱已在內的長駐聖誕裝置一律跳過，不要重查也不要重寫）
-   - `待查新變動.md`（0-Token 監察腳本找出的官網新連結）
-2. 搜尋範圍只限「未來 14 日內新公布的週末限定活動、市集、見面會、工作坊、親子嘉年華」以及 `待查新變動.md` 列出的新變動。
-3. 只輸出「新增」或「日期/時間有重大更改」的活動，寫入新檔：`新增-YYYY-MM-DD.md`（使用當天日期）。若沒有新活動，直接回覆「今日無新活動」並不寫檔。
-4. 每個活動嚴格按以下精簡格式輸出（讓日曆 parser 自動解析及抓圖）：
-
-# 香港親子活動增量更新（YYYY-MM-DD）
-- 最後更新：YYYY年M月D日
-- 視窗：YYYY年M月D日至M月D日
-
-## 活動清單
-
-### 活動名稱
-- 標籤：商場活動、戶外、見面會、市集、工作坊、展覽、NGO／社區、免費、要報名／預約（按實際選填）
-- 日期時間：明確寫出 YYYY年M月D日 HH:MM–HH:MM
-- 地點：地區＋場地名稱
-- 停車場：有否停車場及時租／免費優惠（如未明寫「活動頁無寫停車場」）
-- 費用／年齡：免費或價錢，並註明 3 歲是否適合
-- 內容：1–2 句重點
-- 來源：[官方名稱](https://...)
-
-5. 完成寫檔後，若你在本機環境可直接執行 `node auto-push.mjs`（0 Token），會自動合併去重、抓官網活動相片、同步 Supabase 並推上 GitHub & Vercel。
+【必跟流程】
+1. Stage 0（0 Token）：先執行 `node check-official-sites.mjs` 掃描 33 個官方站及 Playwhat／Timable 雷達，產生最新 `待查新變動.md`。
+2. Stage 1（省 Token 去重）：只讀 `已知活動索引.txt` 同 `待查新變動.md`（唔好讀 48KB 嘅 活動清單.md），跳過已收錄長駐展。
+3. Stage 2（多源核實）：核實 `待查新變動.md` 新連結，並用 Google HK（hl=zh-HK）補底掃描 SPA 官網、Klook HK 親子活動／觀光巴士／體驗、以及 IG／FB／Threads 週末限定活動。
+   - 遇到 Playwhat／FB 文案日期有疑問，必須反查主辦方官網或官方海報（以海報／單張資料為實；仍待定則標「日期待確認」照上架）。
+   - 收費項目必須加「收費活動」標籤並寫明價錢；來自 Klook 的活動必須在內容及來源標明「from Klook」。
+   - 查場地泊車先讀 Skill 嘅 `references/venues-parking.json` 快取省 Token。
+4. Stage 3（寫入＋官方相）：只將新增或重大更新項目寫入 `新增-YYYY-MM-DD.md`；按 `搵相方法.md` 補齊主辦方官方原圖並肉眼確認後落 `events-images.json`（嚴禁 AI 圖或拼圖）。
+5. Stage 4（自動 QA＋發佈＋自我優化）：
+   - 跑 `node sync-events.mjs` 及 `node "$env:USERPROFILE\.gemini\config\skills\gokids-event-scout\scripts\qa-check.mjs"`，修正所有 ERROR。
+   - 通過 QA 後執行 `node auto-push.mjs --force --vercel --no-monitor` 全自動同步 Supabase、GitHub 及 Vercel。
+   - 如有任何新發現嘅解析坑或漏網場地，記錄落 Skill 嘅 `references/lessons-learned.md` 持續優化。
 ```
