@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO KIDS HK — 免密碼登入連結</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8f4ea;font-family:'Noto Sans HK',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#30231c;-webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8f4ea;padding:28px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#fffdf7;border:1px solid #dfd5c5;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="height:6px;background-color:#9d3c26;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px 20px 32px;border-bottom:1px solid #ede4d6;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td width="64" valign="middle" style="padding-right:16px;">
+                    <img src="https://gokids-hk.vercel.app/logo-transparent.png" alt="GO KIDS HK" width="56" height="60" style="display:block;border:0;outline:none;text-decoration:none;">
+                  </td>
+                  <td valign="middle">
+                    <div style="font-size:20px;font-weight:700;line-height:1.2;color:#30231c;">GO KIDS HK</div>
+                    <div style="font-size:13px;line-height:1.45;color:#6a5849;margin-top:4px;">幫繁忙嘅香港 Daddy Mammy，集齊全港最新親子好去處</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 32px 24px 32px;">
+              <h1 style="margin:0 0 12px 0;font-size:22px;font-weight:700;line-height:1.35;color:#30231c;">你嘅 GO KIDS HK 一鍵登入連結</h1>
+              <p style="margin:0 0 20px 0;font-size:15px;line-height:1.7;color:#564437;">
+                點擊以下按鈕即可直接登入 GO KIDS HK，查閱你嘅收藏活動及新增自家親子節目（此連結只限單次使用）。
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:24px 0;">
+                <tr>
+                  <td align="center" style="border-radius:8px;background-color:#9d3c26;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:14px 28px;font-size:15px;font-weight:600;color:#fffdf7;text-decoration:none;border-radius:8px;border:1px solid #602418;">
+                      立即登入 GO KIDS HK
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:24px 0 6px 0;font-size:12px;line-height:1.6;color:#6a5849;">
+                如上方按鈕未能開啟，請複製以下連結並貼上至瀏覽器網址列：
+              </p>
+              <p style="margin:0;font-size:12px;line-height:1.5;color:#882f20;word-break:break-all;font-family:'IBM Plex Mono',Menlo,Consolas,monospace;">
+                <a href="{{ .ConfirmationURL }}" style="color:#882f20;text-decoration:underline;">{{ .ConfirmationURL }}</a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 32px 24px 32px;background-color:#f3eee3;border-top:1px solid #ede4d6;">
+              <p style="margin:0 0 6px 0;font-size:12px;line-height:1.6;color:#6a5849;">
+                如果你並未要求登入連結，可以安心忽略此電郵，帳號安全不受影響。
+              </p>
+              <p style="margin:0;font-size:12px;line-height:1.5;color:#6a5849;">
+                <a href="https://gokids-hk.vercel.app" style="color:#9d3c26;text-decoration:none;font-weight:600;">GO KIDS HK</a> &middot; 香港親子週末活動日曆
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

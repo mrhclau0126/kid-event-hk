@@ -126,6 +126,9 @@
     <symbol id="glyph-outlook" viewBox="0 0 24 24">
       <rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect><rect x="3" y="13" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect>
     </symbol>
+    <symbol id="glyph-reset" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"></path>
+    </symbol>
   </svg>
 
   <a href="#mainContent" class="skip-link">跳到主要內容</a>
@@ -273,7 +276,19 @@
 
       <div class="toolbar-meta">
         <span class="mono-stat" id="resultCount">讀取中</span>
-        <button type="button" class="text-btn" id="clearFilterBtn" hidden>重設</button>
+        <button type="button" class="btn btn-sm btn-reset-filter" id="clearFilterBtn" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+          <span>重設篩選</span>
+        </button>
+      </div>
+    </div>
+    <div class="active-filter-bar" id="activeFilterBar" role="status" aria-live="polite" hidden>
+      <div class="active-filter-inner">
+        <span class="active-filter-summary" id="activeFilterSummary"></span>
+        <button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+          <span>重設全部篩選</span>
+        </button>
       </div>
     </div>
   </section>

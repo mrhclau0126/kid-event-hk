@@ -12,7 +12,10 @@
     importedDataset: 'kidEventHk.importedDataset.v1',
     originKey: 'kidEventHk.originKey.v2',
     originCustom: 'kidEventHk.originCustom.v1',
-    travelMode: 'kidEventHk.travelMode.v1'
+    travelMode: 'kidEventHk.travelMode.v1',
+    rememberLogin: 'kidEventHk.rememberLogin.v1',
+    rememberedEmail: 'kidEventHk.rememberedEmail.v1',
+    sessionOnly: 'kidEventHk.sessionOnly.v1'
   };
 
   const ORIGINS = {
@@ -70,7 +73,9 @@
     authReason: '', // '' | 'save' | 'savedFilter' | 'addEvent'
     authNotice: null, // { kind: 'error' | 'ok' | 'info', text: string } | null
     authProviders: { google: false, apple: false, azure: false, email: true },
-    pendingAuthAction: null
+    pendingAuthAction: null,
+    rememberLogin: true,
+    rememberedEmail: ''
   };
 
   function getEventPhoto(ev) {
@@ -619,13 +624,46 @@
     }
   }
 
+  function persistRememberLoginPref(email) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.rememberLogin, state.rememberLogin ? '1' : '0');
+      if (state.rememberLogin) {
+        localStorage.removeItem(STORAGE_KEYS.sessionOnly);
+        if (email) {
+          state.rememberedEmail = email;
+          localStorage.setItem(STORAGE_KEYS.rememberedEmail, email);
+        }
+      } else {
+        localStorage.setItem(STORAGE_KEYS.sessionOnly, '1');
+        sessionStorage.setItem('kidEventHk.sessionActive', '1');
+        state.rememberedEmail = '';
+        localStorage.removeItem(STORAGE_KEYS.rememberedEmail);
+      }
+    } catch (_) {}
+  }
+
   async function initAuthSession() {
     if (!sbClient) return;
     await fetchAuthProviderSettings();
     try {
+      // If user previously disabled "Remember my login" and reopened a fresh browser session, sign out cleanly.
+      const sessionOnly = localStorage.getItem(STORAGE_KEYS.sessionOnly) === '1';
+      const tabActive = sessionStorage.getItem('kidEventHk.sessionActive') === '1';
+      if (sessionOnly && !tabActive) {
+        await sbClient.auth.signOut();
+        localStorage.removeItem(STORAGE_KEYS.sessionOnly);
+      }
+
       const { data } = await sbClient.auth.getSession();
       if (data && data.session && data.session.user) {
         state.user = data.session.user;
+        try {
+          sessionStorage.setItem('kidEventHk.sessionActive', '1');
+          if (state.rememberLogin && state.user.email) {
+            state.rememberedEmail = state.user.email;
+            localStorage.setItem(STORAGE_KEYS.rememberedEmail, state.user.email);
+          }
+        } catch (_) {}
         await pullUserStateFromSupabase();
         replayPendingAuthAction();
       }
@@ -633,6 +671,13 @@
         const wasSignedIn = Boolean(state.user);
         state.user = session ? session.user : null;
         if (state.user) {
+          try {
+            sessionStorage.setItem('kidEventHk.sessionActive', '1');
+            if (state.rememberLogin && state.user.email) {
+              state.rememberedEmail = state.user.email;
+              localStorage.setItem(STORAGE_KEYS.rememberedEmail, state.user.email);
+            }
+          } catch (_) {}
           closeAuthModal();
           await pullUserStateFromSupabase();
           if (!wasSignedIn || event === 'SIGNED_IN') {
@@ -663,6 +708,11 @@
       if (oCustom) state.originCustom = oCustom;
       const tMode = localStorage.getItem(STORAGE_KEYS.travelMode);
       if (tMode === 'transit' || tMode === 'driving') state.travelMode = tMode;
+
+      const rememberRaw = localStorage.getItem(STORAGE_KEYS.rememberLogin);
+      state.rememberLogin = rememberRaw !== '0';
+      const emailRaw = localStorage.getItem(STORAGE_KEYS.rememberedEmail);
+      if (emailRaw) state.rememberedEmail = emailRaw;
 
       const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
       if (plansRaw) state.plans = JSON.parse(plansRaw);
@@ -1223,7 +1273,7 @@
       <form class="form-stack" id="authEmailForm">
         <div class="form-row">
           <label class="field-label" for="authEmail">電郵地址（支援 Gmail、iCloud、Outlook）</label>
-          <input type="email" id="authEmail" class="text-input" required autocomplete="email" placeholder="name@gmail.com / @icloud.com / @outlook.com">
+          <input type="email" id="authEmail" class="text-input" required autocomplete="email" value="${esc(state.rememberedEmail || '')}" placeholder="name@gmail.com / @icloud.com / @outlook.com">
         </div>
         ${
           isMagic
@@ -1233,6 +1283,10 @@
                 <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? '設定至少 6 位密碼' : '輸入密碼'}">
               </div>`
         }
+        <label class="checkbox-row auth-remember-row">
+          <input type="checkbox" id="authRememberCheck" ${state.rememberLogin ? 'checked' : ''}>
+          <span>記住我的登入（下次打開自動保持登入）</span>
+        </label>
         ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" hidden></div>'}
         <div class="modal-footer">
           <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '註冊後自動保存收藏與自家活動'}</span>
@@ -1277,9 +1331,37 @@
       resultCount.textContent = `顯示 ${filteredEvents.length} / ${getAllEvents().length} 項活動`;
     }
 
+    const hasFilterActive =
+      state.filter !== 'all' ||
+      Boolean(state.search.trim()) ||
+      (state.view === 'directory' && state.dirType !== 'all') ||
+      (state.view === 'map' && state.mapLimitedOnly);
+
     const clearBtn = document.getElementById('clearFilterBtn');
     if (clearBtn) {
-      clearBtn.hidden = state.filter === 'all' && !state.search.trim();
+      clearBtn.hidden = !hasFilterActive;
+    }
+
+    const activeBar = document.getElementById('activeFilterBar');
+    const activeSummary = document.getElementById('activeFilterSummary');
+    if (activeBar && activeSummary) {
+      activeBar.hidden = !hasFilterActive;
+      if (hasFilterActive) {
+        const filterNames = {
+          free: '免費',
+          near: `近${origin.label}`,
+          parking: '明確泊車',
+          saved: '已收藏'
+        };
+        const parts = [];
+        if (state.filter !== 'all') parts.push(`分類「${filterNames[state.filter] || state.filter}」`);
+        if (state.search.trim()) parts.push(`搜尋「${state.search.trim()}」`);
+        if (state.view === 'directory' && state.dirType !== 'all') {
+          parts.push(state.dirType === 'dated' ? '只睇限定日期' : '只睇長駐檔期');
+        }
+        if (state.view === 'map' && state.mapLimitedOnly) parts.push('地圖只睇限定');
+        activeSummary.textContent = `目前正套用篩選：${parts.join('、')}（顯示 ${filteredEvents.length} / ${getAllEvents().length} 項活動）`;
+      }
     }
 
     const sourceStamp = document.getElementById('sourceStamp');
@@ -1844,7 +1926,7 @@
           showOngoing
             ? bucket.ongoing.length > 0
               ? bucket.ongoing.map((ev) => renderEventAgendaRow(ev, dateIso, '')).join('')
-              : '<div class="empty-state"><img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="72" height="72" aria-hidden="true"><p>沒有符合篩選的長駐活動</p></div>'
+              : `<div class="empty-state"><img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="72" height="72" aria-hidden="true"><p>沒有符合篩選的長駐活動</p>${hasActiveFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : ''}</div>`
             : ''
         }
       </div>
@@ -1912,6 +1994,10 @@
       visibleWeekends.splice(nextWeekendIndex === -1 ? visibleWeekends.length : nextWeekendIndex, 0, currentWeekend);
     }
 
+    const hasActiveFilter = state.filter !== 'all' || Boolean(state.search.trim());
+    const weekendEmptyHtml = hasActiveFilter
+      ? '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p><button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button></div>'
+      : '<div class="empty-state"><p>這天沒有限定活動</p></div>';
     const html = visibleWeekends
       .map((wk) => {
         const satBucket = getDayBucket(wk.sat, filteredEvents);
@@ -1933,7 +2019,7 @@
                 ${
                   satBucket.dated.length > 0
                     ? satBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sat, entry.highlight, entry)).join('')
-                    : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
+                    : weekendEmptyHtml
                 }
               </div>
               <div class="weekend-day">
@@ -1944,7 +2030,7 @@
                 ${
                   sunBucket.dated.length > 0
                     ? sunBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sun, entry.highlight, entry)).join('')
-                    : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
+                    : weekendEmptyHtml
                 }
               </div>
             </div>
@@ -2411,17 +2497,19 @@
       count
         ? `<div class="agenda-group ${cls}"><div class="agenda-group-head"><span class="agenda-group-title">${title}</span><span class="agenda-group-count">${count} 項</span></div>${rows}</div>`
         : '';
+    const hasFilter = state.filter !== 'all' || Boolean(state.search.trim());
+    const resetBtnHtml = hasFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : '';
     let html;
     if (tab === 'limited') {
       html =
         group('限定活動（過咗就冇）', limited.length, limited.map((en) => renderEventAgendaRow(en.event, date, en.highlight, en)).join(''), 'is-limited-group') +
         group('長駐展覽特別場次', sessions.length, sessions.map((en) => renderEventAgendaRow(en.event, date, en.highlight, en)).join(''));
-      if (!html) html = '<div class="empty-state"><p class="empty-title">呢日冇限定活動</p><p>可以睇「長駐展覽」分頁。</p></div>';
+      if (!html) html = `<div class="empty-state"><p class="empty-title">呢日冇限定活動</p><p>${hasFilter ? '目前正套用篩選，重設後可睇齊當日全部活動。' : '可以睇「長駐展覽」分頁。'}</p>${resetBtnHtml}</div>`;
     } else {
       html =
         group('今日係最後一日', bucket.ending.length, bucket.ending.map((ev) => renderEventAgendaRow(ev, date, '長駐展覽今日完')).join('')) +
         group('長駐展覽', others.length, others.map((ev) => renderEventAgendaRow(ev, date, '')).join(''));
-      if (!html) html = '<div class="empty-state"><p class="empty-title">呢日冇長駐展覽開放</p></div>';
+      if (!html) html = `<div class="empty-state"><p class="empty-title">呢日冇長駐展覽開放</p>${resetBtnHtml}</div>`;
     }
     const sameView = sheet.dataset.renderedTab === tab && sheet.dataset.renderedDate === date && !sheet.hidden;
     const keepScroll = sameView ? body.scrollTop : 0;
@@ -2558,7 +2646,8 @@
     const limitedCount = rows.filter((e) => e.kind === 'limited').length;
     if (countEl) countEl.textContent = `限定 ${limitedCount}｜特別場次 ${rows.length - limitedCount}`;
     if (!rows.length) {
-      listEl.innerHTML = '<div class="empty-state"><p class="empty-title">呢段日子冇限定活動</p><p>可以揀「未來 14 日」或者睇地圖上嘅長駐展覽。</p></div>';
+      const hasFilter = state.filter !== 'all' || Boolean(state.search.trim()) || state.mapLimitedOnly;
+      listEl.innerHTML = `<div class="empty-state"><p class="empty-title">呢段日子冇限定活動</p><p>${hasFilter ? '目前正套用篩選或搜尋條件，重設後可睇齊全部活動。' : '可以揀「未來 14 日」或者睇地圖上嘅長駐展覽。'}</p>${hasFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : ''}</div>`;
       return;
     }
     listEl.innerHTML = rows
@@ -2944,12 +3033,7 @@
       }
 
       if (e.target.closest('[data-reset-filters]')) {
-        state.filter = 'all';
-        state.search = '';
-        state.showOngoingInAgenda = null;
-        const input = document.getElementById('searchInput');
-        if (input) input.value = '';
-        renderAll();
+        resetAllFilters();
         return;
       }
 
@@ -2988,7 +3072,7 @@
       if (dirSeg) {
         state.dirType = dirSeg.dataset.dirType;
         document.querySelectorAll('[data-dir-type]').forEach((b) => b.classList.toggle('is-active', b === dirSeg));
-        renderDirectoryView(getFilteredEvents());
+        renderAll();
         return;
       }
 
@@ -3053,9 +3137,12 @@
           return;
         }
         if (!sbClient) return;
+        const rememberCb = document.getElementById('authRememberCheck');
+        if (rememberCb) state.rememberLogin = rememberCb.checked;
+        persistRememberLoginPref('');
         const redirectTo = window.location.protocol.startsWith('http')
           ? `${window.location.origin}${window.location.pathname}`
-          : 'https://gokids-hk.com/';
+          : 'https://gokids-hk.vercel.app/';
         const { error } = await sbClient.auth.signInWithOAuth({
           provider,
           options: {
@@ -3078,14 +3165,18 @@
         if (!sbClient) return;
         const emailInput = document.getElementById('authEmail');
         const passInput = document.getElementById('authPassword');
+        const rememberCb = document.getElementById('authRememberCheck');
         const submitBtn = document.getElementById('authSubmitBtn');
         const email = emailInput ? emailInput.value.trim() : '';
         const password = passInput ? passInput.value : '';
         if (!email) return;
 
+        if (rememberCb) state.rememberLogin = rememberCb.checked;
+        persistRememberLoginPref(email);
+
         const redirectTo = window.location.protocol.startsWith('http')
           ? `${window.location.origin}${window.location.pathname}`
-          : 'https://gokids-hk.com/';
+          : 'https://gokids-hk.vercel.app/';
 
         if (submitBtn) submitBtn.disabled = true;
 
@@ -3157,11 +3248,43 @@
         return;
       }
 
+      if (e.target && e.target.id === 'authRememberCheck') {
+        state.rememberLogin = e.target.checked;
+        try {
+          localStorage.setItem(STORAGE_KEYS.rememberLogin, state.rememberLogin ? '1' : '0');
+          if (!state.rememberLogin) {
+            state.rememberedEmail = '';
+            localStorage.removeItem(STORAGE_KEYS.rememberedEmail);
+          }
+        } catch (_) {}
+        return;
+      }
+
       if (e.target && e.target.id === 'dirSortSelect') {
         state.dirSort = e.target.value;
         renderDirectoryView(getFilteredEvents());
       }
     });
+
+    function resetAllFilters() {
+      state.filter = 'all';
+      state.search = '';
+      state.dirType = 'all';
+      state.mapLimitedOnly = false;
+      state.showOngoingInAgenda = null;
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      document.querySelectorAll('[data-dir-type]').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.dirType === 'all');
+      });
+      const mapLimitedBtn = document.getElementById('mapLimitedOnly');
+      if (mapLimitedBtn) {
+        mapLimitedBtn.classList.remove('is-active');
+        mapLimitedBtn.setAttribute('aria-pressed', 'false');
+      }
+      renderAll();
+      showToast('已重設全部篩選');
+    }
 
     document.addEventListener('input', (e) => {
       const noteInput = e.target.closest('[data-plan-note]');
@@ -3185,13 +3308,7 @@
 
     const clearBtn = document.getElementById('clearFilterBtn');
     if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        state.filter = 'all';
-        state.search = '';
-        state.showOngoingInAgenda = null;
-        if (searchInput) searchInput.value = '';
-        renderAll();
-      });
+      clearBtn.addEventListener('click', resetAllFilters);
     }
 
     // Period navigation (14 days or Month)

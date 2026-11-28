@@ -1,0 +1,20 @@
+project_id = "kid-event-hk"
+
+[auth]
+site_url = "https://gokids-hk.vercel.app"
+additional_redirect_urls = [
+  "https://gokids-hk.vercel.app/**",
+  "https://kid-event-hk.vercel.app/**"
+]
+
+[auth.email.template.confirmation]
+subject = "歡迎加入 GO KIDS HK｜請確認你的電郵地址"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.magic_link]
+subject = "GO KIDS HK｜一鍵免密碼登入連結"
+content_path = "./supabase/templates/magic_link.html"
+
+[auth.email.template.recovery]
+subject = "GO KIDS HK｜重設密碼連結"
+content_path = "./supabase/templates/recovery.html"
