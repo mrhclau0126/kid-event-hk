@@ -19,6 +19,16 @@ function extractDateStamp(fileName) {
   return m ? m[1] : '';
 }
 
+function isHttpsUrl(value) {
+  return URL.canParse(value) && new URL(value).protocol === 'https:';
+}
+
+function isPhotoUrl(value) {
+  return isHttpsUrl(value) || (
+    /^\.\/official-photos\/[a-z0-9-]+\.jpg$/.test(value) && fs.existsSync(path.join(__dirname, value))
+  );
+}
+
 function run() {
   const entries = fs.readdirSync(__dirname, { withFileTypes: true });
   const mdFiles = entries
@@ -58,19 +68,17 @@ function run() {
   const merged = parser.mergeParsedFiles(parsedList);
   merged.meta.syncedAt = new Date().toISOString();
 
-  // Merge cached verified web images into each event
+  // Only publish image and source pairs reviewed against an official event page.
   const imgCachePath = path.join(__dirname, 'events-images.json');
   if (fs.existsSync(imgCachePath)) {
     try {
       const imgCache = JSON.parse(fs.readFileSync(imgCachePath, 'utf8'));
       for (const ev of merged.events) {
         const hit = imgCache[ev.id];
-        if (hit && hit.url) {
+        if (hit?.kind === 'official-event' && isHttpsUrl(hit.source) && isPhotoUrl(hit.url)) {
           ev.imageUrl = hit.url;
-          ev.imageKind = hit.kind || 'official';
-          if (hit.source && /^https?:\/\//i.test(hit.source)) {
-            ev.mainPageUrl = hit.source;
-          }
+          ev.imageKind = 'official';
+          ev.imageSourceUrl = hit.source;
         }
       }
     } catch (_) {}

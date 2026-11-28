@@ -861,6 +861,10 @@ a:hover {
   flex-direction: column;
 }
 
+.featured-banner:not(:has(> .banner-media-btn)) {
+  align-self: start;
+}
+
 .banner-media-btn {
   position: relative;
   display: block;
@@ -885,9 +889,7 @@ a:hover {
 }
 
 .banner-date-stamp {
-  position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
+  align-self: flex-start;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-xs);
   background-color: var(--surface);
@@ -1105,7 +1107,7 @@ a:hover {
 
 .fortnight-ev-btn {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   align-items: center;
   width: 100%;
@@ -1117,6 +1119,10 @@ a:hover {
   text-align: left;
   cursor: pointer;
   transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
+}
+
+.fortnight-ev-btn:has(> .fortnight-ev-thumb) {
+  grid-template-columns: 32px minmax(0, 1fr);
 }
 
 .fortnight-ev-btn:hover {
@@ -1180,9 +1186,13 @@ a:hover {
 /* Event Thumbnails across Agenda, Directory, Plan & Detail Drawer */
 .agenda-item-row {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   align-items: start;
+}
+
+.agenda-item-row:has(> .event-thumb-btn) {
+  grid-template-columns: 88px minmax(0, 1fr);
 }
 
 .event-thumb-btn {
@@ -1213,9 +1223,13 @@ a:hover {
 
 .dir-title-wrap {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   align-items: start;
+}
+
+.dir-title-wrap:has(> .event-thumb-btn) {
+  grid-template-columns: 64px minmax(0, 1fr);
 }
 
 .dir-thumb-btn {
@@ -2545,7 +2559,7 @@ a:hover {
     padding: var(--space-3);
   }
 
-  .agenda-item-row {
+  .agenda-item-row:has(> .event-thumb-btn) {
     grid-template-columns: 72px minmax(0, 1fr);
     gap: var(--space-3);
   }

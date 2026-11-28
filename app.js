@@ -62,17 +62,30 @@
     syncState: 'idle' // 'idle' | 'syncing' | 'synced' | 'error'
   };
 
-  const SAFE_FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=960&q=80';
-
   function getEventPhoto(ev) {
-    if (ev && ev.imageUrl) return ev.imageUrl;
-    const txt = `${(ev && ev.title) || ''} ${((ev && ev.tags) || []).join(' ')}`.toLowerCase();
-    if (/濕地/.test(txt)) return 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=960&q=80';
-    if (/郊野|行山|大自然/.test(txt)) return 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=960&q=80';
-    if (/市集|bazaar|market/.test(txt)) return 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=960&q=80';
-    if (/工作坊|烘|steam|科技/.test(txt)) return 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=960&q=80';
-    if (/飄雪|冰雪/.test(txt)) return 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=960&q=80';
-    return SAFE_FALLBACK_PHOTO;
+    if (ev.imageKind !== 'official' || !isHttpsUrl(ev.imageSourceUrl)) return '';
+    const url = ev.imageUrl;
+    return isHttpsUrl(url) || /^\.\/official-photos\/[a-z0-9-]+\.jpg$/.test(url) ? url : '';
+  }
+
+  function isHttpsUrl(value) {
+    try {
+      return new URL(value).protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function renderEventPhoto(ev, className, alt = '') {
+    const url = getEventPhoto(ev);
+    return url ? `<img class="${className}" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" data-event-photo>` : '';
+  }
+
+  function renderEventThumbnail(ev, className = '') {
+    const photo = renderEventPhoto(ev, 'event-thumb-img');
+    return photo ? `
+      <button type="button" class="event-thumb-btn ${className}" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">${photo}</button>
+    ` : '';
   }
 
   let sbClient = null;
@@ -866,7 +879,7 @@
         let score = 0;
         let featureDate = '';
         let featureNote = '';
-        if (ev.imageKind === 'official') score += 40;
+        if (getEventPhoto(ev)) score += 40;
         for (let i = 0; i < priorityDates.length; i++) {
           const d = priorityDates[i];
           const sp = (ev.specialDates || []).find((s) => s.date === d);
@@ -907,7 +920,7 @@
         const saved = state.savedIds.has(ev.id);
         const distLabel = formatDistanceLabel(ev);
         const nearNow = isNearActiveOrigin(ev);
-        const photoUrl = getEventPhoto(ev);
+        const photo = renderEventPhoto(ev, 'banner-media-img');
         const stampText = ev.scheduleType === 'dated' || featureNote
           ? `${formatShortDate(featureDate)} ${WEEKDAYS_ZH[parseIso(featureDate).getDay()].replace('星期', '週')}`
           : '聖誕檔期熱選';
@@ -915,11 +928,9 @@
 
         return `
           <article class="featured-banner">
-            <button type="button" class="banner-media-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
-              <img class="banner-media-img" src="${esc(photoUrl)}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
-              <span class="banner-date-stamp">${esc(stampText)}</span>
-            </button>
+            ${photo ? `<button type="button" class="banner-media-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">${photo}</button>` : ''}
             <div class="banner-body">
+              <span class="banner-date-stamp">${esc(stampText)}</span>
               <div class="item-badges">
                 ${eventCategoryTags(ev).slice(0, 2).join('')}
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
@@ -1027,7 +1038,7 @@
             const subText = event.primaryTime || highlight || event.district || '';
             return `
               <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}">
-                <img class="fortnight-ev-thumb" src="${esc(getEventPhoto(event))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
+                ${renderEventPhoto(event, 'fortnight-ev-thumb')}
                 <span class="fortnight-ev-copy">
                   <span class="fortnight-ev-title">${esc(event.title)}</span>
                   ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 18))}</span>` : ''}
@@ -1177,9 +1188,7 @@
     return `
       <article class="agenda-item">
         <div class="agenda-item-row">
-          <button type="button" class="event-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
-            <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
-          </button>
+          ${renderEventThumbnail(ev)}
           <div class="agenda-item-main">
             <div class="agenda-item-top">
               <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
@@ -1490,9 +1499,7 @@
           return `
             <div class="dir-row">
               <div class="dir-title-wrap">
-                <button type="button" class="event-thumb-btn dir-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
-                  <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
-                </button>
+                ${renderEventThumbnail(ev, 'dir-thumb-btn')}
                 <div class="dir-col-stack">
                   <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                   <div class="item-badges">
@@ -1602,9 +1609,7 @@
               <div class="plan-row${p.done ? ' is-done' : ''}">
                 <div class="plan-left">
                   <input type="checkbox" class="plan-check" data-plan-done="${esc(p.id)}" ${p.done ? 'checked' : ''} aria-label="標記已完成">
-                  <button type="button" class="event-thumb-btn plan-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
-                    <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
-                  </button>
+                  ${renderEventThumbnail(ev, 'plan-thumb-btn')}
                   <div class="dir-col-stack">
                     <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                     <div class="item-meta-strip">
@@ -1684,9 +1689,13 @@
     if (ev.weatherSensitive) banners.push('此為戶外或天氣敏感活動，出發前留意天氣狀況。');
 
     const jumpDates = ev.dates && ev.dates.length > 0 ? ev.dates : (ev.specialDates || []).map((s) => s.date);
+    const sourceLinks = [...(ev.links || [])];
+    if (getEventPhoto(ev) && !sourceLinks.some((link) => link.url === ev.imageSourceUrl)) {
+      sourceLinks.unshift({ url: ev.imageSourceUrl, label: '官網相片來源' });
+    }
 
     content.innerHTML = `
-      <img class="detail-hero-photo" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" referrerpolicy="no-referrer" data-fallback-photo>
+      ${renderEventPhoto(ev, 'detail-hero-photo', ev.title)}
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -1765,8 +1774,8 @@
           <div class="detail-k">官方來源</div>
           <div class="detail-v">
             ${
-              ev.links && ev.links.length > 0
-                ? `<div class="link-list">${ev.links
+              sourceLinks.length > 0
+                ? `<div class="link-list">${sourceLinks
                     .map((l) => `<a class="ext-link-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>${esc(l.label)}</span></a>`)
                     .join('')}</div>`
                 : `<div class="link-list">
@@ -2221,15 +2230,13 @@
       if (rail) rail.scrollBy({ left: 400, behavior: 'smooth' });
     });
 
-    // Global image error fallback so broken external CDNs never show broken icon
+    // Keep the activity details available when its official photo cannot load.
     document.addEventListener(
       'error',
       (e) => {
         const img = e.target;
-        if (img && img.tagName === 'IMG' && img.hasAttribute('data-fallback-photo') && img.dataset.fallbackApplied !== '1') {
-          img.dataset.fallbackApplied = '1';
-          img.src = SAFE_FALLBACK_PHOTO;
-        }
+        if (!img.matches?.('img[data-event-photo]')) return;
+        (img.closest('.event-thumb-btn, .banner-media-btn') || img).remove();
       },
       true
     );

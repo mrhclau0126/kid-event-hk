@@ -120,23 +120,6 @@ function main() {
   });
   log(syncOut.trim());
 
-  // 1b. Fetch web photos for any newly added events and re-write events-data.js/json
-  if (fs.existsSync(path.join(__dirname, 'fetch-images.mjs'))) {
-    try {
-      const imgOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-images.mjs')], {
-        cwd: __dirname,
-        encoding: 'utf8'
-      });
-      log(imgOut.trim());
-      execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], {
-        cwd: __dirname,
-        encoding: 'utf8'
-      });
-    } catch (err) {
-      log(`Image enricher skipped: ${(err.message || '').trim().split('\n')[0]}`);
-    }
-  }
-
   const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
 
   // 2. Push latest events dataset to Supabase
