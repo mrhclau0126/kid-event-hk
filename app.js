@@ -64,19 +64,19 @@
   let cloudSaveTimer = null;
 
   const ICONS = {
-    mapPin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
-    nav: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>',
-    car: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>',
-    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
-    ext: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
-    bookmark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
-    bookmarkFilled: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
-    check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
-    plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
-    chevronDown: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
-    chevronUp: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
-    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>',
-    calendarPlus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>'
+    mapPin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+    nav: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>',
+    car: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>',
+    clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    ext: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
+    bookmark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
+    bookmarkFilled: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>',
+    check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+    chevronDown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+    chevronUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
+    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>',
+    calendarPlus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>'
   };
 
   function esc(str) {
@@ -120,6 +120,13 @@
   function getTodayIso() {
     const now = new Date();
     return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
+  function getCurrentWeekend() {
+    const today = getTodayIso();
+    const dow = parseIso(today).getDay();
+    const sat = addDays(today, dow === 0 ? -1 : 6 - dow);
+    return { sat, sun: addDays(sat, 1) };
   }
 
   function showToast(msg) {
@@ -769,7 +776,7 @@
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
     if (brandMeta) {
-      brandMeta.textContent = `由${origin.label}出發 — 查泊車、距離與週末限定場次`;
+      brandMeta.textContent = `由${origin.label}出發`;
     }
 
     const nearChip = document.getElementById('nearFilterChip');
@@ -819,8 +826,28 @@
     });
 
     document.querySelectorAll('#filterStrip .chip').forEach((chip) => {
-      chip.classList.toggle('is-active', chip.dataset.filter === state.filter);
+      const active = chip.dataset.filter === state.filter;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
     });
+  }
+
+  function renderWeekendTicket(filteredEvents) {
+    const dates = document.getElementById('weekendTicketDates');
+    if (!dates) return;
+
+    const { sat, sun } = getCurrentWeekend();
+    dates.innerHTML = [[sat, '星期六'], [sun, '星期日']].map(([iso, label]) => {
+      const count = getDayBucket(iso, filteredEvents).dated.length;
+      return `
+        <div class="weekend-ticket-day">
+          <span>${label}</span>
+          <time datetime="${iso}">${formatShortDate(iso)}</time>
+          <span>${count} 場限定</span>
+        </div>
+      `;
+    }).join('');
+    dates.parentElement.hidden = false;
   }
 
   function renderCalendarGrid(filteredEvents) {
@@ -883,7 +910,7 @@
         bucket.ongoing.length > 0 ? `<span>長駐 ${bucket.ongoing.length}</span>` : '';
 
       cellsHtml.push(`
-        <button type="button" class="${classes.join(' ')}" data-select-date="${iso}" aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次，${bucket.ongoing.length} 項長駐展覽">
+        <button type="button" class="${classes.join(' ')}" data-select-date="${iso}" aria-pressed="${isSelected}"${isToday ? ' aria-current="date"' : ''} aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次，${bucket.ongoing.length} 項長駐展覽${bucket.plansForDay.length ? `，${bucket.plansForDay.length} 項已排行程` : ''}">
           <div class="day-top">
             <span class="day-num">${dt.getDate()}</span>
             ${planBadge}
@@ -903,6 +930,12 @@
     grid.innerHTML = cellsHtml.join('');
   }
 
+  function eventCategoryTags(ev) {
+    return ['見面會', '市集', '戶外', '工作坊']
+      .filter((category) => (ev.tags || []).includes(category))
+      .map((category) => `<span class="tag" data-category="${category}">${category}</span>`);
+  }
+
   function renderEventAgendaRow(ev, dateIso, highlightText) {
     const planned = isPlanned(ev.id, dateIso);
     const saved = state.savedIds.has(ev.id);
@@ -910,7 +943,7 @@
     const distLabel = formatDistanceLabel(ev);
     const nearNow = isNearActiveOrigin(ev);
 
-    const badges = [];
+    const badges = eventCategoryTags(ev);
     if (nearNow && distLabel) badges.push(`<span class="tag tag-near">${esc(distLabel)}</span>`);
     else if (distLabel) badges.push(`<span class="tag">${esc(distLabel)}</span>`);
     if (ev.isFree) badges.push('<span class="tag tag-free">免費</span>');
@@ -1108,17 +1141,23 @@
       cursor = addDays(cursor, 1);
     }
 
-    const html = weekends
-      .slice(0, 4)
+    const currentWeekend = getCurrentWeekend();
+    const visibleWeekends = weekends.slice(0, 4);
+    if (!visibleWeekends.some((wk) => wk.sat === currentWeekend.sat)) {
+      const nextWeekendIndex = visibleWeekends.findIndex((wk) => wk.sat > currentWeekend.sat);
+      visibleWeekends.splice(nextWeekendIndex === -1 ? visibleWeekends.length : nextWeekendIndex, 0, currentWeekend);
+    }
+
+    const html = visibleWeekends
       .map((wk) => {
         const satBucket = getDayBucket(wk.sat, filteredEvents);
         const sunBucket = getDayBucket(wk.sun, filteredEvents);
         const total = satBucket.dated.length + sunBucket.dated.length;
 
         return `
-          <section class="weekend-block">
+          <section class="weekend-block${wk.sat === currentWeekend.sat ? ' is-current' : ''}">
             <div class="weekend-block-head">
-              <h3 class="weekend-block-title">${formatShortDate(wk.sat)}（六）至 ${formatShortDate(wk.sun)}（日）</h3>
+              <h3 class="weekend-block-title" id="weekend-${wk.sat}" tabindex="-1">${formatShortDate(wk.sat)}（六）至 ${formatShortDate(wk.sun)}（日）</h3>
               <span class="mono-stat">共 ${total} 場限定活動</span>
             </div>
             <div class="weekend-cols">
@@ -1219,6 +1258,7 @@
                 <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                 <div class="item-badges">
                   ${typeBadge}
+                  ${eventCategoryTags(ev).join('')}
                   ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
                   ${ev.isFree ? '<span class="tag tag-free">免費</span>' : `<span class="tag">${esc(ev.costSummary)}</span>`}
                   ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
@@ -1532,6 +1572,7 @@
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);
     if (state.view === 'calendar') {
+      renderWeekendTicket(filtered);
       renderCalendarGrid(filtered);
       renderAgendaPane(filtered);
     } else if (state.view === 'weekends') {
@@ -1638,6 +1679,13 @@
       if (jumpViewBtn) {
         state.view = jumpViewBtn.dataset.jumpView;
         renderAll();
+        if (jumpViewBtn.id === 'weekendTicketBtn') {
+          const heading = document.getElementById(`weekend-${getCurrentWeekend().sat}`);
+          if (heading) {
+            heading.focus({ preventScroll: true });
+            heading.scrollIntoView({ block: 'start' });
+          }
+        }
         return;
       }
 

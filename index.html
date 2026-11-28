@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>香港親子活動日曆</title>
   <meta name="description" content="香港親子活動日曆工作台，支援自選全港出發點計算距離與路線導航、每日自動同步活動清單及 Supabase 雲端家庭行程。">
-  <meta name="theme-color" content="#b04320">
+  <meta name="theme-color" content="#f8f4ea">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="親子日曆">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -32,13 +32,13 @@
         </span>
         <div class="brand-text">
           <h1 class="brand-title">香港親子活動日曆</h1>
-          <p class="brand-sub" id="brandMeta">自選全港出發點，查泊車與週末限定場次</p>
+          <p class="brand-sub" id="brandMeta">揀個出發點，搵親子好去處</p>
         </div>
       </div>
 
       <nav class="view-nav" aria-label="主要視圖" role="tablist">
         <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="calendar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="18" rx="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
             <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -47,14 +47,14 @@
           <span>月曆</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="weekends">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="7" height="16" rx="1"></rect>
             <rect x="14" y="4" width="7" height="16" rx="1"></rect>
           </svg>
           <span>週末精選</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="directory">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="8" y1="6" x2="21" y2="6"></line>
             <line x1="8" y1="12" x2="21" y2="12"></line>
             <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -65,7 +65,7 @@
           <span>全部活動</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="plan">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 11l3 3L22 4"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
           </svg>
@@ -75,22 +75,22 @@
       </nav>
 
       <div class="topbar-actions">
-        <button type="button" class="btn btn-outline" id="openSyncBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="btn btn-outline" id="openSyncBtn" aria-labelledby="syncBtnLabel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
           <span id="syncBtnLabel">雲端同步</span>
         </button>
         <button type="button" class="icon-btn" id="openImportBtn" aria-label="匯入 Markdown 活動檔" title="匯入 .md 活動檔">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
         </button>
-        <button type="button" class="btn btn-primary" id="openAddEventBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="btn btn-primary" id="openAddEventBtn" aria-label="新增活動">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
@@ -113,7 +113,7 @@
     <div class="toolbar-inner">
       <div class="origin-control">
         <label for="originSelect" class="origin-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
           </svg>
           <span>出發</span>
@@ -150,7 +150,7 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <label for="searchInput" class="sr-only">搜尋活動</label>
-        <input type="search" id="searchInput" class="search-input" placeholder="搜尋活動、商場、地區或停車場" autocomplete="off">
+        <input type="search" id="searchInput" class="search-input" placeholder="搜尋活動" autocomplete="off">
       </div>
 
       <div class="filter-strip" id="filterStrip" role="group" aria-label="活動分類篩選">
@@ -178,6 +178,17 @@
   <main id="mainContent" class="workspace">
     <!-- View 1: Month Calendar Workbench -->
     <section class="view-section is-active" id="viewCalendar" aria-label="月曆視圖">
+      <section class="weekend-ticket" aria-labelledby="weekendTicketTitle" hidden>
+        <h2 class="weekend-ticket-title" id="weekendTicketTitle">今個週末帶小朋友去邊？</h2>
+        <div class="weekend-ticket-dates" id="weekendTicketDates"></div>
+        <button type="button" class="btn btn-primary weekend-ticket-action" data-jump-view="weekends" id="weekendTicketBtn">
+          <span>睇週末精選</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </section>
+
       <div class="workbench">
         <div class="calendar-pane">
           <div class="pane-head">
@@ -185,13 +196,13 @@
               <h2 class="month-title" id="monthLabel">2026 年 11 月</h2>
               <div class="month-controls">
                 <button type="button" class="icon-btn" id="prevMonthBtn" aria-label="上一個月">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="15 18 9 12 15 6"></polyline>
                   </svg>
                 </button>
                 <button type="button" class="btn btn-quiet" id="jumpTodayBtn">回到今日</button>
                 <button type="button" class="icon-btn" id="nextMonthBtn" aria-label="下一個月">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
                 </button>
@@ -206,13 +217,13 @@
           </div>
 
           <div class="weekday-row" aria-hidden="true">
-            <div class="weekday-cell">星期一</div>
-            <div class="weekday-cell">星期二</div>
-            <div class="weekday-cell">星期三</div>
-            <div class="weekday-cell">星期四</div>
-            <div class="weekday-cell">星期五</div>
-            <div class="weekday-cell is-weekend">星期六</div>
-            <div class="weekday-cell is-weekend">星期日</div>
+            <div class="weekday-cell"><span>星期</span>一</div>
+            <div class="weekday-cell"><span>星期</span>二</div>
+            <div class="weekday-cell"><span>星期</span>三</div>
+            <div class="weekday-cell"><span>星期</span>四</div>
+            <div class="weekday-cell"><span>星期</span>五</div>
+            <div class="weekday-cell is-weekend"><span>星期</span>六</div>
+            <div class="weekday-cell is-weekend"><span>星期</span>日</div>
           </div>
 
           <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="每月活動日期"></div>
@@ -231,12 +242,12 @@
             </div>
             <div class="agenda-nav">
               <button type="button" class="icon-btn" id="prevDayBtn" aria-label="前一天">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
               </button>
               <button type="button" class="icon-btn" id="nextDayBtn" aria-label="後一天">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
               </button>
@@ -255,7 +266,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">週末親子精選</h2>
-          <p class="section-desc">並列每個星期六及星期日嘅限定活動、角色見面會與戶外市集，並按你揀選嘅出發點顯示距離</p>
+          <p class="section-desc">一齊揀星期六、日嘅限定場次，順手睇埋距離同泊車</p>
         </div>
       </div>
       <div class="weekend-list" id="weekendList"></div>
@@ -265,8 +276,8 @@
     <section class="view-section" id="viewDirectory" aria-label="全部活動清單" hidden>
       <div class="section-head">
         <div>
-          <h2 class="section-title">全部活動資料庫</h2>
-          <p class="section-desc">包含所有限定場次與長駐商場裝置，附泊車詳情、距離估算與官方連結</p>
+          <h2 class="section-title">全部活動</h2>
+          <p class="section-desc">限定場次同長駐活動，附泊車、距離同官方連結</p>
         </div>
         <div class="directory-controls">
           <div class="segmented" role="group" aria-label="檔期類型">
@@ -294,11 +305,11 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">家庭行程表</h2>
-          <p class="section-desc">已加入日曆嘅親子出發計劃，登入雲端同步後可在手機與電腦跨裝置共用，並一鍵匯出 .ics</p>
+          <p class="section-desc">一家人揀好嘅節目，可以跨裝置同步或匯出到行事曆</p>
         </div>
         <div class="plan-actions">
           <button type="button" class="btn btn-primary" id="exportIcsBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -398,14 +409,14 @@
 
         <div class="import-actions">
           <button type="button" class="btn btn-primary" id="pickFolderBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
             </svg>
             <span>讀取整個 kid event hk 資料夾</span>
           </button>
 
           <label class="btn btn-secondary file-label" for="mdFileInput">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
               <polyline points="14 2 14 8 20 8"></polyline>
             </svg>
@@ -500,7 +511,7 @@
   <!-- Drag & Drop Overlay -->
   <div class="drop-overlay" id="dropOverlay" hidden>
     <div class="drop-box">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
         <polyline points="17 8 12 3 7 8"></polyline>
         <line x1="12" y1="3" x2="12" y2="15"></line>

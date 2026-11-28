@@ -100,12 +100,13 @@ function gitCommitAndPush() {
 
 function deployVercel() {
   try {
-    const out = runCmd('cmd /c "npx --yes vercel --prod --yes"');
+    const out = runCmd('cmd /c "npx --yes vercel deploy --prod --yes --project kid-event-hk"');
     const urlMatch = out.match(/https:\/\/[^\s]+vercel\.app/);
     log(`Vercel deployed${urlMatch ? ': ' + urlMatch[0] : '.'}`);
     return true;
   } catch (err) {
-    log(`Vercel deploy failed: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    const lines = (err.stderr || err.message || '').trim().split(/\r?\n/);
+    log(`Vercel deploy failed: ${lines.find((line) => /error:/i.test(line)) || lines[0]}`);
     return false;
   }
 }
@@ -122,10 +123,12 @@ function main() {
   const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
 
   // 2. Push latest events dataset to Supabase
+  let syncedSupabase = true;
   if (!args.has('--no-supabase')) {
     try {
       uploadToSupabase(merged);
     } catch (err) {
+      syncedSupabase = false;
       log(`Supabase upload error: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
     }
   }
@@ -134,11 +137,11 @@ function main() {
   const pushedGit = !args.has('--no-git') ? gitCommitAndPush() : false;
 
   // 4. Deploy to Vercel if explicitly requested or if GitHub remote isn't pushed yet
-  if (args.has('--vercel') || (!pushedGit && !args.has('--no-vercel'))) {
-    deployVercel();
-  }
+  const shouldDeploy = args.has('--vercel') || (!pushedGit && !args.has('--no-vercel'));
+  const deployedVercel = !shouldDeploy || deployVercel();
 
   log('--- Auto-push finished ---');
+  if (!syncedSupabase || !deployedVercel) process.exitCode = 1;
 }
 
 main();
