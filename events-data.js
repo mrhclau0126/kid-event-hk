@@ -93,7 +93,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T13:41:57.344Z"
+    "syncedAt": "2026-11-28T14:00:02.602Z"
   },
   "events": [
     {
@@ -712,7 +712,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": true,
-      "primaryTime": "13:00–18:00"
+      "primaryTime": "13:00–18:00",
+      "imageUrl": "./official-photos/social-3ce81aeb7f68.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1797739171643851"
     },
     {
       "id": "the-hive-sai-kung-聖誕市集",
@@ -757,7 +760,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": true,
-      "primaryTime": "13:00–18:00"
+      "primaryTime": "13:00–18:00",
+      "imageUrl": "./official-photos/social-0747f162b75f.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1824936742290934"
     },
     {
       "id": "multicultural-family-bazaar",
@@ -801,7 +807,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–21:00"
+      "primaryTime": "11:00–21:00",
+      "imageUrl": "./official-photos/social-16430e480397.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/2155748665331211"
     },
     {
       "id": "黃金海岸-sunday-vibes-market",
@@ -887,7 +896,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–15:00"
+      "primaryTime": "12:00–15:00",
+      "imageUrl": "./official-photos/social-f275b467d54f.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1703335807819969"
     },
     {
       "id": "中東肚皮舞親子班",
@@ -971,7 +983,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–17:00"
+      "primaryTime": "14:00–17:00",
+      "imageUrl": "./official-photos/social-e2767000792d.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1592919652591089"
     },
     {
       "id": "第-6-屆香港國際美食巡禮",
@@ -1064,7 +1079,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "13:00–20:00"
+      "primaryTime": "13:00–20:00",
+      "imageUrl": "https://webprod.mrm.hk/harbourNorth/storage/img/Promotion/thumbnail/507/20261116102831_32a4662a42936a58488d1987040fa68f.jpeg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.harbournorth.com.hk/zh/happenings-tc/"
     },
     {
       "id": "載遇-站見-鐵路展",
@@ -1319,7 +1337,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": true,
-      "primaryTime": "10:00–13:00"
+      "primaryTime": "10:00–13:00",
+      "imageUrl": "./official-photos/social-d477cd32a8d1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1878418753327556"
     },
     {
       "id": "聖誕星光顯-童心耀舞台英語科技親子嘉年華",
@@ -1406,7 +1427,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–11:30"
+      "primaryTime": "10:00–11:30",
+      "imageUrl": "./official-photos/social-348452792d6f.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1487876616560428"
     },
     {
       "id": "統一派位選校講座暨親子-steam-體驗",
@@ -1492,7 +1516,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–17:00"
+      "primaryTime": "11:00–17:00",
+      "imageUrl": "./official-photos/social-e51a8f60faf6.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1469525355102517"
     },
     {
       "id": "玩轉-ai-steam-power-up-體驗日",
@@ -1538,7 +1565,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–17:30"
+      "primaryTime": "14:00–17:30",
+      "imageUrl": "./official-photos/social-2b17a379c857.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/2955425248153652"
     },
     {
       "id": "megabox-聖誕兒童市集",
@@ -1582,7 +1612,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "13:00–20:00"
+      "primaryTime": "13:00–20:00",
+      "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
     },
     {
       "id": "ifc-mall-santa-central-terminal",
@@ -1632,7 +1665,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:30–22:00"
+      "primaryTime": "10:30–22:00",
+      "imageUrl": "https://cdn.prod.website-files.com/6ae46582f50559e54b9e6e34/6afe72a3fc9c099043f6656a_Xmas_og%20v3.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ifc.com.hk/xmas2026/tc"
     },
     {
       "id": "woo-嘉湖-teteum-熊-心壯志聖誕挑戰站",
@@ -1685,7 +1721,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://app.fortunemalls.com.hk/api/image/4a5566e0-d0f9-11f1-b627-6bde2a9757fb.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.fortunemalls.com.hk/tc/events/18/1"
     },
     {
       "id": "如心廣場-搶鏡聖誕首映禮",
@@ -2177,7 +2216,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–21:00"
+      "primaryTime": "12:00–21:00",
+      "imageUrl": "https://www.cityplaza.com/-/media/images/cityplaza/website/what-hot/events/2026/festival-of-wonders/thumbnail.ashx?bc=white&as=0&db=web&mh=300&mw=480&vs=1&rev=-1&hash=db8d794279092f43ee13c19bf26a08e7&format=webp",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.cityplaza.com/zh-hk/whatshot/events/2026/festival-of-wonders"
     },
     {
       "id": "太古廣場-聖誕夜之夢",
@@ -2317,7 +2359,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://www.newtownplaza.com.hk/wp-content/uploads/2026/11/1200x750.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.newtownplaza.com.hk/happenings/%e3%80%90new-town-crystal-palace%e3%80%91-makes-a-dazzling-debut/"
     },
     {
       "id": "冬日小鎮-中環",
@@ -2363,7 +2408,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "16:00–23:30"
+      "primaryTime": "16:00–23:30",
+      "imageUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.thumb.800.480.png?ck=1795666012",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-central.html"
     },
     {
       "id": "冬日小鎮-尖沙咀",
@@ -2409,7 +2457,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "18:00–23:00"
+      "primaryTime": "18:00–23:00",
+      "imageUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.thumb.800.480.png?ck=1795666677",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.discoverhongkong.com/tc/events/hong-kong-winterfest/winter-wonderland-in-tsim-sha-tsui.html"
     },
     {
       "id": "冬日小鎮-銅鑼灣",
@@ -2599,7 +2650,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "13:00–20:00"
+      "primaryTime": "13:00–20:00",
+      "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
     },
     {
       "id": "中港城-start-from-zero-車尾箱聖誕市集",
@@ -2656,7 +2710,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–21:00"
+      "primaryTime": "14:00–21:00",
+      "imageUrl": "./official-photos/social-56aaca0c5d63.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/carboot2026_chkc_sfz/p/Df1x8C3kw-G/"
     },
     {
       "id": "mostown-聖誕-喵-想成真",
@@ -2715,7 +2772,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/social-86cda046fef1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/mostownhk/p/DgM69WQFcNA/"
     },
     {
       "id": "megabox-戴帽子的貓-打卡-電影",
@@ -2765,7 +2825,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/social-5410bf51843a.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgM68vsyhlS/"
     },
     {
       "id": "天璽-天mall-聖誕星光市集-christmas-sparkling-bazaar",
@@ -2831,7 +2894,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–20:00"
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/social-b39b7f413bca.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/locoloco_hk/p/DgRnk38GWnP/"
     },
     {
       "id": "東薈城名店倉-skippy-一口花生-烘樂滿分",
@@ -2913,7 +2979,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–21:00"
+      "primaryTime": "11:00–21:00",
+      "imageUrl": "./official-photos/social-8acbbf02d01e.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/citygateoutlets/reel/DgHnQAEMVDP/"
     },
     {
       "id": "薯蛋頭夫婦-薯-不簡單聖誕狂想曲",
@@ -3055,7 +3124,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://www.harbourcity.com.hk/media/SonnyAngel_KV-01.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/facesss-sonnyangel/"
     },
     {
       "id": "isquare-x-toyzeroplus-mewky-奇幻聖誕裁縫店",
@@ -3146,7 +3218,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://s3-ap-southeast-1.amazonaws.com/img.miraplace.com.hk/wp-content/uploads/2026/11/AM3851_MP_-Christmas-Campaign-2026_20_Web-banner_r1_Front-page-top-banner1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.miraplace.com.hk/"
     },
     {
       "id": "昂坪360-黑白-港味聖誕之旅",
@@ -3191,7 +3266,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://www.np360.com.hk/media/trcfjlxi/tc-xmas-2026_800x600.png",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.np360.com.hk/tc/featured-event/ngong-ping-360-x-black-white/"
     },
     {
       "id": "香港仔中心-fishmas-海鮮盛宴-企鵝波波巡遊",
@@ -3301,7 +3379,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "https://www.harbourcity.com.hk/media/1028_gallery_00187-1-scaled.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/"
     }
   ]
 };

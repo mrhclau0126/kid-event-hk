@@ -120,6 +120,21 @@ function main() {
   });
   log(syncOut.trim());
 
+  // 1b. Save cover images from organizers' own Facebook / Instagram posts for new events
+  try {
+    const socialOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-social-images.mjs')], {
+      cwd: __dirname,
+      encoding: 'utf8'
+    });
+    const summary = socialOut.trim().split('\n').pop();
+    log(summary);
+    if (!/^Added 0 /.test(summary)) {
+      log(execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], { cwd: __dirname, encoding: 'utf8' }).trim());
+    }
+  } catch (err) {
+    log(`Social photo step skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+  }
+
   const merged = JSON.parse(fs.readFileSync(path.join(__dirname, 'events-data.json'), 'utf8'));
 
   // 2. Push latest events dataset to Supabase
