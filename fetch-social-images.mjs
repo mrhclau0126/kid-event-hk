@@ -58,10 +58,21 @@ async function download(imageUrl) {
   return buf;
 }
 
+// Manual pairs found on an organizer's own IG page: --add <eventId> <postUrl> (repeatable)
+const manual = new Map();
+process.argv.forEach((arg, i, all) => {
+  if (arg === '--add') manual.set(all[i + 1], all[i + 2]);
+});
+for (const [id] of manual) if (!data.events.some((ev) => ev.id === id)) console.error('unknown event id: ' + id);
+
 let added = 0;
 for (const ev of data.events) {
-  if (registry[ev.id]) continue;
-  const posts = [...new Set((ev.links || []).map((l) => socialPost(l.url)).filter(Boolean))];
+  if (registry[ev.id] && !manual.has(ev.id)) continue;
+  const posts = manual.has(ev.id)
+    ? [socialPost(manual.get(ev.id)) || manual.get(ev.id)]
+    : [...new Set((ev.links || []).map((l) => socialPost(l.url)).filter(Boolean))]
+        // Reel previews carry a play-button overlay, so try photo posts first.
+        .sort((a, b) => Number(a.includes('/reel/')) - Number(b.includes('/reel/')));
   for (const post of posts) {
     try {
       const buf = await download(await ogImage(post));

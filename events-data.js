@@ -93,7 +93,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T14:00:02.602Z"
+    "syncedAt": "2026-11-28T15:05:04.858Z"
   },
   "events": [
     {
@@ -667,7 +667,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–18:00"
+      "primaryTime": "14:00–18:00",
+      "imageUrl": "./official-photos/social-b1095979853e.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/k11artmall/reel/DgRUlIzTlEq/"
     },
     {
       "id": "the-hive-poho-聖誕市集",
@@ -1177,7 +1180,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "18:30–19:30"
+      "primaryTime": "18:30–19:30",
+      "imageUrl": "./official-photos/social-29668030341f.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/taikwun.hk/reel/DfzF0uhHTHz/"
     },
     {
       "id": "太古坊白色聖誕市集",
@@ -3173,7 +3179,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/social-cbcdf969ea75.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/isquarehk/reel/Df6tY6miYsw/"
     },
     {
       "id": "mira-place-groovy-christmas-town",
