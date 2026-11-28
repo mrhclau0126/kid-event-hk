@@ -129,6 +129,15 @@
     <symbol id="glyph-reset" viewBox="0 0 24 24">
       <path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"></path>
     </symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"></path><circle cx="12" cy="11" r="2.2"></circle>
+    </symbol>
+    <symbol id="glyph-zoom-in" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.2-4.2M11 8v6M8 11h6"></path>
+    </symbol>
+    <symbol id="glyph-zoom-out" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.2-4.2M8 11h6"></path>
+    </symbol>
   </svg>
 
   <a href="#mainContent" class="skip-link">跳到主要內容</a>
@@ -233,6 +242,16 @@
         </div>
       </div>
 
+      <div class="district-control">
+        <label for="districtSelect" class="origin-label">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          <span>地區</span>
+        </label>
+        <select id="districtSelect" class="select-input district-select" aria-label="按地區篩選活動">
+          <option value="all">全部地區</option>
+        </select>
+      </div>
+
       <div class="search-field">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"></use></svg>
         <label for="searchInput" class="sr-only">搜尋活動</label>
@@ -285,10 +304,13 @@
     <div class="active-filter-bar" id="activeFilterBar" role="status" aria-live="polite" hidden>
       <div class="active-filter-inner">
         <span class="active-filter-summary" id="activeFilterSummary"></span>
-        <button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
-          <span>重設全部篩選</span>
-        </button>
+        <div class="active-filter-actions">
+          <button type="button" class="btn btn-sm btn-quiet" id="jumpDirFromFilterBtn" data-jump-view="directory" hidden>全部活動一次睇晒</button>
+          <button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+            <span>重設全部篩選</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -374,27 +396,6 @@
             <span class="source-hint" id="cloudStatusText">每日自動更新全港最新親子活動</span>
           </div>
         </div>
-
-        <aside class="agenda-pane" id="agendaPane" aria-label="選定日期行程">
-          <div class="agenda-head">
-            <div>
-              <p class="agenda-date-code" id="agendaDateCode">2026-11-28</p>
-              <h2 class="agenda-title" id="agendaDateTitle">11 月 28 日 星期六</h2>
-            </div>
-            <div class="agenda-nav">
-              <button type="button" class="icon-btn" id="prevDayBtn" aria-label="前一天">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-              </button>
-              <button type="button" class="icon-btn" id="nextDayBtn" aria-label="後一天">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="agenda-summary" id="agendaSummary"></div>
-
-          <div class="agenda-body" id="agendaBody"></div>
-        </aside>
       </div>
     </section>
 
@@ -415,7 +416,6 @@
           </div>
         </div>
       </div>
-      <div class="featured-banners weekend-banner-rail" id="weekendFeaturedBanners" role="region" aria-label="週末焦點橫幅"></div>
       <div class="weekend-list" id="weekendList"></div>
     </section>
 
@@ -444,6 +444,7 @@
           <label for="dirSortSelect" class="sr-only">排序方式</label>
           <select id="dirSortSelect" class="select-input">
             <option value="default">按預設順序</option>
+            <option value="popular">最多人收藏（人氣優先）</option>
             <option value="near">由近到遠（按出發點）</option>
             <option value="parking">有明確泊車優先</option>
             <option value="free">免費活動優先</option>
@@ -474,8 +475,8 @@
         </div>
         <div class="plan-actions">
           <button type="button" class="btn btn-primary" id="exportIcsBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-download"></use></svg>
-            <span>匯出 .ics 行事曆</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar-add"></use></svg>
+            <span>加入行事曆</span>
           </button>
         </div>
       </div>
@@ -686,7 +687,16 @@
         <span class="lightbox-title" id="lightboxTitle"></span>
         <span class="lightbox-count" id="lightboxCount"></span>
       </div>
-      <span class="lightbox-tip">撳相放大／縮細</span>
+      <span class="lightbox-tip">拖曳移動・雙指／滾輪縮放</span>
+      <div class="lightbox-zoom-controls" role="group" aria-label="縮放相片">
+        <button type="button" class="lightbox-btn" id="lightboxZoomOut" aria-label="縮小相片" title="縮小">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-zoom-out"></use></svg>
+        </button>
+        <button type="button" class="lightbox-btn lightbox-zoom-readout" id="lightboxZoomReset" aria-label="重設縮放至 100%" title="重設大小">1:1</button>
+        <button type="button" class="lightbox-btn" id="lightboxZoomIn" aria-label="放大相片" title="放大">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-zoom-in"></use></svg>
+        </button>
+      </div>
       <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="關閉相片">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
       </button>

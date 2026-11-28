@@ -42,4 +42,19 @@ create policy "kid_user_state_own_all"
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+-- Public aggregate favorite counts per event (no user IDs or PII exposed)
+create or replace function public.get_event_favorite_counts()
+returns table (event_id text, fav_count bigint)
+language sql
+security definer
+set search_path = public
+as $$
+  select elem as event_id, count(*)::bigint as fav_count
+  from public.kid_user_state,
+       lateral jsonb_array_elements_text(saved_ids) as elem
+  group by elem;
+$$;
+
+grant execute on function public.get_event_favorite_counts() to anon, authenticated;
+
 notify pgrst, 'reload schema';

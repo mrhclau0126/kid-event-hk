@@ -57,6 +57,7 @@
     calMode: '14days', // '14days' | 'month'
     fortnightStart: '2026-11-28',
     filter: 'all',
+    district: 'all',
     search: '',
     dirType: 'all',
     dirSort: 'default',
@@ -68,6 +69,7 @@
     mapLimitedOnly: false,
     activeEventId: null,
     user: null,
+    favCounts: {},
     syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
     authMode: 'signup', // 'signup' | 'signin' | 'magic'
     authReason: '', // '' | 'save' | 'savedFilter' | 'addEvent'
@@ -110,14 +112,104 @@
     return `<button type="button" class="detail-hero-btn" data-zoom-photo aria-label="放大睇 ${esc(ev.title)} 嘅相片">${photo}<span class="detail-hero-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#glyph-search"></use></svg>放大</span></button>`;
   }
 
-  // --- Full-size photo viewer ---
-  const lightbox = { photos: [], index: 0, title: '', returnFocus: null, touchX: null };
+  // --- Full-size photo viewer (transform-based pan & pinch/wheel zoom) ---
+  const lightbox = {
+    photos: [],
+    index: 0,
+    title: '',
+    returnFocus: null,
+    scale: 1,
+    tx: 0,
+    ty: 0,
+    dragging: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    startTx: 0,
+    startTy: 0,
+    pinchDist: 0,
+    pinchScale: 1,
+    pinchMidX: 0,
+    pinchMidY: 0,
+    pinchTx: 0,
+    pinchTy: 0,
+    swipeX: null,
+    swipeY: null,
+    suppressClickUntil: 0
+  };
+
+  function clampLightboxTransform() {
+    const stage = document.getElementById('lightboxStage');
+    const img = document.getElementById('lightboxImg');
+    if (lightbox.scale <= 1.01) {
+      lightbox.scale = 1;
+      lightbox.tx = 0;
+      lightbox.ty = 0;
+      return;
+    }
+    if (!stage || !img) return;
+    const baseW = img.offsetWidth || img.clientWidth || 0;
+    const baseH = img.offsetHeight || img.clientHeight || 0;
+    const stageW = stage.clientWidth || 0;
+    const stageH = stage.clientHeight || 0;
+    const maxX = Math.max(0, (baseW * lightbox.scale - stageW) / 2 + 24);
+    const maxY = Math.max(0, (baseH * lightbox.scale - stageH) / 2 + 24);
+    lightbox.tx = Math.max(-maxX, Math.min(maxX, lightbox.tx));
+    lightbox.ty = Math.max(-maxY, Math.min(maxY, lightbox.ty));
+  }
+
+  function applyLightboxTransform() {
+    const box = document.getElementById('photoLightbox');
+    const img = document.getElementById('lightboxImg');
+    if (!box || !img) return;
+    clampLightboxTransform();
+    img.style.transform = `translate3d(${lightbox.tx.toFixed(1)}px, ${lightbox.ty.toFixed(1)}px, 0) scale(${lightbox.scale.toFixed(3)})`;
+    box.classList.toggle('is-zoomed', lightbox.scale > 1.01);
+    box.classList.toggle('is-dragging', lightbox.dragging);
+    const resetBtn = document.getElementById('lightboxZoomReset');
+    if (resetBtn) {
+      resetBtn.textContent = lightbox.scale <= 1.01 ? '1:1' : `${Math.round(lightbox.scale * 100)}%`;
+    }
+    const outBtn = document.getElementById('lightboxZoomOut');
+    if (outBtn) outBtn.disabled = lightbox.scale <= 1.01;
+    const inBtn = document.getElementById('lightboxZoomIn');
+    if (inBtn) inBtn.disabled = lightbox.scale >= 3.99;
+  }
+
+  function resetLightboxTransform() {
+    lightbox.scale = 1;
+    lightbox.tx = 0;
+    lightbox.ty = 0;
+    lightbox.dragging = false;
+    lightbox.moved = false;
+    applyLightboxTransform();
+  }
+
+  function setLightboxZoom(nextScale, focalClientX, focalClientY) {
+    const stage = document.getElementById('lightboxStage');
+    const prevScale = lightbox.scale;
+    const targetScale = Math.max(1, Math.min(4, nextScale));
+    if (targetScale <= 1.02) {
+      resetLightboxTransform();
+      return;
+    }
+    if (stage && Number.isFinite(focalClientX) && Number.isFinite(focalClientY)) {
+      const rect = stage.getBoundingClientRect();
+      const cx = focalClientX - (rect.left + rect.width / 2);
+      const cy = focalClientY - (rect.top + rect.height / 2);
+      const ratio = targetScale / prevScale;
+      lightbox.tx = cx - (cx - lightbox.tx) * ratio;
+      lightbox.ty = cy - (cy - lightbox.ty) * ratio;
+    }
+    lightbox.scale = targetScale;
+    applyLightboxTransform();
+  }
 
   function showLightboxPhoto() {
     const img = document.getElementById('lightboxImg');
     const box = document.getElementById('photoLightbox');
     if (!img || !box) return;
-    box.classList.remove('is-zoomed');
+    resetLightboxTransform();
     img.src = lightbox.photos[lightbox.index];
     img.alt = `${lightbox.title}（第 ${lightbox.index + 1} 張）`;
     const many = lightbox.photos.length > 1;
@@ -144,7 +236,7 @@
     const box = document.getElementById('photoLightbox');
     if (!box || box.hidden) return false;
     box.hidden = true;
-    box.classList.remove('is-zoomed');
+    resetLightboxTransform();
     document.body.classList.remove('has-lightbox');
     lightbox.returnFocus?.focus?.();
     return true;
@@ -164,36 +256,188 @@
     document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
     document.getElementById('lightboxPrev')?.addEventListener('click', () => stepLightbox(-1));
     document.getElementById('lightboxNext')?.addEventListener('click', () => stepLightbox(1));
-    // Click the photo to zoom in on small poster text; click the dark area around it to close.
+    document.getElementById('lightboxZoomIn')?.addEventListener('click', () => setLightboxZoom(lightbox.scale * 1.45));
+    document.getElementById('lightboxZoomOut')?.addEventListener('click', () => setLightboxZoom(lightbox.scale / 1.45));
+    document.getElementById('lightboxZoomReset')?.addEventListener('click', resetLightboxTransform);
+    img.addEventListener('load', applyLightboxTransform);
+    img.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Mouse drag panning when zoomed
+    img.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || lightbox.scale <= 1.01) return;
+      e.preventDefault();
+      lightbox.dragging = true;
+      lightbox.moved = false;
+      lightbox.startX = e.clientX;
+      lightbox.startY = e.clientY;
+      lightbox.startTx = lightbox.tx;
+      lightbox.startTy = lightbox.ty;
+      applyLightboxTransform();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!lightbox.dragging) return;
+      const dx = e.clientX - lightbox.startX;
+      const dy = e.clientY - lightbox.startY;
+      if (Math.hypot(dx, dy) > 6) lightbox.moved = true;
+      lightbox.tx = lightbox.startTx + dx;
+      lightbox.ty = lightbox.startTy + dy;
+      applyLightboxTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!lightbox.dragging) return;
+      lightbox.dragging = false;
+      if (lightbox.moved) lightbox.suppressClickUntil = Date.now() + 260;
+      applyLightboxTransform();
+    });
+
+    // Wheel zoom centered on cursor
+    stage.addEventListener(
+      'wheel',
+      (e) => {
+        if (box.hidden) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.25 : 1 / 1.25;
+        setLightboxZoom(lightbox.scale * factor, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    // Touch pan, pinch-to-zoom, and 1x swipe between photos
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          const [t1, t2] = e.touches;
+          lightbox.dragging = false;
+          lightbox.swipeX = null;
+          lightbox.pinchDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+          lightbox.pinchScale = lightbox.scale;
+          lightbox.pinchMidX = (t1.clientX + t2.clientX) / 2;
+          lightbox.pinchMidY = (t1.clientY + t2.clientY) / 2;
+          lightbox.pinchTx = lightbox.tx;
+          lightbox.pinchTy = lightbox.ty;
+          lightbox.moved = true;
+        } else if (e.touches.length === 1) {
+          const t = e.touches[0];
+          lightbox.pinchDist = 0;
+          if (lightbox.scale > 1.01) {
+            lightbox.dragging = true;
+            lightbox.moved = false;
+            lightbox.startX = t.clientX;
+            lightbox.startY = t.clientY;
+            lightbox.startTx = lightbox.tx;
+            lightbox.startTy = lightbox.ty;
+            lightbox.swipeX = null;
+          } else {
+            lightbox.dragging = false;
+            lightbox.moved = false;
+            lightbox.swipeX = t.clientX;
+            lightbox.swipeY = t.clientY;
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    stage.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length === 2 && lightbox.pinchDist > 0) {
+          e.preventDefault();
+          const [t1, t2] = e.touches;
+          const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+          const midX = (t1.clientX + t2.clientX) / 2;
+          const midY = (t1.clientY + t2.clientY) / 2;
+          const rect = stage.getBoundingClientRect();
+          const cx = lightbox.pinchMidX - (rect.left + rect.width / 2);
+          const cy = lightbox.pinchMidY - (rect.top + rect.height / 2);
+          const targetScale = Math.max(1, Math.min(4, lightbox.pinchScale * (dist / lightbox.pinchDist)));
+          const ratio = targetScale / lightbox.pinchScale;
+          lightbox.scale = targetScale;
+          lightbox.tx = cx - (cx - lightbox.pinchTx) * ratio + (midX - lightbox.pinchMidX);
+          lightbox.ty = cy - (cy - lightbox.pinchTy) * ratio + (midY - lightbox.pinchMidY);
+          lightbox.moved = true;
+          applyLightboxTransform();
+        } else if (e.touches.length === 1 && lightbox.dragging && lightbox.scale > 1.01) {
+          e.preventDefault();
+          const t = e.touches[0];
+          const dx = t.clientX - lightbox.startX;
+          const dy = t.clientY - lightbox.startY;
+          if (Math.hypot(dx, dy) > 6) lightbox.moved = true;
+          lightbox.tx = lightbox.startTx + dx;
+          lightbox.ty = lightbox.startTy + dy;
+          applyLightboxTransform();
+        }
+      },
+      { passive: false }
+    );
+
+    stage.addEventListener(
+      'touchend',
+      (e) => {
+        if (lightbox.pinchDist > 0) {
+          if (e.touches.length === 1 && lightbox.scale > 1.01) {
+            const t = e.touches[0];
+            lightbox.pinchDist = 0;
+            lightbox.dragging = true;
+            lightbox.startX = t.clientX;
+            lightbox.startY = t.clientY;
+            lightbox.startTx = lightbox.tx;
+            lightbox.startTy = lightbox.ty;
+            return;
+          }
+          lightbox.pinchDist = 0;
+          lightbox.suppressClickUntil = Date.now() + 320;
+          applyLightboxTransform();
+          return;
+        }
+        if (lightbox.dragging) {
+          lightbox.dragging = false;
+          if (lightbox.moved) lightbox.suppressClickUntil = Date.now() + 320;
+          applyLightboxTransform();
+          return;
+        }
+        if (lightbox.swipeX != null && e.changedTouches.length) {
+          const dx = e.changedTouches[0].clientX - lightbox.swipeX;
+          const dy = e.changedTouches[0].clientY - (lightbox.swipeY ?? e.changedTouches[0].clientY);
+          lightbox.swipeX = null;
+          lightbox.swipeY = null;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            lightbox.suppressClickUntil = Date.now() + 320;
+            stepLightbox(dx < 0 ? 1 : -1);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Tap/click the photo to toggle 1x <-> 2.2x zoom (ignored after drag/pinch); click backdrop to close.
     stage.addEventListener('click', (e) => {
+      if (Date.now() < lightbox.suppressClickUntil) return;
       if (e.target !== img) {
         closeLightbox();
         return;
       }
-      const rect = img.getBoundingClientRect();
-      const fx = (e.clientX - rect.left) / rect.width;
-      const fy = (e.clientY - rect.top) / rect.height;
-      const zoomed = box.classList.toggle('is-zoomed');
-      if (zoomed) {
-        stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
-        stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
+      if (lightbox.scale > 1.05) {
+        resetLightboxTransform();
+      } else {
+        setLightboxZoom(2.2, e.clientX, e.clientY);
       }
     });
-    stage.addEventListener('touchstart', (e) => {
-      lightbox.touchX = e.touches.length === 1 && !box.classList.contains('is-zoomed') ? e.touches[0].clientX : null;
-    }, { passive: true });
-    stage.addEventListener('touchend', (e) => {
-      if (lightbox.touchX == null) return;
-      const dx = e.changedTouches[0].clientX - lightbox.touchX;
-      lightbox.touchX = null;
-      if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
-    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (!box.hidden && lightbox.scale > 1.01) applyLightboxTransform();
+    });
+
     box.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') stepLightbox(1);
       else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === '+' || e.key === '=') setLightboxZoom(lightbox.scale * 1.45);
+      else if (e.key === '-') setLightboxZoom(lightbox.scale / 1.45);
+      else if (e.key === '0') resetLightboxTransform();
       else if (e.key === 'Tab') {
-        // Keep keyboard focus inside the viewer.
-        const items = [...box.querySelectorAll('button:not([hidden])')];
+        const items = [...box.querySelectorAll('button:not([hidden]):not(:disabled)')];
         const i = items.indexOf(document.activeElement);
         e.preventDefault();
         items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus();
@@ -286,8 +530,17 @@
   }
 
   function getTodayIso() {
-    const now = new Date();
-    return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date());
+    } catch (_) {
+      const now = new Date();
+      return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    }
   }
 
   function getCurrentWeekend() {
@@ -521,10 +774,38 @@
       });
       if (error) throw error;
       state.syncState = 'synced';
+      pullFavoriteCountsFromSupabase();
     } catch (_) {
       state.syncState = 'error';
     }
     renderSyncUi();
+  }
+
+  async function pullFavoriteCountsFromSupabase() {
+    if (!sbClient) return;
+    try {
+      const { data, error } = await sbClient.rpc('get_event_favorite_counts');
+      if (error || !Array.isArray(data)) return;
+      const next = {};
+      for (const row of data) {
+        if (row && row.event_id) next[row.event_id] = Math.max(0, Number(row.fav_count) || 0);
+      }
+      state.favCounts = next;
+      renderAll();
+    } catch (_) {}
+  }
+
+  function getEventFavCount(eventId) {
+    return Math.max(0, Number((state.favCounts && state.favCounts[eventId]) || 0));
+  }
+
+  function renderSaveIconButton(ev) {
+    const saved = state.savedIds.has(ev.id);
+    const count = getEventFavCount(ev.id);
+    const label = count > 0
+      ? `${saved ? '取消收藏' : '收藏活動'}（已有 ${count} 人收藏）`
+      : saved ? '取消收藏' : '收藏活動';
+    return `<button type="button" class="icon-btn fav-btn${count > 0 ? ' has-count' : ''}" data-toggle-save="${esc(ev.id)}" aria-label="${esc(label)}" aria-pressed="${saved}" title="${esc(label)}">${ICONS.heart}${count > 0 ? `<span class="fav-count">${count}</span>` : ''}</button>`;
   }
 
   function scheduleCloudSave() {
@@ -611,6 +892,7 @@
     if (action.type === 'save' && action.eventId) {
       if (!state.savedIds.has(action.eventId)) {
         state.savedIds.add(action.eventId);
+        state.favCounts[action.eventId] = getEventFavCount(action.eventId) + 1;
         saveBookmarks();
         renderAll();
         showToast('已登入並收藏活動');
@@ -818,6 +1100,8 @@
     }
     const filter = params.get('filter');
     if (filter) state.filter = filter;
+    const district = params.get('district');
+    if (district) state.district = district;
     const sharedEvent = params.get('event');
     if (sharedEvent) state.activeEventId = sharedEvent;
     const q = params.get('q');
@@ -837,6 +1121,7 @@
     if (state.travelMode !== 'transit') params.set('travel', state.travelMode);
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
+    if (state.district && state.district !== 'all') params.set('district', state.district);
     if (state.search.trim()) params.set('q', state.search.trim());
     if (state.activeEventId) params.set('event', state.activeEventId);
     const qs = params.toString();
@@ -856,7 +1141,7 @@
   }
 
   async function shareEvent(eventId) {
-    const ev = getAllEvents().find((item) => item.id === eventId);
+    const ev = getAllEventsIncludingArchived().find((item) => item.id === eventId);
     if (!ev) return;
     const url = getEventShareUrl(ev);
     const lines = [ev.title, ev.dateText, ev.location].filter(Boolean).map((t) => String(t).trim());
@@ -878,16 +1163,53 @@
     }
   }
 
-  // --- Data Queries ---
-  function getAllEvents() {
+  // --- Data Queries & Auto-Archiving ---
+  function getAllEventsIncludingArchived() {
     const base = (state.dataset && state.dataset.events) || [];
     return [...state.customEvents, ...base];
+  }
+
+  function isEventExpired(ev, todayIso = getTodayIso()) {
+    if (!ev) return false;
+    if (ev.scheduleType === 'dated') {
+      if (Array.isArray(ev.dates) && ev.dates.length > 0) {
+        return !ev.dates.some((d) => d >= todayIso);
+      }
+      if (ev.ongoingRange && ev.ongoingRange.end) {
+        return ev.ongoingRange.end < todayIso;
+      }
+      return false;
+    }
+    const hasActiveSpecial = Array.isArray(ev.specialDates) && ev.specialDates.some((s) => s.date && s.date >= todayIso);
+    if (ev.ongoingRange && ev.ongoingRange.end) {
+      return ev.ongoingRange.end < todayIso && !hasActiveSpecial;
+    }
+    return false;
+  }
+
+  function getEventLastDate(ev) {
+    if (ev.dates && ev.dates.length) return ev.dates[ev.dates.length - 1];
+    if (ev.ongoingRange && ev.ongoingRange.end) return ev.ongoingRange.end;
+    if (ev.specialDates && ev.specialDates.length) return ev.specialDates[ev.specialDates.length - 1].date || '';
+    return '';
+  }
+
+  function getAllEvents() {
+    const today = getTodayIso();
+    return getAllEventsIncludingArchived().filter((ev) => !isEventExpired(ev, today));
+  }
+
+  function getArchivedEvents() {
+    const today = getTodayIso();
+    return getAllEventsIncludingArchived()
+      .filter((ev) => isEventExpired(ev, today))
+      .sort((a, b) => getEventLastDate(b).localeCompare(getEventLastDate(a)));
   }
 
   // A duplicate merged by the parser keeps its old id as an alias; point old references at the kept event.
   function resolveEventAliases() {
     const alias = new Map();
-    for (const ev of getAllEvents()) for (const a of ev.aliases || []) alias.set(a, ev.id);
+    for (const ev of getAllEventsIncludingArchived()) for (const a of ev.aliases || []) alias.set(a, ev.id);
     if (!alias.size) return;
     let changed = false;
     for (const p of state.plans) {
@@ -918,7 +1240,88 @@
     );
   }
 
+  const MACRO_REGIONS = [
+    { key: 'region:hk', label: '香港島（全部）', match: (r) => r === '香港島' || r === '港島' },
+    { key: 'region:kln', label: '九龍（全部）', match: (r) => r === '九龍' },
+    { key: 'region:nt', label: '新界及離島（全部）', match: (r) => r === '新界' || r === '新界東' || r === '新界西' || r === '離島' }
+  ];
+
+  function getRegionRank(region) {
+    if (region === '香港島' || region === '港島') return 1;
+    if (region === '九龍') return 2;
+    if (region === '新界' || region === '新界東' || region === '新界西') return 3;
+    if (region === '離島') return 4;
+    return 5;
+  }
+
+  function matchesDistrict(ev) {
+    if (!state.district || state.district === 'all') return true;
+    const macro = MACRO_REGIONS.find((m) => m.key === state.district);
+    if (macro) return macro.match(ev.region || '');
+    return (ev.district || '').trim() === state.district;
+  }
+
+  function getDistrictOptionLabel(value) {
+    if (!value || value === 'all') return '全部地區';
+    const macro = MACRO_REGIONS.find((m) => m.key === value);
+    return macro ? macro.label : value;
+  }
+
+  function populateDistrictSelect() {
+    const sel = document.getElementById('districtSelect');
+    if (!sel) return;
+    const activeEvents = getAllEvents();
+    const districtStats = new Map();
+    for (const ev of activeEvents) {
+      const d = (ev.district || '').trim();
+      if (!d) continue;
+      const cur = districtStats.get(d) || { count: 0, region: ev.region || '' };
+      cur.count += 1;
+      if (!cur.region && ev.region) cur.region = ev.region;
+      districtStats.set(d, cur);
+    }
+
+    const regionOptions = MACRO_REGIONS
+      .map((m) => {
+        const cnt = activeEvents.filter((ev) => m.match(ev.region || '')).length;
+        return cnt > 0 ? `<option value="${esc(m.key)}">${esc(m.label)} (${cnt})</option>` : '';
+      })
+      .filter(Boolean)
+      .join('');
+
+    const sortedDistricts = Array.from(districtStats.entries()).sort((a, b) => {
+      const rDiff = getRegionRank(a[1].region) - getRegionRank(b[1].region);
+      if (rDiff !== 0) return rDiff;
+      if (b[1].count !== a[1].count) return b[1].count - a[1].count;
+      return a[0].localeCompare(b[0], 'zh-HK');
+    });
+
+    const districtOptions = sortedDistricts
+      .map(([name, info]) => `<option value="${esc(name)}">${esc(name)} (${info.count})</option>`)
+      .join('');
+
+    const signature = `${activeEvents.length}|${sortedDistricts.map(([n, i]) => `${n}:${i.count}`).join(',')}`;
+    if (sel.dataset.sig !== signature) {
+      sel.dataset.sig = signature;
+      sel.innerHTML = [
+        `<option value="all">全部地區 (${activeEvents.length})</option>`,
+        regionOptions ? `<optgroup label="分區總覽">${regionOptions}</optgroup>` : '',
+        districtOptions ? `<optgroup label="按細分地區">${districtOptions}</optgroup>` : ''
+      ].join('');
+    }
+
+    if (state.district !== 'all' && !Array.from(sel.options).some((opt) => opt.value === state.district)) {
+      const opt = document.createElement('option');
+      opt.value = state.district;
+      opt.textContent = getDistrictOptionLabel(state.district);
+      sel.appendChild(opt);
+    }
+    sel.value = state.district || 'all';
+  }
+
   function matchesFilter(ev) {
+    if (!matchesDistrict(ev)) return false;
+
     if (state.filter !== 'all') {
       if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
       else if (state.filter === 'parking' && ev.parkingLevel !== 'confirmed') return false;
@@ -1090,9 +1493,11 @@
     }
     if (state.savedIds.has(eventId)) {
       state.savedIds.delete(eventId);
+      state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
       showToast('已取消收藏');
     } else {
       state.savedIds.add(eventId);
+      state.favCounts[eventId] = getEventFavCount(eventId) + 1;
       showToast('已加入收藏');
     }
     saveBookmarks();
@@ -1104,7 +1509,7 @@
       showToast('尚未有可匯出嘅行程');
       return;
     }
-    const allMap = new Map(getAllEvents().map((e) => [e.id, e]));
+    const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
     const lines = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
@@ -1151,7 +1556,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast(`已下載 .ics 行事曆（共 ${items.length} 項）`);
+    showToast(`已準備行事曆（共 ${items.length} 項），開啟即可加入手機行事曆`);
   }
 
   // --- Rendering ---
@@ -1326,13 +1731,20 @@
     const navPlanCount = document.getElementById('navPlanCount');
     if (navPlanCount) navPlanCount.textContent = String(state.plans.length);
 
+    populateDistrictSelect();
+
+    const activeTotal = getAllEvents().length;
+    const archivedCount = getArchivedEvents().length;
     const resultCount = document.getElementById('resultCount');
     if (resultCount) {
-      resultCount.textContent = `顯示 ${filteredEvents.length} / ${getAllEvents().length} 項活動`;
+      resultCount.textContent = archivedCount > 0
+        ? `顯示 ${filteredEvents.length} / ${activeTotal} 項活動（已歸檔 ${archivedCount} 項）`
+        : `顯示 ${filteredEvents.length} / ${activeTotal} 項活動`;
     }
 
     const hasFilterActive =
       state.filter !== 'all' ||
+      state.district !== 'all' ||
       Boolean(state.search.trim()) ||
       (state.view === 'directory' && state.dirType !== 'all') ||
       (state.view === 'map' && state.mapLimitedOnly);
@@ -1344,8 +1756,12 @@
 
     const activeBar = document.getElementById('activeFilterBar');
     const activeSummary = document.getElementById('activeFilterSummary');
+    const jumpDirBtn = document.getElementById('jumpDirFromFilterBtn');
     if (activeBar && activeSummary) {
       activeBar.hidden = !hasFilterActive;
+      if (jumpDirBtn) {
+        jumpDirBtn.hidden = !hasFilterActive || state.view === 'directory';
+      }
       if (hasFilterActive) {
         const filterNames = {
           free: '免費',
@@ -1354,13 +1770,14 @@
           saved: '已收藏'
         };
         const parts = [];
+        if (state.district !== 'all') parts.push(`地區「${getDistrictOptionLabel(state.district)}」`);
         if (state.filter !== 'all') parts.push(`分類「${filterNames[state.filter] || state.filter}」`);
         if (state.search.trim()) parts.push(`搜尋「${state.search.trim()}」`);
         if (state.view === 'directory' && state.dirType !== 'all') {
           parts.push(state.dirType === 'dated' ? '只睇限定日期' : '只睇長駐檔期');
         }
         if (state.view === 'map' && state.mapLimitedOnly) parts.push('地圖只睇限定');
-        activeSummary.textContent = `目前正套用篩選：${parts.join('、')}（顯示 ${filteredEvents.length} / ${getAllEvents().length} 項活動）`;
+        activeSummary.textContent = `目前正套用篩選：${parts.join('、')}（顯示 ${filteredEvents.length} / ${activeTotal} 項活動）`;
       }
     }
 
@@ -1403,10 +1820,12 @@
   }
 
   function pickFeaturedBannerEvents(filteredEvents) {
+    const today = getTodayIso();
     const { sat, sun } = getCurrentWeekend();
     const nextSat = addDays(sat, 7);
     const nextSun = addDays(sun, 7);
-    const priorityDates = [sat, sun, nextSat, nextSun];
+    const priorityDates = [sat, sun, nextSat, nextSun].filter((d) => d >= today);
+    const fallbackDate = priorityDates[0] || today;
 
     const scored = filteredEvents
       .filter((ev) => !ev.isAlert)
@@ -1415,6 +1834,7 @@
         let featureDate = '';
         let featureNote = '';
         if (getEventPhoto(ev)) score += 40;
+        score += Math.min(18, getEventFavCount(ev.id) * 4);
         for (let i = 0; i < priorityDates.length; i++) {
           const d = priorityDates[i];
           const sp = (ev.specialDates || []).find((s) => s.date === d);
@@ -1433,10 +1853,9 @@
         if (isNearActiveOrigin(ev)) score += 10;
         if (ev.parkingLevel === 'confirmed') score += 6;
         if (!featureDate) {
-          featureDate =
-            (ev.dates && ev.dates[0]) ||
-            (ev.specialDates && ev.specialDates[0] && ev.specialDates[0].date) ||
-            sat;
+          const nextEvDate = (ev.dates || []).find((d) => d >= today);
+          const nextSpecial = (ev.specialDates || []).find((s) => s.date && s.date >= today);
+          featureDate = nextEvDate || (nextSpecial && nextSpecial.date) || fallbackDate;
         }
         return { ev, score, featureDate, featureNote };
       })
@@ -1452,7 +1871,6 @@
     return picks
       .map(({ ev, featureDate, featureNote }) => {
         const planned = isPlanned(ev.id, featureDate);
-        const saved = state.savedIds.has(ev.id);
         const distLabel = formatDistanceLabel(ev);
         const nearNow = isNearActiveOrigin(ev);
         const photo = renderEventPhoto(ev, 'banner-media-img');
@@ -1485,9 +1903,7 @@
                   <span>${planned ? '已排入行程' : '加入行程'}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
-                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
-                  ${ICONS.heart}
-                </button>
+                ${renderSaveIconButton(ev)}
               </div>
             </div>
           </article>
@@ -1502,8 +1918,11 @@
     const rail = document.getElementById('featuredBanners');
     if (!showcase || !dates || !rail) return;
 
+    const today = getTodayIso();
     const { sat, sun } = getCurrentWeekend();
-    dates.innerHTML = [[sat, '週六'], [sun, '週日']].map(([iso, label]) => {
+    const upcomingWkDays = [[sat, '週六'], [sun, '週日']].filter(([iso]) => iso >= today);
+    const chipsDays = upcomingWkDays.length ? upcomingWkDays : [[addDays(sat, 7), '週六'], [addDays(sun, 7), '週日']];
+    dates.innerHTML = chipsDays.map(([iso, label]) => {
       const count = getDayBucket(iso, filteredEvents).dated.length;
       return `
         <span class="featured-wk-chip">
@@ -1749,9 +2168,7 @@
             ${entry ? renderKindLabel(entry, dateIso) : ''}
             <div class="agenda-item-top">
               <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-              <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
-                ${ICONS.heart}
-              </button>
+              ${renderSaveIconButton(ev)}
             </div>
             ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
             <div class="item-meta-strip">
@@ -1960,15 +2377,11 @@
   }
 
   function renderWeekendView(filteredEvents) {
-    const bannerRail = document.getElementById('weekendFeaturedBanners');
-    if (bannerRail) {
-      bannerRail.innerHTML = buildFeaturedBannersHtml(filteredEvents);
-    }
     const container = document.getElementById('weekendList');
     if (!container) return;
 
-    const startStr = (state.dataset && state.dataset.meta && state.dataset.meta.windowStart) || getTodayIso();
-    let cursor = startStr;
+    const today = getTodayIso();
+    let cursor = today;
     const weekends = [];
     const seenSat = new Set();
 
@@ -1988,40 +2401,46 @@
     }
 
     const currentWeekend = getCurrentWeekend();
-    const visibleWeekends = weekends.slice(0, 4);
-    if (!visibleWeekends.some((wk) => wk.sat === currentWeekend.sat)) {
-      const nextWeekendIndex = visibleWeekends.findIndex((wk) => wk.sat > currentWeekend.sat);
-      visibleWeekends.splice(nextWeekendIndex === -1 ? visibleWeekends.length : nextWeekendIndex, 0, currentWeekend);
-    }
+    const visibleWeekends = weekends.filter((wk) => wk.sun >= today).slice(0, 4);
 
-    const hasActiveFilter = state.filter !== 'all' || Boolean(state.search.trim());
+    const hasActiveFilter = state.filter !== 'all' || state.district !== 'all' || Boolean(state.search.trim());
     const weekendEmptyHtml = hasActiveFilter
       ? '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p><button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button></div>'
       : '<div class="empty-state"><p>這天沒有限定活動</p></div>';
     const html = visibleWeekends
       .map((wk) => {
-        const satBucket = getDayBucket(wk.sat, filteredEvents);
+        const showSat = wk.sat >= today;
+        const satBucket = showSat ? getDayBucket(wk.sat, filteredEvents) : { dated: [] };
         const sunBucket = getDayBucket(wk.sun, filteredEvents);
         const total = satBucket.dated.length + sunBucket.dated.length;
+        const titleText = showSat
+          ? `${formatShortDate(wk.sat)}（六）至 ${formatShortDate(wk.sun)}（日）`
+          : `${formatShortDate(wk.sun)}（日・本週末餘下場次）`;
 
         return `
           <section class="weekend-block${wk.sat === currentWeekend.sat ? ' is-current' : ''}">
             <div class="weekend-block-head">
-              <h3 class="weekend-block-title" id="weekend-${wk.sat}" tabindex="-1">${formatShortDate(wk.sat)}（六）至 ${formatShortDate(wk.sun)}（日）</h3>
+              <h3 class="weekend-block-title" id="weekend-${wk.sat}" tabindex="-1">${titleText}</h3>
               <span class="mono-stat">共 ${total} 場限定活動</span>
             </div>
-            <div class="weekend-cols">
-              <div class="weekend-day">
-                <div class="weekend-day-head">
-                  <span class="weekend-day-name">${formatZhDate(wk.sat)}</span>
-                  <span class="mono-stat">${satBucket.dated.length} 場限定</span>
+            <div class="weekend-cols${showSat ? '' : ' is-single-day'}">
+              ${
+                showSat
+                  ? `
+                <div class="weekend-day">
+                  <div class="weekend-day-head">
+                    <span class="weekend-day-name">${formatZhDate(wk.sat)}</span>
+                    <span class="mono-stat">${satBucket.dated.length} 場限定</span>
+                  </div>
+                  ${
+                    satBucket.dated.length > 0
+                      ? satBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sat, entry.highlight, entry)).join('')
+                      : weekendEmptyHtml
+                  }
                 </div>
-                ${
-                  satBucket.dated.length > 0
-                    ? satBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sat, entry.highlight, entry)).join('')
-                    : weekendEmptyHtml
-                }
-              </div>
+              `
+                  : ''
+              }
               <div class="weekend-day">
                 <div class="weekend-day-head">
                   <span class="weekend-day-name">${formatZhDate(wk.sun)}</span>
@@ -2052,7 +2471,9 @@
       rows = rows.filter((e) => e.scheduleType === state.dirType);
     }
 
-    if (state.dirSort === 'near') {
+    if (state.dirSort === 'popular') {
+      rows.sort((a, b) => getEventFavCount(b.id) - getEventFavCount(a.id));
+    } else if (state.dirSort === 'near') {
       rows.sort((a, b) => {
         const da = getEventDistanceKm(a);
         const db = getEventDistanceKm(b);
@@ -2086,7 +2507,6 @@
 
       const body = rows
         .map((ev) => {
-          const saved = state.savedIds.has(ev.id);
           const planned = isPlanned(ev.id);
           const defaultDate = (ev.dates && ev.dates[0]) || (ev.specialDates && ev.specialDates[0] && ev.specialDates[0].date) || state.selectedDate;
           const firstLink = ev.links && ev.links[0];
@@ -2133,9 +2553,7 @@
                   ${planned ? ICONS.check : ICONS.addToPlan}
                   <span>${planned ? '已排' : '排入'}</span>
                 </button>
-                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
-                  ${ICONS.heart}
-                </button>
+                ${renderSaveIconButton(ev)}
                 <button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>
                 ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
               </div>
@@ -2150,6 +2568,34 @@
     if (extraEl) {
       const meta = (state.dataset && state.dataset.meta) || {};
       const blocks = [];
+      const archived = getArchivedEvents();
+      if (archived.length > 0) {
+        blocks.push(`
+          <details class="note-disclosure archived-disclosure">
+            <summary>已結束活動歸檔（${archived.length} 項・已自動隱藏）</summary>
+            <div class="archived-list">
+              ${archived
+                .map((ev) => {
+                  const lastDate = getEventLastDate(ev);
+                  return `
+                    <div class="archived-row">
+                      <div class="archived-main">
+                        <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                        <div class="archived-meta">
+                          <span class="tag tag-archived">已結束</span>
+                          ${lastDate ? `<span class="meta-mono">${esc(formatShortDate(lastDate))} 結束</span>` : ''}
+                          ${ev.district ? `<span>${esc(ev.district)}</span>` : ''}
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看紀錄</button>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </details>
+        `);
+      }
       if (meta.upcoming && meta.upcoming.length > 0) {
         blocks.push(`
           <details class="note-disclosure" open>
@@ -2193,14 +2639,14 @@
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-weekend.png?v=1" alt="" width="84" height="84" aria-hidden="true">
           <p class="empty-title">暫時未有已排定嘅家庭行程</p>
-          <p>在「月曆」或「週末精選」點擊「加入當日行程」，就可以整理成一家大細嘅出發時間表並匯出 .ics。</p>
+          <p>在「月曆」或「週末精選」點擊「加入當日行程」，就可以整理成一家大細嘅出發時間表並一鍵加入行事曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
       return;
     }
 
-    const allMap = new Map(getAllEvents().map((e) => [e.id, e]));
+    const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
     const byDate = new Map();
     for (const p of state.plans) {
       if (!byDate.has(p.date)) byDate.set(p.date, []);
@@ -2268,7 +2714,7 @@
       return;
     }
 
-    const ev = getAllEvents().find((e) => e.id === state.activeEventId);
+    const ev = getAllEventsIncludingArchived().find((e) => e.id === state.activeEventId);
     if (!ev) {
       state.activeEventId = null;
       backdrop.hidden = true;
@@ -2280,6 +2726,8 @@
     drawer.hidden = false;
 
     const saved = state.savedIds.has(ev.id);
+    const favCount = getEventFavCount(ev.id);
+    const expired = isEventExpired(ev);
     const origin = getActiveOrigin();
     const distLabel = formatDistanceLabel(ev);
     const defaultPlanDate =
@@ -2289,6 +2737,7 @@
     const alreadyPlanned = isPlanned(ev.id, defaultPlanDate);
 
     topMeta.innerHTML = `
+      ${expired ? '<span class="tag tag-archived">已結束（歸檔）</span>' : ''}
       <span class="tag ${ev.scheduleType === 'dated' ? 'tag-accent' : ''}">${ev.scheduleType === 'dated' ? '限定日期' : '長駐檔期'}</span>
       ${distLabel && origin.key !== 'none' ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
       ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
@@ -2298,6 +2747,7 @@
     `;
 
     const banners = [];
+    if (expired) banners.push('此活動已結束並自動歸檔，資料僅供參考。');
     if (ev.needsConfirm) banners.push('此活動日期或場次標記為待確認，出發前請核實官方頁面。');
     if (ev.weatherSensitive) banners.push('此為戶外或天氣敏感活動，出發前留意天氣狀況。');
 
@@ -2426,9 +2876,10 @@
           <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
             ${ICONS.heart}
             <span>${saved ? '已收藏' : '收藏'}</span>
+            ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
           </button>
           <button type="button" class="btn btn-quiet" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享</span></button>
-          <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}">下載 .ics</button>
+          <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar-add"></use></svg><span>加入行事曆</span></button>
         </div>
       </div>
     `;
@@ -2755,7 +3206,7 @@
       }).addTo(mapView.layer);
     }
 
-    const fitKey = `${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.search || ''}|${places.length}`;
+    const fitKey = `${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.district}|${state.search || ''}|${places.length}`;
     if (fitKey !== mapView.fitKey && places.length) {
       mapView.fitKey = fitKey;
       mapView.map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 14 });
@@ -3260,6 +3711,13 @@
         return;
       }
 
+      if (e.target && e.target.id === 'districtSelect') {
+        state.district = e.target.value || 'all';
+        state.showOngoingInAgenda = null;
+        renderAll();
+        return;
+      }
+
       if (e.target && e.target.id === 'dirSortSelect') {
         state.dirSort = e.target.value;
         renderDirectoryView(getFilteredEvents());
@@ -3268,12 +3726,15 @@
 
     function resetAllFilters() {
       state.filter = 'all';
+      state.district = 'all';
       state.search = '';
       state.dirType = 'all';
       state.mapLimitedOnly = false;
       state.showOngoingInAgenda = null;
       const input = document.getElementById('searchInput');
       if (input) input.value = '';
+      const districtSel = document.getElementById('districtSelect');
+      if (districtSel) districtSel.value = 'all';
       document.querySelectorAll('[data-dir-type]').forEach((b) => {
         b.classList.toggle('is-active', b.dataset.dirType === 'all');
       });
@@ -3372,7 +3833,7 @@
     document.addEventListener('click', (e) => {
       const zoomBtn = e.target.closest?.('[data-zoom-photo]');
       if (!zoomBtn) return;
-      const ev = getAllEvents().find((item) => item.id === state.activeEventId);
+      const ev = getAllEventsIncludingArchived().find((item) => item.id === state.activeEventId);
       if (!ev) return;
       const shown = zoomBtn.querySelector('img')?.getAttribute('src');
       const photos = getEventGallery(ev).length ? getEventGallery(ev) : [getEventPhoto(ev)].filter(Boolean);
@@ -3397,7 +3858,7 @@
         const img = e.target;
         if (!img.matches?.('img[data-event-photo]')) return;
         const thumb = img.closest('.event-thumb-btn') || (img.classList.contains('fortnight-ev-thumb') && img);
-        const ev = thumb && getAllEvents().find((item) => item.id === (img.closest('[data-open-event]')?.dataset.openEvent));
+        const ev = thumb && getAllEventsIncludingArchived().find((item) => item.id === (img.closest('[data-open-event]')?.dataset.openEvent));
         if (ev) {
           img.outerHTML = renderThumbPlaceholder(ev, img.classList.contains('fortnight-ev-thumb') ? 'fortnight-ev-thumb' : '');
           return;
@@ -3567,7 +4028,7 @@
     syncOriginInputs();
     bindEvents();
     renderAll();
-    await Promise.all([pullDatasetFromSupabase(), initAuthSession()]);
+    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase()]);
   }
 
   if (document.readyState === 'loading') {
