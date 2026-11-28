@@ -60,6 +60,8 @@
     currentMonth: { year: 2026, month: 11 },
     selectedDate: '2026-11-28',
     showOngoingInAgenda: false,
+    mapScope: 'fortnight',
+    mapLimitedOnly: false,
     activeEventId: null,
     user: null,
     syncState: 'idle' // 'idle' | 'syncing' | 'synced' | 'error'
@@ -545,7 +547,7 @@
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
     const view = params.get('view');
-    if (['calendar', 'weekends', 'directory', 'plan'].includes(view)) {
+    if (['calendar', 'weekends', 'directory', 'plan', 'map'].includes(view)) {
       state.view = view;
     }
     const origin = params.get('from');
@@ -629,11 +631,25 @@
         ev.parking,
         ev.summary,
         ev.costAge,
+        ev.dateText,
+        ev.sourceLabel,
         (ev.tags || []).join(' ')
       ]
         .join(' ')
         .toLowerCase();
-      if (!hay.includes(q)) return false;
+
+      // Add friendly Hong Kong parent search aliases (e.g., 車仔展 -> TINY 微影)
+      const aliasParts = [];
+      if (/tiny|微影|車仔/.test(hay)) aliasParts.push('tiny 微影 車仔 車仔展 玩具車 巴士');
+      if (/pok[eé]mon|pikachu|皮卡丘|比卡超/.test(hay)) aliasParts.push('pokemon pikachu 比卡超 寶可夢');
+      if (/姆明|moomin/.test(hay)) aliasParts.push('姆明 moomin');
+      if (/芝麻街|sesame/.test(hay)) aliasParts.push('芝麻街 sesame street');
+      const fullHay = aliasParts.length ? `${hay} ${aliasParts.join(' ')}` : hay;
+
+      const tokens = q.split(/[\s　]+/).filter(Boolean);
+      for (const token of tokens) {
+        if (!fullHay.includes(token)) return false;
+      }
     }
     return true;
   }
@@ -664,6 +680,7 @@
     const dated = [];
     const ongoing = [];
     const closed = [];
+    const ending = [];
 
     for (const ev of filteredEvents) {
       if (ev.scheduleType === 'dated') {
@@ -677,18 +694,53 @@
           dated.push({ event: ev, highlight: sp.note, isSpecialOnOngoing: true });
         } else if (isOngoingOpenOnDate(ev, dateIso)) {
           ongoing.push(ev);
+          if (ev.ongoingRange.end === dateIso) ending.push(ev);
         } else if (isClosedNoticeOnDate(ev, dateIso)) {
           closed.push(ev);
         }
       }
     }
 
+    // Limited events first: they disappear after their dates, special sessions of ongoing shows come after.
+    dated.sort((a, b) => KIND_ORDER[entryKind(a)] - KIND_ORDER[entryKind(b)]);
+
     const plansForDay = state.plans.filter((p) => p.date === dateIso);
     const upcomingNotes = ((state.dataset && state.dataset.meta && state.dataset.meta.upcoming) || []).filter(
       (u) => u.dates && u.dates.includes(dateIso)
     );
 
-    return { dated, ongoing, closed, plansForDay, upcomingNotes };
+    return { dated, ongoing, closed, ending, plansForDay, upcomingNotes };
+  }
+
+  // 限定 = only runs on its listed dates, then it is gone. 特別場次 = a one-day slot inside an ongoing show.
+  const KIND_ORDER = { limited: 0, session: 1 };
+  const KIND_LABEL = { limited: '限定', session: '特別場次' };
+
+  function entryKind(entry) {
+    return entry.isSpecialOnOngoing ? 'session' : 'limited';
+  }
+
+  function scarcityText(entry, dateIso) {
+    if (entryKind(entry) !== 'limited') return entry.highlight || '';
+    const dates = [...(entry.event.dates || [])].sort();
+    if (dates.length <= 1) return '只此一日';
+    const left = dates.filter((d) => d >= dateIso).length;
+    return left <= 1 ? '最後一日' : `尚餘 ${left} 日`;
+  }
+
+  function dayCountLabel(dateIso, bucket) {
+    const limited = bucket.dated.filter((e) => entryKind(e) === 'limited').length;
+    const sessions = bucket.dated.length - limited;
+    const parts = [formatZhDate(dateIso), `${limited} 項限定活動`, `${sessions} 項特別場次`, `${bucket.ongoing.length} 項長駐展覽`];
+    if (bucket.ending.length) parts.push(`${bucket.ending.length} 項長駐展覽最後一日`);
+    if (bucket.plansForDay.length) parts.push(`${bucket.plansForDay.length} 項已排行程`);
+    return parts.join('，');
+  }
+
+  function renderKindLabel(entry, dateIso) {
+    const kind = entryKind(entry);
+    const scarcity = kind === 'limited' ? scarcityText(entry, dateIso) : '';
+    return `<span class="ev-kind-row"><span class="ev-kind">${KIND_LABEL[kind]}</span>${scarcity ? `<span class="ev-scarcity">${esc(scarcity)}</span>` : ''}</span>`;
   }
 
   function isPlanned(eventId, dateIso) {
@@ -919,7 +971,8 @@
       calendar: 'viewCalendar',
       weekends: 'viewWeekends',
       directory: 'viewDirectory',
-      plan: 'viewPlan'
+      plan: 'viewPlan',
+      map: 'viewMap'
     };
     Object.entries(viewMap).forEach(([k, id]) => {
       const el = document.getElementById(id);
@@ -1096,16 +1149,22 @@
         const overflowCount = bucket.dated.length - visibleDated.length;
 
         const eventsHtml = visibleDated
-          .map(({ event, highlight }) => {
+          .map((entry) => {
+            const { event, highlight } = entry;
+            const kind = entryKind(entry);
             const planned = isPlanned(event.id, iso);
-            const cls = ['fortnight-ev-btn'];
+            const cls = ['fortnight-ev-btn', `is-${kind}`];
             if (planned) cls.push('is-planned');
-            else if (event.isAlert || event.needsConfirm) cls.push('is-alert');
-            const subText = event.primaryTime || highlight || event.district || '';
+            const subText =
+              kind === 'session'
+                ? highlight || event.primaryTime || ''
+                : [event.primaryTime, event.needsConfirm ? '待確認' : ''].filter(Boolean).join('｜') || event.district || '';
+            const ariaKind = kind === 'limited' ? `限定，${scarcityText(entry, iso)}` : `長駐展覽特別場次，${highlight || ''}`;
             return `
-              <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}">
+              <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}" aria-label="${esc(`${ariaKind}：${event.title}`)}">
                 ${renderEventPhoto(event, 'fortnight-ev-thumb') || renderThumbPlaceholder(event, 'fortnight-ev-thumb')}
                 <span class="fortnight-ev-copy">
+                  ${renderKindLabel(entry, iso)}
                   <span class="fortnight-ev-title">${esc(event.title)}</span>
                   ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 18))}</span>` : ''}
                 </span>
@@ -1113,6 +1172,10 @@
             `;
           })
           .join('');
+
+        const endingHtml = bucket.ending.length
+          ? `<div class="day-ending-line" title="${esc(bucket.ending.map((e) => e.title).join('、'))}">長駐最後一日 ${bucket.ending.length} 項</div>`
+          : '';
 
         const upcomingHtml =
           visibleDated.length < 5 && bucket.upcomingNotes.length > 0
@@ -1132,7 +1195,7 @@
         const wkShort = WEEKDAYS_ZH[dow].replace('星期', '週');
 
         cellsHtml.push(`
-          <div class="${classes.join(' ')}" role="gridcell" data-select-date="${iso}" tabindex="0" aria-selected="${isSelected}" aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次">
+          <div class="${classes.join(' ')}" role="gridcell" data-select-date="${iso}" tabindex="0" aria-selected="${isSelected}" aria-label="${esc(dayCountLabel(iso, bucket))}">
             <div class="day-top">
               <div class="day-date-head">
                 <span class="day-num">${dt.getMonth() + 1}/${dt.getDate()}</span>
@@ -1141,7 +1204,8 @@
               ${planBadge}
             </div>
             <div class="day-events">
-              ${eventsHtml || '<span class="fortnight-ev-sub">可睇當日長駐展覽</span>'}
+              ${eventsHtml || '<span class="fortnight-ev-sub">冇限定活動，可睇長駐展覽</span>'}
+              ${endingHtml}
               ${upcomingHtml}
             </div>
             <div class="day-foot">
@@ -1185,12 +1249,14 @@
       const overflowCount = bucket.dated.length - visibleDated.length;
 
       const pillsHtml = visibleDated
-        .map(({ event, highlight }) => {
+        .map((entry) => {
+          const { event, highlight } = entry;
+          const kind = entryKind(entry);
           const planned = isPlanned(event.id, iso);
-          const pillCls = ['day-event-pill'];
+          const pillCls = ['day-event-pill', `is-${kind}`];
           if (planned) pillCls.push('is-planned');
-          else if (event.isAlert || event.needsConfirm) pillCls.push('is-alert');
-          const label = highlight ? `${event.title} ${highlight}` : event.title;
+          const note = kind === 'limited' ? scarcityText(entry, iso) : highlight;
+          const label = `${KIND_LABEL[kind]}：${event.title}${note ? `（${note}）` : ''}`;
           return `<div class="${pillCls.join(' ')}" title="${esc(label)}">${esc(event.title)}</div>`;
         })
         .join('');
@@ -1211,7 +1277,7 @@
         bucket.ongoing.length > 0 ? `<span>長駐 ${bucket.ongoing.length}</span>` : '';
 
       cellsHtml.push(`
-        <button type="button" class="${classes.join(' ')}" data-select-date="${iso}" aria-pressed="${isSelected}"${isToday ? ' aria-current="date"' : ''} aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次，${bucket.ongoing.length} 項長駐展覽${bucket.plansForDay.length ? `，${bucket.plansForDay.length} 項已排行程` : ''}">
+        <button type="button" class="${classes.join(' ')}" data-select-date="${iso}" aria-pressed="${isSelected}"${isToday ? ' aria-current="date"' : ''} aria-label="${esc(dayCountLabel(iso, bucket))}">
           <div class="day-top">
             <span class="day-num">${dt.getDate()}</span>
             ${planBadge}
@@ -1237,7 +1303,7 @@
       .map((category) => `<span class="tag" data-category="${category}">${category}</span>`);
   }
 
-  function renderEventAgendaRow(ev, dateIso, highlightText) {
+  function renderEventAgendaRow(ev, dateIso, highlightText, entry) {
     const planned = isPlanned(ev.id, dateIso);
     const saved = state.savedIds.has(ev.id);
     const firstLink = ev.links && ev.links[0];
@@ -1252,10 +1318,11 @@
     if (ev.needsConfirm) badges.push('<span class="tag tag-warn">日期待確認</span>');
 
     return `
-      <article class="agenda-item">
+      <article class="agenda-item${entry ? ` is-${entryKind(entry)}` : ''}">
         <div class="agenda-item-row">
           ${renderEventThumbnail(ev)}
           <div class="agenda-item-main">
+            ${entry ? renderKindLabel(entry, dateIso) : ''}
             <div class="agenda-item-top">
               <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
               <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
@@ -1296,7 +1363,8 @@
 
     const bucket = getDayBucket(dateIso, filteredEvents);
     summaryEl.innerHTML = `
-      <span>限定場次 ${bucket.dated.length}</span>
+      <span>限定活動 ${bucket.dated.filter((e) => entryKind(e) === 'limited').length}</span>
+      <span>特別場次 ${bucket.dated.filter((e) => entryKind(e) === 'session').length}</span>
       <span>長駐開放 ${bucket.ongoing.length}</span>
       <span>已排行程 ${bucket.plansForDay.length}</span>
     `;
@@ -1345,27 +1413,54 @@
       `);
     }
 
-    if (bucket.dated.length > 0) {
+    const limitedEntries = bucket.dated.filter((e) => entryKind(e) === 'limited');
+    const sessionEntries = bucket.dated.filter((e) => entryKind(e) === 'session');
+    const hasActiveFilter = state.filter !== 'all' || Boolean(state.search.trim());
+    sections.push(`
+      <div class="agenda-group is-limited-group">
+        <div class="mascot-banner is-limited">
+          <img class="mascot-banner-img" src="./mascot-limited.png?v=1" alt="" width="64" height="64" aria-hidden="true">
+          <div class="mascot-banner-copy">
+            <span class="mascot-banner-title">當日限定與特別活動（過咗就冇）</span>
+            <span class="mascot-banner-sub">指定日子限定場次，睇準時間同小朋友去玩</span>
+          </div>
+          <span class="mascot-banner-count">${limitedEntries.length} 項</span>
+        </div>
+        ${
+          limitedEntries.length
+            ? limitedEntries.map((entry) => renderEventAgendaRow(entry.event, dateIso, entry.highlight, entry)).join('')
+            : `<div class="empty-state">
+                <img class="empty-mascot" src="./mascot-limited.png?v=1" alt="" width="72" height="72" aria-hidden="true">
+                <p class="empty-title">這天沒有符合篩選的限定活動</p>
+                <p>${hasActiveFilter ? '目前正套用篩選或搜尋條件，重設後可睇齊當日全部限定活動。' : '可睇下方長駐商場裝置或常設親子景點。'}</p>
+                ${hasActiveFilter ? '<button type="button" class="btn btn-secondary btn-sm" data-reset-filters>重設篩選睇全部</button>' : ''}
+              </div>`
+        }
+      </div>
+    `);
+    if (sessionEntries.length) {
       sections.push(`
         <div class="agenda-group">
-          <div class="agenda-group-head">
-            <span class="agenda-group-title">當日限定與特別場次</span>
-            <span class="agenda-group-count">${bucket.dated.length} 項</span>
+          <div class="mascot-banner is-session">
+            <img class="mascot-banner-img is-sm" src="./mascot-limited.png?v=1" alt="" width="48" height="48" aria-hidden="true">
+            <div class="mascot-banner-copy">
+              <span class="mascot-banner-title">長駐展覽特別場次</span>
+              <span class="mascot-banner-sub">見面會、飄雪、巡遊或限定表演時段</span>
+            </div>
+            <span class="mascot-banner-count">${sessionEntries.length} 項</span>
           </div>
-          ${bucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, dateIso, highlight)).join('')}
+          ${sessionEntries.map((entry) => renderEventAgendaRow(entry.event, dateIso, entry.highlight, entry)).join('')}
         </div>
       `);
-    } else {
+    }
+    if (bucket.ending.length) {
       sections.push(`
         <div class="agenda-group">
           <div class="agenda-group-head">
-            <span class="agenda-group-title">當日限定與特別場次</span>
-            <span class="agenda-group-count">0 項</span>
+            <span class="agenda-group-title">長駐展覽最後一日</span>
+            <span class="agenda-group-count">${bucket.ending.length} 項</span>
           </div>
-          <div class="empty-state">
-            <p class="empty-title">這天沒有符合篩選的限定場次</p>
-            <p>可展開下方當日開放嘅長駐商場裝置或常設親子景點。</p>
-          </div>
+          ${bucket.ending.map((ev) => renderEventAgendaRow(ev, dateIso, '今日係最後一日')).join('')}
         </div>
       `);
     }
@@ -1387,15 +1482,19 @@
     const showOngoing = state.showOngoingInAgenda || bucket.dated.length === 0;
     sections.push(`
       <div class="agenda-group">
-        <button type="button" class="agenda-toggle-btn" id="toggleOngoingBtn" aria-expanded="${String(showOngoing)}">
-          <span>當日開放長駐／商場裝置（${bucket.ongoing.length} 項）</span>
-          ${showOngoing ? ICONS.chevronUp : ICONS.chevronDown}
+        <button type="button" class="agenda-toggle-btn mascot-banner is-mall" id="toggleOngoingBtn" aria-expanded="${String(showOngoing)}">
+          <img class="mascot-banner-img" src="./mascot-mall.png?v=1" alt="" width="60" height="60" aria-hidden="true">
+          <span class="mascot-banner-copy">
+            <span class="mascot-banner-title">當日開放長駐／商場裝置（${bucket.ongoing.length} 項）</span>
+            <span class="mascot-banner-sub">${showOngoing ? '點擊收合商場主題裝置與常設展覽' : '點擊展開睇齊商場主題裝置與常設展覽'}</span>
+          </span>
+          <span class="mascot-banner-chevron">${showOngoing ? ICONS.chevronUp : ICONS.chevronDown}</span>
         </button>
         ${
           showOngoing
             ? bucket.ongoing.length > 0
               ? bucket.ongoing.map((ev) => renderEventAgendaRow(ev, dateIso, '')).join('')
-              : '<div class="empty-state"><p>沒有符合篩選的長駐活動</p></div>'
+              : '<div class="empty-state"><img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="72" height="72" aria-hidden="true"><p>沒有符合篩選的長駐活動</p></div>'
             : ''
         }
       </div>
@@ -1483,7 +1582,7 @@
                 </div>
                 ${
                   satBucket.dated.length > 0
-                    ? satBucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, wk.sat, highlight)).join('')
+                    ? satBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sat, entry.highlight, entry)).join('')
                     : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
                 }
               </div>
@@ -1494,7 +1593,7 @@
                 </div>
                 ${
                   sunBucket.dated.length > 0
-                    ? sunBucket.dated.map(({ event, highlight }) => renderEventAgendaRow(event, wk.sun, highlight)).join('')
+                    ? sunBucket.dated.map((entry) => renderEventAgendaRow(entry.event, wk.sun, entry.highlight, entry)).join('')
                     : '<div class="empty-state"><p>這天沒有符合篩選的限定活動</p></div>'
                 }
               </div>
@@ -1533,8 +1632,10 @@
     if (rows.length === 0) {
       listEl.innerHTML = `
         <div class="empty-state">
+          <img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="80" height="80" aria-hidden="true">
           <p class="empty-title">找不到符合條件的活動</p>
           <p>請嘗試清除搜尋關鍵字或切換篩選分類。</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-reset-filters>重設篩選睇全部</button>
         </div>
       `;
     } else {
@@ -1652,6 +1753,7 @@
     if (state.plans.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
+          <img class="empty-mascot" src="./mascot-weekend.png?v=1" alt="" width="84" height="84" aria-hidden="true">
           <p class="empty-title">暫時未有已排定嘅家庭行程</p>
           <p>在「月曆」或「週末精選」點擊「加入當日行程」，就可以整理成一家大細嘅出發時間表並匯出 .ics。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
@@ -1902,6 +2004,256 @@
       .join('');
   }
 
+  // --- Hong Kong Map View ---
+  const LEAFLET_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  const LEAFLET_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+  // Lands Department open basemap: free, no key, Traditional Chinese labels.
+  const MAP_BASE_TILES = 'https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/basemap/wgs84/{z}/{x}/{y}.png';
+  const MAP_LABEL_TILES = 'https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/label/hk/tc/wgs84/{z}/{x}/{y}.png';
+  const MAP_ATTRIBUTION =
+    '<a href="https://api.portal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noopener">&copy; 地政總署地圖資料</a>';
+  const MAP_KIND_ORDER = { limited: 0, session: 1, ongoing: 2 };
+  const mapView = { promise: null, map: null, layer: null, tiles: null, markers: new Map(), fitKey: '' };
+
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (mapView.promise) return mapView.promise;
+    mapView.promise = new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = LEAFLET_CSS;
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = LEAFLET_JS;
+      js.onload = () => resolve(window.L);
+      js.onerror = () => {
+        mapView.promise = null;
+        reject(new Error('leaflet'));
+      };
+      document.head.appendChild(js);
+    });
+    return mapView.promise;
+  }
+
+  function getMapScopeDates() {
+    const today = getTodayIso();
+    if (state.mapScope === 'today') return [today];
+    if (state.mapScope === 'weekend') {
+      const wk = getCurrentWeekend();
+      return [wk.sat, wk.sun].filter((d) => d >= today);
+    }
+    return Array.from({ length: 14 }, (_, i) => addDays(today, i));
+  }
+
+  // Where an event stands inside the chosen days: limited dates, a special session, or just open.
+  function getMapEntry(ev, dates) {
+    const limitedDates = [];
+    const sessions = [];
+    let open = false;
+    for (const d of dates) {
+      if (ev.scheduleType === 'dated') {
+        if ((ev.dates || []).includes(d)) limitedDates.push(d);
+      } else if (ev.scheduleType === 'ongoing') {
+        const sp = (ev.specialDates || []).find((s) => s.date === d);
+        if (sp) sessions.push(sp);
+        if (sp || isOngoingOpenOnDate(ev, d)) open = true;
+      }
+    }
+    if (limitedDates.length) return { ev, kind: 'limited', dates: limitedDates, note: '' };
+    if (sessions.length) return { ev, kind: 'session', dates: sessions.map((s) => s.date), note: sessions[0].note };
+    if (open) return { ev, kind: 'ongoing', dates: [], note: '' };
+    return null;
+  }
+
+  function mapEntryWhen(entry) {
+    if (entry.kind === 'ongoing') {
+      return entry.ev.ongoingRange ? `長駐至 ${formatShortDate(entry.ev.ongoingRange.end)}` : '長駐';
+    }
+    const days = entry.dates.map((d) => `${formatShortDate(d)}（${WEEKDAYS_ZH[parseIso(d).getDay()].replace('星期', '')}）`).join('、');
+    if (entry.kind === 'session') return `${days}${entry.note ? `｜${entry.note}` : ''}`;
+    const all = entry.ev.dates || [];
+    return all.length <= 1 ? `${days}｜只此一日` : days;
+  }
+
+  function groupMapPlaces(entries) {
+    const places = new Map();
+    for (const entry of entries) {
+      const key = `${entry.ev.lat.toFixed(3)},${entry.ev.lng.toFixed(3)}`;
+      if (!places.has(key)) places.set(key, { key, lat: entry.ev.lat, lng: entry.ev.lng, entries: [] });
+      places.get(key).entries.push(entry);
+    }
+    for (const place of places.values()) {
+      place.entries.sort((a, b) => MAP_KIND_ORDER[a.kind] - MAP_KIND_ORDER[b.kind] || (a.dates[0] || '').localeCompare(b.dates[0] || ''));
+      place.kind = place.entries[0].kind;
+      place.firstDate = place.entries
+        .filter((e) => e.kind === place.kind)
+        .flatMap((e) => e.dates)
+        .sort()[0];
+    }
+    return [...places.values()];
+  }
+
+  function renderMapPopup(place) {
+    const first = place.entries[0].ev;
+    const rows = place.entries
+      .map((entry) => {
+        const label = entry.kind === 'limited' ? '限定' : entry.kind === 'session' ? '特別場次' : '長駐';
+        return `
+          <div class="map-pop-item is-${entry.kind}">
+            ${renderEventPhoto(entry.ev, 'map-pop-thumb') || renderThumbPlaceholder(entry.ev, 'map-pop-thumb')}
+            <div class="map-pop-copy">
+              <span class="ev-kind-row"><span class="ev-kind">${label}</span></span>
+              <button type="button" class="map-pop-title" data-open-event="${esc(entry.ev.id)}">${esc(entry.ev.title)}</button>
+              <span class="map-pop-when">${esc(mapEntryWhen(entry))}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+    return `
+      <div class="map-pop">
+        <div class="map-pop-place">${esc(first.location || first.district || '')}</div>
+        ${rows}
+        <a class="btn btn-sm btn-quiet map-pop-nav" href="${esc(googleMapsUrl(first))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>路線導航</span></a>
+      </div>
+    `;
+  }
+
+  function renderMapList(entries, placeKeyOf) {
+    const listEl = document.getElementById('mapList');
+    const countEl = document.getElementById('mapListCount');
+    if (!listEl) return;
+    const rows = entries
+      .filter((e) => e.kind !== 'ongoing')
+      .sort((a, b) => a.dates[0].localeCompare(b.dates[0]) || MAP_KIND_ORDER[a.kind] - MAP_KIND_ORDER[b.kind]);
+    const limitedCount = rows.filter((e) => e.kind === 'limited').length;
+    if (countEl) countEl.textContent = `限定 ${limitedCount}｜特別場次 ${rows.length - limitedCount}`;
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="empty-state"><p class="empty-title">呢段日子冇限定活動</p><p>可以揀「未來 14 日」或者睇地圖上嘅長駐展覽。</p></div>';
+      return;
+    }
+    listEl.innerHTML = rows
+      .map((entry) => {
+        const d = entry.dates[0];
+        return `
+          <button type="button" class="map-list-row is-${entry.kind}" data-map-focus="${esc(placeKeyOf(entry))}">
+            <span class="map-list-date"><span>${formatShortDate(d)}</span><span>${WEEKDAYS_ZH[parseIso(d).getDay()].replace('星期', '週')}</span></span>
+            <span class="map-list-copy">
+              <span class="ev-kind-row"><span class="ev-kind">${entry.kind === 'limited' ? '限定' : '特別場次'}</span>${entry.dates.length > 1 ? `<span class="ev-scarcity">共 ${entry.dates.length} 日</span>` : ''}</span>
+              <span class="map-list-name">${esc(entry.ev.title)}</span>
+              <span class="map-list-where">${esc(entry.ev.district || entry.ev.location || '')}${entry.note ? `｜${esc(entry.note)}` : ''}</span>
+            </span>
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  async function renderMapView(filteredEvents) {
+    document.querySelectorAll('[data-map-scope]').forEach((btn) => {
+      const active = btn.dataset.mapScope === state.mapScope;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    const onlyBtn = document.getElementById('mapLimitedOnly');
+    if (onlyBtn) {
+      onlyBtn.classList.toggle('is-active', state.mapLimitedOnly);
+      onlyBtn.setAttribute('aria-pressed', String(state.mapLimitedOnly));
+    }
+
+    const dates = getMapScopeDates();
+    const entries = filteredEvents
+      .filter((ev) => Number.isFinite(ev.lat) && Number.isFinite(ev.lng))
+      .map((ev) => getMapEntry(ev, dates))
+      .filter((entry) => entry && (!state.mapLimitedOnly || entry.kind !== 'ongoing'));
+    const places = groupMapPlaces(entries);
+    const placeKeyOf = (entry) => `${entry.ev.lat.toFixed(3)},${entry.ev.lng.toFixed(3)}`;
+    renderMapList(entries, placeKeyOf);
+
+    const statusEl = document.getElementById('mapStatus');
+    let L;
+    try {
+      L = await loadLeaflet();
+    } catch (_) {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = '地圖載入唔到，請檢查網絡後再試；右邊清單仍然可用。';
+      }
+      return;
+    }
+    if (statusEl) statusEl.hidden = true;
+    if (state.view !== 'map') return;
+
+    const canvas = document.getElementById('mapCanvas');
+    if (!mapView.map) {
+      mapView.map = L.map(canvas, { zoomControl: true, scrollWheelZoom: true }).setView([22.35, 114.12], 11);
+      mapView.layer = L.layerGroup().addTo(mapView.map);
+      // Leaflet stops clicks from leaving popups, so open event details from here.
+      mapView.map.on('popupopen', (e) => {
+        e.popup.getElement()?.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-open-event]');
+          if (!btn) return;
+          state.activeEventId = btn.dataset.openEvent;
+          renderDetailDrawer();
+        });
+      });
+    }
+    if (!mapView.tiles) {
+      mapView.tiles = L.layerGroup([
+        L.tileLayer(MAP_BASE_TILES, { attribution: MAP_ATTRIBUTION, maxZoom: 19, minZoom: 10 }),
+        L.tileLayer(MAP_LABEL_TILES, { maxZoom: 19, minZoom: 10 })
+      ]).addTo(mapView.map);
+      mapView.map.setMaxBounds([[22.1, 113.8], [22.6, 114.5]]);
+    }
+    // The government basemap has no dark style, so dim it in dark mode.
+    canvas.classList.toggle('is-dark', document.documentElement.dataset.theme === 'dark');
+    mapView.map.invalidateSize();
+
+    mapView.layer.clearLayers();
+    mapView.markers.clear();
+    for (const place of places) {
+      const count = place.entries.filter((e) => e.kind === place.kind).length;
+      const html =
+        place.kind === 'ongoing'
+          ? '<span class="map-dot"></span>'
+          : `<span class="map-pin is-${place.kind}">${formatShortDate(place.firstDate)}${count > 1 ? `<span class="map-pin-count">${count}</span>` : ''}</span>`;
+      const marker = L.marker([place.lat, place.lng], {
+        icon: L.divIcon({ className: `map-marker is-${place.kind}`, html, iconSize: null }),
+        title: place.entries.map((e) => e.ev.title).join('、'),
+        zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 500 : 0,
+        keyboard: true
+      });
+      marker.bindPopup(renderMapPopup(place), { maxWidth: 300, minWidth: 240, autoPanPadding: [24, 24] });
+      marker.addTo(mapView.layer);
+      mapView.markers.set(place.key, marker);
+    }
+
+    const origin = getActiveOrigin();
+    if (Number.isFinite(origin.lat) && Number.isFinite(origin.lng)) {
+      L.marker([origin.lat, origin.lng], {
+        icon: L.divIcon({ className: 'map-marker is-home', html: `<span class="map-home">${esc(origin.label)}</span>`, iconSize: null }),
+        interactive: false,
+        zIndexOffset: 1500
+      }).addTo(mapView.layer);
+    }
+
+    const fitKey = `${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.search || ''}|${places.length}`;
+    if (fitKey !== mapView.fitKey && places.length) {
+      mapView.fitKey = fitKey;
+      mapView.map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 14 });
+    }
+  }
+
+  function focusMapPlace(key) {
+    const marker = mapView.markers.get(key);
+    if (!marker || !mapView.map) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) mapView.map.setView(marker.getLatLng(), 15);
+    else mapView.map.flyTo(marker.getLatLng(), 15, { duration: 0.6 });
+    marker.openPopup();
+    document.getElementById('mapCanvas')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   function renderAll() {
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);
@@ -1915,6 +2267,8 @@
       renderDirectoryView(filtered);
     } else if (state.view === 'plan') {
       renderPlanView();
+    } else if (state.view === 'map') {
+      renderMapView(filtered);
     }
     if (state.activeEventId) {
       renderDetailDrawer();
@@ -2034,6 +2388,25 @@
         return;
       }
 
+      const mapScopeBtn = e.target.closest('[data-map-scope]');
+      if (mapScopeBtn) {
+        state.mapScope = mapScopeBtn.dataset.mapScope;
+        renderAll();
+        return;
+      }
+
+      if (e.target.closest('#mapLimitedOnly')) {
+        state.mapLimitedOnly = !state.mapLimitedOnly;
+        renderAll();
+        return;
+      }
+
+      const mapFocusBtn = e.target.closest('[data-map-focus]');
+      if (mapFocusBtn) {
+        focusMapPlace(mapFocusBtn.dataset.mapFocus);
+        return;
+      }
+
       const filterChip = e.target.closest('#filterStrip .chip');
       if (filterChip) {
         state.filter = filterChip.dataset.filter;
@@ -2112,6 +2485,15 @@
       if (toggleOngoing) {
         state.showOngoingInAgenda = !state.showOngoingInAgenda;
         renderAgendaPane(getFilteredEvents());
+        return;
+      }
+
+      if (e.target.closest('[data-reset-filters]')) {
+        state.filter = 'all';
+        state.search = '';
+        const input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        renderAll();
         return;
       }
 
@@ -2383,6 +2765,7 @@
       try {
         localStorage.setItem(STORAGE_KEYS.theme, next);
       } catch (_) {}
+      if (state.view === 'map') renderAll();
     });
 
     document.getElementById('exportIcsBtn')?.addEventListener('click', () => {
