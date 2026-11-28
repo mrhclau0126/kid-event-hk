@@ -1,8 +1,10 @@
 project_id = "kid-event-hk"
 
 [auth]
-site_url = "https://gokids-hk.vercel.app"
+site_url = "https://gokids-hk.com"
 additional_redirect_urls = [
+  "https://gokids-hk.com/**",
+  "https://www.gokids-hk.com/**",
   "https://gokids-hk.vercel.app/**",
   "https://kid-event-hk.vercel.app/**"
 ]

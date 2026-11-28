@@ -3142,7 +3142,7 @@
         persistRememberLoginPref('');
         const redirectTo = window.location.protocol.startsWith('http')
           ? `${window.location.origin}${window.location.pathname}`
-          : 'https://gokids-hk.vercel.app/';
+          : 'https://gokids-hk.com/';
         const { error } = await sbClient.auth.signInWithOAuth({
           provider,
           options: {
@@ -3176,7 +3176,7 @@
 
         const redirectTo = window.location.protocol.startsWith('http')
           ? `${window.location.origin}${window.location.pathname}`
-          : 'https://gokids-hk.vercel.app/';
+          : 'https://gokids-hk.com/';
 
         if (submitBtn) submitBtn.disabled = true;
 
