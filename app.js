@@ -61,6 +61,7 @@
     selectedDate: '2026-11-28',
     showOngoingInAgenda: false,
     mapScope: 'fortnight',
+    daySheet: null,
     mapLimitedOnly: false,
     activeEventId: null,
     user: null,
@@ -222,6 +223,7 @@
   let cloudSaveTimer = null;
 
   const ICONS = {
+    share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-share"></use></svg>',
     mapPin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
     nav: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-nav"></use></svg>',
     car: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle></svg>',
@@ -676,6 +678,8 @@
     }
     const filter = params.get('filter');
     if (filter) state.filter = filter;
+    const sharedEvent = params.get('event');
+    if (sharedEvent) state.activeEventId = sharedEvent;
     const q = params.get('q');
     if (q) {
       state.search = q;
@@ -694,9 +698,44 @@
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
     if (state.search.trim()) params.set('q', state.search.trim());
+    if (state.activeEventId) params.set('event', state.activeEventId);
     const qs = params.toString();
     const next = qs ? `?${qs}` : window.location.pathname;
     window.history.replaceState(null, '', next);
+  }
+
+  // --- Share one event with friends ---
+  function getShareBaseUrl() {
+    return window.location.protocol.startsWith('http')
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://gokids-hk.vercel.app/';
+  }
+
+  function getEventShareUrl(ev) {
+    return `${getShareBaseUrl()}?event=${encodeURIComponent(ev.id)}`;
+  }
+
+  async function shareEvent(eventId) {
+    const ev = getAllEvents().find((item) => item.id === eventId);
+    if (!ev) return;
+    const url = getEventShareUrl(ev);
+    const lines = [ev.title, ev.dateText, ev.location].filter(Boolean).map((t) => String(t).trim());
+    const text = `${lines.join('\n')}\n（GO KIDS HK 親子活動）`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: ev.title, text, url });
+        return;
+      } catch (err) {
+        // Closing the share sheet is not an error worth reporting.
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      showToast('已複製活動資料同連結，可以貼畀朋友');
+    } catch (_) {
+      showToast(url);
+    }
   }
 
   // --- Data Queries ---
@@ -1285,9 +1324,13 @@
             : '';
 
         const footLeft =
-          overflowCount > 0 ? `<span class="day-more">其餘 +${overflowCount} 場</span>` : '<span></span>';
+          overflowCount > 0
+            ? `<button type="button" class="day-foot-btn day-more" data-day-sheet="${iso}" data-day-tab="limited">其餘 +${overflowCount} 場</button>`
+            : '<span></span>';
         const footRight =
-          bucket.ongoing.length > 0 ? `<span>長駐 ${bucket.ongoing.length} 項</span>` : '';
+          bucket.ongoing.length > 0
+            ? `<button type="button" class="day-foot-btn" data-day-sheet="${iso}" data-day-tab="ongoing">長駐 ${bucket.ongoing.length} 項</button>`
+            : '';
 
         const wkShort = WEEKDAYS_ZH[dow].replace('星期', '週');
 
@@ -1439,6 +1482,7 @@
                 <span>${planned ? '已排入當日' : '加入當日行程'}</span>
               </button>
               <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}">${ICONS.share}<span>分享</span></button>
               ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>連結</span></a>` : ''}
             </div>
           </div>
@@ -1796,6 +1840,7 @@
                 <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
                   ${ICONS.heart}
                 </button>
+                <button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>
                 ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
               </div>
             </div>
@@ -1968,6 +2013,9 @@
       ${renderZoomableHero(ev)}
       ${renderEventGallery(ev)}
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
+      <div class="detail-share-row">
+        <button type="button" class="btn btn-secondary" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享畀朋友</span></button>
+      </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
       <div class="detail-kv-list">
@@ -2081,6 +2129,7 @@
             ${ICONS.heart}
             <span>${saved ? '已收藏' : '收藏'}</span>
           </button>
+          <button type="button" class="btn btn-quiet" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享</span></button>
           <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}">下載 .ics</button>
         </div>
       </div>
@@ -2099,6 +2148,77 @@
     el.innerHTML = files
       .map((f) => `<span>${esc(f.name)}（${f.count} 項活動）</span>`)
       .join('');
+  }
+
+  // --- One day, every event: 限定／特別場次 vs 長駐展覽 ---
+  function openDaySheet(dateIso, tab) {
+    state.selectedDate = dateIso;
+    const [y, m] = dateIso.split('-').map(Number);
+    state.currentMonth = { year: y, month: m };
+    const bucket = getDayBucket(dateIso, getFilteredEvents());
+    state.daySheet = { date: dateIso, tab: tab || (bucket.dated.length ? 'limited' : 'ongoing') };
+    renderAll();
+    document.getElementById('closeDaySheetBtn')?.focus();
+  }
+
+  function closeDaySheet() {
+    if (!state.daySheet) return false;
+    const date = state.daySheet.date;
+    state.daySheet = null;
+    document.getElementById('daySheet').hidden = true;
+    document.getElementById('dayBackdrop').hidden = true;
+    document.querySelector(`[data-select-date="${date}"]`)?.focus();
+    return true;
+  }
+
+  function renderDaySheet(filteredEvents) {
+    const sheet = document.getElementById('daySheet');
+    const body = document.getElementById('daySheetBody');
+    if (!sheet || !body || !state.daySheet) return;
+    const { date, tab } = state.daySheet;
+    const bucket = getDayBucket(date, filteredEvents);
+    const limited = bucket.dated.filter((e) => entryKind(e) === 'limited');
+    const sessions = bucket.dated.filter((e) => entryKind(e) === 'session');
+    const endingIds = new Set(bucket.ending.map((e) => e.id));
+    const others = bucket.ongoing.filter((e) => !endingIds.has(e.id));
+    const ongoingCount = bucket.ending.length + others.length;
+
+    document.getElementById('daySheetTitle').textContent = formatZhDate(date);
+    document.getElementById('daySheetSub').textContent =
+      `限定 ${limited.length}｜特別場次 ${sessions.length}｜長駐 ${ongoingCount}${bucket.plansForDay.length ? `｜已排 ${bucket.plansForDay.length}` : ''}`;
+    const tabs = { limited: document.getElementById('dayTabLimited'), ongoing: document.getElementById('dayTabOngoing') };
+    tabs.limited.textContent = `限定／特別場次 ${limited.length + sessions.length}`;
+    tabs.ongoing.textContent = `長駐展覽 ${ongoingCount}`;
+    for (const [k, btn] of Object.entries(tabs)) {
+      btn.classList.toggle('is-active', k === tab);
+      btn.setAttribute('aria-selected', String(k === tab));
+    }
+    body.setAttribute('aria-labelledby', tab === 'limited' ? 'dayTabLimited' : 'dayTabOngoing');
+
+    const group = (title, count, rows, cls = '') =>
+      count
+        ? `<div class="agenda-group ${cls}"><div class="agenda-group-head"><span class="agenda-group-title">${title}</span><span class="agenda-group-count">${count} 項</span></div>${rows}</div>`
+        : '';
+    let html;
+    if (tab === 'limited') {
+      html =
+        group('限定活動（過咗就冇）', limited.length, limited.map((en) => renderEventAgendaRow(en.event, date, en.highlight, en)).join(''), 'is-limited-group') +
+        group('長駐展覽特別場次', sessions.length, sessions.map((en) => renderEventAgendaRow(en.event, date, en.highlight, en)).join(''));
+      if (!html) html = '<div class="empty-state"><p class="empty-title">呢日冇限定活動</p><p>可以睇「長駐展覽」分頁。</p></div>';
+    } else {
+      html =
+        group('今日係最後一日', bucket.ending.length, bucket.ending.map((ev) => renderEventAgendaRow(ev, date, '長駐展覽今日完')).join('')) +
+        group('長駐展覽', others.length, others.map((ev) => renderEventAgendaRow(ev, date, '')).join(''));
+      if (!html) html = '<div class="empty-state"><p class="empty-title">呢日冇長駐展覽開放</p></div>';
+    }
+    const sameView = sheet.dataset.renderedTab === tab && sheet.dataset.renderedDate === date && !sheet.hidden;
+    const keepScroll = sameView ? body.scrollTop : 0;
+    body.innerHTML = html;
+    body.scrollTop = keepScroll;
+    sheet.dataset.renderedTab = tab;
+    sheet.dataset.renderedDate = date;
+    sheet.hidden = false;
+    document.getElementById('dayBackdrop').hidden = false;
   }
 
   // --- Hong Kong Map View ---
@@ -2367,6 +2487,7 @@
     } else if (state.view === 'map') {
       renderMapView(filtered);
     }
+    if (state.daySheet) renderDaySheet(filtered);
     if (state.activeEventId) {
       renderDetailDrawer();
     }
@@ -2557,12 +2678,29 @@
         return;
       }
 
+      const shareBtn = e.target.closest('[data-share-event]');
+      if (shareBtn) {
+        shareEvent(shareBtn.dataset.shareEvent);
+        return;
+      }
+
+      const daySheetBtn = e.target.closest('[data-day-sheet]');
+      if (daySheetBtn) {
+        openDaySheet(daySheetBtn.dataset.daySheet, daySheetBtn.dataset.dayTab);
+        return;
+      }
+
+      const dayTabBtn = e.target.closest('#daySheet [data-day-tab]');
+      if (dayTabBtn && state.daySheet) {
+        state.daySheet.tab = dayTabBtn.dataset.dayTab;
+        renderAll();
+        dayTabBtn.focus();
+        return;
+      }
+
       const dayBtn = e.target.closest('[data-select-date]');
       if (dayBtn) {
-        state.selectedDate = dayBtn.dataset.selectDate;
-        const [y, m] = state.selectedDate.split('-').map(Number);
-        state.currentMonth = { year: y, month: m };
-        renderAll();
+        openDaySheet(dayBtn.dataset.selectDate);
         return;
       }
 
@@ -2884,8 +3022,11 @@
     const closeDetail = () => {
       state.activeEventId = null;
       renderDetailDrawer();
+      writeUrlState();
     };
     document.getElementById('closeDetailBtn')?.addEventListener('click', closeDetail);
+    document.getElementById('closeDaySheetBtn')?.addEventListener('click', closeDaySheet);
+    document.getElementById('dayBackdrop')?.addEventListener('click', closeDaySheet);
     document.getElementById('detailBackdrop')?.addEventListener('click', closeDetail);
 
     // Sync modal open/close
@@ -3078,15 +3219,16 @@
     document.addEventListener('keydown', (e) => {
       if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches('[role="gridcell"][data-select-date]')) {
         e.preventDefault();
-        state.selectedDate = e.target.dataset.selectDate;
-        const [y, m] = state.selectedDate.split('-').map(Number);
-        state.currentMonth = { year: y, month: m };
-        renderAll();
+        openDaySheet(e.target.dataset.selectDate);
         return;
       }
       if (e.key === 'Escape') {
         if (closeLightbox()) return;
-        if (state.activeEventId) closeDetail();
+        if (state.activeEventId) {
+          closeDetail();
+          return;
+        }
+        if (closeDaySheet()) return;
         if (syncBackdrop && !syncBackdrop.hidden) closeSync();
         if (importBackdrop && !importBackdrop.hidden) closeImport();
         if (addBackdrop && !addBackdrop.hidden) closeAdd();
