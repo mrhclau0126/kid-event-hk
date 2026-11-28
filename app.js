@@ -48,6 +48,8 @@
     originKey: 'tsing-yi',
     originCustom: '',
     view: 'calendar',
+    calMode: '14days', // '14days' | 'month'
+    fortnightStart: '2026-11-28',
     filter: 'all',
     search: '',
     dirType: 'all',
@@ -59,6 +61,19 @@
     user: null,
     syncState: 'idle' // 'idle' | 'syncing' | 'synced' | 'error'
   };
+
+  const SAFE_FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=960&q=80';
+
+  function getEventPhoto(ev) {
+    if (ev && ev.imageUrl) return ev.imageUrl;
+    const txt = `${(ev && ev.title) || ''} ${((ev && ev.tags) || []).join(' ')}`.toLowerCase();
+    if (/濕地/.test(txt)) return 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=960&q=80';
+    if (/郊野|行山|大自然/.test(txt)) return 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=960&q=80';
+    if (/市集|bazaar|market/.test(txt)) return 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=960&q=80';
+    if (/工作坊|烘|steam|科技/.test(txt)) return 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=960&q=80';
+    if (/飄雪|冰雪/.test(txt)) return 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=960&q=80';
+    return SAFE_FALLBACK_PHOTO;
+  }
 
   let sbClient = null;
   let cloudSaveTimer = null;
@@ -480,6 +495,7 @@
     const date = params.get('date');
     if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
       state.selectedDate = date;
+      state.fortnightStart = date;
       const [y, m] = date.split('-').map(Number);
       state.currentMonth = { year: y, month: m };
     } else {
@@ -487,8 +503,13 @@
       const winStart = (state.dataset && state.dataset.meta && state.dataset.meta.windowStart) || today;
       const winEnd = (state.dataset && state.dataset.meta && state.dataset.meta.windowEnd) || addDays(winStart, 14);
       state.selectedDate = today >= winStart && today <= winEnd ? today : winStart;
+      state.fortnightStart = state.selectedDate;
       const [y, m] = state.selectedDate.split('-').map(Number);
       state.currentMonth = { year: y, month: m };
+    }
+    const mode = params.get('mode');
+    if (mode === 'month' || mode === '14days') {
+      state.calMode = mode;
     }
     const filter = params.get('filter');
     if (filter) state.filter = filter;
@@ -504,6 +525,7 @@
     if (window.location.protocol === 'file:') return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
+    if (state.calMode !== '14days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'tsing-yi') params.set('from', state.originKey);
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
@@ -832,36 +854,238 @@
     });
   }
 
+  function pickFeaturedBannerEvents(filteredEvents) {
+    const { sat, sun } = getCurrentWeekend();
+    const nextSat = addDays(sat, 7);
+    const nextSun = addDays(sun, 7);
+    const priorityDates = [sat, sun, nextSat, nextSun];
+
+    const scored = filteredEvents
+      .filter((ev) => !ev.isAlert)
+      .map((ev) => {
+        let score = 0;
+        let featureDate = '';
+        let featureNote = '';
+        if (ev.imageKind === 'official') score += 40;
+        for (let i = 0; i < priorityDates.length; i++) {
+          const d = priorityDates[i];
+          const sp = (ev.specialDates || []).find((s) => s.date === d);
+          if (sp) {
+            score += i < 2 ? 35 : 22;
+            if (!featureDate) {
+              featureDate = d;
+              featureNote = sp.note;
+            }
+          } else if (ev.dates && ev.dates.includes(d)) {
+            score += i < 2 ? 28 : 18;
+            if (!featureDate) featureDate = d;
+          }
+        }
+        if (ev.isFree) score += 8;
+        if (isNearActiveOrigin(ev)) score += 10;
+        if (ev.parkingLevel === 'confirmed') score += 6;
+        if (!featureDate) {
+          featureDate =
+            (ev.dates && ev.dates[0]) ||
+            (ev.specialDates && ev.specialDates[0] && ev.specialDates[0].date) ||
+            sat;
+        }
+        return { ev, score, featureDate, featureNote };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    return scored.slice(0, 8);
+  }
+
+  function buildFeaturedBannersHtml(filteredEvents) {
+    const picks = pickFeaturedBannerEvents(filteredEvents);
+    if (!picks.length) return '';
+
+    return picks
+      .map(({ ev, featureDate, featureNote }) => {
+        const planned = isPlanned(ev.id, featureDate);
+        const saved = state.savedIds.has(ev.id);
+        const distLabel = formatDistanceLabel(ev);
+        const nearNow = isNearActiveOrigin(ev);
+        const photoUrl = getEventPhoto(ev);
+        const stampText = ev.scheduleType === 'dated' || featureNote
+          ? `${formatShortDate(featureDate)} ${WEEKDAYS_ZH[parseIso(featureDate).getDay()].replace('星期', '週')}`
+          : '聖誕檔期熱選';
+        const copy = featureNote || ev.summary || ev.dateText || '';
+
+        return `
+          <article class="featured-banner">
+            <button type="button" class="banner-media-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
+              <img class="banner-media-img" src="${esc(photoUrl)}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
+              <span class="banner-date-stamp">${esc(stampText)}</span>
+            </button>
+            <div class="banner-body">
+              <div class="item-badges">
+                ${eventCategoryTags(ev).slice(0, 2).join('')}
+                ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
+                ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+              </div>
+              <button type="button" class="banner-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+              <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
+              <div class="item-meta-strip">
+                <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district || ev.location)}</span></span>
+                <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+              </div>
+              <div class="banner-actions">
+                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(featureDate)}">
+                  ${planned ? ICONS.check : ICONS.addToPlan}
+                  <span>${planned ? '已排入行程' : '加入行程'}</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
+                <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
+                  ${ICONS.heart}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
   function renderWeekendTicket(filteredEvents) {
+    const showcase = document.getElementById('featuredShowcase');
     const dates = document.getElementById('weekendTicketDates');
-    if (!dates) return;
+    const rail = document.getElementById('featuredBanners');
+    if (!showcase || !dates || !rail) return;
 
     const { sat, sun } = getCurrentWeekend();
-    dates.innerHTML = [[sat, '星期六'], [sun, '星期日']].map(([iso, label]) => {
+    dates.innerHTML = [[sat, '週六'], [sun, '週日']].map(([iso, label]) => {
       const count = getDayBucket(iso, filteredEvents).dated.length;
       return `
-        <div class="weekend-ticket-day">
-          <span>${label}</span>
+        <span class="featured-wk-chip">
           <time datetime="${iso}">${formatShortDate(iso)}</time>
-          <span>${count} 場限定</span>
-        </div>
+          <span>${label} ${count} 場</span>
+        </span>
       `;
     }).join('');
-    dates.parentElement.hidden = false;
+
+    const html = buildFeaturedBannersHtml(filteredEvents);
+    rail.innerHTML = html;
+    showcase.hidden = !html;
   }
 
   function renderCalendarGrid(filteredEvents) {
-    const { year, month } = state.currentMonth;
+    const workbench = document.getElementById('calendarWorkbench');
+    const weekdayRow = document.getElementById('weekdayRow');
     const monthLabel = document.getElementById('monthLabel');
-    if (monthLabel) monthLabel.textContent = `${year} 年 ${month} 月`;
-
     const grid = document.getElementById('calendarGrid');
     if (!grid) return;
+
+    const isFortnight = state.calMode === '14days';
+    if (workbench) workbench.classList.toggle('is-fortnight', isFortnight);
+    grid.classList.toggle('is-fortnight', isFortnight);
+    if (weekdayRow) weekdayRow.hidden = isFortnight;
+
+    document.querySelectorAll('[data-cal-mode]').forEach((btn) => {
+      const active = btn.dataset.calMode === state.calMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const todayIso = getTodayIso();
+
+    if (isFortnight) {
+      const startIso = state.fortnightStart || state.selectedDate || todayIso;
+      const endIso = addDays(startIso, 13);
+      if (monthLabel) {
+        const sDt = parseIso(startIso);
+        const eDt = parseIso(endIso);
+        monthLabel.textContent = `${sDt.getMonth() + 1} 月 ${sDt.getDate()} 日至 ${eDt.getMonth() + 1} 月 ${eDt.getDate()} 日`;
+      }
+
+      const cellsHtml = [];
+      for (let i = 0; i < 14; i++) {
+        const iso = addDays(startIso, i);
+        const dt = parseIso(iso);
+        const dow = dt.getDay();
+        const isWeekend = dow === 0 || dow === 6;
+        const isSelected = iso === state.selectedDate;
+        const isToday = iso === todayIso;
+        const bucket = getDayBucket(iso, filteredEvents);
+
+        const classes = ['day-cell'];
+        if (isWeekend) classes.push('is-weekend');
+        if (dow === 0) classes.push('is-sunday');
+        if (isSelected) classes.push('is-selected');
+        if (isToday) classes.push('is-today');
+
+        const visibleDated = bucket.dated.slice(0, 5);
+        const overflowCount = bucket.dated.length - visibleDated.length;
+
+        const eventsHtml = visibleDated
+          .map(({ event, highlight }) => {
+            const planned = isPlanned(event.id, iso);
+            const cls = ['fortnight-ev-btn'];
+            if (planned) cls.push('is-planned');
+            else if (event.isAlert || event.needsConfirm) cls.push('is-alert');
+            const subText = event.primaryTime || highlight || event.district || '';
+            return `
+              <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}">
+                <img class="fortnight-ev-thumb" src="${esc(getEventPhoto(event))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
+                <span class="fortnight-ev-copy">
+                  <span class="fortnight-ev-title">${esc(event.title)}</span>
+                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 18))}</span>` : ''}
+                </span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const upcomingHtml =
+          visibleDated.length < 5 && bucket.upcomingNotes.length > 0
+            ? `<div class="day-event-pill is-upcoming">提早留意 ${bucket.upcomingNotes.length} 項</div>`
+            : '';
+
+        const planBadge =
+          bucket.plansForDay.length > 0
+            ? `<span class="day-plan-badge">已排 ${bucket.plansForDay.length}</span>`
+            : '';
+
+        const footLeft =
+          overflowCount > 0 ? `<span class="day-more">其餘 +${overflowCount} 場</span>` : '<span></span>';
+        const footRight =
+          bucket.ongoing.length > 0 ? `<span>長駐 ${bucket.ongoing.length} 項</span>` : '';
+
+        const wkShort = WEEKDAYS_ZH[dow].replace('星期', '週');
+
+        cellsHtml.push(`
+          <div class="${classes.join(' ')}" role="gridcell" data-select-date="${iso}" tabindex="0" aria-selected="${isSelected}" aria-label="${esc(formatZhDate(iso))}，${bucket.dated.length} 項限定場次">
+            <div class="day-top">
+              <div class="day-date-head">
+                <span class="day-num">${dt.getMonth() + 1}/${dt.getDate()}</span>
+                <span class="day-wk-tag">${wkShort}</span>
+              </div>
+              ${planBadge}
+            </div>
+            <div class="day-events">
+              ${eventsHtml || '<span class="fortnight-ev-sub">可睇當日長駐展覽</span>'}
+              ${upcomingHtml}
+            </div>
+            <div class="day-foot">
+              ${footLeft}
+              ${footRight}
+            </div>
+          </div>
+        `);
+      }
+
+      grid.innerHTML = cellsHtml.join('');
+      return;
+    }
+
+    // Month mode (42 days)
+    const { year, month } = state.currentMonth;
+    if (monthLabel) monthLabel.textContent = `${year} 年 ${month} 月`;
 
     const firstDay = new Date(year, month - 1, 1);
     const startOffset = (firstDay.getDay() + 6) % 7;
     const gridStart = new Date(year, month - 1, 1 - startOffset);
-    const todayIso = getTodayIso();
 
     const cellsHtml = [];
     for (let i = 0; i < 42; i++) {
@@ -952,26 +1176,33 @@
 
     return `
       <article class="agenda-item">
-        <div class="agenda-item-top">
-          <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-          <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
-            ${ICONS.heart}
+        <div class="agenda-item-row">
+          <button type="button" class="event-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
+            <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
           </button>
-        </div>
-        ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
-        <div class="item-meta-strip">
-          ${ev.primaryTime ? `<span class="meta-cell meta-mono">${ICONS.clock}<span>${esc(ev.primaryTime)}</span></span>` : ''}
-          ${ev.district ? `<span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district)}</span></span>` : ''}
-          <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
-        </div>
-        ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
-        <div class="item-actions">
-          <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
-            ${planned ? ICONS.check : ICONS.addToPlan}
-            <span>${planned ? '已排入當日' : '加入當日行程'}</span>
-          </button>
-          <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
-          ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>連結</span></a>` : ''}
+          <div class="agenda-item-main">
+            <div class="agenda-item-top">
+              <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+              <button type="button" class="icon-btn" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏活動'}">
+                ${ICONS.heart}
+              </button>
+            </div>
+            ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
+            <div class="item-meta-strip">
+              ${ev.primaryTime ? `<span class="meta-cell meta-mono">${ICONS.clock}<span>${esc(ev.primaryTime)}</span></span>` : ''}
+              ${ev.district ? `<span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district)}</span></span>` : ''}
+              <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+            </div>
+            ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
+                ${planned ? ICONS.check : ICONS.addToPlan}
+                <span>${planned ? '已排入當日' : '加入當日行程'}</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
+              ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>連結</span></a>` : ''}
+            </div>
+          </div>
         </div>
       </article>
     `;
@@ -1118,6 +1349,10 @@
   }
 
   function renderWeekendView(filteredEvents) {
+    const bannerRail = document.getElementById('weekendFeaturedBanners');
+    if (bannerRail) {
+      bannerRail.innerHTML = buildFeaturedBannersHtml(filteredEvents);
+    }
     const container = document.getElementById('weekendList');
     if (!container) return;
 
@@ -1254,14 +1489,19 @@
 
           return `
             <div class="dir-row">
-              <div class="dir-col-stack">
-                <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-                <div class="item-badges">
-                  ${typeBadge}
-                  ${eventCategoryTags(ev).join('')}
-                  ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
-                  ${ev.isFree ? '<span class="tag tag-free">免費</span>' : `<span class="tag">${esc(ev.costSummary)}</span>`}
-                  ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
+              <div class="dir-title-wrap">
+                <button type="button" class="event-thumb-btn dir-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
+                  <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
+                </button>
+                <div class="dir-col-stack">
+                  <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                  <div class="item-badges">
+                    ${typeBadge}
+                    ${eventCategoryTags(ev).join('')}
+                    ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
+                    ${ev.isFree ? '<span class="tag tag-free">免費</span>' : `<span class="tag">${esc(ev.costSummary)}</span>`}
+                    ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
+                  </div>
                 </div>
               </div>
               <div class="dir-col-stack">
@@ -1362,6 +1602,9 @@
               <div class="plan-row${p.done ? ' is-done' : ''}">
                 <div class="plan-left">
                   <input type="checkbox" class="plan-check" data-plan-done="${esc(p.id)}" ${p.done ? 'checked' : ''} aria-label="標記已完成">
+                  <button type="button" class="event-thumb-btn plan-thumb-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">
+                    <img class="event-thumb-img" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer" data-fallback-photo>
+                  </button>
                   <div class="dir-col-stack">
                     <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                     <div class="item-meta-strip">
@@ -1443,6 +1686,7 @@
     const jumpDates = ev.dates && ev.dates.length > 0 ? ev.dates : (ev.specialDates || []).map((s) => s.date);
 
     content.innerHTML = `
+      <img class="detail-hero-photo" src="${esc(getEventPhoto(ev))}" alt="${esc(ev.title)}" referrerpolicy="no-referrer" data-fallback-photo>
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -1696,19 +1940,26 @@
         return;
       }
 
+      const openEvBtn = e.target.closest('[data-open-event]');
+      if (openEvBtn) {
+        state.activeEventId = openEvBtn.dataset.openEvent;
+        renderDetailDrawer();
+        return;
+      }
+
+      const calModeBtn = e.target.closest('[data-cal-mode]');
+      if (calModeBtn) {
+        state.calMode = calModeBtn.dataset.calMode;
+        renderAll();
+        return;
+      }
+
       const dayBtn = e.target.closest('[data-select-date]');
       if (dayBtn) {
         state.selectedDate = dayBtn.dataset.selectDate;
         const [y, m] = state.selectedDate.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
         renderAll();
-        return;
-      }
-
-      const openEvBtn = e.target.closest('[data-open-event]');
-      if (openEvBtn) {
-        state.activeEventId = openEvBtn.dataset.openEvent;
-        renderDetailDrawer();
         return;
       }
 
@@ -1894,35 +2145,75 @@
       });
     }
 
-    document.getElementById('prevMonthBtn')?.addEventListener('click', () => {
-      let { year, month } = state.currentMonth;
-      month -= 1;
-      if (month < 1) {
-        month = 12;
-        year -= 1;
+    // Period navigation (14 days or Month)
+    document.getElementById('prevPeriodBtn')?.addEventListener('click', () => {
+      if (state.calMode === '14days') {
+        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, -14);
+        state.selectedDate = state.fortnightStart;
+        const [y, m] = state.selectedDate.split('-').map(Number);
+        state.currentMonth = { year: y, month: m };
+      } else {
+        let { year, month } = state.currentMonth;
+        month -= 1;
+        if (month < 1) {
+          month = 12;
+          year -= 1;
+        }
+        state.currentMonth = { year, month };
       }
-      state.currentMonth = { year, month };
       renderAll();
     });
 
-    document.getElementById('nextMonthBtn')?.addEventListener('click', () => {
-      let { year, month } = state.currentMonth;
-      month += 1;
-      if (month > 12) {
-        month = 1;
-        year += 1;
+    document.getElementById('nextPeriodBtn')?.addEventListener('click', () => {
+      if (state.calMode === '14days') {
+        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, 14);
+        state.selectedDate = state.fortnightStart;
+        const [y, m] = state.selectedDate.split('-').map(Number);
+        state.currentMonth = { year: y, month: m };
+      } else {
+        let { year, month } = state.currentMonth;
+        month += 1;
+        if (month > 12) {
+          month = 1;
+          year += 1;
+        }
+        state.currentMonth = { year, month };
       }
-      state.currentMonth = { year, month };
       renderAll();
     });
 
     document.getElementById('jumpTodayBtn')?.addEventListener('click', () => {
       const today = getTodayIso();
       state.selectedDate = today;
+      state.fortnightStart = today;
       const [y, m] = today.split('-').map(Number);
       state.currentMonth = { year: y, month: m };
       renderAll();
     });
+
+    // Featured banner carousel arrows
+    document.getElementById('bannerPrevBtn')?.addEventListener('click', () => {
+      const rail = document.getElementById('featuredBanners');
+      if (rail) rail.scrollBy({ left: -400, behavior: 'smooth' });
+    });
+
+    document.getElementById('bannerNextBtn')?.addEventListener('click', () => {
+      const rail = document.getElementById('featuredBanners');
+      if (rail) rail.scrollBy({ left: 400, behavior: 'smooth' });
+    });
+
+    // Global image error fallback so broken external CDNs never show broken icon
+    document.addEventListener(
+      'error',
+      (e) => {
+        const img = e.target;
+        if (img && img.tagName === 'IMG' && img.hasAttribute('data-fallback-photo') && img.dataset.fallbackApplied !== '1') {
+          img.dataset.fallbackApplied = '1';
+          img.src = SAFE_FALLBACK_PHOTO;
+        }
+      },
+      true
+    );
 
     document.getElementById('prevDayBtn')?.addEventListener('click', () => {
       state.selectedDate = addDays(state.selectedDate, -1);
@@ -2146,6 +2437,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches('[role="gridcell"][data-select-date]')) {
+        e.preventDefault();
+        state.selectedDate = e.target.dataset.selectDate;
+        const [y, m] = state.selectedDate.split('-').map(Number);
+        state.currentMonth = { year: y, month: m };
+        renderAll();
+        return;
+      }
       if (e.key === 'Escape') {
         if (state.activeEventId) closeDetail();
         if (syncBackdrop && !syncBackdrop.hidden) closeSync();

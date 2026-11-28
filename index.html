@@ -225,41 +225,60 @@
   </section>
 
   <main id="mainContent" class="workspace">
-    <!-- View 1: Month Calendar Workbench -->
-    <section class="view-section is-active" id="viewCalendar" aria-label="月曆視圖">
-      <section class="weekend-ticket" aria-labelledby="weekendTicketTitle" hidden>
-        <h2 class="weekend-ticket-title" id="weekendTicketTitle">今個週末帶小朋友去邊？</h2>
-        <div class="weekend-ticket-dates" id="weekendTicketDates"></div>
-        <button type="button" class="btn btn-primary weekend-ticket-action" data-jump-view="weekends" id="weekendTicketBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-ticket"></use></svg>
-          <span>睇週末精選</span>
-        </button>
+    <!-- View 1: 14-Day / Month Calendar Workbench -->
+    <section class="view-section is-active" id="viewCalendar" aria-label="日曆視圖">
+      <section class="featured-showcase" id="featuredShowcase" aria-labelledby="featuredBannerTitle" hidden>
+        <div class="featured-head">
+          <div class="featured-head-copy">
+            <h2 class="featured-title" id="featuredBannerTitle">週末親子精選</h2>
+            <div class="featured-weekend-dates" id="weekendTicketDates"></div>
+          </div>
+          <div class="featured-head-actions">
+            <button type="button" class="icon-btn" id="bannerPrevBtn" aria-label="上一張精選橫幅">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+            </button>
+            <button type="button" class="icon-btn" id="bannerNextBtn" aria-label="下一張精選橫幅">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            </button>
+            <button type="button" class="btn btn-primary weekend-ticket-action" data-jump-view="weekends" id="weekendTicketBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-ticket"></use></svg>
+              <span>全部週末</span>
+            </button>
+          </div>
+        </div>
+        <div class="featured-banners" id="featuredBanners" role="region" aria-label="精選活動橫幅"></div>
       </section>
 
-      <div class="workbench">
+      <div class="workbench is-fortnight" id="calendarWorkbench">
         <div class="calendar-pane">
           <div class="pane-head">
             <div class="month-nav">
-              <h2 class="month-title" id="monthLabel">2026 年 11 月</h2>
+              <h2 class="month-title" id="monthLabel">11 月 28 日至 12 月 11 日</h2>
               <div class="month-controls">
-                <button type="button" class="icon-btn" id="prevMonthBtn" aria-label="上一個月">
+                <button type="button" class="icon-btn" id="prevPeriodBtn" aria-label="上一時段">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
                 </button>
                 <button type="button" class="btn btn-quiet" id="jumpTodayBtn">回到今日</button>
-                <button type="button" class="icon-btn" id="nextMonthBtn" aria-label="下一個月">
+                <button type="button" class="icon-btn" id="nextPeriodBtn" aria-label="下一時段">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
                 </button>
               </div>
             </div>
 
-            <div class="calendar-legend" aria-label="圖例">
-              <span class="legend-item"><span class="legend-bar bar-dated"></span>限定場次</span>
-              <span class="legend-item"><span class="legend-bar bar-planned"></span>已排行程</span>
-              <span class="legend-item"><span class="legend-bar bar-alert"></span>提示或待確認</span>
+            <div class="pane-head-right">
+              <div class="segmented" role="group" aria-label="日曆顯示模式">
+                <button type="button" class="seg-btn is-active" data-cal-mode="14days" aria-pressed="true">14 日視圖</button>
+                <button type="button" class="seg-btn" data-cal-mode="month" aria-pressed="false">整月</button>
+              </div>
+              <div class="calendar-legend" aria-label="圖例">
+                <span class="legend-item"><span class="legend-bar bar-dated"></span>限定場次</span>
+                <span class="legend-item"><span class="legend-bar bar-planned"></span>已排行程</span>
+                <span class="legend-item"><span class="legend-bar bar-alert"></span>提示或待確認</span>
+              </div>
             </div>
           </div>
 
-          <div class="weekday-row" aria-hidden="true">
+          <div class="weekday-row" id="weekdayRow" aria-hidden="true" hidden>
             <div class="weekday-cell"><span>星期</span>一</div>
             <div class="weekday-cell"><span>星期</span>二</div>
             <div class="weekday-cell"><span>星期</span>三</div>
@@ -269,7 +288,7 @@
             <div class="weekday-cell is-weekend"><span>星期</span>日</div>
           </div>
 
-          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="每月活動日期"></div>
+          <div class="calendar-grid is-fortnight" id="calendarGrid" role="grid" aria-label="活動日曆"></div>
 
           <div class="source-footer" id="sourceFooter">
             <span class="source-stamp" id="sourceStamp">資料同步中</span>
@@ -308,6 +327,7 @@
           <p class="section-desc">一齊揀星期六、日嘅限定場次，順手睇埋距離同泊車</p>
         </div>
       </div>
+      <div class="featured-banners weekend-banner-rail" id="weekendFeaturedBanners" role="region" aria-label="週末焦點橫幅"></div>
       <div class="weekend-list" id="weekendList"></div>
     </section>
 

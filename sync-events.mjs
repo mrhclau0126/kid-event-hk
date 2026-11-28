@@ -58,6 +58,21 @@ function run() {
   const merged = parser.mergeParsedFiles(parsedList);
   merged.meta.syncedAt = new Date().toISOString();
 
+  // Merge cached verified web images into each event
+  const imgCachePath = path.join(__dirname, 'events-images.json');
+  if (fs.existsSync(imgCachePath)) {
+    try {
+      const imgCache = JSON.parse(fs.readFileSync(imgCachePath, 'utf8'));
+      for (const ev of merged.events) {
+        const hit = imgCache[ev.id];
+        if (hit && hit.url) {
+          ev.imageUrl = hit.url;
+          ev.imageKind = hit.kind || 'official';
+        }
+      }
+    } catch (_) {}
+  }
+
   const jsonPath = path.join(__dirname, 'events-data.json');
   const jsPath = path.join(__dirname, 'events-data.js');
 
