@@ -65,7 +65,12 @@
     mapLimitedOnly: false,
     activeEventId: null,
     user: null,
-    syncState: 'idle' // 'idle' | 'syncing' | 'synced' | 'error'
+    syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
+    authMode: 'signup', // 'signup' | 'signin' | 'magic'
+    authReason: '', // '' | 'save' | 'savedFilter' | 'addEvent'
+    authNotice: null, // { kind: 'error' | 'ok' | 'info', text: string } | null
+    authProviders: { google: false, apple: false, azure: false, email: true },
+    pendingAuthAction: null
   };
 
   function getEventPhoto(ev) {
@@ -525,21 +530,121 @@
     }, 500);
   }
 
+  const PENDING_AUTH_KEY = 'kidEventHk.pendingAuthAction';
+
+  function setPendingAuthAction(action) {
+    state.pendingAuthAction = action || null;
+    try {
+      if (action) sessionStorage.setItem(PENDING_AUTH_KEY, JSON.stringify(action));
+      else sessionStorage.removeItem(PENDING_AUTH_KEY);
+    } catch (_) {}
+  }
+
+  function loadPendingAuthAction() {
+    if (state.pendingAuthAction) return state.pendingAuthAction;
+    try {
+      const raw = sessionStorage.getItem(PENDING_AUTH_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  async function fetchAuthProviderSettings() {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+        headers: { apikey: SUPABASE_ANON_KEY }
+      });
+      if (!res.ok) return;
+      const json = await res.json();
+      const ext = (json && json.external) || {};
+      state.authProviders = {
+        google: Boolean(ext.google),
+        apple: Boolean(ext.apple),
+        azure: Boolean(ext.azure),
+        email: ext.email !== false
+      };
+    } catch (_) {}
+  }
+
+  function openAuthModal(reason = '') {
+    state.authReason = reason;
+    state.authNotice = null;
+    if (!state.user && reason) state.authMode = 'signup';
+    renderAuthModalBody();
+    const b = document.getElementById('authBackdrop');
+    if (b) b.hidden = false;
+  }
+
+  function closeAuthModal() {
+    const b = document.getElementById('authBackdrop');
+    if (b) b.hidden = true;
+    state.authNotice = null;
+  }
+
+  function openAddEventModal() {
+    if (!state.user) {
+      setPendingAuthAction({ type: 'addEvent' });
+      openAuthModal('addEvent');
+      return;
+    }
+    const dateInput = document.getElementById('customDate');
+    if (dateInput) dateInput.value = state.selectedDate;
+    const addBackdrop = document.getElementById('addEventBackdrop');
+    if (addBackdrop) addBackdrop.hidden = false;
+    document.getElementById('customTitle')?.focus();
+  }
+
+  function closeAddEventModal() {
+    const addBackdrop = document.getElementById('addEventBackdrop');
+    if (addBackdrop) addBackdrop.hidden = true;
+  }
+
+  function replayPendingAuthAction() {
+    const action = loadPendingAuthAction();
+    if (!action || !state.user) return;
+    setPendingAuthAction(null);
+    if (action.type === 'save' && action.eventId) {
+      if (!state.savedIds.has(action.eventId)) {
+        state.savedIds.add(action.eventId);
+        saveBookmarks();
+        renderAll();
+        showToast('已登入並收藏活動');
+      }
+    } else if (action.type === 'filterSaved') {
+      state.filter = 'saved';
+      state.showOngoingInAgenda = null;
+      renderAll();
+    } else if (action.type === 'addEvent') {
+      openAddEventModal();
+    }
+  }
+
   async function initAuthSession() {
     if (!sbClient) return;
+    await fetchAuthProviderSettings();
     try {
       const { data } = await sbClient.auth.getSession();
       if (data && data.session && data.session.user) {
         state.user = data.session.user;
         await pullUserStateFromSupabase();
+        replayPendingAuthAction();
       }
-      sbClient.auth.onAuthStateChange(async (_event, session) => {
+      sbClient.auth.onAuthStateChange(async (event, session) => {
+        const wasSignedIn = Boolean(state.user);
         state.user = session ? session.user : null;
         if (state.user) {
+          closeAuthModal();
           await pullUserStateFromSupabase();
+          if (!wasSignedIn || event === 'SIGNED_IN') {
+            replayPendingAuthAction();
+          }
         } else {
           state.syncState = 'idle';
+          state.savedIds = new Set();
+          state.customEvents = [];
+          if (state.filter === 'saved') state.filter = 'all';
           renderSyncUi();
+          renderAll();
         }
       });
     } catch (_) {}
@@ -561,21 +666,6 @@
 
       const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
       if (plansRaw) state.plans = JSON.parse(plansRaw);
-
-      const savedRaw = localStorage.getItem(STORAGE_KEYS.saved);
-      if (savedRaw) state.savedIds = new Set(JSON.parse(savedRaw));
-
-      const customRaw = localStorage.getItem(STORAGE_KEYS.customEvents);
-      if (customRaw) state.customEvents = JSON.parse(customRaw);
-
-      const importedRaw = localStorage.getItem(STORAGE_KEYS.importedDataset);
-      if (importedRaw) {
-        const parsed = JSON.parse(importedRaw);
-        if (parsed && Array.isArray(parsed.events) && parsed.events.length > 0) {
-          state.dataset = parsed;
-          state.datasetSource = 'imported';
-        }
-      }
     } catch (_) {}
 
     if (!state.dataset) {
@@ -943,6 +1033,11 @@
   }
 
   function toggleSaved(eventId) {
+    if (!state.user) {
+      setPendingAuthAction({ type: 'save', eventId });
+      openAuthModal('save');
+      return;
+    }
     if (state.savedIds.has(eventId)) {
       state.savedIds.delete(eventId);
       showToast('已取消收藏');
@@ -1011,73 +1106,140 @@
 
   // --- Rendering ---
   function renderSyncUi() {
-    const btnLabel = document.getElementById('syncBtnLabel');
-    if (btnLabel) {
+    const authBtn = document.getElementById('openAuthBtn');
+    const authLabel = document.getElementById('authBtnLabel');
+    if (authLabel) {
       if (state.user) {
-        const shortEmail = (state.user.email || '').split('@')[0];
-        btnLabel.textContent = state.syncState === 'syncing' ? '同步中…' : shortEmail || '已同步';
+        const meta = state.user.user_metadata || {};
+        const displayName = meta.full_name || meta.name || (state.user.email || '').split('@')[0] || '會員';
+        authLabel.textContent = displayName.length > 14 ? `${displayName.slice(0, 13)}…` : displayName;
       } else {
-        btnLabel.textContent = '雲端同步';
+        authLabel.textContent = '登入／註冊';
       }
+    }
+    if (authBtn) {
+      authBtn.classList.toggle('is-signed-in', Boolean(state.user));
+      authBtn.setAttribute('aria-label', state.user ? `會員帳號：${state.user.email || '已登入'}` : '登入或註冊帳號');
     }
 
     const cloudStatusText = document.getElementById('cloudStatusText');
     if (cloudStatusText) {
-      const dsTag =
-        state.datasetSource === 'supabase'
-          ? 'Supabase 雲端最新資料'
-          : state.datasetSource === 'imported'
-            ? '本機匯入 Markdown'
-            : '內置同步資料';
-      const userTag = state.user ? `已登入 ${state.user.email}` : '未登入（行程暫存於本機）';
-      cloudStatusText.textContent = `${dsTag} — ${userTag}`;
+      cloudStatusText.textContent = state.user
+        ? `已登入 ${state.user.email || ''}｜收藏與自家活動會自動保存`
+        : '每日自動更新全港最新親子活動｜免費註冊即可收藏及新增自家活動';
     }
 
-    const modalBody = document.getElementById('syncModalBody');
-    const syncBackdrop = document.getElementById('syncBackdrop');
-    if (modalBody && syncBackdrop && !syncBackdrop.hidden) {
-      renderSyncModalBody();
+    const modalBody = document.getElementById('authModalBody');
+    const authBackdrop = document.getElementById('authBackdrop');
+    if (modalBody && authBackdrop && !authBackdrop.hidden) {
+      renderAuthModalBody();
     }
   }
 
-  function renderSyncModalBody() {
-    const body = document.getElementById('syncModalBody');
+  function renderAuthModalBody() {
+    const body = document.getElementById('authModalBody');
+    const titleEl = document.getElementById('authModalTitle');
     if (!body) return;
+
     if (state.user) {
+      if (titleEl) titleEl.textContent = '會員帳號';
+      const providerRaw = (state.user.app_metadata && state.user.app_metadata.provider) || 'email';
+      const providerLabel =
+        providerRaw === 'google'
+          ? 'Google 帳號'
+          : providerRaw === 'apple'
+            ? 'Apple 帳號'
+            : providerRaw === 'azure'
+              ? 'Outlook / Microsoft 帳號'
+              : '電郵帳號';
+
       body.innerHTML = `
-        <p class="modal-desc">已登入帳號 <strong>${esc(state.user.email)}</strong>，你嘅出發點、家庭行程、收藏及自訂活動會自動同步至 Supabase，手機與電腦即時互通。</p>
-        <div class="import-info-block">
-          <p class="info-label">同步狀態</p>
-          <p class="info-text">${state.syncState === 'syncing' ? '正在同步…' : state.syncState === 'error' ? '上次同步失敗，請按立即同步重試。' : '已與雲端保持同步。'}</p>
+        <p class="modal-desc">已以 <strong>${esc(state.user.email || '')}</strong>（${esc(providerLabel)}）登入。你嘅收藏活動、自家新增活動同家庭行程已自動綁定至帳號。</p>
+        <div class="auth-stats-row">
+          <div class="auth-stat-cell">
+            <span class="auth-stat-num">${state.savedIds.size}</span>
+            <span class="auth-stat-label">已收藏活動</span>
+          </div>
+          <div class="auth-stat-cell">
+            <span class="auth-stat-num">${state.customEvents.length}</span>
+            <span class="auth-stat-label">自家新增活動</span>
+          </div>
+          <div class="auth-stat-cell">
+            <span class="auth-stat-num">${state.plans.length}</span>
+            <span class="auth-stat-label">已排家庭行程</span>
+          </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="text-btn" id="signOutBtn">登出帳號</button>
           <div class="modal-btn-group">
-            <button type="button" class="btn btn-secondary" id="manualSyncNowBtn">立即同步</button>
-            <button type="button" class="btn btn-primary" id="closeSyncDoneBtn">完成</button>
+            <button type="button" class="btn btn-secondary" id="authGoAddEventBtn">新增自家活動</button>
+            <button type="button" class="btn btn-primary" id="closeAuthDoneBtn">完成</button>
           </div>
         </div>
       `;
-    } else {
-      body.innerHTML = `
-        <p class="modal-desc">登入或建立帳號後，你揀選嘅出發點、家庭行程、收藏同自訂活動會自動同步到雲端，手機與電腦即時互通。唔登入亦可直接免費使用。</p>
-        <form class="form-stack" id="authLoginForm">
-          <div class="form-row">
-            <label class="field-label" for="authEmail">電郵地址</label>
-            <input type="email" id="authEmail" class="text-input" required autocomplete="email" placeholder="you@example.com">
-          </div>
-          <div class="form-row">
-            <label class="field-label" for="authPassword">密碼</label>
-            <input type="password" id="authPassword" class="text-input" required autocomplete="current-password" placeholder="輸入密碼">
-          </div>
-          <p class="info-text" id="authErrorMsg" hidden></p>
-          <div class="modal-footer">
-            <button type="button" class="text-btn" id="authSignUpBtn">建立新家庭帳號</button>
-            <button type="submit" class="btn btn-primary" id="authSignInBtn">登入並同步</button>
-          </div>
-        </form>
-      `;
+      return;
     }
+
+    if (titleEl) titleEl.textContent = state.authMode === 'signup' ? '免費註冊 GO KIDS HK 帳號' : '會員登入';
+
+    const reasonText =
+      state.authReason === 'save'
+        ? '請先註冊或登入帳號，即可收藏心水活動並於不同裝置隨時查閱。'
+        : state.authReason === 'savedFilter'
+          ? '請先登入帳號，即可查看及篩選你收藏嘅親子活動。'
+          : state.authReason === 'addEvent'
+            ? '請先註冊或登入帳號，即可新增並管理自家親子活動。'
+            : '';
+
+    const isMagic = state.authMode === 'magic';
+    const isSignup = state.authMode === 'signup';
+    const submitLabel = isMagic ? '寄出登入連結' : isSignup ? '免費註冊帳號' : '登入帳號';
+
+    body.innerHTML = `
+      ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費建立帳號即可使用「收藏活動」及「新增自家活動」，瀏覽全港活動則毋須登入。</p>'}
+      <div class="auth-provider-stack">
+        <button type="button" class="auth-provider-btn" data-oauth-provider="google">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-google"></use></svg>
+          <span>使用 Google 繼續</span>
+        </button>
+        <button type="button" class="auth-provider-btn" data-oauth-provider="apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-apple"></use></svg>
+          <span>使用 Apple 繼續</span>
+        </button>
+        <button type="button" class="auth-provider-btn" data-oauth-provider="azure">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outlook"></use></svg>
+          <span>使用 Outlook / Microsoft 繼續</span>
+        </button>
+      </div>
+
+      <div class="auth-divider"><span>或用 Google / Apple / Outlook 電郵</span></div>
+
+      <div class="segmented auth-mode-tabs" role="tablist" aria-label="電郵登入方式">
+        <button type="button" class="seg-btn${isSignup ? ' is-active' : ''}" role="tab" aria-selected="${isSignup}" data-auth-mode="signup">註冊新帳號</button>
+        <button type="button" class="seg-btn${state.authMode === 'signin' ? ' is-active' : ''}" role="tab" aria-selected="${state.authMode === 'signin'}" data-auth-mode="signin">密碼登入</button>
+        <button type="button" class="seg-btn${isMagic ? ' is-active' : ''}" role="tab" aria-selected="${isMagic}" data-auth-mode="magic">免密碼連結</button>
+      </div>
+
+      <form class="form-stack" id="authEmailForm">
+        <div class="form-row">
+          <label class="field-label" for="authEmail">電郵地址（支援 Gmail、iCloud、Outlook）</label>
+          <input type="email" id="authEmail" class="text-input" required autocomplete="email" placeholder="name@gmail.com / @icloud.com / @outlook.com">
+        </div>
+        ${
+          isMagic
+            ? ''
+            : `<div class="form-row">
+                <label class="field-label" for="authPassword">${isSignup ? '設定密碼（最少 6 位字元）' : '密碼'}</label>
+                <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? '設定至少 6 位密碼' : '輸入密碼'}">
+              </div>`
+        }
+        ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" hidden></div>'}
+        <div class="modal-footer">
+          <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '註冊後自動保存收藏與自家活動'}</span>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn">${submitLabel}</button>
+        </div>
+      </form>
+    `;
   }
 
   function renderHeaderAndStats(filteredEvents) {
@@ -2678,6 +2840,11 @@
 
       const filterChip = e.target.closest('#filterStrip .chip');
       if (filterChip) {
+        if (filterChip.dataset.filter === 'saved' && !state.user) {
+          setPendingAuthAction({ type: 'filterSaved' });
+          openAuthModal('savedFilter');
+          return;
+        }
         state.filter = filterChip.dataset.filter;
         state.showOngoingInAgenda = null;
         renderAll();
@@ -2835,69 +3002,145 @@
         return;
       }
 
-      // Sync modal actions
-      if (e.target.closest('#closeSyncDoneBtn')) {
-        const b = document.getElementById('syncBackdrop');
-        if (b) b.hidden = true;
+      // Auth modal actions
+      if (e.target.closest('#closeAuthDoneBtn')) {
+        closeAuthModal();
         return;
       }
-      if (e.target.closest('#manualSyncNowBtn')) {
-        await pushUserStateNow();
-        await pullDatasetFromSupabase();
-        showToast('已完成雲端同步');
+      if (e.target.closest('#authGoAddEventBtn')) {
+        closeAuthModal();
+        openAddEventModal();
         return;
       }
       if (e.target.closest('#signOutBtn')) {
         if (sbClient) await sbClient.auth.signOut();
         state.user = null;
         state.syncState = 'idle';
-        renderSyncModalBody();
+        state.savedIds = new Set();
+        state.customEvents = [];
+        try {
+          localStorage.removeItem(STORAGE_KEYS.saved);
+          localStorage.removeItem(STORAGE_KEYS.customEvents);
+        } catch (_) {}
+        if (state.filter === 'saved') state.filter = 'all';
+        closeAuthModal();
         renderSyncUi();
-        showToast('已登出雲端帳號');
+        renderAll();
+        showToast('已登出帳號');
         return;
       }
-      if (e.target.closest('#authSignUpBtn')) {
-        const email = (document.getElementById('authEmail') || {}).value?.trim();
-        const password = (document.getElementById('authPassword') || {}).value;
-        const errEl = document.getElementById('authErrorMsg');
-        if (!email || !password || password.length < 6) {
-          if (errEl) {
-            errEl.textContent = '請輸入有效電郵及最少 6 位密碼。';
-            errEl.hidden = false;
-          }
+
+      const authModeBtn = e.target.closest('[data-auth-mode]');
+      if (authModeBtn) {
+        state.authMode = authModeBtn.dataset.authMode;
+        state.authNotice = null;
+        renderAuthModalBody();
+        document.getElementById('authEmail')?.focus();
+        return;
+      }
+
+      const oauthBtn = e.target.closest('[data-oauth-provider]');
+      if (oauthBtn) {
+        const provider = oauthBtn.dataset.oauthProvider;
+        const providerNames = { google: 'Google', apple: 'Apple', azure: 'Outlook / Microsoft' };
+        if (!state.authProviders[provider]) {
+          state.authNotice = {
+            kind: 'info',
+            text: `${providerNames[provider] || provider} 一鍵登入尚待管理員於 Supabase 開通 OAuth。你而家可以直接用下方電郵（支援 Gmail、iCloud、Outlook）即時註冊或收免密碼登入連結！`
+          };
+          renderAuthModalBody();
+          document.getElementById('authEmail')?.focus();
           return;
         }
         if (!sbClient) return;
-        const { error } = await sbClient.auth.signUp({ email, password });
-        if (error) {
-          if (errEl) {
-            errEl.textContent = error.message;
-            errEl.hidden = false;
+        const redirectTo = window.location.protocol.startsWith('http')
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://gokids-hk.vercel.app/';
+        const { error } = await sbClient.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo,
+            scopes: provider === 'azure' ? 'email profile openid' : undefined
           }
-        } else {
-          showToast('註冊成功，如須驗證請查看電郵');
+        });
+        if (error) {
+          state.authNotice = { kind: 'error', text: `未能連接 ${providerNames[provider] || provider}：${error.message}` };
+          renderAuthModalBody();
         }
+        return;
       }
     });
 
-    // Auth Login submit
+    // Email Auth form submit (Sign up / Password sign in / Magic link)
     document.addEventListener('submit', async (e) => {
-      if (e.target && e.target.id === 'authLoginForm') {
+      if (e.target && e.target.id === 'authEmailForm') {
         e.preventDefault();
-        const email = document.getElementById('authEmail').value.trim();
-        const password = document.getElementById('authPassword').value;
-        const errEl = document.getElementById('authErrorMsg');
         if (!sbClient) return;
+        const emailInput = document.getElementById('authEmail');
+        const passInput = document.getElementById('authPassword');
+        const submitBtn = document.getElementById('authSubmitBtn');
+        const email = emailInput ? emailInput.value.trim() : '';
+        const password = passInput ? passInput.value : '';
+        if (!email) return;
+
+        const redirectTo = window.location.protocol.startsWith('http')
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://gokids-hk.vercel.app/';
+
+        if (submitBtn) submitBtn.disabled = true;
+
+        if (state.authMode === 'magic') {
+          const { error } = await sbClient.auth.signInWithOtp({
+            email,
+            options: { emailRedirectTo: redirectTo }
+          });
+          if (error) {
+            state.authNotice = { kind: 'error', text: `寄出登入連結失敗：${error.message}` };
+          } else {
+            state.authNotice = {
+              kind: 'ok',
+              text: `登入連結已寄到 ${email}，請打開收件箱點擊連結即可自動登入（支援 Gmail、iCloud、Outlook）。`
+            };
+          }
+          renderAuthModalBody();
+          return;
+        }
+
+        if (state.authMode === 'signup') {
+          if (!password || password.length < 6) {
+            state.authNotice = { kind: 'error', text: '請輸入最少 6 位密碼。' };
+            renderAuthModalBody();
+            return;
+          }
+          const { data, error } = await sbClient.auth.signUp({
+            email,
+            password,
+            options: { emailRedirectTo: redirectTo }
+          });
+          if (error) {
+            state.authNotice = { kind: 'error', text: `註冊失敗：${error.message}` };
+            renderAuthModalBody();
+          } else if (data && data.session) {
+            closeAuthModal();
+            showToast('註冊成功，已自動登入！');
+          } else {
+            state.authNotice = {
+              kind: 'ok',
+              text: `驗證電郵已寄出至 ${email}，請到收件箱點擊確認連結即可完成註冊並啟用收藏及新增活動功能。`
+            };
+            renderAuthModalBody();
+          }
+          return;
+        }
+
+        // Password sign in
         const { error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) {
-          if (errEl) {
-            errEl.textContent = '登入失敗：請檢查電郵或密碼。';
-            errEl.hidden = false;
-          }
+          state.authNotice = { kind: 'error', text: '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。' };
+          renderAuthModalBody();
         } else {
-          const b = document.getElementById('syncBackdrop');
-          if (b) b.hidden = true;
-          showToast('已登入並開啟 Supabase 雲端同步');
+          closeAuthModal();
+          showToast('歡迎返嚟，已登入帳號');
         }
       }
     });
@@ -3085,98 +3328,31 @@
     document.getElementById('dayBackdrop')?.addEventListener('click', closeDaySheet);
     document.getElementById('detailBackdrop')?.addEventListener('click', closeDetail);
 
-    // Sync modal open/close
-    const syncBackdrop = document.getElementById('syncBackdrop');
-    const openSync = () => {
-      renderSyncModalBody();
-      if (syncBackdrop) syncBackdrop.hidden = false;
-    };
-    const closeSync = () => {
-      if (syncBackdrop) syncBackdrop.hidden = true;
-    };
-    document.getElementById('openSyncBtn')?.addEventListener('click', openSync);
-    document.getElementById('closeSyncBtn')?.addEventListener('click', closeSync);
-    syncBackdrop?.addEventListener('click', (e) => {
-      if (e.target === syncBackdrop) closeSync();
+    // Auth modal open/close
+    const authBackdrop = document.getElementById('authBackdrop');
+    document.getElementById('openAuthBtn')?.addEventListener('click', () => openAuthModal(''));
+    document.getElementById('closeAuthBtn')?.addEventListener('click', closeAuthModal);
+    authBackdrop?.addEventListener('click', (e) => {
+      if (e.target === authBackdrop) closeAuthModal();
     });
 
-    // Import modal
-    const importBackdrop = document.getElementById('importBackdrop');
-    const openImport = () => {
-      renderLoadedFilesList();
-      if (importBackdrop) importBackdrop.hidden = false;
-    };
-    const closeImport = () => {
-      if (importBackdrop) importBackdrop.hidden = true;
-    };
-    document.getElementById('openImportBtn')?.addEventListener('click', openImport);
-    document.getElementById('closeImportBtn')?.addEventListener('click', closeImport);
-    document.getElementById('doneImportBtn')?.addEventListener('click', closeImport);
-    importBackdrop?.addEventListener('click', (e) => {
-      if (e.target === importBackdrop) closeImport();
-    });
-
-    document.getElementById('mdFileInput')?.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (files.length) await ingestMarkdownFiles(files);
-      e.target.value = '';
-    });
-
-    document.getElementById('pickFolderBtn')?.addEventListener('click', async () => {
-      if (typeof window.showDirectoryPicker !== 'function') {
-        showToast('此瀏覽器不支援資料夾讀取，請改用選擇 .md 檔案或拖曳');
-        return;
-      }
-      try {
-        const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
-        const files = [];
-        for await (const [, handle] of dirHandle.entries()) {
-          if (handle.kind === 'file' && handle.name.toLowerCase().endsWith('.md')) {
-            files.push(await handle.getFile());
-          }
-        }
-        await ingestMarkdownFiles(files);
-      } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          showToast('讀取資料夾時發生錯誤');
-        }
-      }
-    });
-
-    document.getElementById('resetImportedBtn')?.addEventListener('click', async () => {
-      try {
-        localStorage.removeItem(STORAGE_KEYS.importedDataset);
-      } catch (_) {}
-      state.datasetSource = 'local';
-      if (window.__KID_EVENTS_DATA__) {
-        state.dataset = window.__KID_EVENTS_DATA__;
-      }
-      await pullDatasetFromSupabase();
-      renderLoadedFilesList();
-      renderAll();
-      showToast('已重新載入最新雲端／預設資料');
-    });
-
-    // Add Custom Event modal
+    // Add Custom Event modal (requires signed-in account)
     const addBackdrop = document.getElementById('addEventBackdrop');
-    const openAdd = () => {
-      const dateInput = document.getElementById('customDate');
-      if (dateInput) dateInput.value = state.selectedDate;
-      if (addBackdrop) addBackdrop.hidden = false;
-      document.getElementById('customTitle')?.focus();
-    };
-    const closeAdd = () => {
-      if (addBackdrop) addBackdrop.hidden = true;
-    };
-    document.getElementById('openAddEventBtn')?.addEventListener('click', openAdd);
-    document.getElementById('closeAddEventBtn')?.addEventListener('click', closeAdd);
-    document.getElementById('cancelAddEventBtn')?.addEventListener('click', closeAdd);
+    document.getElementById('openAddEventBtn')?.addEventListener('click', openAddEventModal);
+    document.getElementById('closeAddEventBtn')?.addEventListener('click', closeAddEventModal);
+    document.getElementById('cancelAddEventBtn')?.addEventListener('click', closeAddEventModal);
     addBackdrop?.addEventListener('click', (e) => {
-      if (e.target === addBackdrop) closeAdd();
+      if (e.target === addBackdrop) closeAddEventModal();
     });
 
     document.getElementById('addEventForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!state.user) {
+        closeAddEventModal();
+        setPendingAuthAction({ type: 'addEvent' });
+        openAuthModal('addEvent');
+        return;
+      }
       const title = document.getElementById('customTitle').value.trim();
       const date = document.getElementById('customDate').value;
       if (!title || !date) return;
@@ -3240,36 +3416,12 @@
       }
 
       e.target.reset();
-      closeAdd();
+      closeAddEventModal();
       state.selectedDate = date;
       const [y, m] = date.split('-').map(Number);
       state.currentMonth = { year: y, month: m };
       renderAll();
       showToast('已儲存自訂親子活動');
-    });
-
-    // Global drag & drop .md files
-    const dropOverlay = document.getElementById('dropOverlay');
-    let dragCounter = 0;
-    window.addEventListener('dragenter', (e) => {
-      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
-        dragCounter++;
-        if (dropOverlay) dropOverlay.hidden = false;
-      }
-    });
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-    });
-    window.addEventListener('dragleave', () => {
-      dragCounter = Math.max(0, dragCounter - 1);
-      if (dragCounter === 0 && dropOverlay) dropOverlay.hidden = true;
-    });
-    window.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      dragCounter = 0;
-      if (dropOverlay) dropOverlay.hidden = true;
-      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
-      if (files.length) await ingestMarkdownFiles(files);
     });
 
     document.addEventListener('keydown', (e) => {
@@ -3285,9 +3437,8 @@
           return;
         }
         if (closeDaySheet()) return;
-        if (syncBackdrop && !syncBackdrop.hidden) closeSync();
-        if (importBackdrop && !importBackdrop.hidden) closeImport();
-        if (addBackdrop && !addBackdrop.hidden) closeAdd();
+        if (authBackdrop && !authBackdrop.hidden) closeAuthModal();
+        if (addBackdrop && !addBackdrop.hidden) closeAddEventModal();
       }
     });
   }

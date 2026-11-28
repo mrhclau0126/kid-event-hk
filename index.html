@@ -109,6 +109,21 @@
     <symbol id="glyph-car" viewBox="0 0 24 24">
       <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path><circle cx="6.5" cy="16.5" r="2.5"></circle><circle cx="16.5" cy="16.5" r="2.5"></circle>
     </symbol>
+    <symbol id="glyph-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path>
+    </symbol>
+    <symbol id="glyph-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path>
+    </symbol>
+    <symbol id="glyph-google" viewBox="0 0 24 24">
+      <path d="M20.4 12.2c0-.7-.1-1.4-.2-2H12v3.9h4.7c-.2 1.1-.9 2-1.8 2.6v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.7Z"></path><path d="M12 20.8c2.4 0 4.4-.8 5.8-2.1l-2.9-2.2c-.8.5-1.8.9-2.9.9-2.2 0-4.1-1.5-4.8-3.6H4.2v2.3a8.8 8.8 0 0 0 7.8 4.7Z"></path><path d="M7.2 13.8a5.2 5.2 0 0 1 0-3.6V7.9H4.2a8.8 8.8 0 0 0 0 8.2l3-2.3Z"></path><path d="M12 6.6c1.3 0 2.5.4 3.4 1.3l2.5-2.5A8.5 8.5 0 0 0 12 3.2a8.8 8.8 0 0 0-7.8 4.7l3 2.3c.7-2.1 2.6-3.6 4.8-3.6Z"></path>
+    </symbol>
+    <symbol id="glyph-apple" viewBox="0 0 24 24">
+      <path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.4-.9-2.4-3.3Z"></path><path d="M14.4 5.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"></path>
+    </symbol>
+    <symbol id="glyph-outlook" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="8" height="8" rx="1"></rect><rect x="13" y="3" width="8" height="8" rx="1"></rect><rect x="3" y="13" width="8" height="8" rx="1"></rect><rect x="13" y="13" width="8" height="8" rx="1"></rect>
+    </symbol>
   </svg>
 
   <a href="#mainContent" class="skip-link">跳到主要內容</a>
@@ -153,14 +168,11 @@
         <button type="button" class="icon-btn" id="shareSiteBtn" aria-label="分享 GO KIDS HK 連結" title="分享網站連結">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-share"></use></svg>
         </button>
-        <button type="button" class="btn btn-outline" id="openSyncBtn" aria-labelledby="syncBtnLabel">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-cloud"></use></svg>
-          <span id="syncBtnLabel">雲端同步</span>
+        <button type="button" class="btn btn-outline auth-account-btn" id="openAuthBtn" aria-labelledby="authBtnLabel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-user"></use></svg>
+          <span id="authBtnLabel">登入／註冊</span>
         </button>
-        <button type="button" class="icon-btn" id="openImportBtn" aria-label="匯入 Markdown 活動檔" title="匯入 .md 活動檔">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder-in"></use></svg>
-        </button>
-        <button type="button" class="btn btn-primary" id="openAddEventBtn" aria-label="新增活動">
+        <button type="button" class="btn btn-primary" id="openAddEventBtn" aria-label="新增自家活動">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar-add"></use></svg>
           <span>新增活動</span>
         </button>
@@ -342,7 +354,7 @@
                 <span class="source-stamp" id="sourceStamp">資料同步中</span>
               </div>
             </div>
-            <span class="source-hint" id="cloudStatusText">支援每日自動同步至 Supabase 與拖曳 .md 匯入</span>
+            <span class="source-hint" id="cloudStatusText">每日自動更新全港最新親子活動</span>
           </div>
         </div>
 
@@ -572,59 +584,16 @@
     <div class="day-sheet-body" id="daySheetBody" role="tabpanel"></div>
   </aside>
 
-  <!-- Supabase Cloud Sync / Account Modal -->
-  <div class="modal-backdrop" id="syncBackdrop" hidden>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+  <!-- Member Registration & Account Modal -->
+  <div class="modal-backdrop" id="authBackdrop" hidden>
+    <div class="modal-panel auth-modal-panel" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
       <div class="modal-head">
-        <h2 class="modal-title" id="syncModalTitle">Supabase 雲端同步</h2>
-        <button type="button" class="icon-btn" id="closeSyncBtn" aria-label="關閉視窗">
+        <h2 class="modal-title" id="authModalTitle">會員登入／註冊</h2>
+        <button type="button" class="icon-btn" id="closeAuthBtn" aria-label="關閉視窗">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
         </button>
       </div>
-      <div class="modal-body" id="syncModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Import Markdown Modal -->
-  <div class="modal-backdrop" id="importBackdrop" hidden>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-      <div class="modal-head">
-        <h2 class="modal-title" id="importModalTitle">同步每日 Markdown 活動清單</h2>
-        <button type="button" class="icon-btn" id="closeImportBtn" aria-label="關閉視窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-desc">每日放入新嘅 .md 檔案後，可用以下任何方式即時更新日曆（登入後可同步至雲端）：</p>
-
-        <div class="import-actions">
-          <button type="button" class="btn btn-primary" id="pickFolderBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder"></use></svg>
-            <span>讀取整個 kid event hk 資料夾</span>
-          </button>
-
-          <label class="btn btn-secondary file-label" for="mdFileInput">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-file"></use></svg>
-            <span>選擇一或多個 .md 檔案</span>
-          </label>
-          <input type="file" id="mdFileInput" accept=".md,.txt" multiple hidden>
-        </div>
-
-        <div class="import-info-block">
-          <p class="info-label">目前載入來源</p>
-          <div class="loaded-files-list" id="loadedFilesList"></div>
-        </div>
-
-        <div class="import-info-block">
-          <p class="info-label">每日自動推送至 Supabase 與 GitHub</p>
-          <p class="info-text">電腦每日排程會自動執行 <code class="inline-code">auto-push.mjs</code>，亦可在資料夾雙擊 <code class="inline-code">更新日曆.bat</code> 立即手動同步。</p>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="text-btn" id="resetImportedBtn">重新從雲端／預設讀取</button>
-          <button type="button" class="btn btn-secondary" id="doneImportBtn">完成</button>
-        </div>
-      </div>
+      <div class="modal-body" id="authModalBody"></div>
     </div>
   </div>
 
@@ -687,15 +656,6 @@
           </div>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- Drag & Drop Overlay -->
-  <div class="drop-overlay" id="dropOverlay" hidden>
-    <div class="drop-box">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-folder-in"></use></svg>
-      <p class="drop-title">放開以匯入 Markdown 活動檔案</p>
-      <p class="drop-sub">支援同時拖曳多個 .md 檔案，系統會自動合併去重</p>
     </div>
   </div>
 
