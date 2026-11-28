@@ -753,7 +753,8 @@
       else if (!['near', 'parking', 'free', 'saved'].includes(state.filter)) {
         const hasTag = (ev.tags || []).includes(state.filter);
         const bookingFallback = state.filter === '要報名／預約' && ev.needsBooking;
-        if (!hasTag && !bookingFallback) return false;
+        const paidFallback = state.filter === '收費活動' && ev.isPaid;
+        if (!hasTag && !bookingFallback && !paidFallback) return false;
       }
     }
 
@@ -1190,6 +1191,7 @@
                 ${eventCategoryTags(ev).slice(0, 2).join('')}
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
                 ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+                ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
               </div>
               <button type="button" class="banner-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
               <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
@@ -1454,6 +1456,7 @@
     if (nearNow && distLabel) badges.push(`<span class="tag tag-near">${esc(distLabel)}</span>`);
     else if (distLabel) badges.push(`<span class="tag">${esc(distLabel)}</span>`);
     if (ev.isFree) badges.push('<span class="tag tag-free">免費</span>');
+    if (ev.isPaid || (ev.tags || []).includes('收費活動')) badges.push('<span class="tag tag-paid">收費活動</span>');
     if (ev.needsBooking) badges.push('<span class="tag tag-warn">要報名／預約</span>');
     if (ev.needsConfirm) badges.push('<span class="tag tag-warn">日期待確認</span>');
 
@@ -1819,7 +1822,7 @@
                     ${typeBadge}
                     ${eventCategoryTags(ev).join('')}
                     ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
-                    ${ev.isFree ? '<span class="tag tag-free">免費</span>' : `<span class="tag">${esc(ev.costSummary)}</span>`}
+                    ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ev.isPaid || (ev.tags || []).includes('收費活動') ? `<span class="tag tag-paid">收費活動</span>${ev.costSummary && ev.costSummary !== '詳見活動頁' ? `<span class="tag">${esc(ev.costSummary)}</span>` : ''}` : `<span class="tag">${esc(ev.costSummary)}</span>`}
                     ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
                   </div>
                 </div>
@@ -1996,6 +1999,7 @@
       <span class="tag ${ev.scheduleType === 'dated' ? 'tag-accent' : ''}">${ev.scheduleType === 'dated' ? '限定日期' : '長駐檔期'}</span>
       ${distLabel && origin.key !== 'none' ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
       ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+      ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
       ${ev.needsBooking ? '<span class="tag tag-warn">要報名／預約</span>' : ''}
     `;
 

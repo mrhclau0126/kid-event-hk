@@ -90,7 +90,7 @@
       { key: '元朗', group: '新界西', lat: 22.4445, lng: 114.0347, patterns: ['元朗', 'YOHO'] },
       { key: '天水圍', group: '新界西', lat: 22.4601, lng: 114.0038, patterns: ['天水圍', '濕地公園', '嘉湖'] },
       { key: '沙田', group: '新界東', lat: 22.3818, lng: 114.1887, patterns: ['沙田', '新城市'] },
-      { key: '大埔', group: '新界東', lat: 22.4508, lng: 114.1642, patterns: ['大埔'] },
+      { key: '大埔', group: '新界東', lat: 22.4508, lng: 114.1642, patterns: ['大埔', '西沙', 'GO PARK', '深涌'] },
       { key: '北區', group: '新界東', lat: 22.4947, lng: 114.1381, patterns: ['粉嶺', '上水', '古洞'] },
       { key: '將軍澳', group: '新界東', lat: 22.3075, lng: 114.2597, patterns: ['將軍澳', 'PopCorn'] },
       { key: '西貢', group: '新界東', lat: 22.3814, lng: 114.2705, patterns: ['西貢'] },
@@ -134,7 +134,7 @@
   function detectCostSummary(costText, tags) {
     const t = costText || '';
     const hasFreeTag = (tags || []).includes('免費');
-    const prices = t.match(/\$\d+/g);
+    const prices = t.match(/\$\d+(?:,\d{3})*/g);
     if (t.includes('免費入場') || t.includes('免費參觀') || t.includes('免費打卡') || t.includes('免費觀賞') || t.includes('免費看')) {
       if (prices && prices.length > 0) return `免費入場（部分項目 ${prices[0]} 起）`;
       return '免費';
@@ -645,6 +645,7 @@
         isAlert,
         nearHome,
         isFree: cleanTags.includes('免費') || costSummary.startsWith('免費'),
+        isPaid: cleanTags.includes('收費活動'),
         needsBooking: cleanTags.includes('要報名／預約') || /須.*預約|須.*報名|領取.*入場券/.test(`${dateText} ${costAge}`),
         isOutdoor: cleanTags.includes('戶外') || cleanTags.includes('大自然') || cleanTags.includes('行山'),
         weatherSensitive: /天氣敏感|隨天氣/.test(`${dateText} ${summary}`),

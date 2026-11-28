@@ -1883,6 +1883,11 @@ a:hover {
   color: var(--green);
 }
 
+.tag-paid {
+  background-color: var(--amber-soft);
+  color: var(--amber);
+}
+
 .tag-near {
   background-color: var(--slate-soft);
   color: var(--slate);
