@@ -59,7 +59,7 @@
     dirSort: 'default',
     currentMonth: { year: 2026, month: 11 },
     selectedDate: '2026-11-28',
-    showOngoingInAgenda: false,
+    showOngoingInAgenda: null,
     mapScope: 'fortnight',
     daySheet: null,
     mapLimitedOnly: false,
@@ -770,6 +770,14 @@
     }
   }
 
+  function isKlookEvent(ev) {
+    return (
+      (ev.tags || []).includes('Klook') ||
+      /klook/i.test(`${ev.title || ''} ${ev.sourceLabel || ''}`) ||
+      (ev.links || []).some((l) => /klook\.com/i.test(l.url || ''))
+    );
+  }
+
   function matchesFilter(ev) {
     if (state.filter !== 'all') {
       if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
@@ -780,7 +788,8 @@
         const hasTag = (ev.tags || []).includes(state.filter);
         const bookingFallback = state.filter === '要報名／預約' && ev.needsBooking;
         const paidFallback = state.filter === '收費活動' && ev.isPaid;
-        if (!hasTag && !bookingFallback && !paidFallback) return false;
+        const klookFallback = state.filter === 'Klook' && isKlookEvent(ev);
+        if (!hasTag && !bookingFallback && !paidFallback && !klookFallback) return false;
       }
     }
 
@@ -1218,6 +1227,7 @@
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
                 ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
                 ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
+                ${isKlookEvent(ev) ? '<span class="tag tag-klook">from Klook</span>' : ''}
               </div>
               <button type="button" class="banner-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
               <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
@@ -1483,6 +1493,7 @@
     else if (distLabel) badges.push(`<span class="tag">${esc(distLabel)}</span>`);
     if (ev.isFree) badges.push('<span class="tag tag-free">免費</span>');
     if (ev.isPaid || (ev.tags || []).includes('收費活動')) badges.push('<span class="tag tag-paid">收費活動</span>');
+    if (isKlookEvent(ev)) badges.push('<span class="tag tag-klook">from Klook</span>');
     if (ev.needsBooking) badges.push('<span class="tag tag-warn">要報名／預約</span>');
     if (ev.needsConfirm) badges.push('<span class="tag tag-warn">日期待確認</span>');
 
@@ -1649,7 +1660,14 @@
       `);
     }
 
-    const showOngoing = state.showOngoingInAgenda || bucket.dated.length === 0;
+    const autoExpandOngoing =
+      Boolean(state.search.trim()) ||
+      state.filter === '收費活動' ||
+      state.filter === 'Klook';
+    const showOngoing =
+      state.showOngoingInAgenda !== null
+        ? state.showOngoingInAgenda
+        : bucket.dated.length === 0 || (autoExpandOngoing && bucket.ongoing.length > 0);
     sections.push(`
       <div class="agenda-group">
         <button type="button" class="agenda-toggle-btn mascot-banner is-mall" id="toggleOngoingBtn" aria-expanded="${String(showOngoing)}">
@@ -1849,6 +1867,7 @@
                     ${eventCategoryTags(ev).join('')}
                     ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
                     ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ev.isPaid || (ev.tags || []).includes('收費活動') ? `<span class="tag tag-paid">收費活動</span>${ev.costSummary && ev.costSummary !== '詳見活動頁' ? `<span class="tag">${esc(ev.costSummary)}</span>` : ''}` : `<span class="tag">${esc(ev.costSummary)}</span>`}
+                    ${isKlookEvent(ev) ? '<span class="tag tag-klook">from Klook</span>' : ''}
                     ${ev.needsBooking ? '<span class="tag tag-warn">要預約</span>' : ''}
                   </div>
                 </div>
@@ -2026,6 +2045,7 @@
       ${distLabel && origin.key !== 'none' ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
       ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
       ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
+      ${isKlookEvent(ev) ? '<span class="tag tag-klook">from Klook</span>' : ''}
       ${ev.needsBooking ? '<span class="tag tag-warn">要報名／預約</span>' : ''}
     `;
 
@@ -2659,6 +2679,7 @@
       const filterChip = e.target.closest('#filterStrip .chip');
       if (filterChip) {
         state.filter = filterChip.dataset.filter;
+        state.showOngoingInAgenda = null;
         renderAll();
         return;
       }
@@ -2749,7 +2770,8 @@
 
       const toggleOngoing = e.target.closest('#toggleOngoingBtn');
       if (toggleOngoing) {
-        state.showOngoingInAgenda = !state.showOngoingInAgenda;
+        const currentlyExpanded = toggleOngoing.getAttribute('aria-expanded') === 'true';
+        state.showOngoingInAgenda = !currentlyExpanded;
         renderAgendaPane(getFilteredEvents());
         return;
       }
@@ -2757,6 +2779,7 @@
       if (e.target.closest('[data-reset-filters]')) {
         state.filter = 'all';
         state.search = '';
+        state.showOngoingInAgenda = null;
         const input = document.getElementById('searchInput');
         if (input) input.value = '';
         renderAll();
@@ -2912,6 +2935,7 @@
     if (searchInput) {
       searchInput.addEventListener('input', () => {
         state.search = searchInput.value;
+        state.showOngoingInAgenda = null;
         renderAll();
       });
     }
@@ -2921,6 +2945,7 @@
       clearBtn.addEventListener('click', () => {
         state.filter = 'all';
         state.search = '';
+        state.showOngoingInAgenda = null;
         if (searchInput) searchInput.value = '';
         renderAll();
       });

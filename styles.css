@@ -736,12 +736,17 @@ a:hover {
   --category-paper: var(--green-soft);
 }
 
+.chip[data-filter="Klook"] {
+  --category-ink: var(--accent-ink);
+  --category-paper: var(--accent-soft);
+}
+
 .chip[data-filter="saved"] {
   --category-ink: var(--accent-ink);
   --category-paper: var(--surface-sunday);
 }
 
-.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="free"], [data-filter="saved"]):not(.is-active),
+.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="free"], [data-filter="Klook"], [data-filter="saved"]):not(.is-active),
 .tag[data-category] {
   color: var(--category-ink);
   background-color: var(--category-paper);
@@ -1888,6 +1893,12 @@ a:hover {
 .tag-paid {
   background-color: var(--amber-soft);
   color: var(--amber);
+}
+
+.tag-klook {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .tag-near {
