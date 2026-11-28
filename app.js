@@ -1079,8 +1079,8 @@
       const modeName = state.travelMode === 'driving' ? '揸車' : '搭車';
       brandMeta.textContent =
         origin.key === 'none'
-          ? `香港親子週末好去處（${modeName}模式）`
-          : `由${origin.label}${modeName}出發`;
+          ? '幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！'
+          : `由${origin.label}${modeName}出發｜全港最新親子好去處`;
     }
 
     const nearChip = document.getElementById('nearFilterChip');
