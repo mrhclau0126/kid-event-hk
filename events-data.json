@@ -89,7 +89,7 @@
       {
         "name": "新增-2026-11-29.md",
         "updated": "2026年11月29日",
-        "count": 1
+        "count": 6
       },
       {
         "name": "活動清單.md",
@@ -97,7 +97,7 @@
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T17:09:32.088Z"
+    "syncedAt": "2026-11-28T17:12:04.558Z"
   },
   "events": [
     {
@@ -3731,6 +3731,264 @@
         "https://www.goparksaisha.hk/wp-content/uploads/2026/11/11.10_SS_Carousel1080x19201-1.jpg",
         "https://www.goparksaisha.hk/wp-content/uploads/2026/11/11.10_SS_Carousel1080x19202.jpg"
       ]
+    },
+    {
+      "id": "觀光城巴-隨上隨下開篷巴士-h1-懷舊之旅-h2k-落日飛車夜賞香港",
+      "title": "「觀光城巴」隨上隨下開篷巴士（H1 懷舊之旅／H2K 落日飛車夜賞香港）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日。H1 懷舊之旅每日約 11:00–18:00（約每 60 分鐘一班）；H2K 夜賞香港「落日飛車」每日約 17:05–22:30（約每 30 分鐘一班，建議日落前 30–45 分鐘由中環總站出發）",
+      "location": "中環天星碼頭（7 號及 8 號碼頭外觀光城巴總站出發，途經灣仔、銅鑼灣、尖沙咀、西九文化區；港鐵香港站 A2 出口步行約 8 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "中環 ifc mall 停車場或天星碼頭多層停車場（假日車位緊張，建議乘港鐵或天星小輪前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook）。單程成人約 $48、小童約 $24；H2K 夜遊全日票成人約 $114、小童約 $57；經 Klook 預訂 24/48/72 小時觀光城巴套票一般於中環總站享優先登車權，適合一家大小及各年齡小朋友（開篷上層風大，請帶防風外套）",
+      "costSummary": "$48–$57",
+      "summary": "人氣爆燈「落日飛車」雙層開篷觀光巴士，小朋友可坐上層露天甲板飽覽維港日落、高樓街景及聖誕燈飾。戶外開篷，天氣敏感。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 觀光城巴開篷巴士套票（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/96948-rickshaw-sightseeing-bus-open-top-night-bus-tour/"
+        }
+      ],
+      "sourceLabel": "Klook 觀光城巴開篷巴士套票（from Klook）",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–18:00"
+    },
+    {
+      "id": "香港-big-bus-隨上隨下開篷觀光巴士-日遊-聖誕燈飾夜遊",
+      "title": "香港 Big Bus 隨上隨下開篷觀光巴士（日遊／聖誕燈飾夜遊）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日。日間港島紅線／九龍藍線／赤柱綠線約 10:00–18:00；夜遊專線傍晚出發（實際班次以 Klook 票種為準）",
+      "location": "中環 7 號碼頭（Big Bus 總站）及尖沙咀海濱等主要站點隨上隨下（港鐵香港站 A2 出口步行約 8 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "中環 ifc mall 停車場或尖沙咀海港城／天星碼頭一帶停車場（建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook）。24 小時發現／精選／探索套票兒童（3–15 歲）約 $330 起，未滿 3 歲不佔位一般免費同行（實際優惠價及套票組合如連天星小輪／山頂纜車以 Klook 頁面為準）",
+      "costSummary": "$330",
+      "summary": "經典紅色雙層敞篷觀光巴士，設廣東話及英語語音導覽耳機，小朋友邊聽故事邊睇港九地標及冬日聖誕燈飾，亦可選配天星小輪或山頂纜車套票。戶外開篷，天氣敏感。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 香港 Big Bus 隨上隨下觀光巴士（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/21287-big-bus-tours-hong-kong/"
+        }
+      ],
+      "sourceLabel": "Klook 香港 Big Bus 隨上隨下觀光巴士（from Klook）",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00"
+    },
+    {
+      "id": "香港開篷觀光巴士夜遊-維港夜景-廟街夜市",
+      "title": "香港開篷觀光巴士夜遊（維港夜景＋廟街夜市）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日。傍晚至晚間指定班次，車程約 45–60 分鐘（詳細集合時間按 Klook 預約場次為準）",
+      "location": "尖沙咀九龍酒店／半島酒店一帶集合出發，穿梭彌敦道、尖東燈飾及廟街夜市（港鐵尖沙咀站 L5／H 出口）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "尖沙咀 K11 Art Mall、海港城或中間道停車場（建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook）。專為晚間賞夜景設計嘅短程開篷巴士團（約 45–60 分鐘，節奏適合小朋友唔易攰；最新小童及成人票價以 Klook 預訂頁為準）",
+      "costSummary": "詳見活動頁",
+      "summary": "免步行逼人，一家大小坐開篷雙層巴士高空 360 度欣賞尖沙咀及尖東聖誕燈飾與維港夜景，順道體驗地道廟街夜市氣氛。戶外開篷，天氣敏感。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 香港開篷觀光巴士夜遊（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/122582-open-top-bus-hong-kong/"
+        }
+      ],
+      "sourceLabel": "Klook 香港開篷觀光巴士夜遊（from Klook）",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": ""
+    },
+    {
+      "id": "香港馬灣公園挪亞方舟-螢幻智激聖誕之旅",
+      "title": "香港馬灣公園挪亞方舟「螢幻智激聖誕之旅」",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "展覽",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年2月28日，10:00–18:00（最後入場 17:45）；逢星期三休園（公眾假期及 12 月 23、30 日照常開放）",
+      "location": "荃灣區馬灣珀欣路 33 號挪亞方舟（港鐵青衣／荃灣／葵芳站轉乘珀麗灣巴士，或中環 2 號碼頭／荃灣碼頭乘渡輪）",
+      "district": "青衣",
+      "region": "青衣／荃灣",
+      "lat": 22.3526,
+      "lng": 114.1066,
+      "parking": "馬灣屬管制區，一般私家車不可駛入；駕車家庭可泊青衣城或荃灣西商場停車場再轉乘珀麗灣巴士或渡輪",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook／官網）。3–11 歲特惠小童票約 $158、成人標準門票 $198（2026 冬季設買 2 送 1 連園內餐飲及精品現金券優惠，亦可於 Klook 預訂門票及套票），適合 3–12 歲親子家庭",
+      "costSummary": "$158–$198",
+      "summary": "馬灣海畔主題公園聖誕限定「螢幻智激聖誕之旅」，有光影迷宮、無人機足球、小小聖誕樹打卡位、珍愛地球館及大自然公園，室內外兼備。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 香港馬灣公園挪亞方舟門票（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/2336"
+        },
+        {
+          "label": "挪亞方舟官網 2026 活動",
+          "url": "https://www.noahsark.com.hk/tra/newsurprises2026.jsp"
+        }
+      ],
+      "sourceLabel": "Klook 香港馬灣公園挪亞方舟門票（from Klook）、挪亞方舟官網 2026 活動",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-02-28"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-23",
+          "note": "逢星期三休園（公眾假期及 12 月 23、30 日照常開放）"
+        },
+        {
+          "date": "2026-12-30",
+          "note": "逢星期三休園（公眾假期及 12 月 23、30 日照常開放）"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        3
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "https://www.noahsark.com.hk/tra/images/promo_box9.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.noahsark.com.hk/tra/newsurprises2026.jsp",
+      "imageGallery": [
+        "https://www.noahsark.com.hk/tra/images/promo_box2.jpg"
+      ]
+    },
+    {
+      "id": "kiztopia-香港兒童室內遊樂場-將軍澳中心-沙田新城市-灣仔合和",
+      "title": "Kiztopia 香港兒童室內遊樂場（將軍澳中心／沙田新城市／灣仔合和）",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日。星期一至五 11:00–20:00；星期六、日及公眾假期 10:00–20:00（分 60／120 分鐘場次預約）",
+      "location": "將軍澳唐德街 9 號將軍澳中心 G35–40（將軍澳站 B2 出口）；另設沙田新城市廣場 PLAY PARK 及灣仔合和商場 17,000 呎旗艦店",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "將軍澳中心停車場／沙田新城市廣場停車場（平日 $22–$24/小時、週末 $27–$28/小時，The Point 會員消費可換免費泊車）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$24/小時）",
+      "costAge": "收費活動（from Klook）。1 大 1 小（1–12 歲小童連成人）60 分鐘約 $142–$158 起、120 分鐘約 $205–$228 起；大人細路必須穿著防滑襪入場",
+      "costSummary": "$142–$228",
+      "summary": "新加坡人氣大型室內親子放電樂園，有巨型滑梯、波波池、障礙攀爬區及職業角色扮演區，落雨或凍天必備室內行程。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 香港 Kiztopia 室內遊樂場門票（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/87413"
+        }
+      ],
+      "sourceLabel": "Klook 香港 Kiztopia 室內遊樂場門票（from Klook）",
+      "sourceFile": "新增-2026-11-29.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:00"
     }
   ]
 }
