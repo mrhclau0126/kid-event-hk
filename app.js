@@ -2067,7 +2067,7 @@
       if (e.target.closest('#shareSiteBtn')) {
         const shareUrl = window.location.protocol.startsWith('http')
           ? `${window.location.origin}${window.location.pathname}`
-          : 'https://kid-event-hk.vercel.app/';
+          : 'https://gokids-hk.vercel.app/';
         if (navigator.share) {
           try {
             await navigator.share({
