@@ -93,7 +93,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 62
       }
     ],
-    "syncedAt": "2026-11-28T15:20:22.866Z"
+    "syncedAt": "2026-11-28T15:29:40.447Z"
   },
   "events": [
     {
@@ -852,7 +852,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–19:00"
+      "primaryTime": "11:00–19:00",
+      "imageUrl": "https://www.goldcoastpiazza.com.hk/wp-content/uploads/2022/02/Sun-Market-Poster-2H-updated.png",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.goldcoastpiazza.com.hk/tc/event/gold-coast-sunday-vibes-market-3/"
     },
     {
       "id": "唞一唞-嘉年華會-x-市集-粉嶺",
@@ -941,7 +944,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:15–13:45"
+      "primaryTime": "12:15–13:45",
+      "imageUrl": "./official-photos/social-9a50359d1f91.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/p/DgFmVg4hTbx/"
     },
     {
       "id": "親子互動鼓舞同樂日-第二回",
@@ -1033,7 +1039,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/social-ee0099aeebb1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/2036217954438399/"
     },
     {
       "id": "北角匯-黑白配-美食市集",
@@ -1390,7 +1399,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–13:00"
+      "primaryTime": "10:00–13:00",
+      "imageUrl": "./official-photos/social-e7898172ffeb.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.instagram.com/p/Dfevq8nupYK/"
     },
     {
       "id": "聖誕杯子蛋糕親子烘班",
@@ -1476,7 +1488,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": true,
-      "primaryTime": "10:00–12:00"
+      "primaryTime": "10:00–12:00",
+      "imageUrl": "./official-photos/social-bfb9373bddcb.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/events/1869073530892495/"
     },
     {
       "id": "career-runnerthon-共融嘉年華",
@@ -1621,7 +1636,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "13:00–20:00",
       "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
+      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
+      "imageGallery": [
+        "./official-photos/gallery-4905bd5f46bd-c887b7ba.jpg",
+        "./official-photos/gallery-4905bd5f46bd-20b67a23.jpg"
+      ]
     },
     {
       "id": "ifc-mall-santa-central-terminal",
@@ -2368,7 +2387,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "https://www.newtownplaza.com.hk/wp-content/uploads/2026/11/1200x750.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.newtownplaza.com.hk/happenings/%e3%80%90new-town-crystal-palace%e3%80%91-makes-a-dazzling-debut/"
+      "imageSourceUrl": "https://www.newtownplaza.com.hk/happenings/%e3%80%90new-town-crystal-palace%e3%80%91-makes-a-dazzling-debut/",
+      "imageGallery": [
+        "./official-photos/gallery-0dd240a39902-2a9c7471.jpg"
+      ]
     },
     {
       "id": "冬日小鎮-中環",
@@ -2563,7 +2585,13 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–17:00"
+      "primaryTime": "10:00–17:00",
+      "imageUrl": "https://wetlandpark.gov.hk/filemanager/photos/public/wcms/Webbanner/1_Nature_gets_closer/1_Spring/1_11_Nature_gets_closer_PC.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wetlandpark.gov.hk/tc/",
+      "imageGallery": [
+        "./official-photos/gallery-fe1ff22145d3-ac012185.jpg"
+      ]
     },
     {
       "id": "12-月-5-6-日郊野公園賽事提示",
@@ -2659,7 +2687,11 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "13:00–20:00",
       "imageUrl": "./official-photos/social-0d2cbecd7ebd.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/"
+      "imageSourceUrl": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
+      "imageGallery": [
+        "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
+        "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
+      ]
     },
     {
       "id": "中港城-start-from-zero-車尾箱聖誕市集",
@@ -2719,7 +2751,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "14:00–21:00",
       "imageUrl": "./official-photos/social-56aaca0c5d63.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/carboot2026_chkc_sfz/p/Df1x8C3kw-G/"
+      "imageSourceUrl": "https://www.instagram.com/carboot2026_chkc_sfz/p/Df1x8C3kw-G/",
+      "imageGallery": [
+        "./official-photos/gallery-56aaca0c5d63-ec77e24f.jpg",
+        "./official-photos/gallery-56aaca0c5d63-0288894b.jpg",
+        "./official-photos/gallery-56aaca0c5d63-27399728.jpg"
+      ]
     },
     {
       "id": "mostown-聖誕-喵-想成真",
@@ -2903,7 +2940,10 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–20:00",
       "imageUrl": "./official-photos/social-b39b7f413bca.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.instagram.com/locoloco_hk/p/DgRnk38GWnP/"
+      "imageSourceUrl": "https://www.instagram.com/locoloco_hk/p/DgRnk38GWnP/",
+      "imageGallery": [
+        "./official-photos/gallery-b39b7f413bca-1bd71736.jpg"
+      ]
     },
     {
       "id": "東薈城名店倉-skippy-一口花生-烘樂滿分",
@@ -3037,7 +3077,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "",
       "imageUrl": "./official-photos/social-05c055cab402.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://playwhat.hk/zh/events/2666439"
+      "imageSourceUrl": "https://playwhat.hk/zh/events/2666439",
+      "imageGallery": [
+        "./official-photos/gallery-05c055cab402-319a788e.jpg",
+        "./official-photos/gallery-05c055cab402-4333a31d.jpg",
+        "./official-photos/gallery-05c055cab402-af512347.jpg"
+      ]
     },
     {
       "id": "民坊-恆香-冬日港味-聖誕傳情",
@@ -3338,7 +3383,12 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "14:00–17:00",
       "imageUrl": "./official-photos/social-c5a0cbe0a02a.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://playwhat.hk/zh/events/2666440"
+      "imageSourceUrl": "https://playwhat.hk/zh/events/2666440",
+      "imageGallery": [
+        "./official-photos/gallery-c5a0cbe0a02a-5c8ee312.jpg",
+        "./official-photos/gallery-c5a0cbe0a02a-45fe69da.jpg",
+        "./official-photos/gallery-c5a0cbe0a02a-73afd7cd.jpg"
+      ]
     },
     {
       "id": "高田明美世界名作展香港站",

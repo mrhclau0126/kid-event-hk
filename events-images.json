@@ -172,13 +172,22 @@
     "url": "./official-photos/social-0d2cbecd7ebd.jpg",
     "source": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-0d2cbecd7ebd-c887b7ba.jpg",
+      "./official-photos/gallery-0d2cbecd7ebd-20b67a23.jpg"
+    ]
   },
   "中港城-start-from-zero-車尾箱聖誕市集": {
     "url": "./official-photos/social-56aaca0c5d63.jpg",
     "source": "https://www.instagram.com/carboot2026_chkc_sfz/p/Df1x8C3kw-G/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-56aaca0c5d63-ec77e24f.jpg",
+      "./official-photos/gallery-56aaca0c5d63-0288894b.jpg",
+      "./official-photos/gallery-56aaca0c5d63-27399728.jpg"
+    ]
   },
   "mostown-聖誕-喵-想成真": {
     "url": "./official-photos/social-86cda046fef1.jpg",
@@ -196,7 +205,10 @@
     "url": "./official-photos/social-b39b7f413bca.jpg",
     "source": "https://www.instagram.com/locoloco_hk/p/DgRnk38GWnP/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-b39b7f413bca-1bd71736.jpg"
+    ]
   },
   "東薈城名店倉-skippy-一口花生-烘樂滿分": {
     "url": "./official-photos/social-8acbbf02d01e.jpg",
@@ -227,7 +239,10 @@
   "新城市廣場星願水晶殿": {
     "url": "https://www.newtownplaza.com.hk/wp-content/uploads/2026/11/1200x750.jpg",
     "source": "https://www.newtownplaza.com.hk/happenings/%e3%80%90new-town-crystal-palace%e3%80%91-makes-a-dazzling-debut/",
-    "kind": "official-event"
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-0dd240a39902-2a9c7471.jpg"
+    ]
   },
   "ifc-mall-santa-central-terminal": {
     "url": "https://cdn.prod.website-files.com/6ae46582f50559e54b9e6e34/6afe72a3fc9c099043f6656a_Xmas_og%20v3.jpg",
@@ -263,7 +278,11 @@
     "url": "./official-photos/social-0d2cbecd7ebd.jpg",
     "source": "https://www.instagram.com/megabox_hk/p/DgKZZvrmAG6/",
     "kind": "official-event",
-    "via": "social-post"
+    "via": "social-post",
+    "gallery": [
+      "./official-photos/gallery-4905bd5f46bd-c887b7ba.jpg",
+      "./official-photos/gallery-4905bd5f46bd-20b67a23.jpg"
+    ]
   },
   "k11-art-mall-little-treats-週末市集及費列羅金莎聖誕樹": {
     "url": "./official-photos/social-b1095979853e.jpg",
@@ -288,14 +307,24 @@
     "source": "https://playwhat.hk/zh/events/2666440",
     "kind": "official-event",
     "via": "manual-capture",
-    "note": "organizer photo republished on Playwhat event page"
+    "note": "organizer photo republished on Playwhat event page",
+    "gallery": [
+      "./official-photos/gallery-c5a0cbe0a02a-5c8ee312.jpg",
+      "./official-photos/gallery-c5a0cbe0a02a-45fe69da.jpg",
+      "./official-photos/gallery-c5a0cbe0a02a-73afd7cd.jpg"
+    ]
   },
   "薯蛋頭夫婦-薯-不簡單聖誕狂想曲": {
     "url": "./official-photos/social-05c055cab402.jpg",
     "source": "https://playwhat.hk/zh/events/2666439",
     "kind": "official-event",
     "via": "manual-capture",
-    "note": "organizer photo republished on Playwhat event page"
+    "note": "organizer photo republished on Playwhat event page",
+    "gallery": [
+      "./official-photos/gallery-05c055cab402-319a788e.jpg",
+      "./official-photos/gallery-05c055cab402-4333a31d.jpg",
+      "./official-photos/gallery-05c055cab402-af512347.jpg"
+    ]
   },
   "民坊-恆香-冬日港味-聖誕傳情": {
     "url": "./official-photos/social-a60fbb8528c2.jpg",
@@ -303,5 +332,42 @@
     "kind": "official-event",
     "via": "manual-capture",
     "note": "organizer photo republished on Playwhat event page"
+  },
+  "黃金海岸-sunday-vibes-market": {
+    "url": "https://www.goldcoastpiazza.com.hk/wp-content/uploads/2022/02/Sun-Market-Poster-2H-updated.png",
+    "source": "https://www.goldcoastpiazza.com.hk/tc/event/gold-coast-sunday-vibes-market-3/",
+    "kind": "official-event"
+  },
+  "中東肚皮舞親子班": {
+    "url": "./official-photos/social-9a50359d1f91.jpg",
+    "source": "https://www.instagram.com/p/DgFmVg4hTbx/",
+    "kind": "official-event",
+    "via": "social-post"
+  },
+  "第-6-屆香港國際美食巡禮": {
+    "url": "./official-photos/social-ee0099aeebb1.jpg",
+    "source": "https://www.facebook.com/events/2036217954438399/",
+    "kind": "official-event",
+    "via": "social-post"
+  },
+  "聖誕星光顯-童心耀舞台英語科技親子嘉年華": {
+    "url": "./official-photos/social-e7898172ffeb.jpg",
+    "source": "https://www.instagram.com/p/Dfevq8nupYK/",
+    "kind": "official-event",
+    "via": "social-post"
+  },
+  "統一派位選校講座暨親子-steam-體驗": {
+    "url": "./official-photos/social-bfb9373bddcb.jpg",
+    "source": "https://www.facebook.com/events/1869073530892495/",
+    "kind": "official-event",
+    "via": "social-post"
+  },
+  "香港濕地公園": {
+    "url": "https://wetlandpark.gov.hk/filemanager/photos/public/wcms/Webbanner/1_Nature_gets_closer/1_Spring/1_11_Nature_gets_closer_PC.jpg",
+    "source": "https://wetlandpark.gov.hk/tc/",
+    "kind": "official-event",
+    "gallery": [
+      "./official-photos/gallery-fe1ff22145d3-ac012185.jpg"
+    ]
   }
 }

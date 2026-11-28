@@ -80,6 +80,8 @@ function run() {
           ev.imageUrl = hit.url;
           ev.imageKind = 'official';
           ev.imageSourceUrl = hit.source;
+          const gallery = (hit.gallery || []).filter((url) => url !== hit.url && isPhotoUrl(url));
+          if (gallery.length) ev.imageGallery = gallery;
         }
       }
     } catch (_) {}

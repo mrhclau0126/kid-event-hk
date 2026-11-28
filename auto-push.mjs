@@ -155,6 +155,19 @@ function main() {
     }
   }
 
+  // 1c-2. Add the other slides of organizers' IG carousel posts as event-page gallery photos
+  if (fs.existsSync(path.join(__dirname, 'fetch-gallery.mjs'))) {
+    try {
+      const galleryOut = execFileSync(process.execPath, [path.join(__dirname, 'fetch-gallery.mjs')], {
+        cwd: __dirname,
+        encoding: 'utf8'
+      });
+      log(galleryOut.trim().split('\n').pop());
+    } catch (err) {
+      log(`Gallery step skipped: ${(err.stderr || err.message || '').trim().split('\n')[0]}`);
+    }
+  }
+
   // Re-sync events-data.js/json after photo enrichment
   execFileSync(process.execPath, [path.join(__dirname, 'sync-events.mjs')], { cwd: __dirname, encoding: 'utf8' });
 

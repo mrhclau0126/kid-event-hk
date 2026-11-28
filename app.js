@@ -84,6 +84,27 @@
     return url ? `<img class="${className}" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" data-event-photo>` : '';
   }
 
+  function getEventGallery(ev) {
+    const cover = getEventPhoto(ev);
+    if (!cover || !Array.isArray(ev.imageGallery)) return [];
+    const extra = ev.imageGallery.filter((url) => url !== cover && (isHttpsUrl(url) || /^\.\/official-photos\/[a-z0-9-]+\.jpg$/.test(url)));
+    return extra.length ? [cover, ...extra] : [];
+  }
+
+  function renderEventGallery(ev) {
+    const photos = getEventGallery(ev);
+    if (!photos.length) return '';
+    return `
+      <div class="detail-gallery" role="group" aria-label="更多官方相片（${photos.length} 張）">
+        ${photos
+          .map(
+            (url, i) => `<button type="button" class="detail-gallery-btn" data-gallery-src="${esc(url)}" aria-pressed="${i === 0}" aria-label="第 ${i + 1} 張相片"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-event-photo></button>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
   function renderThumbPlaceholder(ev, className = '') {
     const tags = ev.tags || [];
     const glyph = tags.includes('戶外') ? 'glyph-outdoors' : tags.includes('市集') || tags.includes('見面會') ? 'glyph-ticket' : 'glyph-calendar';
@@ -1746,6 +1767,7 @@
 
     content.innerHTML = `
       ${renderEventPhoto(ev, 'detail-hero-photo', ev.title)}
+      ${renderEventGallery(ev)}
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -2313,6 +2335,16 @@
       if (rail) rail.scrollBy({ left: 400, behavior: 'smooth' });
     });
 
+    // Swap the detail photo when a gallery thumbnail is chosen.
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('[data-gallery-src]');
+      if (!btn) return;
+      const hero = btn.closest('.detail-gallery')?.parentElement?.querySelector('.detail-hero-photo');
+      if (!hero) return;
+      hero.src = btn.dataset.gallerySrc;
+      btn.parentElement.querySelectorAll('[data-gallery-src]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+
     // Keep the activity details available when its official photo cannot load.
     document.addEventListener(
       'error',
@@ -2325,7 +2357,7 @@
           img.outerHTML = renderThumbPlaceholder(ev, img.classList.contains('fortnight-ev-thumb') ? 'fortnight-ev-thumb' : '');
           return;
         }
-        (img.closest('.banner-media-btn') || img).remove();
+        (img.closest('.banner-media-btn, .detail-gallery-btn') || img).remove();
       },
       true
     );
