@@ -81,11 +81,18 @@
     return url ? `<img class="${className}" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" data-event-photo>` : '';
   }
 
+  function renderThumbPlaceholder(ev, className = '') {
+    const tags = ev.tags || [];
+    const glyph = tags.includes('戶外') ? 'glyph-outdoors' : tags.includes('市集') || tags.includes('見面會') ? 'glyph-ticket' : 'glyph-calendar';
+    const label = (ev.district || '').split(/[，,／/\s]/)[0].slice(0, 4);
+    return `<span class="event-thumb-placeholder ${className}" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#${glyph}"></use></svg>${label ? `<span class="event-thumb-label">${esc(label)}</span>` : ''}</span>`;
+  }
+
   function renderEventThumbnail(ev, className = '') {
-    const photo = renderEventPhoto(ev, 'event-thumb-img');
-    return photo ? `
+    const photo = renderEventPhoto(ev, 'event-thumb-img') || renderThumbPlaceholder(ev);
+    return `
       <button type="button" class="event-thumb-btn ${className}" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">${photo}</button>
-    ` : '';
+    `;
   }
 
   let sbClient = null;
@@ -1038,7 +1045,7 @@
             const subText = event.primaryTime || highlight || event.district || '';
             return `
               <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}">
-                ${renderEventPhoto(event, 'fortnight-ev-thumb')}
+                ${renderEventPhoto(event, 'fortnight-ev-thumb') || renderThumbPlaceholder(event, 'fortnight-ev-thumb')}
                 <span class="fortnight-ev-copy">
                   <span class="fortnight-ev-title">${esc(event.title)}</span>
                   ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 18))}</span>` : ''}
@@ -1245,6 +1252,9 @@
           if (!ev) return '';
           return `
             <div class="agenda-item">
+              <div class="agenda-item-row">
+              ${renderEventThumbnail(ev)}
+              <div class="agenda-item-main">
               <div class="agenda-item-top">
                 <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                 <span class="tag tag-free">已排行程</span>
@@ -1257,6 +1267,8 @@
               <div class="item-actions">
                 <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>路線導航</span></a>
                 <button type="button" class="btn btn-sm btn-quiet" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">移除</button>
+              </div>
+              </div>
               </div>
             </div>
           `;
@@ -2236,7 +2248,13 @@
       (e) => {
         const img = e.target;
         if (!img.matches?.('img[data-event-photo]')) return;
-        (img.closest('.event-thumb-btn, .banner-media-btn') || img).remove();
+        const thumb = img.closest('.event-thumb-btn') || (img.classList.contains('fortnight-ev-thumb') && img);
+        const ev = thumb && getAllEvents().find((item) => item.id === (img.closest('[data-open-event]')?.dataset.openEvent));
+        if (ev) {
+          img.outerHTML = renderThumbPlaceholder(ev, img.classList.contains('fortnight-ev-thumb') ? 'fortnight-ev-thumb' : '');
+          return;
+        }
+        (img.closest('.banner-media-btn') || img).remove();
       },
       true
     );

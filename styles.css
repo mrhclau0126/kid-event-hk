@@ -1214,6 +1214,43 @@ a:hover {
   display: block;
 }
 
+.event-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  background-color: var(--bg);
+  color: var(--ink-3);
+}
+
+.event-thumb-label {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--ink-2);
+  max-width: 100%;
+  padding: 0 var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-thumb-placeholder.fortnight-ev-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+}
+
+.event-thumb-placeholder.fortnight-ev-thumb .event-thumb-label {
+  display: none;
+}
+
+.dir-thumb-btn .event-thumb-label {
+  display: none;
+}
+
 .agenda-item-main {
   min-width: 0;
   display: flex;
