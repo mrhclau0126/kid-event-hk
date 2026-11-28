@@ -1,11 +1,23 @@
 {
-  "name": "香港親子活動日曆",
-  "short_name": "親子日曆",
-  "description": "香港親子週末與假期活動日曆，支援自選出發點、泊車查詢與家庭行程同步",
+  "name": "KidsWeekend-HK",
+  "short_name": "KidsWeekend",
+  "description": "KidsWeekend-HK 香港親子週末與假期活動日曆，支援全港自選出發點、搭車及駕車路線與家庭行程同步",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f8f4ea",
-  "theme_color": "#f8f4ea",
-  "lang": "zh-HK"
+  "theme_color": "#9d3c26",
+  "lang": "zh-HK",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

@@ -10,11 +10,13 @@
     saved: 'kidEventHk.saved.v1',
     customEvents: 'kidEventHk.customEvents.v1',
     importedDataset: 'kidEventHk.importedDataset.v1',
-    originKey: 'kidEventHk.originKey.v1',
-    originCustom: 'kidEventHk.originCustom.v1'
+    originKey: 'kidEventHk.originKey.v2',
+    originCustom: 'kidEventHk.originCustom.v1',
+    travelMode: 'kidEventHk.travelMode.v1'
   };
 
   const ORIGINS = {
+    'none': { label: '全港', query: '', lat: null, lng: null },
     'tsing-yi': { label: '青衣', query: '香港青衣', lat: 22.3526, lng: 114.1066 },
     'tsuen-wan': { label: '荃灣', query: '香港荃灣', lat: 22.3713, lng: 114.1135 },
     'kwai-chung': { label: '葵涌／葵芳', query: '香港葵芳', lat: 22.3575, lng: 114.1277 },
@@ -45,8 +47,9 @@
     customEvents: [],
     plans: [], // [{ id, eventId, date, note, done }]
     savedIds: new Set(),
-    originKey: 'tsing-yi',
+    originKey: 'none',
     originCustom: '',
+    travelMode: 'transit', // 'transit' | 'driving'
     view: 'calendar',
     calMode: '14days', // '14days' | 'month'
     fortnightStart: '2026-11-28',
@@ -175,10 +178,12 @@
 
   // --- Origin & Distance Calculations ---
   function getActiveOrigin() {
-    const preset = ORIGINS[state.originKey] || ORIGINS['tsing-yi'];
+    const preset = ORIGINS[state.originKey] || ORIGINS['none'];
+    if (state.originKey === 'none') {
+      return { key: 'none', label: '全港', query: '', lat: null, lng: null };
+    }
     if (state.originKey === 'custom') {
       const customLabel = state.originCustom.trim();
-      // Try matching custom text to a known HK district for distance calculation
       const inferred = inferOriginCoords(customLabel);
       return {
         key: 'custom',
@@ -194,7 +199,7 @@
   function inferOriginCoords(text) {
     if (!text) return null;
     for (const [k, v] of Object.entries(ORIGINS)) {
-      if (k === 'custom') continue;
+      if (k === 'custom' || k === 'none') continue;
       const parts = v.label.split('／');
       if (parts.some((p) => text.includes(p))) return v;
     }
@@ -228,6 +233,7 @@
   }
 
   function isNearActiveOrigin(ev) {
+    if (state.originKey === 'none') return true;
     const km = getEventDistanceKm(ev);
     if (km != null) return km <= 7.0;
     const origin = getActiveOrigin();
@@ -235,13 +241,23 @@
     return false;
   }
 
-  function googleMapsUrl(ev) {
+  function googleMapsUrl(ev, modeOverride) {
     const origin = getActiveOrigin();
     const dest = `${ev.location || ev.title} 香港`;
+    const mode = modeOverride || state.travelMode || 'transit';
     if (origin.query) {
-      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin.query)}&destination=${encodeURIComponent(dest)}&travelmode=driving`;
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin.query)}&destination=${encodeURIComponent(dest)}&travelmode=${encodeURIComponent(mode)}`;
     }
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest)}`;
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=${encodeURIComponent(mode)}`;
+  }
+
+  function getRouteLabel() {
+    const origin = getActiveOrigin();
+    const modeText = state.travelMode === 'driving' ? '駕車導航' : '搭車路線';
+    if (origin.key !== 'none' && origin.label) {
+      return `由${origin.label}${modeText}`;
+    }
+    return `查${modeText}`;
   }
 
   // --- Supabase Client & Sync ---
@@ -418,6 +434,8 @@
       if (oKey && ORIGINS[oKey]) state.originKey = oKey;
       const oCustom = localStorage.getItem(STORAGE_KEYS.originCustom);
       if (oCustom) state.originCustom = oCustom;
+      const tMode = localStorage.getItem(STORAGE_KEYS.travelMode);
+      if (tMode === 'transit' || tMode === 'driving') state.travelMode = tMode;
 
       const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
       if (plansRaw) state.plans = JSON.parse(plansRaw);
@@ -455,6 +473,7 @@
     try {
       localStorage.setItem(STORAGE_KEYS.originKey, state.originKey);
       localStorage.setItem(STORAGE_KEYS.originCustom, state.originCustom);
+      localStorage.setItem(STORAGE_KEYS.travelMode, state.travelMode);
     } catch (_) {}
   }
 
@@ -512,6 +531,10 @@
     if (origin && ORIGINS[origin]) {
       state.originKey = origin;
     }
+    const travel = params.get('travel');
+    if (travel === 'transit' || travel === 'driving') {
+      state.travelMode = travel;
+    }
     const date = params.get('date');
     if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
       state.selectedDate = date;
@@ -546,7 +569,8 @@
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
     if (state.calMode !== '14days') params.set('mode', state.calMode);
-    if (state.originKey && state.originKey !== 'tsing-yi') params.set('from', state.originKey);
+    if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
+    if (state.travelMode !== 'transit') params.set('travel', state.travelMode);
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
     if (state.search.trim()) params.set('q', state.search.trim());
@@ -791,7 +815,7 @@
       `;
     } else {
       body.innerHTML = `
-        <p class="modal-desc">使用現有 HKM Supabase 帳號（或註冊家庭電郵）登入，即可跨手機及電腦同步家庭行程、收藏與自訂活動。不登入亦可直接瀏覽全港活動。</p>
+        <p class="modal-desc">登入或建立帳號後，你揀選嘅出發點、家庭行程、收藏同自訂活動會自動同步到雲端，手機與電腦即時互通。唔登入亦可直接免費使用。</p>
         <form class="form-stack" id="authLoginForm">
           <div class="form-row">
             <label class="field-label" for="authEmail">電郵地址</label>
@@ -816,13 +840,27 @@
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
     if (brandMeta) {
-      brandMeta.textContent = `由${origin.label}出發`;
+      const modeName = state.travelMode === 'driving' ? '揸車' : '搭車';
+      brandMeta.textContent =
+        origin.key === 'none'
+          ? `香港親子週末好去處（${modeName}模式）`
+          : `由${origin.label}${modeName}出發`;
     }
 
     const nearChip = document.getElementById('nearFilterChip');
     if (nearChip) {
+      nearChip.hidden = origin.key === 'none';
       nearChip.textContent = `近${origin.label}`;
+      if (origin.key === 'none' && state.filter === 'near') {
+        state.filter = 'all';
+      }
     }
+
+    document.querySelectorAll('[data-travel-mode]').forEach((btn) => {
+      const active = btn.dataset.travelMode === state.travelMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
 
     const navPlanCount = document.getElementById('navPlanCount');
     if (navPlanCount) navPlanCount.textContent = String(state.plans.length);
@@ -947,7 +985,7 @@
               <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
               <div class="item-meta-strip">
                 <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district || ev.location)}</span></span>
-                <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+                ${state.travelMode === 'driving' ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
               </div>
               <div class="banner-actions">
                 <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(featureDate)}">
@@ -1207,7 +1245,7 @@
             <div class="item-meta-strip">
               ${ev.primaryTime ? `<span class="meta-cell meta-mono">${ICONS.clock}<span>${esc(ev.primaryTime)}</span></span>` : ''}
               ${ev.district ? `<span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district)}</span></span>` : ''}
-              <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+              ${state.travelMode === 'driving' ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
             </div>
             ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
             <div class="item-actions">
@@ -1632,7 +1670,7 @@
                   </div>
                 </div>
                 <div class="dir-actions">
-                  <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>由${esc(origin.label)}導航</span></a>
+                  <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                   ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
                   <button type="button" class="icon-btn" data-plan-remove="${esc(p.id)}" aria-label="移除行程">${ICONS.trash}</button>
                 </div>
@@ -1691,7 +1729,7 @@
 
     topMeta.innerHTML = `
       <span class="tag ${ev.scheduleType === 'dated' ? 'tag-accent' : ''}">${ev.scheduleType === 'dated' ? '限定日期' : '長駐檔期'}</span>
-      ${distLabel ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
+      ${distLabel && origin.key !== 'none' ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
       ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
       ${ev.needsBooking ? '<span class="tag tag-warn">要報名／預約</span>' : ''}
     `;
@@ -1752,11 +1790,12 @@
         }
 
         <div class="detail-kv">
-          <div class="detail-k">地點與路線</div>
+          <div class="detail-k">地點與交通</div>
           <div class="detail-v">
             <span>${esc(ev.location || ev.district)}</span>
             <div class="link-list">
-              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>由${esc(origin.label)}駕車導航</span></a>
+              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${origin.key !== 'none' ? `由${esc(origin.label)}搭車路線` : 'Google Maps 搭車路線'}</span></a>
+              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev, 'driving'))}" target="_blank" rel="noopener noreferrer">${ICONS.car}<span>${origin.key !== 'none' ? `由${esc(origin.label)}駕車導航` : 'Google Maps 駕車導航'}</span></a>
             </div>
           </div>
         </div>
@@ -1991,6 +2030,38 @@
       if (calModeBtn) {
         state.calMode = calModeBtn.dataset.calMode;
         renderAll();
+        return;
+      }
+
+      const travelBtn = e.target.closest('[data-travel-mode]');
+      if (travelBtn) {
+        state.travelMode = travelBtn.dataset.travelMode;
+        saveOriginLocal();
+        renderAll();
+        showToast(state.travelMode === 'driving' ? '已切換為揸車模式（顯示泊車資訊）' : '已切換為搭車模式（公共交通路線）');
+        return;
+      }
+
+      if (e.target.closest('#shareSiteBtn')) {
+        const shareUrl = window.location.protocol.startsWith('http')
+          ? `${window.location.origin}${window.location.pathname}`
+          : 'https://kid-event-hk.vercel.app/';
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'KidsWeekend-HK — 香港親子週末活動日曆',
+              text: '全港親子週末好去處日曆，支援自選出發點、搭車／駕車路線同活動詳情',
+              url: shareUrl
+            });
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('已複製 KidsWeekend-HK 分享連結');
+        } catch (_) {
+          showToast(shareUrl);
+        }
         return;
       }
 
