@@ -119,7 +119,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T07:47:43.402Z"
+    "syncedAt": "2026-11-29T07:50:41.345Z"
   },
   "events": [
     {
@@ -4646,7 +4646,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/metroplaza-icexmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.metroplaza.com.hk/#/tc/promotions"
     },
     {
       "id": "the-lohas-康城-聖誕奇妙寶藏屋",
@@ -4741,7 +4744,10 @@ window.__KID_EVENTS_DATA__ = {
         0
       ],
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/lohas-xmas-2026-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.thelohasmall.com/tch/promotions/LOH_2026Xmas"
     },
     {
       "id": "mcp-新都城中心-mcp-x-wiggle-wiggle-magic-academy",
@@ -4916,7 +4922,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/mcp-wiggle-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.metrocityplaza.com/tc/central/events-promotions/promotions/2540"
     },
     {
       "id": "moko-disney-stitch-mickey-friends-薄荷朱古力慶典",
@@ -4979,7 +4988,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/moko-stitch-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.moko.com.hk/promotions/"
     },
     {
       "id": "圍方-marvel-studios-復仇者聯盟5-末日降臨-主題展",
@@ -5091,7 +5103,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/thewai-avengers-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.thewaimall.com/tch/promotions/avengersdoomsday"
     },
     {
       "id": "西沙-go-park-happy-go-ride-冬日歷險村",
@@ -5164,7 +5179,13 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–22:00"
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/gopark-happygoride-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.goparksaisha.hk/tc/happening-event/",
+      "imageGallery": [
+        "./official-photos/gopark-happygoride-2.jpg"
+      ]
     },
     {
       "id": "go-park-aqua-深涌-12-月探索活動",
@@ -5225,7 +5246,14 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–15:00"
+      "primaryTime": "10:00–15:00",
+      "imageUrl": "./official-photos/gopark-aqua-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.goparksaisha.hk/tc/happening-event/go-park-aqua-sham-chung/",
+      "imageGallery": [
+        "./official-photos/gopark-aqua-3.jpg",
+        "./official-photos/gopark-aqua-2.jpg"
+      ]
     },
     {
       "id": "淺水灣影灣園聖誕市集",
@@ -5278,7 +5306,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–18:00"
+      "primaryTime": "11:00–18:00",
+      "imageUrl": "./official-photos/repulsebay-xmasmarket-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.therepulsebay.com/zh/special-offers/arcade/festive-christmas-market-2026"
     },
     {
       "id": "第十三屆兒童書展暨超級親子用品展",
@@ -5335,7 +5366,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–20:00"
+      "primaryTime": "10:00–20:00",
+      "imageUrl": "./official-photos/childrensbookfair-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.childrensbookfair.com.hk/Details"
     },
     {
       "id": "黃埔天地-le-petit-prince-x-zu-and-pi-the-rose-tale",
@@ -5395,7 +5429,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "17:00–23:00"
+      "primaryTime": "17:00–23:00",
+      "imageUrl": "./official-photos/whampoa-lpp-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.thewhampoa.com/zh/list/detail-933.html"
     },
     {
       "id": "大埔超級城-kakao-friends-ryan-10週年聖誕派對",
@@ -5441,7 +5478,13 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–22:00"
+      "primaryTime": "12:00–22:00",
+      "imageUrl": "./official-photos/tpmm-ryan-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://taipomegamall.shkp.com/promotions/kakao-friends-tpmm-xmas2026/",
+      "imageGallery": [
+        "./official-photos/tpmm-ryan-2.jpg"
+      ]
     },
     {
       "id": "朗壹廣場聖誕小鎮-壹-號車站",
@@ -5488,7 +5531,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:30–18:30"
+      "primaryTime": "14:30–18:30",
+      "imageUrl": "./official-photos/onenorth-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.onenorth.com.hk/tc/whats-on/happenings/125/"
     },
     {
       "id": "青山醫院六十五周年開放日",
@@ -5533,7 +5579,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–16:00"
+      "primaryTime": "10:00–16:00",
+      "imageUrl": "./official-photos/cph-openday-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www3.ha.org.hk/cph/ch/news/news.asp?d=20261205"
     }
   ]
 };
