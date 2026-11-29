@@ -435,7 +435,17 @@
 
     <!-- View 5: Hong Kong Map -->
     <section class="view-section" id="viewMap" aria-labelledby="mapViewTitle" hidden>
-      <h2 class="sr-only" id="mapViewTitle">香港地圖</h2>
+      <div class="map-head">
+        <div class="map-head-title">
+          <img class="map-head-mascot" src="./mascot-map.png?v=1" alt="" width="44" height="44" aria-hidden="true">
+          <h2 class="map-head-text" id="mapViewTitle">香港地圖</h2>
+        </div>
+        <div class="segmented map-scope" role="group" aria-label="地圖日子範圍">
+          <button type="button" class="seg-btn is-active" data-map-scope="today" aria-pressed="true">今日</button>
+          <button type="button" class="seg-btn" data-map-scope="weekend" aria-pressed="false">今個週末</button>
+          <button type="button" class="seg-btn" data-map-scope="fortnight" aria-pressed="false">未來 14 日</button>
+        </div>
+      </div>
       <div class="map-workbench">
         <div class="map-main">
         <div class="map-canvas-wrap">
@@ -448,13 +458,6 @@
           <p class="map-status" id="mapStatus" hidden></p>
         </div>
         <div class="map-toolbar-slot" id="mapToolbarSlot"></div>
-        <div class="map-controls">
-            <div class="segmented" role="group" aria-label="地圖日子範圍">
-              <button type="button" class="seg-btn" data-map-scope="today" aria-pressed="false">今日</button>
-              <button type="button" class="seg-btn" data-map-scope="weekend" aria-pressed="false">今個週末</button>
-              <button type="button" class="seg-btn is-active" data-map-scope="fortnight" aria-pressed="true">未來 14 日</button>
-            </div>
-        </div>
         </div>
         <aside class="map-list" aria-labelledby="mapListTitle">
           <div class="map-list-head">

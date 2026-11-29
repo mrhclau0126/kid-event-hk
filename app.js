@@ -64,7 +64,7 @@
     currentMonth: { year: 2026, month: 11 },
     selectedDate: '2026-11-28',
     showOngoingInAgenda: null,
-    mapScope: 'fortnight',
+    mapScope: 'today',
     kindFilter: 'all', // 'all' | 'limited' | 'ongoing': the main way events are classified
     daySheet: null,
     mapLimitedOnly: false,

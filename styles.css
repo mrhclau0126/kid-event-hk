@@ -43,6 +43,7 @@
   --shadow-sm: 0 1px 2px rgba(29, 27, 24, 0.05);
   --shadow-md: 0 8px 24px rgba(29, 27, 24, 0.08);
   --backdrop: rgba(29, 27, 24, 0.42);
+  --map-land: #f4f7e8; /* Lands Department basemap land colour, fills areas it does not cover */
   /* Full-size photo viewer: same dark scrim in both themes */
   --scrim-strong: rgba(22, 17, 13, 0.94);
   --scrim-raised: rgba(248, 237, 223, 0.08);
@@ -113,6 +114,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
   --backdrop: rgba(10, 9, 8, 0.64);
+  --map-land: #93958c; /* land colour after the dark-mode tile dimming */
   /* Full-size photo viewer: same dark scrim in both themes */
   --scrim-strong: rgba(22, 17, 13, 0.94);
   --scrim-raised: rgba(248, 237, 223, 0.08);
@@ -4067,6 +4069,46 @@ body.has-lightbox {
   display: none;
 }
 
+/* Map page header: title + date range */
+.map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.map-head-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.map-head-mascot {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.map-head-text {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.map-scope .seg-btn {
+  min-height: 40px;
+}
+
+/* Areas outside the HK basemap (e.g. north of the border) blend in instead of showing white */
+.map-canvas,
+.map-canvas.leaflet-container {
+  background-color: var(--map-land);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .calendar-grid.is-fortnight {
@@ -4669,4 +4711,27 @@ body.has-lightbox {
 /* Details: keep date + 加入日曆 on one row even on phones */
 .detail-planner-box .planner-controls {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@media (max-width: 768px) {
+  .map-head {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+  }
+
+  .map-head-mascot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .map-head-text {
+    font-size: 18px;
+    white-space: nowrap;
+  }
+
+  .map-scope .seg-btn {
+    min-height: var(--touch-target);
+    padding-inline: var(--space-2);
+    font-size: 13px;
+  }
 }
