@@ -3596,6 +3596,17 @@
   }
 
   // On the map page the shared search/filter toolbar sits under the map; elsewhere it stays on top.
+  // On the 活動 pages the 全部／限定／長駐 switch sits right above the list; elsewhere it stays in the toolbar.
+  function placeKindFilter() {
+    const sw = document.getElementById('kindFilter');
+    const home = document.getElementById('kindFilterHome');
+    if (!sw || !home) return;
+    const viewId = state.view === 'weekends' ? 'viewWeekends' : state.view === 'directory' ? 'viewDirectory' : '';
+    const slot = viewId ? document.querySelector(`#${viewId} [data-kind-slot]`) : null;
+    if (slot && sw.parentElement !== slot) slot.appendChild(sw);
+    else if (!slot && sw.parentElement !== home.parentElement) home.after(sw);
+  }
+
   function placeToolbar() {
     const toolbar = document.querySelector('section.toolbar');
     const slot = document.getElementById('mapToolbarSlot');
@@ -3609,6 +3620,7 @@
 
   function renderAll() {
     placeToolbar();
+    placeKindFilter();
     resolveEventAliases();
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);

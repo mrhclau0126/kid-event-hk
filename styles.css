@@ -3979,6 +3979,29 @@ body.has-lightbox {
   grid-column: 2;
 }
 
+/* Result count + reset row removed from view (the active-filter bar still offers 重設全部篩選) */
+.toolbar-meta {
+  display: none;
+}
+
+.kind-slot:empty {
+  display: none;
+}
+
+.kind-slot {
+  margin-bottom: var(--space-4);
+}
+
+.kind-slot .kind-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.kind-slot .kind-filter .seg-btn {
+  min-height: var(--touch-target);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .calendar-grid.is-fortnight {

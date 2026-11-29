@@ -159,7 +159,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
           <span>月曆</span>
         </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="weekends" data-nav-group="activities">
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="directory" data-nav-group="activities">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
           <span>活動</span>
         </button>
@@ -189,6 +189,7 @@
   <div id="toolbarHome" hidden></div>
   <section class="toolbar" aria-label="活動類別、地區、搜尋與篩選">
     <div class="toolbar-inner">
+      <div id="kindFilterHome" hidden></div>
       <div class="kind-filter segmented" id="kindFilter" role="group" aria-label="活動類別（主要分類）">
         <button type="button" class="seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span>全部</span><span class="kind-count" data-kind-count="all"></span></button>
         <button type="button" class="seg-btn" data-kind-filter="limited" aria-pressed="false"><span class="kind-swatch is-limited" aria-hidden="true"></span><span>限定活動</span><span class="kind-count" data-kind-count="limited"></span></button>
@@ -369,16 +370,9 @@
 
     <!-- View 2: Weekend Planner -->
     <section class="view-section" id="viewWeekends" aria-label="週末精選視圖" hidden>
-      <div class="activity-switch segmented" role="tablist" aria-label="活動清單">
-        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="weekends">週末精選</button>
-        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="directory">全部活動</button>
-      </div>
+      <div class="kind-slot" data-kind-slot></div>
       <div class="section-head">
         <div class="section-head-lead">
-          <a href="./" class="back-home-link" data-back-home>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-            <span>返回主頁</span>
-          </a>
           <div class="section-title-row">
             <img class="section-mascot" src="./mascot-weekend.png?v=1" alt="" width="64" height="64" aria-hidden="true">
             <div>
@@ -393,16 +387,9 @@
 
     <!-- View 3: Full Directory -->
     <section class="view-section" id="viewDirectory" aria-label="全部活動清單" hidden>
-      <div class="activity-switch segmented" role="tablist" aria-label="活動清單">
-        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="weekends">週末精選</button>
-        <button type="button" class="seg-btn" role="tab" aria-selected="false" data-view="directory">全部活動</button>
-      </div>
+      <div class="kind-slot" data-kind-slot></div>
       <div class="section-head">
         <div class="section-head-lead">
-          <a href="./" class="back-home-link" data-back-home>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-            <span>返回主頁</span>
-          </a>
           <div class="section-title-row">
             <img class="section-mascot" src="./mascot-mall.png?v=1" alt="" width="64" height="64" aria-hidden="true">
             <div>
@@ -412,16 +399,10 @@
           </div>
         </div>
         <div class="directory-controls">
-          <div class="segmented" role="group" aria-label="檔期類型">
-            <button type="button" class="seg-btn is-active" data-dir-type="all">全部</button>
-            <button type="button" class="seg-btn" data-dir-type="dated">限定日期</button>
-            <button type="button" class="seg-btn" data-dir-type="ongoing">長駐檔期</button>
-          </div>
           <label for="dirSortSelect" class="sr-only">排序方式</label>
           <select id="dirSortSelect" class="select-input">
             <option value="default">按預設順序</option>
             <option value="popular">最多人收藏（人氣優先）</option>
-            <option value="near">由近到遠（按出發點）</option>
             <option value="parking">有明確泊車優先</option>
             <option value="free">免費活動優先</option>
           </select>
@@ -437,10 +418,6 @@
     <section class="view-section" id="viewPlan" aria-label="家庭行程表" hidden>
       <div class="section-head">
         <div class="section-head-lead">
-          <a href="./" class="back-home-link" data-back-home>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
-            <span>返回主頁</span>
-          </a>
           <div class="section-title-row">
             <img class="section-mascot" src="./mascot-weekend.png?v=1" alt="" width="64" height="64" aria-hidden="true">
             <div>
@@ -502,7 +479,7 @@
       </span>
       <span>月曆</span>
     </button>
-    <button type="button" class="mobile-nav-btn" data-view="weekends" data-nav-group="activities">
+    <button type="button" class="mobile-nav-btn" data-view="directory" data-nav-group="activities">
       <span class="mobile-nav-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
       </span>
