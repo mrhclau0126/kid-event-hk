@@ -1310,8 +1310,30 @@
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
   }
 
+  // iPhone / iPad: an .ics from our server opens iOS's own "Add to Calendar" sheet.
+  // Everyone else: Google Calendar's new-event screen.
+  function isAppleMobile() {
+    const ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  }
+
+  function icsUrl(ev, dateIso, note = '') {
+    const params = new URLSearchParams({ event: ev.id });
+    if (dateIso) params.set('date', dateIso);
+    if (note) params.set('note', note);
+    return `/api/event-ics?${params.toString()}`;
+  }
+
+  // Custom events only live on this device, so the server cannot build their .ics.
+  function calendarUrl(ev, dateIso, note = '') {
+    const onServer = !(state.customEvents || []).some((c) => c.id === ev.id);
+    return isAppleMobile() && onServer && window.location.protocol.startsWith('http')
+      ? icsUrl(ev, dateIso, note)
+      : googleCalendarUrl(ev, dateIso, note);
+  }
+
   function renderCalendarLink(ev, dateIso, extraClass = '') {
-    return `<a class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" href="${esc(googleCalendarUrl(ev, dateIso))}" target="_blank" rel="noopener noreferrer" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入 Google 日曆">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span></a>`;
+    return `<a class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" href="${esc(calendarUrl(ev, dateIso))}" target="_blank" rel="noopener noreferrer" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入日曆">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span></a>`;
   }
 
   // --- Share one event with friends ---
@@ -3244,7 +3266,7 @@
       </div>
 
       <div class="detail-planner-box">
-        <p class="planner-box-title">加入 Google 日曆</p>
+        <p class="planner-box-title">加入日曆</p>
         <div class="planner-controls">
           <label for="detailPlanDate" class="sr-only">選擇出發日期</label>
           <input type="date" id="detailPlanDate" class="text-input" value="${esc(defaultPlanDate)}">
@@ -3254,7 +3276,7 @@
         <div class="detail-footer-actions">
           <button type="button" class="btn btn-primary" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
             ${ICONS.addToPlan}
-            <span>加入 Google 日曆</span>
+            <span>${isAppleMobile() ? '加入 iPhone 日曆' : '加入 Google 日曆'}</span>
           </button>
           <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
             ${ICONS.heart}
@@ -3960,7 +3982,7 @@
         const dateVal = (document.getElementById('detailPlanDate') || {}).value || state.selectedDate;
         const noteVal = (document.getElementById('detailPlanNote') || {}).value || '';
         const ev = getAllEventsIncludingArchived().find((item) => item.id === evId);
-        if (ev) window.open(googleCalendarUrl(ev, dateVal, noteVal), '_blank', 'noopener');
+        if (ev) window.open(calendarUrl(ev, dateVal, noteVal), '_blank', 'noopener');
         return;
       }
 
