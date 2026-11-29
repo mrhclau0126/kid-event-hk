@@ -1301,6 +1301,26 @@
     return `${getShareBaseUrl()}?event=${encodeURIComponent(ev.id)}`;
   }
 
+  // The event's cover photo as a File for the share sheet, or null if it cannot be fetched quickly.
+  // Remote organiser images go through our own relay because most block cross-origin downloads.
+  async function getShareImageFile(ev) {
+    const photo = getEventPhoto(ev);
+    if (!photo) return null;
+    const src = /^https:/.test(photo) && window.location.protocol.startsWith('http') && !photo.startsWith(window.location.origin)
+      ? `/api/share-image?u=${encodeURIComponent(photo)}`
+      : photo;
+    try {
+      const res = await fetch(src, { signal: AbortSignal.timeout(3500) });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      if (!blob.type.startsWith('image/')) return null;
+      const ext = blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg';
+      return new File([blob], `gokids-hk.${ext}`, { type: blob.type });
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function shareEvent(eventId) {
     const ev = getAllEventsIncludingArchived().find((item) => item.id === eventId);
     if (!ev) return;
@@ -1308,8 +1328,14 @@
     const lines = [ev.title, ev.dateText, ev.location].filter(Boolean).map((t) => String(t).trim());
     const text = `${lines.join('\n')}\n（GO KIDS HK 親子活動）`;
     if (navigator.share) {
+      const file = navigator.canShare ? await getShareImageFile(ev) : null;
       try {
-        await navigator.share({ title: ev.title, text, url });
+        if (file && navigator.canShare({ files: [file] })) {
+          // With a photo attached most apps only keep the text, so the link goes inside it.
+          await navigator.share({ title: ev.title, text: `${text}\n${url}`, files: [file] });
+        } else {
+          await navigator.share({ title: ev.title, text, url });
+        }
         return;
       } catch (err) {
         // Closing the share sheet is not an error worth reporting.
@@ -1663,22 +1689,20 @@
     if (savesInFlight.has(eventId)) return;
     savesInFlight.add(eventId);
     try {
-      const user = await ensureSignedInUser();
-      if (!user) {
-        setPendingAuthAction({ type: 'save', eventId });
-        openAuthModal('save');
-        return;
-      }
+      // No login needed: favourites live on this device and sync to the cloud once signed in.
+      // Respond instantly; the session check runs in the background (pending edits survive the cloud merge).
+      const user = state.user;
+      if (!user) ensureSignedInUser();
       if (state.savedIds.has(eventId)) {
         state.savedIds.delete(eventId);
         pendingSaveEdits.set(eventId, false);
-        state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
+        if (user) state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
         showToast('已取消收藏');
       } else {
         state.savedIds.add(eventId);
         pendingSaveEdits.set(eventId, true);
-        state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-        showToast('已加入收藏（亦會顯示於「家庭行程」）');
+        if (user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
+        showToast(user ? '已加入收藏（喺底部「收藏」睇返）' : '已收藏喺呢部機；登入後可跨裝置同步');
       }
       saveBookmarks();
       renderAll();
@@ -3046,7 +3070,7 @@
       `;
     }
 
-    container.innerHTML = groupsHtml + savedHtml;
+    container.innerHTML = savedHtml + groupsHtml;
   }
 
   function renderDetailDrawer() {
