@@ -2006,7 +2006,9 @@
     renderSyncUi();
 
     document.querySelectorAll('[data-view]').forEach((btn) => {
-      const active = btn.dataset.view === state.view;
+      const active =
+        btn.dataset.view === state.view ||
+        (btn.dataset.navGroup === 'activities' && (state.view === 'weekends' || state.view === 'directory'));
       btn.classList.toggle('is-active', active);
       if (btn.getAttribute('role') === 'tab') {
         btn.setAttribute('aria-selected', String(active));
@@ -3569,7 +3571,20 @@
     document.getElementById('mapCanvas')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
 
+  // On the map page the shared search/filter toolbar sits under the map; elsewhere it stays on top.
+  function placeToolbar() {
+    const toolbar = document.querySelector('section.toolbar');
+    const slot = document.getElementById('mapToolbarSlot');
+    const home = document.getElementById('toolbarHome');
+    if (!toolbar || !slot || !home) return;
+    const onMap = state.view === 'map';
+    if (onMap && toolbar.parentElement !== slot) slot.appendChild(toolbar);
+    else if (!onMap && toolbar.parentElement === slot) home.after(toolbar);
+    toolbar.classList.toggle('is-in-map', onMap);
+  }
+
   function renderAll() {
+    placeToolbar();
     resolveEventAliases();
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);

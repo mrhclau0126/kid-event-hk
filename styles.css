@@ -3119,8 +3119,8 @@ a:hover {
 
 .map-canvas {
   width: 100%;
-  height: calc(100vh - 280px);
-  min-height: 520px;
+  height: calc(100vh - 320px);
+  min-height: 480px;
   background-color: var(--surface-raised);
   font-family: var(--font-sans);
 }
@@ -3478,8 +3478,8 @@ a:hover {
   }
 
   .map-canvas {
-    height: 60vh;
-    min-height: 360px;
+    height: 56vh;
+    min-height: 340px;
   }
 
   .map-list {
@@ -3923,6 +3923,62 @@ body.has-lightbox {
   color: var(--green);
 }
 
+/* 活動 tab: 週末精選 / 全部活動 switch */
+.activity-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: var(--space-4);
+}
+
+.activity-switch .seg-btn {
+  min-width: 120px;
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+
+/* Map page: map on top, then search and filters, then range + list */
+.map-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.map-main .map-controls {
+  justify-content: flex-start;
+}
+
+.toolbar.is-in-map {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+}
+
+.toolbar.is-in-map .toolbar-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: var(--space-3);
+}
+
+.toolbar.is-in-map .search-field {
+  order: -1;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.toolbar.is-in-map .kind-filter,
+.toolbar.is-in-map .filter-strip {
+  grid-column: 1 / -1;
+}
+
+.toolbar.is-in-map .kind-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.toolbar.is-in-map .toolbar-meta {
+  grid-column: 2;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .calendar-grid.is-fortnight {
@@ -4255,7 +4311,7 @@ body.has-lightbox {
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     background-color: var(--surface);
     border-top: 1px solid var(--border);
     padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
