@@ -124,7 +124,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T17:12:41.006Z"
+    "syncedAt": "2026-11-29T17:49:49.868Z"
   },
   "events": [
     {
@@ -4261,7 +4261,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
       "costAge": "收費活動（from Klook／快達票）。氣球市集 120 分鐘門票：小童（3–11 歲）$40、一般門票（12 歲或以上）$60、80cm 以下免費（另設連彈床及遊戲代幣套票）；12 月 27 日氣球巡遊免費觀賞",
-      "costSummary": "免費入場（部分項目 $40 起）",
+      "costSummary": "$40–$60",
       "summary": "雲集近 20 個超人氣 IP（Snoopy、Cookie Monster、LINE FRIENDS、海綿寶寶、大富翁、麥兜等），設 7 米高巨型滑梯、聖誕充氣彈床及逾 40 間美食文創攤位，12 月 27 日更有大型飛行氣球巡遊。戶外場地，天氣敏感。（from Klook）",
       "links": [
         {
@@ -4277,7 +4277,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-29.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": true,
       "isOutdoor": true,
@@ -5658,7 +5658,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
       "costAge": "收費活動（from Klook／官網）。3 歲以下幼童免費入場；小童（3–11 歲，含 7 枚代幣）約 $85 起，成人（含 10 枚代幣）約 $126–$180；Klook 呈獻《Circus POP》國際雜技匯演門票 $180 起（已包嘉年華入場）",
-      "costSummary": "免費入場（部分項目 $85 起）",
+      "costSummary": "$85–$180",
       "summary": "全港年度最大戶外冬季嘉年華，集結大型機動遊戲、毛公仔攤位遊戲及逾 30 位表演者呈獻嘅《Circus POP》雜技匯演。戶外海濱，天氣敏感。（from Klook）",
       "links": [
         {
@@ -5674,7 +5674,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": true,
       "isOutdoor": true,
@@ -5917,7 +5917,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
       "costAge": "收費活動。6 米巨型聖誕樹免費打卡；1,400 呎 WHIMSY 冬日甜點充氣城堡每節 20 分鐘，會員 $50、非會員 $60（或憑即日電子消費滿 $300 免費換領入場券）",
-      "costSummary": "免費入場（部分項目 $50 起）",
+      "costSummary": "$50–$300",
       "summary": "聯乘歡樂天地打造 1,400 呎室內甜點主題充氣彈床（四大攀爬及滑梯區）與聖誕樹，同場更有爆旋陀螺環保對戰日，室內落雨照玩。",
       "links": [
         {
@@ -5933,7 +5933,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": false,
       "isOutdoor": false,
@@ -6178,7 +6178,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
       "costAge": "收費活動（from Klook／官網）。1 日門票小童（3–11 歲）約 $499 起、成人約 $500–$689 起（視日子級別；3 歲以下免費入場），可於 Klook 預訂門票、尊享卡或餐券",
-      "costSummary": "免費入場（部分項目 $499 起）",
+      "costSummary": "$499–$689",
       "summary": "魔雪奇緣世界首個冬日市集、小白驚喜現身、美國小鎮大街夢想成真聖誕樹飄雪亮燈禮及夜間「星夢光影之旅」煙花匯演。（from Klook）",
       "links": [
         {
@@ -6194,7 +6194,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": true,
       "isOutdoor": true,
@@ -6243,7 +6243,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
       "costAge": "收費活動（from Klook／官網）。3 歲以下免費入場；小童（3–11 歲）門票約 $269 起、成人約 $538 起，可於 Klook 預訂套票或海洋快證",
-      "costSummary": "免費入場（部分項目 $269 起）",
+      "costSummary": "$269–$538",
       "summary": "睇人氣大熊貓寶寶、企鵝、海豚及 Sanrio 家族聯動冬日打卡區，兼玩機動遊戲、海洋列車與登山纜車，全日親子放電首選。（from Klook）",
       "links": [
         {
@@ -6259,7 +6259,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": true,
       "isOutdoor": true,
@@ -6297,7 +6297,7 @@ window.__KID_EVENTS_DATA__ = {
       "parkingLevel": "unknown",
       "parkingShort": "視乎場地安排",
       "costAge": "免費入場參觀，採摘士多啤梨按磅收費（約 $90–$150/磅，視品種而定；園內另可付費餵小動物及買小食），適合各年齡小朋友體驗小農夫",
-      "costSummary": "免費入場（部分項目 $90 起）",
+      "costSummary": "$90–$150",
       "summary": "佔地 20 萬呎人氣戶外親子農莊，12 月起正值日本及韓國品種士多啤梨當造期，即摘即磅兼可親親小動物。戶外農莊，天氣敏感。",
       "links": [
         {
@@ -6309,7 +6309,7 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
+      "isFree": false,
       "isPaid": true,
       "needsBooking": false,
       "isOutdoor": true,
