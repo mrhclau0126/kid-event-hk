@@ -118,7 +118,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T07:50:41.345Z"
+    "syncedAt": "2026-11-29T07:51:25.230Z"
   },
   "events": [
     {
@@ -4990,7 +4990,7 @@
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/moko-stitch-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.moko.com.hk/promotions/"
+      "imageSourceUrl": "https://www.moko.com.hk/promotions/moko%E3%80%8Cdisney-stitch-mickey-friends%E8%96%84%E8%8D%B7%E6%9C%B1%E5%8F%A4%E5%8A%9B%E6%85%B6%E5%85%B8%E3%80%8D/"
     },
     {
       "id": "圍方-marvel-studios-復仇者聯盟5-末日降臨-主題展",
@@ -5181,7 +5181,7 @@
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/gopark-happygoride-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.goparksaisha.hk/tc/happening-event/",
+      "imageSourceUrl": "https://www.goparksaisha.hk/tc/happening-event/go-park-%e3%80%90happy-go-ride%e3%80%91-lets-start-the-winter-fun/",
       "imageGallery": [
         "./official-photos/gopark-happygoride-2.jpg"
       ]
