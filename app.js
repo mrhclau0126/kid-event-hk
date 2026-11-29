@@ -2443,8 +2443,17 @@
       }));
   }
 
+  // Carousels show the most recently added batch first (新增-YYYY-MM-DD.md), cover photo first within a batch;
+  // otherwise the rail's own order (closing date, end date, weekend score) is kept.
+  function sortNewestAddedFirst(picks) {
+    return picks
+      .map((p, i) => ({ p, i, added: getEventAddedDate(p.ev), photo: getEventPhoto(p.ev) ? 1 : 0 }))
+      .sort((a, b) => b.added.localeCompare(a.added) || (a.added ? b.photo - a.photo : 0) || a.i - b.i)
+      .map((x) => x.p);
+  }
+
   function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
-    const picks = picksOverride || pickFeaturedBannerEvents(filteredEvents);
+    const picks = sortNewestAddedFirst(picksOverride || pickFeaturedBannerEvents(filteredEvents));
     if (!picks.length) return '';
 
     return picks

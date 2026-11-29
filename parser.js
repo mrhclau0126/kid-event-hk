@@ -141,7 +141,12 @@
     const t = costText || '';
     const hasFreeTag = (tags || []).includes('免費');
     const prices = t.match(/\$\d+(?:,\d{3})*/g);
-    if (t.includes('免費入場') || t.includes('免費參觀') || t.includes('免費打卡') || t.includes('免費觀賞') || t.includes('免費看')) {
+    // Paid events often mention a free sub-case (「3 歲以下免費入場」「免費打卡」); show their ticket prices instead.
+    const isPaid = (tags || []).includes('收費活動');
+    if (isPaid && prices && prices.length > 0) {
+      return prices.length > 1 ? `${prices[0]}–${prices[prices.length - 1]}` : prices[0];
+    }
+    if (!isPaid && (t.includes('免費入場') ||t.includes('免費參觀') || t.includes('免費打卡') || t.includes('免費觀賞') || t.includes('免費看'))) {
       if (prices && prices.length > 0) return `免費入場（部分項目 ${prices[0]} 起）`;
       return '免費';
     }
@@ -676,7 +681,7 @@
         sourceFile: meta.sourceFile,
         isAlert,
         nearHome,
-        isFree: cleanTags.includes('免費') || costSummary.startsWith('免費'),
+        isFree: !cleanTags.includes('收費活動') && (cleanTags.includes('免費') || costSummary.startsWith('免費')),
         isPaid: cleanTags.includes('收費活動'),
         needsBooking: cleanTags.includes('要報名／預約') || /須.*預約|須.*報名|領取.*入場券/.test(`${dateText} ${costAge}`),
         isOutdoor: cleanTags.includes('戶外') || cleanTags.includes('大自然') || cleanTags.includes('行山'),
