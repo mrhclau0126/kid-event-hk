@@ -3984,10 +3984,8 @@ window.__KID_EVENTS_DATA__ = {
           "note": "逢星期三休園（公眾假期及 12 月 23、30 日照常開放）"
         }
       ],
-      "closedWeekdays": [],
-      "onlyWeekdays": [
-        3
-      ],
+      "closedWeekdays": [3],
+      "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "10:00–18:00",
       "imageUrl": "./official-photos/gallery-6d42bb7f04ee-9e02c1f1.jpg",

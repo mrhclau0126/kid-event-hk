@@ -2038,6 +2038,25 @@ a:hover {
   color: var(--amber);
 }
 
+.tag-new {
+  background-color: var(--green-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.map-list-group {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-raised);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.map-list-row.is-ongoing .map-list-date {
+  color: var(--green);
+}
+
 .tag-klook {
   background-color: var(--accent-soft);
   color: var(--accent-ink);

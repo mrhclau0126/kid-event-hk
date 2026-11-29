@@ -1552,6 +1552,18 @@
     sel.value = state.district || 'all';
   }
 
+  function getEventAddedDate(ev) {
+    const m = /新增-(\d{4}-\d{2}-\d{2})/.exec(ev.sourceFile || '');
+    return m ? m[1] : '';
+  }
+
+  function isNewEvent(ev) {
+    const added = getEventAddedDate(ev);
+    return Boolean(added) && added >= addDays(getTodayIso(), -14);
+  }
+
+  const NEW_TAG = '<span class="tag tag-new">新加入</span>';
+
   function matchesKind(ev, kind = state.kindFilter) {
     if (kind === 'limited') return ev.scheduleType === 'dated';
     if (kind === 'ongoing') return ev.scheduleType === 'ongoing';
@@ -1613,9 +1625,22 @@
     return getAllEvents().filter(matchesFilter);
   }
 
+  // Older data read 「逢星期三休園」 as "only open Wednesdays"; flip it to a closing day.
+  const WEEKDAY_CHARS = { '日': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+  function repairWeekdayRules(ev) {
+    if (ev._weekdayRulesChecked) return;
+    ev._weekdayRulesChecked = true;
+    const m = /逢星期([日一二三四五六、及和]+)\s*(?:休館|休園|休息|暫停開放)/.exec(ev.dateText || '');
+    if (!m) return;
+    const days = [...m[1]].map((ch) => WEEKDAY_CHARS[ch]).filter((d) => d !== undefined);
+    if (ev.onlyWeekdays && days.length && ev.onlyWeekdays.every((d) => days.includes(d))) ev.onlyWeekdays = null;
+    ev.closedWeekdays = [...new Set([...(ev.closedWeekdays || []), ...days])];
+  }
+
   function isOngoingOpenOnDate(ev, dateIso) {
     if (ev.scheduleType !== 'ongoing' || !ev.ongoingRange) return false;
     if (dateIso < ev.ongoingRange.start || dateIso > ev.ongoingRange.end) return false;
+    repairWeekdayRules(ev);
     const dow = parseIso(dateIso).getDay();
     if (ev.closedWeekdays && ev.closedWeekdays.includes(dow)) return false;
     if (ev.onlyWeekdays && ev.onlyWeekdays.length > 0 && dateIso <= '2026-12-15') {
@@ -1627,6 +1652,7 @@
   function isClosedNoticeOnDate(ev, dateIso) {
     if (ev.scheduleType !== 'ongoing' || !ev.ongoingRange) return false;
     if (dateIso < ev.ongoingRange.start || dateIso > ev.ongoingRange.end) return false;
+    repairWeekdayRules(ev);
     const dow = parseIso(dateIso).getDay();
     return Boolean(ev.closedWeekdays && ev.closedWeekdays.includes(dow));
   }
@@ -2823,7 +2849,10 @@
       rows = rows.filter((e) => e.scheduleType === state.dirType);
     }
 
-    if (state.dirSort === 'popular') {
+    if (state.dirSort === 'default') {
+      // Newly added events otherwise land at the bottom of the list, so lift them to the top.
+      rows.sort((a, b) => (isNewEvent(b) ? getEventAddedDate(b) : '').localeCompare(isNewEvent(a) ? getEventAddedDate(a) : ''));
+    } else if (state.dirSort === 'popular') {
       rows.sort((a, b) => getEventFavCount(b.id) - getEventFavCount(a.id));
     } else if (state.dirSort === 'near') {
       rows.sort((a, b) => {
@@ -2883,6 +2912,7 @@
                 <div class="dir-col-stack">
                   <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                   <div class="item-badges">
+                    ${isNewEvent(ev) ? NEW_TAG : ''}
                     ${typeBadge}
                     ${eventCategoryTags(ev).join('')}
                     ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
@@ -3470,8 +3500,37 @@
     const rows = entries
       .filter((e) => e.kind !== 'ongoing')
       .sort((a, b) => a.dates[0].localeCompare(b.dates[0]) || MAP_KIND_ORDER[a.kind] - MAP_KIND_ORDER[b.kind]);
+    const ongoingRows = entries
+      .filter((e) => e.kind === 'ongoing')
+      .sort(
+        (a, b) =>
+          Number(isNewEvent(b.ev)) - Number(isNewEvent(a.ev)) ||
+          (a.ev.ongoingRange?.end || '9999').localeCompare(b.ev.ongoingRange?.end || '9999')
+      );
     const limitedCount = rows.filter((e) => e.kind === 'limited').length;
-    if (countEl) countEl.textContent = `限定 ${limitedCount}｜特別場次 ${rows.length - limitedCount}`;
+    if (countEl) countEl.textContent = `限定 ${limitedCount}｜場次 ${rows.length - limitedCount}｜長駐 ${ongoingRows.length}`;
+    const ongoingHtml = ongoingRows.length
+      ? `<div class="map-list-group">長駐展覽・${ongoingRows.length} 項</div>` +
+        ongoingRows
+          .map((entry) => {
+            const end = entry.ev.ongoingRange?.end;
+            return `
+          <button type="button" class="map-list-row is-ongoing" data-map-focus="${esc(placeKeyOf(entry))}">
+            <span class="map-list-date"><span>長駐</span><span>${end ? `至${formatShortDate(end)}` : ''}</span></span>
+            <span class="map-list-copy">
+              ${isNewEvent(entry.ev) ? `<span class="ev-kind-row">${NEW_TAG}</span>` : ''}
+              <span class="map-list-name">${esc(entry.ev.title)}</span>
+              <span class="map-list-where">${esc(entry.ev.district || entry.ev.location || '')}</span>
+            </span>
+            ${renderEventPhoto(entry.ev, 'map-list-thumb') || renderThumbPlaceholder(entry.ev, 'map-list-thumb')}
+          </button>`;
+          })
+          .join('')
+      : '';
+    if (!rows.length && ongoingRows.length) {
+      listEl.innerHTML = `<div class="map-list-group">呢段日子冇限定活動</div>${ongoingHtml}`;
+      return;
+    }
     if (!rows.length) {
       const hasFilter = state.filter !== 'all' || Boolean(state.search.trim()) || state.mapLimitedOnly;
       listEl.innerHTML = `<div class="empty-state"><p class="empty-title">呢段日子冇限定活動</p><p>${hasFilter ? '目前正套用篩選或搜尋條件，重設後可睇齊全部活動。' : '可以揀「未來 14 日」或者睇地圖上嘅長駐展覽。'}</p>${hasFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : ''}</div>`;
@@ -3484,7 +3543,7 @@
           <button type="button" class="map-list-row is-${entry.kind}" data-map-focus="${esc(placeKeyOf(entry))}">
             <span class="map-list-date"><span>${formatShortDate(d)}</span><span>${WEEKDAYS_ZH[parseIso(d).getDay()].replace('星期', '週')}</span></span>
             <span class="map-list-copy">
-              <span class="ev-kind-row"><span class="ev-kind">${entry.kind === 'limited' ? '限定' : '特別場次'}</span>${entry.dates.length > 1 ? `<span class="ev-scarcity">共 ${entry.dates.length} 日</span>` : ''}</span>
+              <span class="ev-kind-row"><span class="ev-kind">${entry.kind === 'limited' ? '限定' : '特別場次'}</span>${isNewEvent(entry.ev) ? NEW_TAG : ''}${entry.dates.length > 1 ? `<span class="ev-scarcity">共 ${entry.dates.length} 日</span>` : ''}</span>
               <span class="map-list-name">${esc(entry.ev.title)}</span>
               <span class="map-list-where">${esc(entry.ev.district || entry.ev.location || '')}${entry.note ? `｜${esc(entry.note)}` : ''}</span>
             </span>
@@ -3492,7 +3551,7 @@
           </button>
         `;
       })
-      .join('');
+      .join('') + ongoingHtml;
   }
 
   async function renderMapView(filteredEvents) {

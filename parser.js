@@ -156,11 +156,12 @@
   function extractClosedWeekdays(dateText) {
     const closed = [];
     const map = { '日': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
-    const re = /星期([日一二三四五六])(?:休館|休息)/g;
+    // 「星期一休館」「逢星期三休園」「逢星期二、三休息」 all mean closed on those days.
+    const re = /星期([日一二三四五六、及和]+)(?:休館|休園|休息|暫停開放)/g;
     let m;
     while ((m = re.exec(dateText)) !== null) {
-      if (map[m[1]] !== undefined && !closed.includes(map[m[1]])) {
-        closed.push(map[m[1]]);
+      for (const ch of m[1]) {
+        if (map[ch] !== undefined && !closed.includes(map[ch])) closed.push(map[ch]);
       }
     }
     return closed;
@@ -171,6 +172,8 @@
     const map = { '日': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
     const m = dateText.match(/逢星期([日一二三四五六、及和]+)/);
     if (!m) return null;
+    // 「逢星期三休園」 is a closing day, not the only open day.
+    if (/^\s*(?:休館|休園|休息|暫停開放)/.test(dateText.slice(m.index + m[0].length))) return null;
     const days = [];
     for (const ch of m[1]) {
       if (map[ch] !== undefined && !days.includes(map[ch])) days.push(map[ch]);
