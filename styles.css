@@ -939,15 +939,16 @@ a:hover {
 .featured-head-copy {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   flex-wrap: wrap;
 }
 
 .featured-mascot {
-  width: auto;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
   object-fit: contain;
+  object-position: center;
   display: block;
 }
 
@@ -2244,20 +2245,22 @@ a:hover {
 .section-title-row {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .section-mascot {
-  width: auto;
-  height: 84px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
   object-fit: contain;
+  object-position: center;
   display: block;
 }
 
 .section-title {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .section-desc {
@@ -4091,21 +4094,23 @@ body.has-lightbox {
 .map-head-title {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
 }
 
 .map-head-mascot {
-  width: auto;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
+  object-position: center;
   flex-shrink: 0;
+  display: block;
 }
 
 .map-head-text {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .map-scope .seg-btn {
@@ -4304,14 +4309,11 @@ body.has-lightbox {
     font-size: 17px;
   }
 
-  .featured-mascot {
-    width: auto;
-    height: 56px;
-  }
-
-  .section-mascot {
-    width: auto;
-    height: 76px;
+  .featured-mascot,
+  .section-mascot,
+  .map-head-mascot {
+    width: 60px;
+    height: 60px;
   }
 
   .mascot-banner-img {
@@ -4684,13 +4686,17 @@ body.has-lightbox {
   .featured-head-copy {
     flex-wrap: nowrap;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-3);
     min-width: 0;
   }
 
-  .featured-mascot {
-    width: auto;
-    height: 56px;
+  .featured-mascot,
+  .section-mascot,
+  .map-head-mascot {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    object-position: center;
   }
 
   .featured-title-group {
@@ -4700,8 +4706,21 @@ body.has-lightbox {
     min-width: 0;
   }
 
-  .featured-title {
-    font-size: 20px;
+  .featured-title,
+  .section-title,
+  .map-head-text {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .section-head {
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .section-title-row,
+  .map-head-title {
+    gap: var(--space-3);
   }
 
   .ongoing-rail-sub {
@@ -4783,23 +4802,23 @@ body.has-lightbox {
 
 @media (max-width: 768px) {
   .map-head {
-    flex-wrap: nowrap;
-    gap: var(--space-2);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
   }
 
-  .map-head-mascot {
-    width: auto;
-    height: 52px;
-  }
-
-  .map-head-text {
-    font-size: 18px;
-    white-space: nowrap;
+  .map-scope {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
   }
 
   .map-scope .seg-btn {
     min-height: var(--touch-target);
     padding-inline: var(--space-2);
     font-size: 13px;
+    white-space: nowrap;
+    justify-content: center;
   }
 }
