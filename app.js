@@ -2068,8 +2068,11 @@
     const activeBar = document.getElementById('activeFilterBar');
     const activeSummary = document.getElementById('activeFilterSummary');
     const jumpDirBtn = document.getElementById('jumpDirFromFilterBtn');
+    // The big summary bar was too loud; a small 重設 button sits at the end of the filter row instead.
+    const chipReset = document.getElementById('chipResetBtn');
+    if (chipReset) chipReset.hidden = !hasFilterActive;
     if (activeBar && activeSummary) {
-      activeBar.hidden = !hasFilterActive;
+      activeBar.hidden = true;
       if (jumpDirBtn) {
         jumpDirBtn.hidden = !hasFilterActive || state.view === 'directory';
       }
@@ -2089,6 +2092,7 @@
         }
         if (state.view === 'map' && state.mapLimitedOnly) parts.push('地圖只睇限定');
         activeSummary.textContent = `目前正套用篩選：${parts.join('、')}（顯示 ${filteredEvents.length} / ${activeTotal} 項活動）`;
+        if (chipReset) chipReset.title = `${activeSummary.textContent}，㩒一下重設`;
       }
     }
 
@@ -2125,7 +2129,7 @@
       if (el) el.hidden = state.view !== k;
     });
 
-    document.querySelectorAll('#filterStrip .chip').forEach((chip) => {
+    document.querySelectorAll('#filterStrip .chip:not(.chip-reset)').forEach((chip) => {
       const active = chip.dataset.filter === state.filter;
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
@@ -4116,7 +4120,7 @@
         return;
       }
 
-      const filterChip = e.target.closest('#filterStrip .chip');
+      const filterChip = e.target.closest('#filterStrip .chip:not(.chip-reset)');
       if (filterChip) {
         if (filterChip.dataset.filter === 'saved') {
           const user = await ensureSignedInUser();

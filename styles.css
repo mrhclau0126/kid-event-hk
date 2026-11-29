@@ -776,6 +776,21 @@ a:hover {
   margin-inline: calc(-1 * var(--space-1));
 }
 
+/* Small reset pinned to the right end of the filter row, shown only while a filter is on */
+.chip.chip-reset {
+  position: sticky;
+  right: 0;
+  margin-left: auto;
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background-color: var(--surface);
+  font-weight: 600;
+}
+
+.chip.chip-reset[hidden] {
+  display: none;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
