@@ -2613,7 +2613,7 @@
     sections.push(`
       <div class="agenda-group is-limited-group">
         <div class="mascot-banner is-limited">
-          <img class="mascot-banner-img" src="./mascot-limited.png?v=1" alt="" width="64" height="64" aria-hidden="true">
+          <img class="mascot-banner-img" src="./mascot-limited.png?v=2" alt="" width="64" height="64" aria-hidden="true">
           <div class="mascot-banner-copy">
             <span class="mascot-banner-title">當日限定與特別活動（過咗就冇）</span>
             <span class="mascot-banner-sub">指定日子限定場次，睇準時間同小朋友去玩</span>
@@ -2624,7 +2624,7 @@
           limitedEntries.length
             ? limitedEntries.map((entry) => renderEventAgendaRow(entry.event, dateIso, entry.highlight, entry)).join('')
             : `<div class="empty-state">
-                <img class="empty-mascot" src="./mascot-limited.png?v=1" alt="" width="72" height="72" aria-hidden="true">
+                <img class="empty-mascot" src="./mascot-limited.png?v=2" alt="" width="72" height="72" aria-hidden="true">
                 <p class="empty-title">這天沒有符合篩選的限定活動</p>
                 <p>${hasActiveFilter ? '目前正套用篩選或搜尋條件，重設後可睇齊當日全部限定活動。' : '可睇下方長駐商場裝置或常設親子景點。'}</p>
                 ${hasActiveFilter ? '<button type="button" class="btn btn-secondary btn-sm" data-reset-filters>重設篩選睇全部</button>' : ''}
@@ -2636,7 +2636,7 @@
       sections.push(`
         <div class="agenda-group">
           <div class="mascot-banner is-session">
-            <img class="mascot-banner-img is-sm" src="./mascot-limited.png?v=1" alt="" width="48" height="48" aria-hidden="true">
+            <img class="mascot-banner-img is-sm" src="./mascot-limited.png?v=2" alt="" width="48" height="48" aria-hidden="true">
             <div class="mascot-banner-copy">
               <span class="mascot-banner-title">長駐展覽特別場次</span>
               <span class="mascot-banner-sub">見面會、飄雪、巡遊或限定表演時段</span>
@@ -2684,7 +2684,7 @@
     sections.push(`
       <div class="agenda-group">
         <button type="button" class="agenda-toggle-btn mascot-banner is-mall" id="toggleOngoingBtn" aria-expanded="${String(showOngoing)}">
-          <img class="mascot-banner-img" src="./mascot-mall.png?v=1" alt="" width="60" height="60" aria-hidden="true">
+          <img class="mascot-banner-img" src="./mascot-mall.png?v=2" alt="" width="60" height="60" aria-hidden="true">
           <span class="mascot-banner-copy">
             <span class="mascot-banner-title">當日開放長駐／商場裝置（${bucket.ongoing.length} 項）</span>
             <span class="mascot-banner-sub">${showOngoing ? '點擊收合商場主題裝置與常設展覽' : '點擊展開睇齊商場主題裝置與常設展覽'}</span>
@@ -2695,7 +2695,7 @@
           showOngoing
             ? bucket.ongoing.length > 0
               ? bucket.ongoing.map((ev) => renderEventAgendaRow(ev, dateIso, '')).join('')
-              : `<div class="empty-state"><img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="72" height="72" aria-hidden="true"><p>沒有符合篩選的長駐活動</p>${hasActiveFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : ''}</div>`
+              : `<div class="empty-state"><img class="empty-mascot" src="./mascot-mall.png?v=2" alt="" width="72" height="72" aria-hidden="true"><p>沒有符合篩選的長駐活動</p>${hasActiveFilter ? '<button type="button" class="btn btn-sm btn-reset-filter" data-reset-filters>重設篩選睇全部</button>' : ''}</div>`
             : ''
         }
       </div>
@@ -2841,7 +2841,7 @@
     if (rows.length === 0) {
       listEl.innerHTML = `
         <div class="empty-state">
-          <img class="empty-mascot" src="./mascot-mall.png?v=1" alt="" width="80" height="80" aria-hidden="true">
+          <img class="empty-mascot" src="./mascot-mall.png?v=2" alt="" width="80" height="80" aria-hidden="true">
           <p class="empty-title">找不到符合條件的活動</p>
           <p>請嘗試清除搜尋關鍵字或切換篩選分類。</p>
           <button type="button" class="btn btn-secondary btn-sm" data-reset-filters>重設篩選睇全部</button>
@@ -2991,7 +2991,7 @@
     if (state.plans.length === 0 && savedEvents.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <img class="empty-mascot" src="./mascot-favorite.png?v=1" alt="" width="88" height="88" aria-hidden="true">
+          <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
           <p class="empty-title">暫時未有已排定行程或收藏活動</p>
           <p>在「月曆」、「週末精選」或「全部活動」點擊心心收藏或「加入當日行程」，都會自動集中顯示喺呢度，方便一鍵加入行事曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
