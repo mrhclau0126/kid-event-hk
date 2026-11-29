@@ -862,6 +862,10 @@
     return Math.max(0, Number((state.favCounts && state.favCounts[eventId]) || 0));
   }
 
+  function renderShareIconButton(ev) {
+    return `<button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>`;
+  }
+
   function renderSaveIconButton(ev) {
     const saved = state.savedIds.has(ev.id);
     const count = getEventFavCount(ev.id);
@@ -2161,7 +2165,7 @@
                   <span>${planned ? '已排入行程' : '加入行程'}</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
-                ${renderSaveIconButton(ev)}
+                <span class="banner-icon-actions">${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span>
               </div>
             </div>
           </article>
@@ -3022,6 +3026,7 @@
                 <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
                 ${renderSaveIconButton(ev)}
+                ${renderShareIconButton(ev)}
               </div>
             </div>
           `;

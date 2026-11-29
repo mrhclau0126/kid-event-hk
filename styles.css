@@ -1114,6 +1114,12 @@ a:hover {
   line-height: 1.4;
 }
 
+.banner-icon-actions {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
 .banner-actions {
   margin-top: auto;
   padding-top: var(--space-2);
