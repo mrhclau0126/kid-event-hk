@@ -769,18 +769,14 @@ a:hover {
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ticket-line) var(--bg);
+  /* All categories visible at once: wrap instead of scrolling sideways */
+  flex-wrap: wrap;
   padding: var(--space-1);
   margin-inline: calc(-1 * var(--space-1));
 }
 
 /* Small reset pinned to the right end of the filter row, shown only while a filter is on */
 .chip.chip-reset {
-  position: sticky;
-  right: 0;
-  margin-left: auto;
   border-color: var(--accent);
   color: var(--accent-ink);
   background-color: var(--surface);
@@ -4306,6 +4302,19 @@ body.has-lightbox {
 
   .filter-strip {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .filter-strip .chip {
+    min-width: 0;
+    padding-inline: var(--space-1);
+    gap: var(--space-1);
+  }
+
+  .filter-strip .chip svg {
+    flex-shrink: 0;
   }
 
   .toolbar-meta {
