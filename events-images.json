@@ -769,5 +769,84 @@
     "source": "https://www3.ha.org.hk/cph/ch/news/news.asp?d=20261205",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "中環海濱-aia-友邦嘉年華-2026-2027-及-circus-pop-雜技匯演-from-klook": {
+    "url": "./official-photos/aia-carnival-1.jpg",
+    "source": "https://www.aiacarnival.com/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official AIA Carnival & Circus POP 2026-2027 visual saved locally",
+    "gallery": [
+      "./official-photos/aia-carnival-2.jpg"
+    ]
+  },
+  "赤柱廣場-海濱節拍聖誕市集": {
+    "url": "./official-photos/stanley-xmas-2.jpg",
+    "source": "https://www.linkhk.com/tc/promotion/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Stanley Plaza Up Beat By The Sea Christmas market poster saved locally",
+    "gallery": [
+      "./official-photos/stanley-xmas-1.jpg"
+    ]
+  },
+  "西九文化區-西九聖誕小鎮及聖誕市集-2026": {
+    "url": "./official-photos/westk-xmas-1.jpg",
+    "source": "https://www.westk.hk/tc/whats-on",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "West Kowloon Christmas Town harbourfront tree visual saved locally"
+  },
+  "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華": {
+    "url": "./official-photos/hopewell-xmas-1.jpg",
+    "source": "https://www.hopewellcentre.com/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Hopewell Mall x WHIMSY Bounce Into Christmas Joy visual saved locally"
+  },
+  "黃金海岸商場-聖誕快樂研究所-及週末好物市集": {
+    "url": "./official-photos/goldcoast-xmas-1.jpg",
+    "source": "https://www.goldcoastpiazza.com.hk/tc/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Gold Coast Piazza Santa's Happiness Lab 2026 photos saved locally",
+    "gallery": [
+      "./official-photos/goldcoast-xmas-2.jpg"
+    ]
+  },
+  "愛協-毛孩感恩大派對-市集-青衣賽馬會百周年中心": {
+    "url": "./official-photos/spca-party-1.jpg",
+    "source": "https://www.spca.org.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "SPCA pet-friendly market photo saved locally"
+  },
+  "香港迪士尼樂園-a-disney-christmas-奇妙聖誕-from-klook": {
+    "url": "./official-photos/disney-xmas-1.jpg",
+    "source": "https://www.hongkongdisneyland.com/zh-hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Hong Kong Disneyland A Disney Christmas Frozen visual saved locally"
+  },
+  "香港海洋公園-聖誕全城-ho-ho-ho-冬日慶典-from-klook": {
+    "url": "./official-photos/oceanpark-xmas-1.jpg",
+    "source": "https://www.oceanpark.com.hk/tc",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "official Ocean Park Hong Kong mascots visual saved locally"
+  },
+  "元朗大棠-朗屏士多啤梨葡萄園-2026-冬日摘士多啤梨季": {
+    "url": "./official-photos/strawberry-farm-1.jpg",
+    "source": "https://www.yl.hk/lpsb/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Long Ping Strawberry Grape Farm photo saved locally"
+  },
+  "銅鑼灣希慎廣場-flower-miffy-10-週年慶典期間限定店": {
+    "url": "./official-photos/miffy-hysan-1.jpg",
+    "source": "https://www.leegardens.com.hk/happenings?lang=zh-HK",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Flower Miffy Hysan Place pop-up store photo saved locally"
   }
 }

@@ -114,12 +114,17 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       },
       {
+        "name": "新增-2026-11-30.md",
+        "updated": "2026年11月30日",
+        "count": 11
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年11月29日（星期日）早上（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T15:07:03.031Z"
+    "syncedAt": "2026-11-29T17:12:41.006Z"
   },
   "events": [
     {
@@ -5315,10 +5320,10 @@ window.__KID_EVENTS_DATA__ = {
       ],
       "dateText": "2026年12月12、13、19及20日，11:00–18:00（12 月 19–20 日屬本視窗之後，可提早留意）",
       "location": "香港淺水灣道 109 號淺水灣影灣園棕櫚庭、馥林",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
       "parking": "市集活動頁無寫停車場。影灣園官方「如何前往」頁寫購物商場地庫設收費停車場：星期一至五每小時 $45，星期六至日及公眾假期每小時 $60",
       "parkingLevel": "partial",
       "parkingShort": "附近有車場（須自查）",
@@ -5633,6 +5638,745 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/cph-openday-1.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www3.ha.org.hk/cph/ch/news/news.asp?d=20261205"
+    },
+    {
+      "id": "中環海濱-aia-友邦嘉年華-2026-2027-及-circus-pop-雜技匯演-from-klook",
+      "title": "中環海濱「AIA 友邦嘉年華 2026–2027」及《Circus POP》雜技匯演〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月22日至2027年2月21日，非高峰 12:00–22:00、普通及高峰日 11:00–23:00（2027年1月15日及16日不對外開放）",
+      "location": "中環龍和道 9 號中環海濱活動空間（港鐵中環站 A 出口／香港站 A2 出口步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "鄰近 ifc mall 停車場或天星碼頭多層停車場（假日車位緊張，建議乘港鐵或天星小輪前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook／官網）。3 歲以下幼童免費入場；小童（3–11 歲，含 7 枚代幣）約 $85 起，成人（含 10 枚代幣）約 $126–$180；Klook 呈獻《Circus POP》國際雜技匯演門票 $180 起（已包嘉年華入場）",
+      "costSummary": "免費入場（部分項目 $85 起）",
+      "summary": "全港年度最大戶外冬季嘉年華，集結大型機動遊戲、毛公仔攤位遊戲及逾 30 位表演者呈獻嘅《Circus POP》雜技匯演。戶外海濱，天氣敏感。（from Klook）",
+      "links": [
+        {
+          "label": "AIA 友邦嘉年華官網",
+          "url": "https://www.aiacarnival.com/"
+        },
+        {
+          "label": "Klook 購票（from Klook）",
+          "url": "https://www.klook.com/zh-HK/"
+        }
+      ],
+      "sourceLabel": "AIA 友邦嘉年華官網、Klook 購票（from Klook）",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-22",
+        "end": "2027-02-21"
+      },
+      "specialDates": [
+        {
+          "date": "2027-01-15",
+          "note": "至2027年2月21日、非高峰 12:00–22:00 等 3 項"
+        },
+        {
+          "date": "2027-01-16",
+          "note": "至2027年2月21日、非高峰 12:00–22:00 等 3 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–22:00",
+      "imageUrl": "./official-photos/aia-carnival-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.aiacarnival.com/",
+      "imageGallery": [
+        "./official-photos/aia-carnival-2.jpg"
+      ]
+    },
+    {
+      "id": "赤柱廣場-海濱節拍聖誕市集",
+      "title": "赤柱廣場「海濱節拍聖誕市集」",
+      "tags": [
+        "市集",
+        "戶外",
+        "免費"
+      ],
+      "dateText": "2026年12月18日、19日、20日及12月24日、25日、26日、27日，12:00–21:00",
+      "location": "港島南赤柱佳美道 23 號赤柱廣場地下、天幕廣場及美利樓（指定市集日設金鐘往返免費穿梭巴士）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "赤柱廣場停車場（市集日車位極緊張，強烈建議於金鐘乘免費穿梭巴士或巴士前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合一家大小及寵物友善",
+      "costSummary": "免費",
+      "summary": "赤柱年度人氣海濱聖誕市集，過百個手作及特色美食攤位、2.5 米高耳機霓虹拱門及現場音樂表演。戶外海濱，天氣敏感。",
+      "links": [
+        {
+          "label": "赤柱廣場活動資訊",
+          "url": "https://www.linkhk.com/tc/promotion/"
+        },
+        {
+          "label": "香港旅遊發展局活動頁",
+          "url": "https://www.discoverhongkong.com/tc/what-s-new/events.html"
+        }
+      ],
+      "sourceLabel": "赤柱廣場活動資訊、香港旅遊發展局活動頁",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–21:00",
+      "imageUrl": "./official-photos/stanley-xmas-2.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.linkhk.com/tc/promotion/",
+      "imageGallery": [
+        "./official-photos/stanley-xmas-1.jpg"
+      ]
+    },
+    {
+      "id": "西九文化區-西九聖誕小鎮及聖誕市集-2026",
+      "title": "西九文化區「西九聖誕小鎮及聖誕市集 2026」",
+      "tags": [
+        "戶外",
+        "市集",
+        "免費"
+      ],
+      "dateText": "2026年12月4日至2027年1月3日，星期一至五 14:00–23:00、週末 12:00–23:00。西九聖誕市集限定日子（14:00–21:00）：12月4日、5日、6日、11日、12日、13日、18日、19日、20日、21日、22日、23日、24日、25日、26日、27日、28日、29日、30日（12月24–26日延長至 23:00）",
+      "location": "西九文化區藝術公園海濱草坪（港鐵九龍站／柯士甸站步行約 10–15 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園停車場（設時租泊車；週末假日車位較緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀巨型聖誕樹及聖誕市集，適合各年齡小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "維港海旁 12 米高巨型聖誕樹、歐陸木屋聖誕市集及過百場現場音樂舞蹈演出，草坪寬敞適合推嬰兒車放電。戶外海濱，天氣敏感。",
+      "links": [
+        {
+          "label": "西九文化區官網",
+          "url": "https://www.westk.hk/tc/whats-on"
+        },
+        {
+          "label": "香港旅遊發展局冬日活動",
+          "url": "https://www.discoverhongkong.com/tc/what-s-new/events.html"
+        }
+      ],
+      "sourceLabel": "西九文化區官網、香港旅遊發展局冬日活動",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-04",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-04",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-05",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-06",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-11",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-18",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-21",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-22",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-23",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-28",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-29",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        },
+        {
+          "date": "2026-12-30",
+          "note": "00–21:00）：12月4日、5日、6日、11日、12日、13日 等 19 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–23:00",
+      "imageUrl": "./official-photos/westk-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.westk.hk/tc/whats-on"
+    },
+    {
+      "id": "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華",
+      "title": "灣仔合和商場 × WHIMSY「聖誕狂歡彈跳嘉年華」",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "工作坊"
+      ],
+      "dateText": "2026年12月2日至2027年1月7日，12:00–20:00。12月5日設「再生陀螺大戰！爆旋陀螺對戰嘉年華」親子組（含環保小實驗）；12月12日設公開組",
+      "location": "灣仔皇后大道東 183 號合和商場 3 樓中庭（港鐵灣仔站 D 出口步行約 5 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "合和中心停車場，消費滿 $200 享 1 小時、滿 $400 享 2 小時免費泊車（18:00 後入車消費滿額可享夜泊優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。6 米巨型聖誕樹免費打卡；1,400 呎 WHIMSY 冬日甜點充氣城堡每節 20 分鐘，會員 $50、非會員 $60（或憑即日電子消費滿 $300 免費換領入場券）",
+      "costSummary": "免費入場（部分項目 $50 起）",
+      "summary": "聯乘歡樂天地打造 1,400 呎室內甜點主題充氣彈床（四大攀爬及滑梯區）與聖誕樹，同場更有爆旋陀螺環保對戰日，室內落雨照玩。",
+      "links": [
+        {
+          "label": "合和中心／合和商場官網",
+          "url": "https://www.hopewellcentre.com/"
+        },
+        {
+          "label": "合和商圈官網",
+          "url": "https://www.hopewellcluster.com/"
+        }
+      ],
+      "sourceLabel": "合和中心／合和商場官網、合和商圈官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-07"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "設「再生陀螺大戰！爆旋陀螺對戰嘉年華」親子組（含環保小實驗）"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "設公開組"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/hopewell-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hopewellcentre.com/"
+    },
+    {
+      "id": "黃金海岸商場-聖誕快樂研究所-及週末好物市集",
+      "title": "黃金海岸商場「聖誕快樂研究所」及週末好物市集",
+      "tags": [
+        "商場活動",
+        "市集",
+        "見面會",
+        "戶外",
+        "免費"
+      ],
+      "dateText": "2026年11月6日至2027年1月3日，10:00–22:00。Santa's 快樂好物市集：12月5日、6日、12日、13日、19日、20日、24日、25日、26日、27日；現場音樂表演：12月6日、13日、20日、27日；聖誕老人見面會：12月24日、25日 14:00–16:00",
+      "location": "屯門青山公路青山灣段 1 號黃金海岸商場中庭及海濱",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "黃金海岸商場停車場，設時租泊車及商場消費換領免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場打卡、逛市集及參與見面會，適合一家大小",
+      "costSummary": "免費",
+      "summary": "5 米高巨型霓虹快樂聖誕樹、拍拍燈與巨型波波機互動裝置，逢週末有海濱手作好物市集及音樂表演，可順道去旁邊黃金泳灘散步。",
+      "links": [
+        {
+          "label": "黃金海岸商場官網",
+          "url": "https://www.goldcoastpiazza.com.hk/tc/"
+        }
+      ],
+      "sourceLabel": "黃金海岸商場官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-06",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項"
+        },
+        {
+          "date": "2026-12-06",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／聖誕音樂表演 18:30–19:00"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／聖誕音樂表演 18:30–19:00"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／聖誕音樂表演 18:30–19:00"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／角色見面會 14:00–16:00"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／角色見面會 14:00–16:00"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "Santa's 快樂好物市集：12月5日、6日、12日、13日 等 10 項／聖誕音樂表演 18:30–19:00"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/goldcoast-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.goldcoastpiazza.com.hk/tc/",
+      "imageGallery": [
+        "./official-photos/goldcoast-xmas-2.jpg"
+      ]
+    },
+    {
+      "id": "森森不息-成果分享暨嘉年華-牛頭角公園",
+      "title": "「森森不息：成果分享暨嘉年華」（牛頭角公園）",
+      "tags": [
+        "NGO／社區",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "免費"
+      ],
+      "dateText": "2026年12月5日 12:00–18:00（成果分享會 12:00–13:00）",
+      "location": "九龍灣牛頭角公園七人足球場（港鐵九龍灣站 A 出口，近牛頭角下邨）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "鄰近德福廣場或淘大商場停車場（建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合親子家庭及各年齡小朋友",
+      "costSummary": "免費",
+      "summary": "以香港原生樹木保育為主題嘅戶外免費嘉年華，有植物拓印體驗、手機樹木攝影及「拼出原生樹」等互動攤位，完成挑戰換取紀念品。戶外球場，天氣敏感。",
+      "links": [
+        {
+          "label": "活動詳情介紹",
+          "url": "https://www.etnet.com.hk/"
+        }
+      ],
+      "sourceLabel": "活動詳情介紹",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–18:00"
+    },
+    {
+      "id": "愛協-毛孩感恩大派對-市集-青衣賽馬會百周年中心",
+      "title": "愛協「毛孩感恩大派對」市集（青衣賽馬會百周年中心）",
+      "tags": [
+        "NGO／社區",
+        "市集",
+        "戶外",
+        "工作坊",
+        "免費",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月12日 12:00–18:00",
+      "location": "青衣長輝路 38 號香港愛護動物協會賽馬會百周年中心（港鐵青衣站轉乘小巴／巴士或步行約 15 分鐘）",
+      "district": "青衣",
+      "region": "青衣／荃灣",
+      "lat": 22.3526,
+      "lng": 114.1066,
+      "parking": "青衣長輝路一帶工廈／青衣城停車場（建議乘車或泊青衣城轉車）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費登記入場（部分主題攝影及工作坊如羊毛氈／環保咖啡香磚另行報名收費），親子及寵物友善",
+      "costSummary": "免費",
+      "summary": "愛協青衣全新百周年中心開放天台寵物共享花園，設人寵友善市集、障礙賽、波波池、聖誕打卡位及 DIY 工作坊。",
+      "links": [
+        {
+          "label": "香港愛護動物協會官網",
+          "url": "https://www.spca.org.hk/"
+        }
+      ],
+      "sourceLabel": "香港愛護動物協會官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–18:00",
+      "imageUrl": "./official-photos/spca-party-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.spca.org.hk/"
+    },
+    {
+      "id": "香港迪士尼樂園-a-disney-christmas-奇妙聖誕-from-klook",
+      "title": "香港迪士尼樂園「A Disney Christmas」奇妙聖誕〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "戶外",
+        "見面會",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月3日，一般 10:00–21:00（12月5日、6日加映「迪士尼聖誕音樂 Live！」；須預先預約入園日期）",
+      "location": "大嶼山竹篙灣香港迪士尼樂園度假區（港鐵迪士尼站直達）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "香港迪士尼樂園私家車停車場（設日泊收費，駕車直達正門入口）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook／官網）。1 日門票小童（3–11 歲）約 $499 起、成人約 $500–$689 起（視日子級別；3 歲以下免費入場），可於 Klook 預訂門票、尊享卡或餐券",
+      "costSummary": "免費入場（部分項目 $499 起）",
+      "summary": "魔雪奇緣世界首個冬日市集、小白驚喜現身、美國小鎮大街夢想成真聖誕樹飄雪亮燈禮及夜間「星夢光影之旅」煙花匯演。（from Klook）",
+      "links": [
+        {
+          "label": "香港迪士尼樂園官網",
+          "url": "https://www.hongkongdisneyland.com/zh-hk/"
+        },
+        {
+          "label": "Klook 門票預訂（from Klook）",
+          "url": "https://www.klook.com/zh-HK/"
+        }
+      ],
+      "sourceLabel": "香港迪士尼樂園官網、Klook 門票預訂（from Klook）",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "即日至2027年1月3日、一般 10:00–21:00（12月5日 等 3 項"
+        },
+        {
+          "date": "2026-12-06",
+          "note": "即日至2027年1月3日、一般 10:00–21:00（12月5日 等 3 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–21:00",
+      "imageUrl": "./official-photos/disney-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hongkongdisneyland.com/zh-hk/"
+    },
+    {
+      "id": "香港海洋公園-聖誕全城-ho-ho-ho-冬日慶典-from-klook",
+      "title": "香港海洋公園「聖誕全城 HO HO HO」冬日慶典〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "戶外",
+        "大自然",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月3日，一般 10:00–19:00（實際閉園時間視日子調整）",
+      "location": "港島南黃竹坑道 180 號香港海洋公園（港鐵海洋公園站 B 出口直達）",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
+      "parking": "香港海洋公園正門停車場（建議預先於官網預約車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook／官網）。3 歲以下免費入場；小童（3–11 歲）門票約 $269 起、成人約 $538 起，可於 Klook 預訂套票或海洋快證",
+      "costSummary": "免費入場（部分項目 $269 起）",
+      "summary": "睇人氣大熊貓寶寶、企鵝、海豚及 Sanrio 家族聯動冬日打卡區，兼玩機動遊戲、海洋列車與登山纜車，全日親子放電首選。（from Klook）",
+      "links": [
+        {
+          "label": "香港海洋公園官網",
+          "url": "https://www.oceanpark.com.hk/tc"
+        },
+        {
+          "label": "Klook 門票預訂（from Klook）",
+          "url": "https://www.klook.com/zh-HK/"
+        }
+      ],
+      "sourceLabel": "香港海洋公園官網、Klook 門票預訂（from Klook）",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–19:00",
+      "imageUrl": "./official-photos/oceanpark-xmas-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.oceanpark.com.hk/tc"
+    },
+    {
+      "id": "元朗大棠-朗屏士多啤梨葡萄園-2026-冬日摘士多啤梨季",
+      "title": "元朗大棠「朗屏士多啤梨葡萄園」（2026 冬日摘士多啤梨季）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然"
+      ],
+      "dateText": "2026年12月1日至2027年4月30日，每日 08:00–18:00",
+      "location": "元朗大棠路大棠村（大棠村牌坊後球場側；港鐵朗屏站 B2 出口轉乘 K66 巴士於大棠迴旋處下車）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "農莊附近設少量收費車位，假日車位較緊張建議乘 K66 巴士前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費入場參觀，採摘士多啤梨按磅收費（約 $90–$150/磅，視品種而定；園內另可付費餵小動物及買小食），適合各年齡小朋友體驗小農夫",
+      "costSummary": "免費入場（部分項目 $90 起）",
+      "summary": "佔地 20 萬呎人氣戶外親子農莊，12 月起正值日本及韓國品種士多啤梨當造期，即摘即磅兼可親親小動物。戶外農莊，天氣敏感。",
+      "links": [
+        {
+          "label": "朗屏士多啤梨葡萄園資訊頁",
+          "url": "https://www.yl.hk/lpsb/"
+        }
+      ],
+      "sourceLabel": "朗屏士多啤梨葡萄園資訊頁",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-04-30"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "08:00–18:00",
+      "imageUrl": "./official-photos/strawberry-farm-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.yl.hk/lpsb/"
+    },
+    {
+      "id": "銅鑼灣希慎廣場-flower-miffy-10-週年慶典期間限定店",
+      "title": "銅鑼灣希慎廣場「Flower Miffy 10 週年慶典期間限定店」",
+      "tags": [
+        "商場活動",
+        "免費"
+      ],
+      "dateText": "2026年11月27日至2026年12月30日，11:00–21:00",
+      "location": "銅鑼灣軒尼詩道 500 號希慎廣場 B1 層（港鐵銅鑼灣站 F2 出口直達）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "利園區／希慎廣場停車場（設時租及電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場打卡參觀，適合喜愛繪本 Miffy 的親子家庭",
+      "costSummary": "免費",
+      "summary": "荷蘭繪本《Miffy》官方花店品牌 10 週年快閃店，設可愛 Miffy 花藝打卡位及限定紀念商品，可順道行銅鑼灣利園區冬日小鎮。",
+      "links": [
+        {
+          "label": "利園區／希慎廣場官網",
+          "url": "https://www.leegardens.com.hk/happenings?lang=zh-HK"
+        }
+      ],
+      "sourceLabel": "利園區／希慎廣場官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-27",
+        "end": "2026-12-30"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–21:00",
+      "imageUrl": "./official-photos/miffy-hysan-1.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.leegardens.com.hk/happenings?lang=zh-HK"
     }
   ]
 };

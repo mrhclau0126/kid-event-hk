@@ -105,9 +105,9 @@
       { key: '中環／金鐘', group: '港島', lat: 22.2819, lng: 114.1588, patterns: ['中環', '大館', 'ifc', '金鐘', '太古廣場', '西營盤', '皇后像廣場'] },
       { key: '灣仔／銅鑼灣', group: '港島', lat: 22.2783, lng: 114.1795, patterns: ['灣仔', '利東街', '銅鑼灣', '利園'] },
       { key: '港島東', group: '港島', lat: 22.2882, lng: 114.2121, patterns: ['北角', '鰂魚涌', '太古坊', '太古城'] },
-      { key: '港島南', group: '港島', lat: 22.2484, lng: 114.1552, patterns: ['香港仔', '薄扶林', '海洋公園'] },
+      { key: '港島南', group: '港島', lat: 22.2484, lng: 114.1552, patterns: ['香港仔', '薄扶林', '海洋公園', '赤柱', '淺水灣'] },
       { key: '昂坪', group: '大嶼山', lat: 22.2567, lng: 113.9013, patterns: ['昂坪'] },
-      { key: '東涌／大嶼山', group: '大嶼山', lat: 22.2893, lng: 113.9416, patterns: ['東涌', '東薈城', '大嶼山'] },
+      { key: '東涌／大嶼山', group: '大嶼山', lat: 22.2893, lng: 113.9416, patterns: ['東涌', '東薈城', '大嶼山', '迪士尼'] },
       // 民坊 runs across many estates in different districts, so do not pin it to one place.
       { key: '全港多區', group: '其他地區', lat: 22.3193, lng: 114.1694, patterns: ['民坊'] }
     ];

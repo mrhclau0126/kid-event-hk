@@ -10,7 +10,7 @@
 
 ---
 
-## 直接抄用嘅 Bot Prompt（排程建議：每週三 20:00 及每週五 12:00）
+## 直接抄用嘅 Bot Prompt（排程建議：每週一、三、五 10:00）
 
 ```text
 請載入並嚴格執行 Skill：`gokids-event-scout`（C:\Users\info\.gemini\config\skills\gokids-event-scout\SKILL.md），為 GO KIDS HK 進行增量香港親子活動搜集與發佈（全港中性定位，適合 0–12 歲一家大小，兼顧搭車與泊車）。
