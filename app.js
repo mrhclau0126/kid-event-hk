@@ -3437,6 +3437,9 @@
 
   function renderMapPopup(place) {
     const first = place.entries[0].ev;
+    // Many events only have district-level coordinates, so one pin can cover several venues.
+    const venues = new Set(place.entries.map((e) => e.ev.location || e.ev.district));
+    const placeHeading = venues.size > 1 ? `${first.district || '呢區'}一帶｜${place.entries.length} 個活動` : first.location || first.district || '';
     const rows = place.entries
       .map((entry) => {
         const label = entry.kind === 'limited' ? '限定' : entry.kind === 'session' ? '特別場次' : '長駐';
@@ -3454,7 +3457,7 @@
       .join('');
     return `
       <div class="map-pop">
-        <div class="map-pop-place">${esc(first.location || first.district || '')}</div>
+        <div class="map-pop-place">${esc(placeHeading)}</div>
         ${rows}
         <a class="btn btn-sm btn-quiet map-pop-nav" href="${esc(googleMapsUrl(first))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>路線導航</span></a>
       </div>
@@ -3486,6 +3489,7 @@
               <span class="map-list-name">${esc(entry.ev.title)}</span>
               <span class="map-list-where">${esc(entry.ev.district || entry.ev.location || '')}${entry.note ? `｜${esc(entry.note)}` : ''}</span>
             </span>
+            ${renderEventPhoto(entry.ev, 'map-list-thumb') || renderThumbPlaceholder(entry.ev, 'map-list-thumb')}
           </button>
         `;
       })
@@ -3564,7 +3568,14 @@
         zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 600 : 300,
         keyboard: true
       });
-      marker.bindPopup(renderMapPopup(place), { maxWidth: 300, minWidth: 240, autoPanPadding: [24, 24] });
+      const narrow = window.matchMedia('(max-width: 768px)').matches;
+      marker.bindPopup(renderMapPopup(place), {
+        maxWidth: narrow ? 250 : 300,
+        minWidth: narrow ? 220 : 240,
+        maxHeight: narrow ? Math.round(canvas.clientHeight * 0.5) : 360,
+        autoPanPaddingTopLeft: [16, 16],
+        autoPanPaddingBottomRight: [16, 56]
+      });
       marker.addTo(mapView.layer);
       mapView.markers.set(place.key, marker);
     }
@@ -3601,7 +3612,7 @@
     const sw = document.getElementById('kindFilter');
     const home = document.getElementById('kindFilterHome');
     if (!sw || !home) return;
-    const viewId = state.view === 'weekends' ? 'viewWeekends' : state.view === 'directory' ? 'viewDirectory' : '';
+    const viewId = { calendar: 'viewCalendar', weekends: 'viewWeekends', directory: 'viewDirectory' }[state.view] || '';
     const slot = viewId ? document.querySelector(`#${viewId} [data-kind-slot]`) : null;
     if (slot && sw.parentElement !== slot) slot.appendChild(sw);
     else if (!slot && sw.parentElement !== home.parentElement) home.after(sw);
