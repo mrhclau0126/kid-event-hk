@@ -362,6 +362,11 @@ a {
   border-radius: var(--radius-sm);
 }
 
+.status-msg:not(.is-error) {
+  background-color: var(--green-soft);
+  color: var(--green);
+}
+
 .status-msg.is-error {
   background-color: var(--danger-soft);
   color: var(--danger);

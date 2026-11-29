@@ -38,7 +38,8 @@
     user: null,
     snapshot: null,
     activeTab: 'crm',
-    search: ''
+    search: '',
+    traffic: null
   };
 
   function esc(str) {
@@ -83,6 +84,96 @@
     if (!el) return;
     el.textContent = msg || '';
     el.hidden = !msg;
+  }
+
+  function setAuthInfo(msg) {
+    const el = document.getElementById('authInfo');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  // --- 瀏覽量 (browse volume) ---
+  const PAGE_LABELS = {
+    open: '打開網站',
+    calendar: '月曆',
+    weekends: '週末',
+    directory: '活動',
+    map: '地圖',
+    plan: '收藏',
+    event: '打開活動詳情'
+  };
+
+  async function loadTraffic() {
+    const wrap = document.getElementById('trafficWrap');
+    if (!sb || !wrap) return;
+    const days = Number(document.getElementById('trafficDays')?.value || 30);
+    const { data, error } = await sb.rpc('get_admin_traffic', { p_days: days });
+    if (error) {
+      wrap.innerHTML = `<div class="empty-box">讀取瀏覽量失敗：${esc(error.message)}</div>`;
+      return;
+    }
+    state.traffic = data;
+    renderTraffic();
+  }
+
+  function renderTraffic() {
+    const wrap = document.getElementById('trafficWrap');
+    const t = state.traffic;
+    if (!wrap || !t) return;
+    const totals = t.totals || {};
+    const evMap = getEventLookup();
+    const num = (n) => Number(n || 0).toLocaleString('en-US');
+    const daily = t.daily || [];
+    const pages = t.pages || [];
+    const events = t.events || [];
+    const refs = t.referrers || [];
+    const table = (head, rows, empty) =>
+      rows.length
+        ? `<div class="table-wrap"><table class="data-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`
+        : `<div class="empty-box">${empty}</div>`;
+
+    wrap.innerHTML = `
+      <div class="kpi-strip">
+        <div class="kpi-cell"><span class="kpi-label">今日訪客</span><span class="kpi-value">${num(totals.today_visitors)}</span><span class="kpi-sub">今日瀏覽 ${num(totals.today_views)} 次</span></div>
+        <div class="kpi-cell"><span class="kpi-label">最近 7 日訪客</span><span class="kpi-value">${num(totals.week_visitors)}</span><span class="kpi-sub">不重複瀏覽器</span></div>
+        <div class="kpi-cell"><span class="kpi-label">${t.days} 日總瀏覽</span><span class="kpi-value">${num(totals.period_views)}</span><span class="kpi-sub">訪客 ${num(totals.period_visitors)} 位</span></div>
+        <div class="kpi-cell"><span class="kpi-label">手機佔比</span><span class="kpi-value">${totals.mobile_share == null ? '—' : `${totals.mobile_share}%`}</span><span class="kpi-sub">以螢幕闊度判斷</span></div>
+      </div>
+      <div class="split-stack">
+        <div class="sub-block">
+          <h3 class="sub-title">每日瀏覽量</h3>
+          ${table(
+            ['日期', '訪客', '瀏覽次數'],
+            daily.map((d) => `<tr><td class="mono">${esc(d.day)}</td><td class="mono">${num(d.visitors)}</td><td class="mono">${num(d.views)}</td></tr>`),
+            '暫時未有瀏覽紀錄。'
+          )}
+        </div>
+        <div class="sub-block">
+          <h3 class="sub-title">各頁面瀏覽次數</h3>
+          ${table(
+            ['頁面', '次數'],
+            pages.map((p) => `<tr><td>${esc(PAGE_LABELS[p.view] || p.view)}</td><td class="mono">${num(p.views)}</td></tr>`),
+            '暫時未有紀錄。'
+          )}
+          <h3 class="sub-title">最多人打開嘅活動</h3>
+          ${table(
+            ['活動', '打開次數', '訪客'],
+            events.map((e) => {
+              const ev = evMap.get(e.event_id);
+              return `<tr><td>${esc(ev ? ev.title : e.event_id)}</td><td class="mono">${num(e.opens)}</td><td class="mono">${num(e.visitors)}</td></tr>`;
+            }),
+            '暫時未有人打開活動詳情。'
+          )}
+          <h3 class="sub-title">訪客從邊度嚟</h3>
+          ${table(
+            ['來源', '次數'],
+            refs.map((x) => `<tr><td>${esc(x.host)}</td><td class="mono">${num(x.views)}</td></tr>`),
+            '暫時未有紀錄。'
+          )}
+        </div>
+      </div>
+    `;
   }
 
   function getEventLookup() {
@@ -364,10 +455,11 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
-    ['crm', 'imports', 'popular', 'audit'].forEach((id) => {
+    ['crm', 'imports', 'traffic', 'popular', 'audit'].forEach((id) => {
       const panel = document.getElementById(`panel-${id}`);
       if (panel) panel.hidden = id !== tab;
     });
+    if (tab === 'traffic') loadTraffic();
   }
 
   function exportMembersCsv() {
@@ -479,12 +571,48 @@
       if (error) setAuthError(error.message);
     });
 
+    // Show the Google button only when Google sign-in is switched on in Supabase.
+    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_ANON_KEY } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        const on = Boolean(cfg && cfg.external && cfg.external.google);
+        document.getElementById('googleSignInBtn').hidden = !on;
+        document.getElementById('googleDivider').hidden = !on;
+      })
+      .catch(() => {});
+
+    document.getElementById('magicLinkBtn')?.addEventListener('click', async () => {
+      if (!sb) return;
+      setAuthError('');
+      setAuthInfo('');
+      const email = document.getElementById('adminEmail').value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        setAuthError('請先輸入管理員電郵。');
+        return;
+      }
+      const btn = document.getElementById('magicLinkBtn');
+      btn.disabled = true;
+      const { error } = await sb.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/admin` }
+      });
+      btn.disabled = false;
+      if (error) setAuthError(`寄出失敗：${error.message}`);
+      else setAuthInfo(`已寄登入連結到 ${email}，喺同一部機打開電郵入面嘅連結就會登入後台。`);
+    });
+
+    document.getElementById('trafficDays')?.addEventListener('change', () => loadTraffic());
+
     document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!sb) return;
       setAuthError('');
       const email = document.getElementById('adminEmail').value.trim();
       const password = document.getElementById('adminPassword').value;
+      if (!password) {
+        setAuthError('請輸入密碼，或者用上面「寄登入連結到電郵」。');
+        return;
+      }
       const btn = document.getElementById('loginSubmitBtn');
       btn.disabled = true;
       const { error } = await sb.auth.signInWithPassword({ email, password });
@@ -500,6 +628,7 @@
 
     document.getElementById('refreshBtn')?.addEventListener('click', async () => {
       await loadAdminSnapshot();
+      if (state.activeTab === 'traffic') await loadTraffic();
       showToast('已重新載入最新 CRM 與匯入紀錄');
     });
 

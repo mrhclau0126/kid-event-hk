@@ -94,24 +94,27 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-secondary btn-full" id="googleSignInBtn">
+        <button type="button" class="btn btn-secondary btn-full" id="googleSignInBtn" hidden>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-google"></use></svg>
           <span>使用 Google 管理員帳號登入</span>
         </button>
 
-        <div class="divider-line"><span>或以電郵密碼登入</span></div>
+        <div class="divider-line" id="googleDivider" hidden><span>或以電郵登入</span></div>
 
         <form id="loginForm" class="form-stack">
           <div class="field-row">
             <label class="field-label" for="adminEmail">管理員電郵</label>
             <input type="email" id="adminEmail" class="text-input" required autocomplete="email" placeholder="ecshop0204@gmail.com">
           </div>
+          <button type="button" class="btn btn-primary btn-full" id="magicLinkBtn">寄登入連結到電郵（免密碼）</button>
+          <p class="status-msg" id="authInfo" hidden></p>
+          <div class="divider-line"><span>或用密碼</span></div>
           <div class="field-row">
             <label class="field-label" for="adminPassword">密碼</label>
-            <input type="password" id="adminPassword" class="text-input" required autocomplete="current-password" placeholder="輸入密碼">
+            <input type="password" id="adminPassword" class="text-input" autocomplete="current-password" placeholder="輸入密碼">
           </div>
           <p class="status-msg is-error" id="authError" hidden></p>
-          <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">登入後台</button>
+          <button type="submit" class="btn btn-secondary btn-full" id="loginSubmitBtn">用密碼登入</button>
         </form>
       </div>
     </section>
@@ -128,6 +131,10 @@
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="imports">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-history"></use></svg>
           <span>Import History</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="traffic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chart"></use></svg>
+          <span>瀏覽量</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="popular">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-chart"></use></svg>
@@ -179,6 +186,24 @@
       </section>
 
       <!-- Tab 3: Popular Events -->
+      <section class="tab-panel" id="panel-traffic" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">網站瀏覽量</h2>
+            <p class="panel-desc">每次打開網站、轉頁同打開活動都會匿名記錄一次（唔記 IP、電郵或姓名）。訪客按瀏覽器計，同一部機同一個瀏覽器當一位。</p>
+          </div>
+          <div class="panel-actions">
+            <label for="trafficDays" class="sr-only">時間範圍</label>
+            <select id="trafficDays" class="text-input search-compact">
+              <option value="7">最近 7 日</option>
+              <option value="30" selected>最近 30 日</option>
+              <option value="90">最近 90 日</option>
+            </select>
+          </div>
+        </div>
+        <div id="trafficWrap"><div class="empty-box">載入中…</div></div>
+      </section>
+
       <section class="tab-panel" id="panel-popular" hidden>
         <div class="panel-head">
           <div>

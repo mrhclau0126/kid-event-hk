@@ -4,6 +4,76 @@
   const SUPABASE_URL = 'https://kzffxoaqjexgelhhhmyq.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZmZ4b2FxamV4Z2VsaGhobXlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzkzODEsImV4cCI6MjExMTQ1NTM4MX0.uKN_hM-cUVExBhCes6SimKduhGev7jBIqbEzzko81BY';
 
+  // --- Browse volume: one anonymous row per app open, page switch and event opened ---
+  let lastTracked = { key: '', at: 0 };
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem('kidEventHk.visitor');
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
+        localStorage.setItem('kidEventHk.visitor', id);
+      }
+      return id;
+    } catch (_) {
+      return `s-${Date.now().toString(36)}`;
+    }
+  }
+  function trackView(view, eventId) {
+    if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+    const key = `${view}|${eventId || ''}`;
+    const now = Date.now();
+    if (lastTracked.key === key && now - lastTracked.at < 3000) return;
+    lastTracked = { key, at: now };
+    let referrerHost = null;
+    try {
+      const ref = document.referrer ? new URL(document.referrer).hostname : '';
+      referrerHost = ref && ref !== location.hostname ? ref.slice(0, 120) : null;
+    } catch (_) {}
+    try {
+      fetch(`${SUPABASE_URL}/rest/v1/kid_page_views`, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          visitor_id: getVisitorId(),
+          view: String(view).slice(0, 32),
+          event_id: eventId ? String(eventId).slice(0, 200) : null,
+          is_mobile: window.matchMedia('(max-width: 768px)').matches,
+          referrer_host: view === 'open' ? referrerHost : null
+        })
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  // Sign-in providers switched on in Supabase (Google etc. are hidden until enabled there).
+  let enabledOAuth = null;
+  function applyOAuthAvailability() {
+    const enabled = enabledOAuth || {};
+    let any = false;
+    document.querySelectorAll('[data-oauth-provider]').forEach((btn) => {
+      const on = Boolean(enabled[btn.dataset.oauthProvider]);
+      btn.hidden = !on;
+      if (on) any = true;
+    });
+    document.querySelectorAll('.auth-provider-stack, .auth-divider').forEach((el) => {
+      el.hidden = !any;
+    });
+  }
+  function loadOAuthAvailability() {
+    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_ANON_KEY } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        enabledOAuth = (cfg && cfg.external) || {};
+        applyOAuthAvailability();
+      })
+      .catch(() => {});
+  }
+
   const STORAGE_KEYS = {
     theme: 'kidEventHk.theme',
     plans: 'kidEventHk.plans.v1',
@@ -1978,6 +2048,7 @@
         </div>
       </form>
     `;
+    applyOAuthAvailability();
   }
 
   function renderKindFilter() {
@@ -4049,6 +4120,7 @@
       state.view = nextView;
       if (prevView !== nextView) {
         pushAppHistory('view', { view: nextView });
+        trackView(nextView);
         // Every page (including the map) opens unfiltered.
         resetAllFilters({ quiet: true });
         return;
@@ -4061,6 +4133,7 @@
       const wasOpen = Boolean(state.activeEventId);
       state.activeEventId = eventId;
       if (!wasOpen) pushAppHistory('detail', { eventId });
+      trackView('event', eventId);
       renderDetailDrawer();
       writeUrlState();
     }
@@ -4866,6 +4939,8 @@
     readUrlState();
     syncOriginInputs();
     bindEvents();
+    loadOAuthAvailability();
+    trackView('open');
     renderAll();
     if (!hasPendingAuthCallbackInUrl()) {
       initAppHistoryGuard();
