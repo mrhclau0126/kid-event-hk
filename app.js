@@ -2287,9 +2287,8 @@
   function pickOngoingEvents(filteredEvents) {
     const today = getTodayIso();
     return filteredEvents
-      .filter((ev) => ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end >= today && ev.ongoingRange.start <= addDays(today, 13))
+      .filter((ev) => ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end >= today)
       .sort((a, b) => a.ongoingRange.end.localeCompare(b.ongoingRange.end))
-      .slice(0, 20)
       .map((ev) => ({
         ev,
         featureDate: getNextOpenDate(ev, today),
@@ -2377,7 +2376,7 @@
     } else if (title) {
       title.textContent = '週末親子精選';
     }
-    const html = buildFeaturedBannersHtml(filteredEvents, closing.length ? closing.slice(0, 12) : null);
+    const html = buildFeaturedBannersHtml(filteredEvents, closing.length ? closing : null);
     rail.innerHTML = html;
     showcase.hidden = !html;
 
