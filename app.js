@@ -138,10 +138,18 @@
     suppressClickUntil: 0
   };
 
+  function canPanLightbox() {
+    if (lightbox.scale > 1.01) return true;
+    const stage = document.getElementById('lightboxStage');
+    const img = document.getElementById('lightboxImg');
+    if (!stage || !img) return false;
+    return (img.offsetWidth || 0) > (stage.clientWidth || 0) + 2 || (img.offsetHeight || 0) > (stage.clientHeight || 0) + 2;
+  }
+
   function clampLightboxTransform() {
     const stage = document.getElementById('lightboxStage');
     const img = document.getElementById('lightboxImg');
-    if (lightbox.scale <= 1.01) {
+    if (!canPanLightbox()) {
       lightbox.scale = 1;
       lightbox.tx = 0;
       lightbox.ty = 0;
@@ -152,8 +160,9 @@
     const baseH = img.offsetHeight || img.clientHeight || 0;
     const stageW = stage.clientWidth || 0;
     const stageH = stage.clientHeight || 0;
-    const maxX = Math.max(0, (baseW * lightbox.scale - stageW) / 2 + 24);
-    const maxY = Math.max(0, (baseH * lightbox.scale - stageH) / 2 + 24);
+    const extraPad = lightbox.scale > 1.01 ? 24 : 0;
+    const maxX = Math.max(0, (baseW * lightbox.scale - stageW) / 2 + extraPad);
+    const maxY = Math.max(0, (baseH * lightbox.scale - stageH) / 2 + extraPad);
     lightbox.tx = Math.max(-maxX, Math.min(maxX, lightbox.tx));
     lightbox.ty = Math.max(-maxY, Math.min(maxY, lightbox.ty));
   }
@@ -164,7 +173,7 @@
     if (!box || !img) return;
     clampLightboxTransform();
     img.style.transform = `translate3d(${lightbox.tx.toFixed(1)}px, ${lightbox.ty.toFixed(1)}px, 0) scale(${lightbox.scale.toFixed(3)})`;
-    box.classList.toggle('is-zoomed', lightbox.scale > 1.01);
+    box.classList.toggle('is-zoomed', canPanLightbox());
     box.classList.toggle('is-dragging', lightbox.dragging);
     const resetBtn = document.getElementById('lightboxZoomReset');
     if (resetBtn) {
@@ -221,6 +230,7 @@
   function openLightbox(photos, index, title) {
     const box = document.getElementById('photoLightbox');
     if (!box || !photos.length) return;
+    const wasHidden = box.hidden;
     lightbox.photos = photos;
     lightbox.index = Math.max(0, index);
     lightbox.title = title || '';
@@ -229,15 +239,17 @@
     showLightboxPhoto();
     box.hidden = false;
     document.body.classList.add('has-lightbox');
+    if (wasHidden) pushAppHistory('lightbox');
     document.getElementById('lightboxClose')?.focus();
   }
 
-  function closeLightbox() {
+  function closeLightbox(opts = {}) {
     const box = document.getElementById('photoLightbox');
     if (!box || box.hidden) return false;
     box.hidden = true;
     resetLightboxTransform();
     document.body.classList.remove('has-lightbox');
+    if (!opts.fromPop) popAppHistoryLayer('lightbox');
     lightbox.returnFocus?.focus?.();
     return true;
   }
@@ -262,9 +274,9 @@
     img.addEventListener('load', applyLightboxTransform);
     img.addEventListener('dragstart', (e) => e.preventDefault());
 
-    // Mouse drag panning when zoomed
+    // Mouse drag panning when zoomed or overflowing
     img.addEventListener('mousedown', (e) => {
-      if (e.button !== 0 || lightbox.scale <= 1.01) return;
+      if (e.button !== 0 || !canPanLightbox()) return;
       e.preventDefault();
       lightbox.dragging = true;
       lightbox.moved = false;
@@ -321,7 +333,7 @@
         } else if (e.touches.length === 1) {
           const t = e.touches[0];
           lightbox.pinchDist = 0;
-          if (lightbox.scale > 1.01) {
+          if (canPanLightbox()) {
             lightbox.dragging = true;
             lightbox.moved = false;
             lightbox.startX = t.clientX;
@@ -359,7 +371,7 @@
           lightbox.ty = cy - (cy - lightbox.pinchTy) * ratio + (midY - lightbox.pinchMidY);
           lightbox.moved = true;
           applyLightboxTransform();
-        } else if (e.touches.length === 1 && lightbox.dragging && lightbox.scale > 1.01) {
+        } else if (e.touches.length === 1 && lightbox.dragging && canPanLightbox()) {
           e.preventDefault();
           const t = e.touches[0];
           const dx = t.clientX - lightbox.startX;
@@ -646,12 +658,58 @@
   }
 
   // --- Supabase Client & Sync ---
+  let authReady = false;
+  let historyGuardReady = false;
+  let ignorePopCount = 0;
+  let lastExitPromptAt = 0;
+
+  function hasPendingAuthCallbackInUrl() {
+    const h = window.location.hash || '';
+    const s = window.location.search || '';
+    return (
+      /(?:^|[#&])(access_token|refresh_token|error_description|type)=/i.test(h) ||
+      /(?:^|[?&])(code|token_hash)=/i.test(s)
+    );
+  }
+
+  function initAppHistoryGuard() {
+    if (historyGuardReady || window.location.protocol === 'file:') return;
+    if (!authReady && hasPendingAuthCallbackInUrl()) return;
+    historyGuardReady = true;
+    const currentUrl = `${window.location.pathname}${window.location.search}`;
+    try {
+      window.history.replaceState({ gokids: true, rootGuard: true, view: 'calendar' }, '', currentUrl);
+      window.history.pushState({ gokids: true, layer: 'view', view: state.view }, '', currentUrl);
+    } catch (_) {}
+  }
+
+  function pushAppHistory(layer, extra = {}) {
+    if (window.location.protocol === 'file:') return;
+    if (!authReady && hasPendingAuthCallbackInUrl()) return;
+    if (!historyGuardReady) initAppHistoryGuard();
+    try {
+      const nextUrl = `${window.location.pathname}${window.location.search}`;
+      window.history.pushState({ gokids: true, layer, view: state.view, ...extra }, '', nextUrl);
+    } catch (_) {}
+  }
+
+  function popAppHistoryLayer(layer) {
+    if (window.location.protocol === 'file:') return;
+    const st = window.history.state;
+    if (st && st.gokids && st.layer === layer) {
+      ignorePopCount += 1;
+      window.history.back();
+    }
+  }
+
   function initSupabaseClient() {
     if (window.supabase && typeof window.supabase.createClient === 'function') {
       sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         auth: {
           persistSession: true,
-          autoRefreshToken: true
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storage: window.localStorage
         }
       });
     }
@@ -858,17 +916,43 @@
     if (!state.user && reason) state.authMode = 'signup';
     renderAuthModalBody();
     const b = document.getElementById('authBackdrop');
-    if (b) b.hidden = false;
+    if (b) {
+      const wasHidden = b.hidden;
+      b.hidden = false;
+      if (wasHidden) pushAppHistory('auth');
+    }
   }
 
-  function closeAuthModal() {
+  function closeAuthModal(opts = {}) {
     const b = document.getElementById('authBackdrop');
-    if (b) b.hidden = true;
+    if (!b || b.hidden) return false;
+    b.hidden = true;
     state.authNotice = null;
+    if (!opts.fromPop) popAppHistoryLayer('auth');
+    return true;
   }
 
-  function openAddEventModal() {
-    if (!state.user) {
+  async function ensureSignedInUser() {
+    if (state.user) return state.user;
+    if (!sbClient) return null;
+    try {
+      const { data } = await sbClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        state.user = data.session.user;
+        try {
+          sessionStorage.setItem('kidEventHk.sessionActive', '1');
+        } catch (_) {}
+        renderSyncUi();
+        pullUserStateFromSupabase();
+        return state.user;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function openAddEventModal() {
+    const user = await ensureSignedInUser();
+    if (!user) {
       setPendingAuthAction({ type: 'addEvent' });
       openAuthModal('addEvent');
       return;
@@ -876,13 +960,20 @@
     const dateInput = document.getElementById('customDate');
     if (dateInput) dateInput.value = state.selectedDate;
     const addBackdrop = document.getElementById('addEventBackdrop');
-    if (addBackdrop) addBackdrop.hidden = false;
+    if (addBackdrop) {
+      const wasHidden = addBackdrop.hidden;
+      addBackdrop.hidden = false;
+      if (wasHidden) pushAppHistory('addEvent');
+    }
     document.getElementById('customTitle')?.focus();
   }
 
-  function closeAddEventModal() {
+  function closeAddEventModal(opts = {}) {
     const addBackdrop = document.getElementById('addEventBackdrop');
-    if (addBackdrop) addBackdrop.hidden = true;
+    if (!addBackdrop || addBackdrop.hidden) return false;
+    addBackdrop.hidden = true;
+    if (!opts.fromPop) popAppHistoryLayer('addEvent');
+    return true;
   }
 
   function replayPendingAuthAction() {
@@ -925,30 +1016,29 @@
   }
 
   async function initAuthSession() {
-    if (!sbClient) return;
-    await fetchAuthProviderSettings();
+    if (!sbClient) {
+      authReady = true;
+      initAppHistoryGuard();
+      return;
+    }
+    // Load provider flags in background so session restore is never delayed by network latency.
+    fetchAuthProviderSettings().then(() => {
+      const authBackdrop = document.getElementById('authBackdrop');
+      if (authBackdrop && !authBackdrop.hidden) renderAuthModalBody();
+    });
+
     try {
-      // If user previously disabled "Remember my login" and reopened a fresh browser session, sign out cleanly.
+      const hadAuthCallback = hasPendingAuthCallbackInUrl();
+
+      // If user previously disabled "Remember my login" and reopened a fresh browser session (and is NOT arriving via an auth link), sign out cleanly.
       const sessionOnly = localStorage.getItem(STORAGE_KEYS.sessionOnly) === '1';
       const tabActive = sessionStorage.getItem('kidEventHk.sessionActive') === '1';
-      if (sessionOnly && !tabActive) {
+      if (sessionOnly && !tabActive && !hadAuthCallback) {
         await sbClient.auth.signOut();
         localStorage.removeItem(STORAGE_KEYS.sessionOnly);
       }
 
-      const { data } = await sbClient.auth.getSession();
-      if (data && data.session && data.session.user) {
-        state.user = data.session.user;
-        try {
-          sessionStorage.setItem('kidEventHk.sessionActive', '1');
-          if (state.rememberLogin && state.user.email) {
-            state.rememberedEmail = state.user.email;
-            localStorage.setItem(STORAGE_KEYS.rememberedEmail, state.user.email);
-          }
-        } catch (_) {}
-        await pullUserStateFromSupabase();
-        replayPendingAuthAction();
-      }
+      // Register listener before getSession so auth callback events are never missed.
       sbClient.auth.onAuthStateChange(async (event, session) => {
         const wasSignedIn = Boolean(state.user);
         state.user = session ? session.user : null;
@@ -960,21 +1050,70 @@
               localStorage.setItem(STORAGE_KEYS.rememberedEmail, state.user.email);
             }
           } catch (_) {}
+          renderSyncUi();
           closeAuthModal();
           await pullUserStateFromSupabase();
           if (!wasSignedIn || event === 'SIGNED_IN') {
             replayPendingAuthAction();
           }
-        } else {
+        } else if (event === 'SIGNED_OUT') {
           state.syncState = 'idle';
           state.savedIds = new Set();
           state.customEvents = [];
+          try {
+            localStorage.removeItem(STORAGE_KEYS.saved);
+          } catch (_) {}
           if (state.filter === 'saved') state.filter = 'all';
           renderSyncUi();
           renderAll();
         }
       });
-    } catch (_) {}
+
+      const { data } = await sbClient.auth.getSession();
+      if (data && data.session && data.session.user) {
+        state.user = data.session.user;
+        try {
+          sessionStorage.setItem('kidEventHk.sessionActive', '1');
+          if (state.rememberLogin && state.user.email) {
+            state.rememberedEmail = state.user.email;
+            localStorage.setItem(STORAGE_KEYS.rememberedEmail, state.user.email);
+          }
+        } catch (_) {}
+        renderSyncUi();
+        await pullUserStateFromSupabase();
+        replayPendingAuthAction();
+      } else {
+        // No valid session -> ensure cached guest favorites don't linger
+        if (state.savedIds.size > 0) {
+          state.savedIds = new Set();
+          renderAll();
+        }
+      }
+
+      authReady = true;
+      if (hadAuthCallback) {
+        // Now that Supabase has consumed the auth callback token, clean the URL hash/code cleanly.
+        writeUrlState();
+      }
+      initAppHistoryGuard();
+
+      // Re-sync session when returning to the PWA/tab (e.g. after verifying email in another app).
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState !== 'visible' || !sbClient) return;
+        try {
+          const { data: fresh } = await sbClient.auth.getSession();
+          if (fresh && fresh.session && fresh.session.user && !state.user) {
+            state.user = fresh.session.user;
+            renderSyncUi();
+            await pullUserStateFromSupabase();
+            replayPendingAuthAction();
+          }
+        } catch (_) {}
+      });
+    } catch (_) {
+      authReady = true;
+      initAppHistoryGuard();
+    }
   }
 
   // --- Local Persistence ---
@@ -998,6 +1137,16 @@
 
       const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
       if (plansRaw) state.plans = JSON.parse(plansRaw);
+
+      // Optimistically hydrate cached savedIds if a persisted Supabase session exists in storage
+      const hasPersistedAuth = Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
+      if (hasPersistedAuth) {
+        const savedRaw = localStorage.getItem(STORAGE_KEYS.saved);
+        if (savedRaw) {
+          const arr = JSON.parse(savedRaw);
+          if (Array.isArray(arr)) state.savedIds = new Set(arr);
+        }
+      }
     } catch (_) {}
 
     if (!state.dataset) {
@@ -1114,6 +1263,7 @@
 
   function writeUrlState() {
     if (window.location.protocol === 'file:') return;
+    if (!authReady && hasPendingAuthCallbackInUrl()) return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
     if (state.calMode !== '14days') params.set('mode', state.calMode);
@@ -1126,7 +1276,7 @@
     if (state.activeEventId) params.set('event', state.activeEventId);
     const qs = params.toString();
     const next = qs ? `?${qs}` : window.location.pathname;
-    window.history.replaceState(null, '', next);
+    window.history.replaceState(window.history.state, '', next);
   }
 
   // --- Share one event with friends ---
@@ -1485,8 +1635,9 @@
     return true;
   }
 
-  function toggleSaved(eventId) {
-    if (!state.user) {
+  async function toggleSaved(eventId) {
+    const user = await ensureSignedInUser();
+    if (!user) {
       setPendingAuthAction({ type: 'save', eventId });
       openAuthModal('save');
       return;
@@ -1498,7 +1649,7 @@
     } else {
       state.savedIds.add(eventId);
       state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-      showToast('已加入收藏');
+      showToast('已加入收藏（亦會顯示於「家庭行程」）');
     }
     saveBookmarks();
     renderAll();
@@ -1729,7 +1880,14 @@
     });
 
     const navPlanCount = document.getElementById('navPlanCount');
-    if (navPlanCount) navPlanCount.textContent = String(state.plans.length);
+    if (navPlanCount) {
+      const plannedEventIds = new Set(state.plans.map((p) => p.eventId));
+      let extraSaved = 0;
+      for (const id of state.savedIds) {
+        if (!plannedEventIds.has(id)) extraSaved += 1;
+      }
+      navPlanCount.textContent = String(state.plans.length + extraSaved);
+    }
 
     populateDistrictSelect();
 
@@ -2634,26 +2792,30 @@
     const container = document.getElementById('planContainer');
     if (!container) return;
 
-    if (state.plans.length === 0) {
+    const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
+    const savedEvents = Array.from(state.savedIds)
+      .map((id) => allMap.get(id))
+      .filter(Boolean);
+
+    if (state.plans.length === 0 && savedEvents.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-weekend.png?v=1" alt="" width="84" height="84" aria-hidden="true">
-          <p class="empty-title">暫時未有已排定嘅家庭行程</p>
-          <p>在「月曆」或「週末精選」點擊「加入當日行程」，就可以整理成一家大細嘅出發時間表並一鍵加入行事曆。</p>
+          <p class="empty-title">暫時未有已排定行程或收藏活動</p>
+          <p>在「月曆」、「週末精選」或「全部活動」點擊心心收藏或「加入當日行程」，都會自動集中顯示喺呢度，方便一鍵加入行事曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
       return;
     }
 
-    const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
     const byDate = new Map();
     for (const p of state.plans) {
       if (!byDate.has(p.date)) byDate.set(p.date, []);
       byDate.get(p.date).push(p);
     }
 
-    const origin = getActiveOrigin();
+    const today = getTodayIso();
     const groupsHtml = Array.from(byDate.entries())
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([dateIso, items]) => {
@@ -2698,7 +2860,62 @@
       })
       .join('');
 
-    container.innerHTML = groupsHtml;
+    let savedHtml = '';
+    if (savedEvents.length > 0) {
+      const savedRows = savedEvents
+        .map((ev) => {
+          const planned = isPlanned(ev.id);
+          const defaultDate =
+            (ev.dates && ev.dates.find((d) => d >= today)) ||
+            (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
+            state.selectedDate ||
+            today;
+          const firstLink = ev.links && ev.links[0];
+          const expired = isEventExpired(ev, today);
+          return `
+            <div class="plan-row">
+              <div class="plan-left">
+                ${renderEventThumbnail(ev, 'plan-thumb-btn')}
+                <div class="dir-col-stack">
+                  <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                  <div class="item-badges">
+                    ${expired ? '<span class="tag tag-archived">已結束</span>' : ''}
+                    ${planned ? '<span class="tag tag-free">已排入行程</span>' : ''}
+                    ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+                    ${ev.dateText ? `<span class="tag">${esc(ev.dateText.slice(0, 32))}${ev.dateText.length > 32 ? '…' : ''}</span>` : ''}
+                  </div>
+                  <div class="item-meta-strip">
+                    <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
+                    <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="dir-actions">
+                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
+                  ${planned ? ICONS.check : ICONS.addToPlan}
+                  <span>${planned ? '已排入' : `排入 ${formatShortDate(defaultDate)}`}</span>
+                </button>
+                <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
+                ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
+                ${renderSaveIconButton(ev)}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      savedHtml = `
+        <div class="plan-day-group plan-saved-group">
+          <div class="plan-day-head">
+            <span class="plan-day-title"><span class="plan-saved-head-icon">${ICONS.heart}</span><span>已收藏心水活動</span></span>
+            <span class="mono-stat">${savedEvents.length} 項收藏</span>
+          </div>
+          ${savedRows}
+        </div>
+      `;
+    }
+
+    container.innerHTML = groupsHtml + savedHtml;
   }
 
   function renderDetailDrawer() {
@@ -2901,21 +3118,24 @@
 
   // --- One day, every event: 限定／特別場次 vs 長駐展覽 ---
   function openDaySheet(dateIso, tab) {
+    const wasOpen = Boolean(state.daySheet);
     state.selectedDate = dateIso;
     const [y, m] = dateIso.split('-').map(Number);
     state.currentMonth = { year: y, month: m };
     const bucket = getDayBucket(dateIso, getFilteredEvents());
     state.daySheet = { date: dateIso, tab: tab || (bucket.dated.length ? 'limited' : 'ongoing') };
+    if (!wasOpen) pushAppHistory('daySheet', { date: dateIso });
     renderAll();
     document.getElementById('closeDaySheetBtn')?.focus();
   }
 
-  function closeDaySheet() {
+  function closeDaySheet(opts = {}) {
     if (!state.daySheet) return false;
     const date = state.daySheet.date;
     state.daySheet = null;
     document.getElementById('daySheet').hidden = true;
     document.getElementById('dayBackdrop').hidden = true;
+    if (!opts.fromPop) popAppHistoryLayer('daySheet');
     document.querySelector(`[data-select-date="${date}"]`)?.focus();
     return true;
   }
@@ -3325,6 +3545,25 @@
       });
     }
 
+    function switchView(nextView) {
+      if (!nextView) return;
+      const prevView = state.view;
+      state.view = nextView;
+      if (prevView !== nextView) {
+        pushAppHistory('view', { view: nextView });
+      }
+      renderAll();
+    }
+
+    function openEventDetail(eventId) {
+      if (!eventId) return;
+      const wasOpen = Boolean(state.activeEventId);
+      state.activeEventId = eventId;
+      if (!wasOpen) pushAppHistory('detail', { eventId });
+      renderDetailDrawer();
+      writeUrlState();
+    }
+
     // Delegated clicks
     document.addEventListener('click', async (e) => {
       const backHome = e.target.closest('[data-back-home]');
@@ -3340,15 +3579,13 @@
 
       const viewBtn = e.target.closest('[data-view]');
       if (viewBtn) {
-        state.view = viewBtn.dataset.view;
-        renderAll();
+        switchView(viewBtn.dataset.view);
         return;
       }
 
       const jumpViewBtn = e.target.closest('[data-jump-view]');
       if (jumpViewBtn) {
-        state.view = jumpViewBtn.dataset.jumpView;
-        renderAll();
+        switchView(jumpViewBtn.dataset.jumpView);
         if (jumpViewBtn.id === 'weekendTicketBtn') {
           const heading = document.getElementById(`weekend-${getCurrentWeekend().sat}`);
           if (heading) {
@@ -3380,10 +3617,13 @@
 
       const filterChip = e.target.closest('#filterStrip .chip');
       if (filterChip) {
-        if (filterChip.dataset.filter === 'saved' && !state.user) {
-          setPendingAuthAction({ type: 'filterSaved' });
-          openAuthModal('savedFilter');
-          return;
+        if (filterChip.dataset.filter === 'saved') {
+          const user = await ensureSignedInUser();
+          if (!user) {
+            setPendingAuthAction({ type: 'filterSaved' });
+            openAuthModal('savedFilter');
+            return;
+          }
         }
         state.filter = filterChip.dataset.filter;
         state.showOngoingInAgenda = null;
@@ -3393,8 +3633,7 @@
 
       const openEvBtn = e.target.closest('[data-open-event]');
       if (openEvBtn) {
-        state.activeEventId = openEvBtn.dataset.openEvent;
-        renderDetailDrawer();
+        openEventDetail(openEvBtn.dataset.openEvent);
         return;
       }
 
@@ -3662,7 +3901,9 @@
           if (error) {
             state.authNotice = { kind: 'error', text: `註冊失敗：${error.message}` };
             renderAuthModalBody();
-          } else if (data && data.session) {
+          } else if (data && data.session && data.session.user) {
+            state.user = data.session.user;
+            renderSyncUi();
             closeAuthModal();
             showToast('註冊成功，已自動登入！');
           } else {
@@ -3676,11 +3917,15 @@
         }
 
         // Password sign in
-        const { error } = await sbClient.auth.signInWithPassword({ email, password });
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) {
           state.authNotice = { kind: 'error', text: '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。' };
           renderAuthModalBody();
         } else {
+          if (data && data.user) {
+            state.user = data.user;
+            renderSyncUi();
+          }
           closeAuthModal();
           showToast('歡迎返嚟，已登入帳號');
         }
@@ -3893,18 +4138,81 @@
     });
 
     document.getElementById('exportIcsBtn')?.addEventListener('click', () => {
-      exportSingleOrAllIcs(state.plans);
+      if (state.plans.length > 0) {
+        exportSingleOrAllIcs(state.plans);
+        return;
+      }
+      if (state.savedIds.size > 0) {
+        const today = getTodayIso();
+        const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
+        const fallbackItems = Array.from(state.savedIds)
+          .map((id) => allMap.get(id))
+          .filter(Boolean)
+          .map((ev) => ({
+            id: `saved-${ev.id}`,
+            eventId: ev.id,
+            date:
+              (ev.dates && ev.dates.find((d) => d >= today)) ||
+              (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
+              state.selectedDate ||
+              today,
+            note: ''
+          }));
+        exportSingleOrAllIcs(fallbackItems);
+        return;
+      }
+      exportSingleOrAllIcs([]);
     });
 
-    const closeDetail = () => {
+    const closeDetail = (opts = {}) => {
+      if (!state.activeEventId) return false;
       state.activeEventId = null;
       renderDetailDrawer();
+      if (!opts.fromPop) popAppHistoryLayer('detail');
       writeUrlState();
+      return true;
     };
-    document.getElementById('closeDetailBtn')?.addEventListener('click', closeDetail);
-    document.getElementById('closeDaySheetBtn')?.addEventListener('click', closeDaySheet);
-    document.getElementById('dayBackdrop')?.addEventListener('click', closeDaySheet);
-    document.getElementById('detailBackdrop')?.addEventListener('click', closeDetail);
+    document.getElementById('closeDetailBtn')?.addEventListener('click', () => closeDetail());
+    document.getElementById('closeDaySheetBtn')?.addEventListener('click', () => closeDaySheet());
+    document.getElementById('dayBackdrop')?.addEventListener('click', () => closeDaySheet());
+    document.getElementById('detailBackdrop')?.addEventListener('click', () => closeDetail());
+
+    // Handle Android / PWA / browser Back button cleanly instead of quitting the app immediately
+    window.addEventListener('popstate', (e) => {
+      if (ignorePopCount > 0) {
+        ignorePopCount -= 1;
+        return;
+      }
+      if (closeLightbox({ fromPop: true })) return;
+      if (closeAuthModal({ fromPop: true })) return;
+      if (closeAddEventModal({ fromPop: true })) return;
+      if (closeDetail({ fromPop: true })) return;
+      if (closeDaySheet({ fromPop: true })) return;
+      if (state.view !== 'calendar') {
+        const targetView = e.state && e.state.gokids && e.state.view && ['calendar', 'weekends', 'directory', 'plan', 'map'].includes(e.state.view)
+          ? e.state.view
+          : 'calendar';
+        state.view = targetView === state.view ? 'calendar' : targetView;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (e.state && e.state.rootGuard) {
+          pushAppHistory('view', { view: state.view });
+        }
+        return;
+      }
+      if (e.state && e.state.rootGuard) {
+        const now = Date.now();
+        if (now - lastExitPromptAt < 2200) {
+          return;
+        }
+        lastExitPromptAt = now;
+        try {
+          const currentUrl = `${window.location.pathname}${window.location.search}`;
+          window.history.pushState({ gokids: true, layer: 'view', view: 'calendar' }, '', currentUrl);
+        } catch (_) {}
+        showToast('再按一次上一頁即可離開 GO KIDS HK');
+      }
+    });
 
     // Auth modal open/close
     const authBackdrop = document.getElementById('authBackdrop');
@@ -4028,6 +4336,9 @@
     syncOriginInputs();
     bindEvents();
     renderAll();
+    if (!hasPendingAuthCallbackInUrl()) {
+      initAppHistoryGuard();
+    }
     await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase()]);
   }
 

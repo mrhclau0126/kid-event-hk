@@ -2416,9 +2416,21 @@ a:hover {
 }
 
 .plan-day-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+.plan-saved-group .plan-day-head {
+  background-color: var(--surface-sunday);
+}
+
+.plan-saved-head-icon {
+  display: inline-flex;
+  color: var(--accent-ink);
 }
 
 .plan-row {
@@ -3464,7 +3476,11 @@ a:hover {
   inset: 0;
   z-index: 300;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
   background-color: var(--scrim-strong);
   color: var(--ink-on-scrim);
   animation: lightbox-in var(--dur-short) var(--ease);
@@ -3487,6 +3503,9 @@ a:hover {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   padding: calc(var(--space-3) + env(safe-area-inset-top)) var(--space-4) var(--space-3);
 }
 
@@ -3494,7 +3513,8 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 0;
+  overflow: hidden;
 }
 
 .lightbox-title {
@@ -3573,6 +3593,9 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
   min-height: 0;
   padding: var(--space-2) calc(var(--space-8) * 2) calc(var(--space-4) + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -3582,6 +3605,8 @@ a:hover {
 
 .lightbox-img {
   display: block;
+  width: auto;
+  height: auto;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -3589,6 +3614,7 @@ a:hover {
   cursor: zoom-in;
   user-select: none;
   -webkit-user-drag: none;
+  touch-action: none;
   transform-origin: center center;
   will-change: transform;
 }
