@@ -3904,6 +3904,14 @@ body.has-lightbox {
   z-index: 58;
 }
 
+/* Tabs, category buttons and list scroll together; only the date + close stay put */
+.day-sheet-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .day-sheet-heading {
   display: flex;
   flex-direction: column;
@@ -3935,8 +3943,7 @@ body.has-lightbox {
 }
 
 .day-sheet-body {
-  flex: 1;
-  overflow-y: auto;
+  flex: none;
   padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
 }
 

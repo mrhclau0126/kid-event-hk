@@ -3382,9 +3382,10 @@
       if (!html) html = `<div class="empty-state"><p class="empty-title">呢日冇長駐展覽開放</p>${resetBtnHtml}</div>`;
     }
     const sameView = sheet.dataset.renderedTab === tab && sheet.dataset.renderedDate === date && !sheet.hidden;
-    const keepScroll = sameView ? body.scrollTop : 0;
+    const scroller = document.getElementById('daySheetScroll') || body;
+    const keepScroll = sameView ? scroller.scrollTop : 0;
     body.innerHTML = html;
-    body.scrollTop = keepScroll;
+    scroller.scrollTop = keepScroll;
     sheet.dataset.renderedTab = tab;
     sheet.dataset.renderedDate = date;
     sheet.hidden = false;
