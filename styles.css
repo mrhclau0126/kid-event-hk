@@ -4923,3 +4923,54 @@ body.has-lightbox {
     justify-content: center;
   }
 }
+
+/* Install-as-app button in the top bar (label stays visible on phones) */
+.topbar-actions .install-btn {
+  gap: var(--space-1);
+  padding-inline: var(--space-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topbar-actions .install-btn span {
+  display: inline;
+}
+
+.install-btn[hidden] {
+  display: none;
+}
+
+.install-modal-panel {
+  width: 440px;
+}
+
+.install-steps {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Narrow phones: keep the top bar on one line */
+.brand-text {
+  min-width: 0;
+}
+
+.brand-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 400px) {
+  .topbar-actions .install-btn span {
+    display: none;
+  }
+
+  .topbar-actions .install-btn {
+    padding-inline: 0;
+  }
+}

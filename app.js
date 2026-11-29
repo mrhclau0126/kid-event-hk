@@ -633,6 +633,151 @@
     return { sat, sun: addDays(sat, 1) };
   }
 
+  // --- Install as app (home-screen PWA) ---
+  let installPromptEvent = null;
+  const UA = navigator.userAgent || '';
+  const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const IS_ANDROID = /Android/i.test(UA);
+  // Threads (Barcelona), Instagram, Facebook, LINE, WeChat and WhatsApp open links in their own browser, which cannot install apps.
+  const IN_APP_NAME = /Barcelona|Threads/i.test(UA) ? 'Threads'
+    : /Instagram/i.test(UA) ? 'Instagram'
+    : /FBAN|FBAV|FB_IAB|FBIOS/i.test(UA) ? 'Facebook'
+    : /\bLine\//i.test(UA) ? 'LINE'
+    : /MicroMessenger/i.test(UA) ? 'WeChat'
+    : /WhatsApp/i.test(UA) ? 'WhatsApp'
+    : '';
+
+  function isRunningAsApp() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+
+  function updateInstallButton() {
+    const btn = document.getElementById('installAppBtn');
+    if (btn) btn.hidden = isRunningAsApp();
+  }
+
+  function installSteps(steps) {
+    return `<ol class="install-steps">${steps.map((step) => `<li>${step}</li>`).join('')}</ol>`;
+  }
+
+  function renderInstallModalBody() {
+    const body = document.getElementById('installModalBody');
+    if (!body) return;
+    const site = 'https://gokids-hk.com/';
+    const copyBtn = '<button type="button" class="btn btn-outline" data-install-copy>複製網址</button>';
+    let html = '';
+    if (installPromptEvent) {
+      html = `
+        <p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>
+        <button type="button" class="btn btn-primary" data-install-now>安裝 App</button>`;
+    } else if (IN_APP_NAME && IS_ANDROID) {
+      const fallback = encodeURIComponent(`${site}?install=1`);
+      html = `
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器裝唔到 App。撳下面個掣用 Chrome 打開，再撳一次「App」就裝到。</p>
+        <a class="btn btn-primary" href="intent://gokids-hk.com/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end">用 Chrome 打開</a>
+        ${copyBtn}`;
+    } else if (IN_APP_NAME && IS_IOS) {
+      html = `
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器裝唔到 App，要先轉去 Safari：</p>
+        ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '喺 Safari 撳「分享」掣', '揀「加入主畫面」，再撳「新增」'])}
+        ${copyBtn}`;
+    } else if (IS_IOS) {
+      html = `
+        <p class="modal-desc">iPhone 用 Safari 三步裝好：</p>
+        ${installSteps(['撳底部（或右上角）「分享」掣', '向下碌，揀「加入主畫面」', '撳「新增」，主畫面就有 GO KIDS HK'])}`;
+    } else if (IS_ANDROID) {
+      html = `
+        <p class="modal-desc">用 Chrome 裝：</p>
+        ${installSteps(['撳右上角「⋮」選單', '揀「安裝應用程式」或「加到主畫面」', '撳「安裝」，主畫面就有 GO KIDS HK'])}
+        ${copyBtn}`;
+    } else {
+      html = `
+        <p class="modal-desc">電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「App」都得。</p>
+        ${copyBtn}`;
+    }
+    body.innerHTML = html;
+  }
+
+  function openInstallModal() {
+    renderInstallModalBody();
+    const b = document.getElementById('installBackdrop');
+    if (b) b.hidden = false;
+  }
+
+  function closeInstallModal() {
+    const b = document.getElementById('installBackdrop');
+    if (!b || b.hidden) return false;
+    b.hidden = true;
+    return true;
+  }
+
+  async function runInstallPrompt() {
+    const ev = installPromptEvent;
+    if (!ev) return;
+    installPromptEvent = null;
+    ev.prompt();
+    try {
+      const choice = await ev.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        closeInstallModal();
+        showToast('裝好喇，喺主畫面搵 GO KIDS HK');
+        trackView('install');
+      } else {
+        renderInstallModalBody();
+      }
+    } catch (_) {}
+  }
+
+  function initInstallApp() {
+    updateInstallButton();
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installPromptEvent = e;
+      const b = document.getElementById('installBackdrop');
+      if (b && !b.hidden) renderInstallModalBody();
+    });
+    window.addEventListener('appinstalled', () => {
+      installPromptEvent = null;
+      updateInstallButton();
+    });
+    document.getElementById('installAppBtn')?.addEventListener('click', () => {
+      if (installPromptEvent) runInstallPrompt();
+      else openInstallModal();
+    });
+    document.getElementById('closeInstallBtn')?.addEventListener('click', closeInstallModal);
+    const backdrop = document.getElementById('installBackdrop');
+    backdrop?.addEventListener('click', async (e) => {
+      if (e.target === backdrop) {
+        closeInstallModal();
+        return;
+      }
+      if (e.target.closest('[data-install-now]')) {
+        runInstallPrompt();
+        return;
+      }
+      if (e.target.closest('[data-install-copy]')) {
+        try {
+          await navigator.clipboard.writeText('https://gokids-hk.com/');
+          showToast('已複製網址，去 Chrome／Safari 貼上打開');
+        } catch (_) {
+          showToast('網址：gokids-hk.com');
+        }
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeInstallModal();
+    });
+    // Arrived from the "open in Chrome" link: show the guide again (installing still needs a tap).
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('install') === '1' && !isRunningAsApp()) {
+        url.searchParams.delete('install');
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        setTimeout(openInstallModal, 1200);
+      }
+    } catch (_) {}
+  }
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -4971,6 +5116,7 @@
     readUrlState();
     syncOriginInputs();
     bindEvents();
+    initInstallApp();
     loadOAuthAvailability();
     trackView('open');
     renderAll();

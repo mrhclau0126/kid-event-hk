@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="b13989b9bc">
+  <meta name="gokids-build" content="e01c112059">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=b13989b9bc">
+  <link rel="stylesheet" href="./styles.css?v=e01c112059">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -211,6 +211,10 @@
       </nav>
 
       <div class="topbar-actions">
+        <button type="button" class="btn btn-outline install-btn" id="installAppBtn" aria-label="下載 GO KIDS HK App" title="下載 App">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          <span>App</span>
+        </button>
         <button type="button" class="btn btn-outline lang-btn" id="langToggleBtn" aria-label="Switch to English">EN</button>
         <button type="button" class="icon-btn" id="shareSiteBtn" aria-label="分享 GO KIDS HK 連結" title="分享網站連結">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-share"></use></svg>
@@ -606,6 +610,19 @@
     </div>
   </div>
 
+  <!-- Install as app -->
+  <div class="modal-backdrop" id="installBackdrop" hidden>
+    <div class="modal-panel install-modal-panel" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="installModalTitle">下載 GO KIDS HK App</h2>
+        <button type="button" class="icon-btn" id="closeInstallBtn" aria-label="關閉視窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
+    </div>
+  </div>
+
   <!-- Add Custom Event Modal -->
   <div class="modal-backdrop" id="addEventBackdrop" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="addEventModalTitle">
@@ -703,10 +720,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=b13989b9bc"></script>
-  <script src="./events-data.js?v=b13989b9bc"></script>
-  <script src="./events-en.js?v=b13989b9bc"></script>
-  <script src="./i18n.js?v=b13989b9bc"></script>
-  <script src="./app.js?v=b13989b9bc"></script>
+  <script src="./parser.js?v=e01c112059"></script>
+  <script src="./events-data.js?v=e01c112059"></script>
+  <script src="./events-en.js?v=e01c112059"></script>
+  <script src="./i18n.js?v=e01c112059"></script>
+  <script src="./app.js?v=e01c112059"></script>
 </body>
 </html>

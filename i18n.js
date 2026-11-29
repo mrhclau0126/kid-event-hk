@@ -117,6 +117,16 @@
     '請先登入帳號，即可查看及篩選你收藏嘅親子活動。': 'Sign in to see and filter your saved events.',
     '請先註冊或登入帳號，即可新增並管理自家親子活動。': 'Sign up or sign in to add and manage your own events.',
     '免費建立帳號即可使用「收藏活動」及「新增自家活動」，瀏覽全港活動則毋須登入。': 'A free account lets you save events and add your own. Browsing needs no account.',
+    '下載 GO KIDS HK App': 'Get the GO KIDS HK app', '下載 App': 'Get the app', '安裝 App': 'Install app', '複製網址': 'Copy link', '用 Chrome 打開': 'Open in Chrome',
+    '裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。': 'Put it on your home screen: one tap to open, full screen, no need to look up the link again.',
+    'iPhone 用 Safari 三步裝好：': 'On iPhone, three steps in Safari:', '用 Chrome 裝：': 'Install with Chrome:',
+    '撳底部（或右上角）「分享」掣': 'Tap the Share button (bottom or top right)', '向下碌，揀「加入主畫面」': 'Scroll down and choose "Add to Home Screen"',
+    '撳「新增」，主畫面就有 GO KIDS HK': 'Tap "Add" and GO KIDS HK appears on your home screen', '撳右上角「⋮」選單': 'Tap the "⋮" menu at the top right',
+    '揀「安裝應用程式」或「加到主畫面」': 'Choose "Install app" or "Add to Home screen"', '撳「安裝」，主畫面就有 GO KIDS HK': 'Tap "Install" and GO KIDS HK appears on your home screen',
+    '撳右上角「⋯」': 'Tap "⋯" at the top right', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」': 'Choose "Open in browser" or "Open in Safari"',
+    '喺 Safari 撳「分享」掣': 'In Safari, tap the Share button', '揀「加入主畫面」，再撳「新增」': 'Choose "Add to Home Screen", then tap "Add"',
+    '電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「App」都得。': 'On a computer with Chrome or Edge: click the install icon at the right of the address bar, or choose "Install GO KIDS HK" from the menu. On a phone, open gokids-hk.com and tap "App".',
+    '裝好喇，喺主畫面搵 GO KIDS HK': 'Installed. Find GO KIDS HK on your home screen', '已複製網址，去 Chrome／Safari 貼上打開': 'Link copied. Paste it into Chrome or Safari', '網址：gokids-hk.com': 'Link: gokids-hk.com',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
@@ -149,6 +159,8 @@
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
   const PATTERNS = [
+    ['{} 內置瀏覽器裝唔到 App。撳下面個掣用 Chrome 打開，再撳一次「App」就裝到。', "{0}'s built-in browser can't install apps. Tap below to open in Chrome, then tap \"App\" again."],
+    ['{} 內置瀏覽器裝唔到 App，要先轉去 Safari：', "{0}'s built-in browser can't install apps. Switch to Safari first:"],
     ['{#} 月 {#} 日 {}', '{2}, {1}/{0}'], ['{} 月 {} 日至 {} 月 {} 日', '{1}/{0} – {3}/{2}'], ['{} 月 {} 日', '{1}/{0}'], ['{} 年 {} 月', '{1}/{0}'],
     ['{}（第 {} 張）', '{0} (photo {1})'], ['第 {} 張相片', 'Photo {0}'], ['放大睇 {} 嘅相片', 'View photos of {0}'], ['更多官方相片（{} 張）', 'More official photos ({0})'],
     ['約 {} km', 'about {0} km'], ['{}（已有 {} 人收藏）', '{0} ({1} saved)'], ['備忘：{}', 'Note: {0}'], ['加入日曆 {}', 'Add to calendar {0}'],
