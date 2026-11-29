@@ -4152,6 +4152,11 @@ body.has-lightbox {
   display: none;
 }
 
+/* The map mascot is a wide picture: give it more width so it reads the same size as the others */
+.section-mascot.is-wide {
+  width: 84px;
+}
+
 /* Map page punchline under the header */
 .map-punchline {
   order: 3;
