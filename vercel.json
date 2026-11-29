@@ -2,7 +2,16 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(index.html|app.js|styles.css|parser.js|events-data.js|events-data.json|admin|admin.html|admin.js|admin.css)",
+      "source": "/(index.html|version.json|app.js|styles.css|parser.js|events-data.js|events-data.json|admin|admin.html|admin.js|admin.css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
       "headers": [
         {
           "key": "Cache-Control",

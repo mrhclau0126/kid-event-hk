@@ -3,6 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="gokids-build" content="d4d9a98e7d">
+  <script>
+    // The app is updated often. When a newer build is live (on opening, on returning to
+    // the tab/app, or when the phone restores an old page), reload once to pick it up.
+    (function () {
+      var meta = document.querySelector('meta[name="gokids-build"]');
+      var current = meta ? meta.content : '';
+      if (!current || current === 'dev' || location.protocol === 'file:') return;
+      var busy = false;
+      var lastCheck = 0;
+      function check(force) {
+        var now = Date.now();
+        if (busy || (!force && now - lastCheck < 60000)) return;
+        busy = true;
+        lastCheck = now;
+        fetch('/version.json?t=' + now, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (v) {
+            busy = false;
+            if (!v || !v.build || v.build === current) return;
+            try {
+              // One reload per new build, so a stubborn cache can never cause a reload loop.
+              if (sessionStorage.getItem('gokidsReloadedFor') === v.build) return;
+              sessionStorage.setItem('gokidsReloadedFor', v.build);
+            } catch (e) {}
+            location.reload();
+          })
+          .catch(function () { busy = false; });
+      }
+      check(true);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) check(true); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') check(false);
+      });
+    })();
+  </script>
   <title>GO KIDS HK：幫繁忙嘅香港 Daddy Mammy 集齊全港最新親子好去處</title>
   <meta name="description" content="幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！14 日親子活動日曆，涵蓋全港商場、市集、戶外與工作坊，支援搭車／揸車路線及家庭行程規劃。">
   <link rel="canonical" href="https://gokids-hk.com/">
@@ -22,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=d4d9a98e7d">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -655,8 +691,8 @@
     </button>
   </div>
 
-  <script src="./parser.js"></script>
-  <script src="./events-data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./parser.js?v=d4d9a98e7d"></script>
+  <script src="./events-data.js?v=d4d9a98e7d"></script>
+  <script src="./app.js?v=d4d9a98e7d"></script>
 </body>
 </html>

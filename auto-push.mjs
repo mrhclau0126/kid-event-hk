@@ -233,6 +233,9 @@ function main() {
     log('Supabase already has this dataset, skipped upload.');
   }
 
+  // Stamp a build id so open tabs / the installed app reload into the new version.
+  log(execFileSync(process.execPath, [path.join(__dirname, 'stamp-build.mjs')], { cwd: __dirname, encoding: 'utf8' }).trim());
+
   // 3. Git commit & push to GitHub (skips if working tree unchanged)
   const pushedGit = !args.has('--no-git') ? gitCommitAndPush() : false;
 
