@@ -3169,6 +3169,11 @@
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       <div class="detail-share-row">
         <button type="button" class="btn btn-secondary" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享畀朋友</span></button>
+        <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
+          ${ICONS.heart}
+          <span>${saved ? '已收藏' : '收藏'}</span>
+          ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
+        </button>
       </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -3267,23 +3272,15 @@
 
       <div class="detail-planner-box">
         <p class="planner-box-title">加入日曆</p>
+        <label for="detailPlanNote" class="sr-only">備忘（會一齊加入日曆）</label>
+        <textarea id="detailPlanNote" class="text-input text-area planner-note" rows="2" placeholder="備忘（例如：14:30 到、帶替換衫）"></textarea>
         <div class="planner-controls">
-          <label for="detailPlanDate" class="sr-only">選擇出發日期</label>
+          <label for="detailPlanDate" class="sr-only">選擇日期</label>
           <input type="date" id="detailPlanDate" class="text-input" value="${esc(defaultPlanDate)}">
-          <label for="detailPlanNote" class="sr-only">出發備忘</label>
-          <input type="text" id="detailPlanNote" class="text-input" placeholder="備忘（例如：14:30 到、帶替換衫）">
-        </div>
-        <div class="detail-footer-actions">
           <button type="button" class="btn btn-primary" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
             ${ICONS.addToPlan}
-            <span>${isAppleMobile() ? '加入 iPhone 日曆' : '加入 Google 日曆'}</span>
+            <span>加入日曆</span>
           </button>
-          <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
-            ${ICONS.heart}
-            <span>${saved ? '已收藏' : '收藏'}</span>
-            ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
-          </button>
-          <button type="button" class="btn btn-quiet" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享</span></button>
         </div>
       </div>
     `;

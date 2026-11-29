@@ -2743,8 +2743,19 @@ a:hover {
 
 .planner-controls {
   display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2);
+  align-items: center;
+}
+
+.planner-note {
+  width: 100%;
+  height: auto;
+  min-height: calc(var(--touch-target) * 1.5);
+  padding-block: var(--space-2);
+  line-height: 1.5;
+  resize: vertical;
+  font: inherit;
 }
 
 .detail-footer-actions {
@@ -4653,4 +4664,9 @@ body.has-lightbox {
     width: 52px;
     height: 52px;
   }
+}
+
+/* Details: keep date + 加入日曆 on one row even on phones */
+.detail-planner-box .planner-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
