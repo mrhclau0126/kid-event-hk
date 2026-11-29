@@ -1290,6 +1290,30 @@
     window.history.replaceState(window.history.state, '', next);
   }
 
+  // --- Add to Google Calendar ---
+  // Builds Google Calendar's "new event" link, pre-filled; on phones it opens the Calendar app.
+  function googleCalendarUrl(ev, dateIso, note = '') {
+    const day = dateIso || getNextOpenDate(ev, getTodayIso()) || getTodayIso();
+    const compact = day.replace(/-/g, '');
+    const special = (ev.specialDates || []).find((s) => s.date === day);
+    const timeSource = [special && special.note, ev.primaryTime, ev.dateText].filter(Boolean).join(' ');
+    const m = timeSource.match(/(\d{1,2}):(\d{2})\s*[–—~-]\s*(\d{1,2}):(\d{2})/);
+    const pad = (n) => String(n).padStart(2, '0');
+    const dates = m
+      ? `${compact}T${pad(m[1])}${m[2]}00/${compact}T${pad(m[3])}${m[4]}00`
+      : `${compact}/${addDays(day, 1).replace(/-/g, '')}`;
+    const details = [note && `備忘：${note}`, ev.dateText, ev.summary, `GO KIDS HK：${getEventShareUrl(ev)}`]
+      .filter(Boolean)
+      .join('\n\n');
+    const params = new URLSearchParams({ action: 'TEMPLATE', text: ev.title, dates, details, location: ev.location || ev.district || '' });
+    if (m) params.set('ctz', 'Asia/Hong_Kong');
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  function renderCalendarLink(ev, dateIso, extraClass = '') {
+    return `<a class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" href="${esc(googleCalendarUrl(ev, dateIso))}" target="_blank" rel="noopener noreferrer" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入 Google 日曆">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span></a>`;
+  }
+
   // --- Share one event with friends ---
   function getShareBaseUrl() {
     return window.location.protocol.startsWith('http')
@@ -2186,10 +2210,7 @@
                 ${ev.parkingShort ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
               </div>
               <div class="banner-actions">
-                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(featureDate)}">
-                  ${planned ? ICONS.check : ICONS.addToPlan}
-                  <span>${planned ? '已排入行程' : '加入行程'}</span>
-                </button>
+                ${renderCalendarLink(ev, featureDate)}
                 <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
                 <span class="banner-icon-actions">${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span>
               </div>
@@ -2490,10 +2511,7 @@
             </div>
             ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
             <div class="item-actions">
-              <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(dateIso)}">
-                ${planned ? ICONS.check : ICONS.addToPlan}
-                <span>${planned ? '已排入當日' : '加入當日行程'}</span>
-              </button>
+              ${renderCalendarLink(ev, dateIso)}
               <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
               <button type="button" class="btn btn-sm btn-quiet" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}">${ICONS.share}<span>分享</span></button>
               ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>連結</span></a>` : ''}
@@ -2861,10 +2879,7 @@
                 <span class="dir-subtext">${esc(ev.parkingShort)}</span>
               </div>
               <div class="dir-actions">
-                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
-                  ${planned ? ICONS.check : ICONS.addToPlan}
-                  <span>${planned ? '已排' : '排入'}</span>
-                </button>
+                ${renderCalendarLink(ev, defaultDate)}
                 ${renderSaveIconButton(ev)}
                 <button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>
                 ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
@@ -3045,10 +3060,7 @@
                 </div>
               </div>
               <div class="dir-actions">
-                <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(defaultDate)}">
-                  ${planned ? ICONS.check : ICONS.addToPlan}
-                  <span>${planned ? '已排入' : `排入 ${formatShortDate(defaultDate)}`}</span>
-                </button>
+                ${renderCalendarLink(ev, defaultDate)}
                 <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
                 ${renderSaveIconButton(ev)}
@@ -3232,7 +3244,7 @@
       </div>
 
       <div class="detail-planner-box">
-        <p class="planner-box-title">排入家庭行程</p>
+        <p class="planner-box-title">加入 Google 日曆</p>
         <div class="planner-controls">
           <label for="detailPlanDate" class="sr-only">選擇出發日期</label>
           <input type="date" id="detailPlanDate" class="text-input" value="${esc(defaultPlanDate)}">
@@ -3240,9 +3252,9 @@
           <input type="text" id="detailPlanNote" class="text-input" placeholder="備忘（例如：14:30 到、帶替換衫）">
         </div>
         <div class="detail-footer-actions">
-          <button type="button" class="btn ${alreadyPlanned ? 'btn-planned' : 'btn-primary'}" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
-            ${alreadyPlanned ? ICONS.check : ICONS.addToPlan}
-            <span>${alreadyPlanned ? '已排入此日期（按此移除）' : '加入此日期行程'}</span>
+          <button type="button" class="btn btn-primary" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
+            ${ICONS.addToPlan}
+            <span>加入 Google 日曆</span>
           </button>
           <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
             ${ICONS.heart}
@@ -3250,7 +3262,6 @@
             ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
           </button>
           <button type="button" class="btn btn-quiet" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享</span></button>
-          <button type="button" class="btn btn-quiet" id="detailExportIcsBtn" data-event-id="${esc(ev.id)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar-add"></use></svg><span>加入行事曆</span></button>
         </div>
       </div>
     `;
@@ -3948,7 +3959,8 @@
         const evId = detailPlanBtn.dataset.eventId;
         const dateVal = (document.getElementById('detailPlanDate') || {}).value || state.selectedDate;
         const noteVal = (document.getElementById('detailPlanNote') || {}).value || '';
-        togglePlan(evId, dateVal, noteVal);
+        const ev = getAllEventsIncludingArchived().find((item) => item.id === evId);
+        if (ev) window.open(googleCalendarUrl(ev, dateVal, noteVal), '_blank', 'noopener');
         return;
       }
 
