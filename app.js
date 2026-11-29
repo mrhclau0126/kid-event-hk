@@ -4154,6 +4154,8 @@
         trackView(nextView);
         // Every page (including the map) opens unfiltered.
         resetAllFilters({ quiet: true });
+        // …and starts at the top, not at the previous page's scroll position.
+        window.scrollTo({ top: 0, behavior: 'auto' });
         return;
       }
       renderAll();
