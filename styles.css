@@ -775,6 +775,19 @@ a:hover {
   margin-inline: calc(-1 * var(--space-1));
 }
 
+/* Category chips inside the one-day sheet */
+.day-sheet-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0 var(--space-6) var(--space-3);
+}
+
+.day-sheet-filters .chip {
+  min-width: 0;
+  padding-inline: var(--space-1);
+}
+
 /* Small reset pinned to the right end of the filter row, shown only while a filter is on */
 .chip.chip-reset {
   border-color: var(--accent);
@@ -3966,6 +3979,10 @@ body.has-lightbox {
   .day-sheet-tabs {
     margin-left: var(--space-4);
     margin-right: var(--space-4);
+  }
+
+  .day-sheet-filters {
+    padding-inline: var(--space-4);
   }
 }
 

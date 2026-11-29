@@ -3351,6 +3351,18 @@
     }
     body.setAttribute('aria-labelledby', tab === 'limited' ? 'dayTabLimited' : 'dayTabOngoing');
 
+    // Same categories as the main filter row, so the day can be narrowed without closing the sheet.
+    const filterBox = document.getElementById('daySheetFilters');
+    if (filterBox) {
+      filterBox.innerHTML = [...document.querySelectorAll('#filterStrip .chip:not(.chip-reset)')]
+        .map((chip) => {
+          const value = chip.dataset.filter;
+          const active = value === state.filter;
+          return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${chip.innerHTML}</button>`;
+        })
+        .join('');
+    }
+
     const group = (title, count, rows, cls = '') =>
       count
         ? `<div class="agenda-group ${cls}"><div class="agenda-group-head"><span class="agenda-group-title">${title}</span><span class="agenda-group-count">${count} 項</span></div>${rows}</div>`
@@ -4105,6 +4117,13 @@
       const mapFocusBtn = e.target.closest('[data-map-focus]');
       if (mapFocusBtn) {
         focusMapPlace(mapFocusBtn.dataset.mapFocus);
+        return;
+      }
+
+      const dayFilterBtn = e.target.closest('[data-day-filter]');
+      if (dayFilterBtn) {
+        state.filter = dayFilterBtn.dataset.dayFilter;
+        renderAll();
         return;
       }
 
