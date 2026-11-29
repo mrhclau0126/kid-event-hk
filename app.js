@@ -2991,7 +2991,7 @@
     if (state.plans.length === 0 && savedEvents.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <img class="empty-mascot" src="./mascot-weekend.png?v=1" alt="" width="84" height="84" aria-hidden="true">
+          <img class="empty-mascot" src="./mascot-favorite.png?v=1" alt="" width="88" height="88" aria-hidden="true">
           <p class="empty-title">暫時未有已排定行程或收藏活動</p>
           <p>在「月曆」、「週末精選」或「全部活動」點擊心心收藏或「加入當日行程」，都會自動集中顯示喺呢度，方便一鍵加入行事曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>

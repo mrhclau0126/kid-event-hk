@@ -337,7 +337,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: 40px;
+  height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -347,6 +347,20 @@ a:hover {
   font-weight: 500;
   white-space: nowrap;
   transition: transform var(--dur-micro) var(--ease);
+}
+
+.nav-mascot {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+  transition: transform var(--dur-micro) var(--ease);
+}
+
+.nav-tab:hover .nav-mascot,
+.nav-tab.is-active .nav-mascot {
+  transform: scale(1.1);
 }
 
 .nav-tab:hover {
@@ -1169,7 +1183,15 @@ a:hover {
 .month-nav {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.calendar-head-mascot {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
 }
 
 .month-title {
@@ -3176,6 +3198,21 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+.map-list-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.map-head-mascot {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+}
+
 .map-list-title {
   font-size: 16px;
   font-weight: 600;
@@ -4377,12 +4414,24 @@ body.has-lightbox {
   .mobile-nav-icon {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 28px;
+    width: 44px;
+    height: 36px;
     background-color: var(--surface-raised);
     color: var(--ink-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm) var(--radius-sm) var(--radius-sm) var(--radius-xs);
+  }
+
+  .mobile-nav-mascot {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+    transition: transform var(--dur-micro) var(--ease);
+  }
+
+  .mobile-nav-btn.is-active .mobile-nav-mascot {
+    transform: scale(1.08);
   }
 
   .mobile-nav-btn.is-active {
