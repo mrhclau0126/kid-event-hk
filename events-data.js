@@ -119,7 +119,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T11:00:07.506Z"
+    "syncedAt": "2026-11-29T15:07:03.031Z"
   },
   "events": [
     {
@@ -1956,27 +1956,27 @@ window.__KID_EVENTS_DATA__ = {
       "region": "青衣／荃灣",
       "lat": 22.3713,
       "lng": 114.1135,
-      "parking": "荃新天地及荃新天地 2 停車場，週末及公眾假期 $25/小時；電子消費滿 $200 可換 1 小時免費泊車（沿用官方已列收費，不以 Instagram 帖改寫）",
+      "parking": "荃新天地及荃新天地 2 停車場，週末及公眾假期 $25/小時；電子消費滿 $200 可換 1 小時免費泊車",
       "parkingLevel": "confirmed",
       "parkingShort": "有車場（$25/小時）",
-      "costAge": "免費看巨型充氣藝術裝置，有 AI Photo Booth。Playwhat Instagram 亦寫免費入場",
+      "costAge": "免費入場參觀巨型充氣藝術裝置及體驗 AI Photo Booth",
       "costSummary": "免費",
-      "summary": "ART-ZOO 聖誕充氣裝置。由青衣出發十分近。附近備註（不是節慶活動）：Toys“R”Us 荃新天地 2 期將於 12 月 1 日開幕（2 期 UG15–UG21、UG42–UG43、UG45–UG49），有 24 米扭蛋牆及 Tomica 展示牆；12 月 5–6 日有指定新品。",
+      "summary": "ART-ZOO 聖誕充氣裝置，適合一家大小打卡。鄰近荃新天地 2 期 Toys“R”Us 將於 12 月 1 日開幕，設 24 米扭蛋牆及 Tomica 展示牆。",
       "links": [
+        {
+          "label": "荃新天地官網",
+          "url": "https://www.citywalk.com.hk/tc/"
+        },
         {
           "label": "Citywalk Instagram ART-ZOO",
           "url": "https://www.instagram.com/citywalkhk/p/DgRWLAWBkDX/"
         },
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/DgM1xJ7n2pf/"
-        },
-        {
-          "label": "Toys“R”Us 荃新天地 2 期開幕（Citywalk Instagram）",
+          "label": "Toys“R”Us 荃新天地 2 期開幕",
           "url": "https://www.instagram.com/citywalkhk/p/DgRqxZ3BXAf/"
         }
       ],
-      "sourceLabel": "荃新天地商場活動資料；Citywalk Instagram ART-ZOO；Playwhat Instagram；Toys“R”Us 荃新天地 2 期開幕（Citywalk Instagram）",
+      "sourceLabel": "荃新天地官網、Citywalk Instagram ART-ZOO、Toys“R”Us 荃新天地 2 期開幕",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": true,
@@ -3233,27 +3233,32 @@ window.__KID_EVENTS_DATA__ = {
       "tags": [
         "商場活動",
         "展覽",
+        "見面會",
         "免費"
       ],
-      "dateText": "2026年11月11日至 2027 年 1 月 3 日",
-      "location": "荃灣千色匯、沙田中心／沙田廣場、元朗千色匯",
+      "dateText": "2026年11月11日至2027年1月3日，12:00–21:00。薯蛋頭先生見面會（13:00、14:00、15:10）：12月12日（荃灣千色匯）、12月19日（元朗千色匯）、12月20日（沙田廣場）",
+      "location": "荃灣千色匯 1 期地下正門、沙田中心．沙田廣場 L3 禮賓部旁、元朗千色匯地下中庭",
       "district": "荃灣",
       "region": "青衣／荃灣",
       "lat": 22.3713,
       "lng": 114.1135,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "Playwhat 寫免費入場",
+      "parking": "荃灣千色匯 I 停車場（眾安街 68 號）平日首小時約 $24、週末 $28，電子消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車；沙田中心停車場平日 $22/小時、週末 $28/小時；元朗千色匯設商場停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$22/小時）",
+      "costAge": "免費入場參觀及見面會互動，適合一家大小",
       "costSummary": "免費",
-      "summary": "Playwhat 寫「最適合輕鬆親子行程」。資料只來自 Playwhat Instagram，未打開官方商場頁。",
+      "summary": "恒基旗下商場聯手打造百老匯舞台、復古音樂廳及魔術表演三大主題打卡區，設磁鐵自拍鏡變裝及智能感應音樂燈箱，指定週末更有薯蛋頭先生親臨派糖合照。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/DgM1xJ7n2pf/"
+          "label": "荃灣／元朗千色匯官網",
+          "url": "https://www.kolourmalls.com.hk/"
+        },
+        {
+          "label": "沙田中心．沙田廣場官網",
+          "url": "https://www.shatinplazacentre.com.hk/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "荃灣／元朗千色匯官網、沙田中心．沙田廣場官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": true,
@@ -3268,14 +3273,27 @@ window.__KID_EVENTS_DATA__ = {
         "start": "2026-11-11",
         "end": "2027-01-03"
       },
-      "specialDates": [],
+      "specialDates": [
+        {
+          "date": "2026-12-12",
+          "note": "角色見面會"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "角色見面會"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "角色見面會"
+        }
+      ],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "12:00–21:00",
       "imageUrl": "./official-photos/social-05c055cab402.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://playwhat.hk/zh/events/2666439",
+      "imageSourceUrl": "https://www.kolourmalls.com.hk/",
       "imageGallery": [
         "./official-photos/gallery-05c055cab402-319a788e.jpg",
         "./official-photos/gallery-05c055cab402-4333a31d.jpg",
@@ -3290,25 +3308,25 @@ window.__KID_EVENTS_DATA__ = {
         "展覽",
         "免費"
       ],
-      "dateText": "Playwhat 11 月 26 日帖寫即日至 2027 年 1 月 1 日",
-      "location": "愛定商場 H.A.N.D.S／石籬商場等 23 個民坊商場（其餘名稱未全列）",
-      "district": "全港多區",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "主要裝置免費。愛定有港味 AI 照相館（另有消費門檻）",
+      "dateText": "2026年11月3日至2027年1月1日，10:00–22:00（週末設 12:25 聖誕計時大挑戰）",
+      "location": "主場為屯門愛定商場 H.A.N.D.S 地下 A 區中庭及葵涌石籬商場 2 期 2 樓中庭；全港 23 個民坊商場同步舉行",
+      "district": "葵涌",
+      "region": "葵青",
+      "lat": 22.3612,
+      "lng": 114.1292,
+      "parking": "愛定商場及各主要民坊商場均設有屋苑／商場時租停車場（詳情以現場為準）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費打卡巨型餅罐聖誕樹及角色裝置；愛定商場「港味 AI 照相館」須達指定消費門檻",
       "costSummary": "免費",
-      "summary": "民坊聖誕港味裝置。資料只來自 Playwhat Instagram，未打開官方頁。",
+      "summary": "民坊聯乘百年老字號恆香打造港味聖誕裝置，有巨型經典餅罐聖誕樹、霓虹燈打卡牆、「老婆仔」與「蛋卷哥」立體公仔及限定店。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/DgM1xJ7n2pf/"
+          "label": "民坊 People's Place 官網",
+          "url": "https://www.peoplesplace.com.hk/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "民坊 People's Place 官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
@@ -3320,53 +3338,53 @@ window.__KID_EVENTS_DATA__ = {
       "scheduleType": "ongoing",
       "dates": [],
       "ongoingRange": {
-        "start": "2026-11-29",
+        "start": "2026-11-03",
         "end": "2027-01-01"
       },
-      "specialDates": [
-        {
-          "date": "2026-11-26",
-          "note": "Playwhat 11 月 26 日帖寫即日至 2027 年 1 月…"
-        }
-      ],
+      "specialDates": [],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/social-a60fbb8528c2.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://playwhat.hk/zh/events/2652298"
+      "imageSourceUrl": "https://www.peoplesplace.com.hk/"
     },
     {
       "id": "facesss-x-sonny-angel-cat-christmas",
       "title": "Facesss X Sonny Angel「Cat Christmas」",
       "tags": [
         "商場活動",
-        "展覽"
+        "展覽",
+        "免費"
       ],
-      "dateText": "2026年11月5日至 2027 年 1 月 10 日",
-      "location": "尖沙咀（帖上無更細街道）",
+      "dateText": "2026年11月5日至2027年1月10日，10:00–22:00",
+      "location": "尖沙咀海港城海運大廈地下 OT 202 號舖 Facesss 及金鐘廊 Facesss",
       "district": "尖沙咀／佐敦",
       "region": "九龍西",
       "lat": 22.2988,
       "lng": 114.1722,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "頁上無寫一般入場價；指定週末／假日消費後可體驗照相亭",
-      "costSummary": "詳見活動頁",
-      "summary": "巨型貓咪拱門、鏡像長廊、限定店。資料只來自 Playwhat Instagram，未打開官方頁。",
+      "parking": "海港城商場停車場（尖沙咀）或金鐘太古廣場一帶停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參觀打卡；指定週末及假日消費可體驗主題照相亭",
+      "costSummary": "免費",
+      "summary": "人氣 Sonny Angel 貓咪聖誕主題聯乘，設巨型貓咪拱門、鏡像長廊及期間限定店。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/Df60SwRn2nf/"
+          "label": "海港城官方活動頁",
+          "url": "https://www.harbourcity.com.hk/tc/happening/"
+        },
+        {
+          "label": "Sonny Angel 官網",
+          "url": "https://www.sonnyangel.com/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "海港城官方活動頁、Sonny Angel 官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": false,
+      "isFree": true,
       "isPaid": false,
       "needsBooking": false,
       "isOutdoor": false,
@@ -3381,7 +3399,7 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "10:00–22:00",
       "imageUrl": "https://www.harbourcity.com.hk/media/SonnyAngel_KV-01.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/facesss-sonnyangel/"
@@ -3394,25 +3412,25 @@ window.__KID_EVENTS_DATA__ = {
         "展覽",
         "免費"
       ],
-      "dateText": "2026年11月15日至 2027 年 1 月 4 日",
-      "location": "iSQUARE",
+      "dateText": "2026年11月15日至2027年1月3日，10:30–22:30",
+      "location": "尖沙咀彌敦道 63 號 iSQUARE 國際廣場（地下 iPIAZZA、3 樓 iFUNCTION 及大堂樓層 iEXHIBITION）",
       "district": "尖沙咀／佐敦",
       "region": "九龍西",
       "lat": 22.2988,
       "lng": 114.1722,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "Playwhat 寫免費",
+      "parking": "iSQUARE 樂道入口設代客泊車（11:00–00:00），平日消費滿 $600／週末滿 $800 可換 1 小時免費泊車（iCLUB 會員額外加 1 小時）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參觀打卡，適合一家大小",
       "costSummary": "免費",
-      "summary": "5 米高 MEWKY 及打卡區。資料只來自 Playwhat Instagram，未打開官方頁。",
+      "summary": "設 5 米高聖誕帽 MEWKY、幻彩線轆裝置、童話車縫試衣間、復古行李箱盲盒打卡區，以及 3 樓全港獨家 MEWKY 自動售賣機與週末市集。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/Df60SwRn2nf/"
+          "label": "iSQUARE 國際廣場官網",
+          "url": "https://www.isquare.hk/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "iSQUARE 國際廣場官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
@@ -3425,13 +3443,13 @@ window.__KID_EVENTS_DATA__ = {
       "dates": [],
       "ongoingRange": {
         "start": "2026-11-15",
-        "end": "2027-01-04"
+        "end": "2027-01-03"
       },
       "specialDates": [],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "10:30–22:30",
       "imageUrl": "./official-photos/social-cbcdf969ea75.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.instagram.com/isquarehk/reel/Df6tY6miYsw/",
@@ -3446,31 +3464,32 @@ window.__KID_EVENTS_DATA__ = {
       "title": "Mira Place Groovy Christmas Town",
       "tags": [
         "商場活動",
-        "展覽"
+        "展覽",
+        "免費"
       ],
-      "dateText": "2026年11月10日至 2027 年 1 月 3 日",
-      "location": "尖沙咀 Mira Place",
+      "dateText": "2026年11月10日至2027年1月3日，10:00–22:00（每 15 分鐘上演 Disco Ball 光影音樂匯演；戶外裝飾及跑車亮燈 17:00–00:00）",
+      "location": "尖沙咀彌敦道 132 號 Mira Place 美麗華廣場中庭及 Mira Steps",
       "district": "尖沙咀／佐敦",
       "region": "九龍西",
       "lat": 22.2988,
       "lng": 114.1722,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "頁上無寫",
-      "costSummary": "詳見活動頁",
-      "summary": "7.5 米點唱機聖誕樹、Disco Ball，每 15 分鐘光影音樂匯演。資料只來自 Playwhat Instagram，未打開官方頁。",
+      "parking": "Mira Place 停車場，星期一至四 $40/小時、星期五至日及公眾假期 $42/小時、深夜（23:00–07:00）$16/小時",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$40/小時）",
+      "costAge": "免費參觀打卡及欣賞光影匯演，適合一家大小",
+      "costSummary": "免費",
+      "summary": "復刻 80 年代美式復古聖誕音樂餐廳，設 8 大打卡位包括 7.5 米高點唱機聖誕樹、1:1 紅色懷舊轎車、Disco Ball 高空光影匯演及戶外充氣聖誕老人跑車。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/Df60SwRn2nf/"
+          "label": "Mira Place 美麗華廣場官網",
+          "url": "https://www.miraplace.com.hk/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "Mira Place 美麗華廣場官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": false,
+      "isFree": true,
       "isPaid": false,
       "needsBooking": false,
       "isOutdoor": false,
@@ -3485,7 +3504,7 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "10:00–22:00",
       "imageUrl": "https://s3-ap-southeast-1.amazonaws.com/img.miraplace.com.hk/wp-content/uploads/2026/11/AM3851_MP_-Christmas-Campaign-2026_20_Web-banner_r1_Front-page-top-banner1.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.miraplace.com.hk/",
@@ -3504,31 +3523,33 @@ window.__KID_EVENTS_DATA__ = {
       "title": "昂坪360 × 黑白® 港味聖誕之旅",
       "tags": [
         "商場活動",
-        "展覽"
+        "展覽",
+        "見面會",
+        "免費"
       ],
-      "dateText": "2026年11月3日至 2027 年 1 月 10 日。指定日子有奶茶示範及免費派茶（日子未列），日期／派茶日有不確定",
-      "location": "東涌／昂坪360",
+      "dateText": "2026年11月3日至2027年1月10日，10:00–18:00。聖誕老人見面會：12月19日、20日、24日、25日、26日、27日 12:00–15:45；非遺港式奶茶示範及免費派發（每場 100 杯）：12月19日、25日、26日",
+      "location": "大嶼山昂坪市集及昂坪 360 纜車全線（東涌站乘纜車上山）",
       "district": "昂坪",
       "region": "大嶼山",
       "lat": 22.2567,
       "lng": 113.9013,
-      "parking": "活動頁無寫停車場。東涌／昂坪360 可開車到達，不像南丫或愉景灣訪客車限制；頁上無寫停車場位置",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "頁上無寫一般票價／年齡；指定日子免費派茶（日子未列）",
-      "costSummary": "詳見活動頁",
-      "summary": "四個港味場景、主題纜車。資料只來自 Playwhat Instagram，未打開官方頁。",
+      "parking": "東涌東薈城名店倉停車場或東涌市中心時租停車場，泊車後步行至東涌纜車站",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "昂坪市集打卡免費；昂坪 360 纜車來回標準車廂小童約 $84 起、成人約 $172 起（水晶車廂小童約 $113 起、成人約 $201 起，港人另享節日優惠）",
+      "costSummary": "$84–$201",
+      "summary": "昂坪市集設四大港味聖誕懷舊場景及主題纜車，指定節日更有聖誕老人慈善合照及非遺師傅即場沖泡免費港式奶茶。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/Df60SwRn2nf/"
+          "label": "昂坪 360 官網",
+          "url": "https://www.np360.com.hk/tc/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "昂坪 360 官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": false,
+      "isFree": true,
       "isPaid": false,
       "needsBooking": false,
       "isOutdoor": false,
@@ -3539,11 +3560,36 @@ window.__KID_EVENTS_DATA__ = {
         "start": "2026-11-03",
         "end": "2027-01-10"
       },
-      "specialDates": [],
+      "specialDates": [
+        {
+          "date": "2026-12-19",
+          "note": "角色見面會 12:00–15:45／非遺港式奶茶示範及免費派發（每場 100 杯）：12月19日、25日 等 3 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "角色見面會 12:00–15:45"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "角色見面會 12:00–15:45"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "角色見面會 12:00–15:45／非遺港式奶茶示範及免費派發（每場 100 杯）：12月19日、25日 等 3 項"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "角色見面會 12:00–15:45／非遺港式奶茶示範及免費派發（每場 100 杯）：12月19日、25日 等 3 項"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "角色見面會 12:00–15:45"
+        }
+      ],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "10:00–18:00",
       "imageUrl": "https://www.np360.com.hk/media/trcfjlxi/tc-xmas-2026_800x600.png",
       "imageKind": "official",
       "imageSourceUrl": "https://www.np360.com.hk/tc/featured-event/ngong-ping-360-x-black-white/",
@@ -3560,27 +3606,28 @@ window.__KID_EVENTS_DATA__ = {
       "tags": [
         "商場活動",
         "展覽",
+        "見面會",
         "免費"
       ],
-      "dateText": "Playwhat 寫 Fishmas 海鮮盛宴 2026年11月16日至 2027 年 1 月 3 日。指定日子有充氣巡遊及互動遊戲（日子未全列）；官方已確認 12 月 13 日 14:00–17:00 企鵝波波巡遊",
-      "location": "香港仔中心／香港仔廣場／各期商場",
+      "dateText": "2026年11月16日至2027年1月3日，10:00–22:00。企鵝波波巨型氣球巡遊：12月13日、12月20日 14:00–17:00（香港仔廣場）；主題互動遊戲攤位：12月19日、20日、25日、26日 14:00–20:00（2 期 2 樓）",
+      "location": "香港仔南寧街香港仔廣場、香港仔中心 2 期 2 樓及 4 期地下",
       "district": "港島南",
       "region": "港島",
       "lat": 22.2484,
       "lng": 114.1552,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "Playwhat 寫免費入場",
-      "costSummary": "免費",
-      "summary": "海鮮盛宴主題裝置；指定日子有充氣巡遊及互動遊戲。Fishmas 資料只來自 Playwhat Instagram，未打開官方商場帖。企鵝波波巡遊日期以官方已確認資料為準。",
+      "parking": "香港仔中心 1 期時租停車場（南寧街 4 號），正價 $27/小時，即日單一電子消費滿 $100 可享 3 小時特價泊車（每小時 $13）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$27/小時）",
+      "costAge": "5 大打卡場景及氣球巡遊免費入場；互動遊戲攤位須即日單一電子消費滿 $200 參加",
+      "costSummary": "免費入場（部分項目 $200 起）",
+      "summary": "以海鮮盛宴為主題打造 5 大趣味打卡位，指定週末有超萌企鵝波波巨型氣球巡遊及「聖誕漁民樂」互動攤位贏禮品。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/DgM1xJ7n2pf/"
+          "label": "香港仔中心官網",
+          "url": "https://www.aberdeencentre.com.hk/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram；12 月 13 日巡遊為官方已確認",
+      "sourceLabel": "香港仔中心官網",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
@@ -3598,16 +3645,32 @@ window.__KID_EVENTS_DATA__ = {
       "specialDates": [
         {
           "date": "2026-12-13",
-          "note": "14:00–17:00 企鵝波波巡遊"
+          "note": "企鵝波波巨型氣球巡遊：12月13日 等 2 項"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "主題互動遊戲攤位：12月19日、20日、25日 等 4 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "企鵝波波巨型氣球巡遊：12月13日 等 2 項／主題互動遊戲攤位：12月19日、20日、25日 等 4 項"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "主題互動遊戲攤位：12月19日、20日、25日 等 4 項"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "主題互動遊戲攤位：12月19日、20日、25日 等 4 項"
         }
       ],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "14:00–17:00",
+      "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/social-c5a0cbe0a02a.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://playwhat.hk/zh/events/2666440",
+      "imageSourceUrl": "https://www.aberdeencentre.com.hk/",
       "imageGallery": [
         "./official-photos/gallery-c5a0cbe0a02a-5c8ee312.jpg",
         "./official-photos/gallery-c5a0cbe0a02a-45fe69da.jpg",
@@ -3622,25 +3685,25 @@ window.__KID_EVENTS_DATA__ = {
         "展覽",
         "免費"
       ],
-      "dateText": "Playwhat 11 月 5 日帖寫即日起至 11 月 29 日。並寫 11 月 5 日全日不對外開放（已過去）。若檔期沒改，11 月 28–29 日仍在窗口內；只有較早的綜合帖，有過期風險",
-      "location": "海港城美術館",
+      "dateText": "2026年10月28日至2026年11月29日，11:00–20:00",
+      "location": "尖沙咀海港城美術館（海洋中心二階 207 號舖）",
       "district": "尖沙咀／佐敦",
       "region": "九龍西",
       "lat": 22.2988,
       "lng": 114.1722,
-      "parking": "活動頁無寫停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "Playwhat 寫免費。這是原畫展，頁上無寫適合幼童，不當作 3 歲主推介",
+      "parking": "海港城商場停車場（廣東道）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合動漫迷及對插畫藝術有興趣的親子家庭",
       "costSummary": "免費",
-      "summary": "原畫展。資料只來自較早的 Playwhat 綜合帖，未打開官方頁，檔期與適合度均有不確定。",
+      "summary": "經典動畫《魔法小天使》等人物設計師高田明美香港原畫展，於海港城美術館展出多幅珍貴手稿及水彩名作。",
       "links": [
         {
-          "label": "Playwhat Instagram",
-          "url": "https://www.instagram.com/playwhathk/p/DfWxHoaifbQ/"
+          "label": "海港城美術館官方活動頁",
+          "url": "https://www.harbourcity.com.hk/tc/happening/"
         }
       ],
-      "sourceLabel": "Playwhat Instagram",
+      "sourceLabel": "海港城美術館官方活動頁",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
@@ -3652,27 +3715,14 @@ window.__KID_EVENTS_DATA__ = {
       "scheduleType": "ongoing",
       "dates": [],
       "ongoingRange": {
-        "start": "2026-11-29",
+        "start": "2026-10-28",
         "end": "2026-11-29"
       },
-      "specialDates": [
-        {
-          "date": "2026-11-05",
-          "note": "Playwhat 11 月 5 日帖寫即日起至 11 月 29 日／寫 11 月 5 日全日不對外開放（已過去）"
-        },
-        {
-          "date": "2026-11-28",
-          "note": "若檔期沒改，11 月 28–29 日仍在窗口內"
-        },
-        {
-          "date": "2026-11-29",
-          "note": "若檔期沒改，11 月 28–29 日仍在窗口內"
-        }
-      ],
+      "specialDates": [],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "",
+      "primaryTime": "11:00–20:00",
       "imageUrl": "https://www.harbourcity.com.hk/media/1028_gallery_00187-1-scaled.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/takada-akemi-world-masterpiece-exhibition-2026/",
