@@ -4036,6 +4036,9 @@
       state.view = nextView;
       if (prevView !== nextView) {
         pushAppHistory('view', { view: nextView });
+        // Every page (including the map) opens unfiltered.
+        resetAllFilters({ quiet: true });
+        return;
       }
       renderAll();
     }
@@ -4475,8 +4478,9 @@
       }
     });
 
-    function resetAllFilters() {
+    function resetAllFilters(opts = {}) {
       state.filter = 'all';
+      state.kindFilter = 'all';
       state.district = 'all';
       state.search = '';
       state.dirType = 'all';
@@ -4495,7 +4499,7 @@
         mapLimitedBtn.setAttribute('aria-pressed', 'false');
       }
       renderAll();
-      showToast('已重設全部篩選');
+      if (!opts.quiet) showToast('已重設全部篩選');
     }
 
     document.addEventListener('input', (e) => {
