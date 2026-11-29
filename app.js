@@ -3354,7 +3354,7 @@
   const MAP_ATTRIBUTION =
     '<a href="https://api.portal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noopener">&copy; 地政總署地圖資料</a>';
   const MAP_KIND_ORDER = { limited: 0, session: 1, ongoing: 2 };
-  const mapView = { promise: null, map: null, layer: null, tiles: null, markers: new Map(), fitKey: '', places: [], focusKey: null, L: null };
+  const mapView = { promise: null, map: null, layer: null, tiles: null, markers: new Map(), fitKey: '', places: [], focusKeys: new Set(), focusLabel: '', userLoc: null, L: null };
 
   function loadLeaflet() {
     if (window.L) return Promise.resolve(window.L);
@@ -3534,6 +3534,20 @@
     if (!mapView.map) {
       mapView.map = L.map(canvas, { zoomControl: true, scrollWheelZoom: true }).setView([22.35, 114.12], 11);
       mapView.layer = L.layerGroup().addTo(mapView.map);
+      const LocateControl = L.Control.extend({
+        options: { position: 'topleft' },
+        onAdd() {
+          const box = L.DomUtil.create('div', 'leaflet-bar map-locate');
+          box.innerHTML = `<a href="#" role="button" id="mapLocateBtn" title="搵我附近嘅活動" aria-label="搵我附近嘅活動"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></a>`;
+          L.DomEvent.disableClickPropagation(box);
+          L.DomEvent.on(box.querySelector('a'), 'click', (e) => {
+            L.DomEvent.preventDefault(e);
+            locateNearby();
+          });
+          return box;
+        }
+      });
+      new LocateControl().addTo(mapView.map);
       // Leaflet stops clicks from leaving popups, so open event details from here.
       mapView.map.on('popupopen', (e) => {
         e.popup.getElement()?.addEventListener('click', (ev) => {
@@ -3557,18 +3571,33 @@
 
     mapView.L = L;
     mapView.places = places;
-    // A district that no longer has events (range or filter changed) drops back to the overview.
-    if (mapView.focusKey && !places.some((p) => p.key === mapView.focusKey)) {
-      mapView.focusKey = null;
-      popAppHistoryLayer('mapFocus');
+    // Districts that no longer have events (range or filter changed) drop out of the zoomed view.
+    if (mapView.focusKeys.size) {
+      const live = new Set(places.map((p) => p.key));
+      const kept = [...mapView.focusKeys].filter((k) => live.has(k));
+      if (!kept.length && !mapView.userLoc) {
+        mapView.focusKeys = new Set();
+        popAppHistoryLayer('mapFocus');
+      } else {
+        mapView.focusKeys = new Set(kept);
+        if (mapView.userLoc) mapView.focusLabel = `你附近｜${countFocusedEvents()} 個活動`;
+      }
     }
     renderMapMarkers();
 
     const fitKey = `${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.district}|${state.search || ''}|${places.length}`;
     if (fitKey !== mapView.fitKey && places.length) {
       mapView.fitKey = fitKey;
-      if (!mapView.focusKey) fitMapOverview(false);
+      if (!isMapFocused()) fitMapOverview(false);
     }
+  }
+
+  function isMapFocused() {
+    return mapView.focusKeys.size > 0 || Boolean(mapView.userLoc);
+  }
+
+  function countFocusedEvents() {
+    return mapView.places.filter((p) => mapView.focusKeys.has(p.key)).reduce((n, p) => n + p.entries.length, 0);
   }
 
   function mapPinHtml(kind, label, count, name) {
@@ -3623,7 +3652,7 @@
     mapView.markers.clear();
     const popupOpts = mapPopupOptions();
     for (const place of mapView.places) {
-      if (place.key === mapView.focusKey) {
+      if (mapView.focusKeys.has(place.key)) {
         for (const spot of spreadMapEntries(place)) {
           const entry = spot.entry;
           const label = entry.kind === 'ongoing' ? '長駐' : formatShortDate(entry.dates[0]);
@@ -3655,6 +3684,14 @@
       marker.addTo(mapView.layer);
       mapView.markers.set(place.key, marker);
     }
+    if (mapView.userLoc) {
+      L.marker([mapView.userLoc.lat, mapView.userLoc.lng], {
+        icon: L.divIcon({ className: 'map-marker is-me', html: '<span class="map-me" aria-hidden="true"></span>', iconSize: null }),
+        title: '你而家喺度',
+        interactive: false,
+        zIndexOffset: 2500
+      }).addTo(mapView.layer);
+    }
     updateMapFocusBar();
   }
 
@@ -3670,12 +3707,29 @@
   function updateMapFocusBar() {
     const bar = document.getElementById('mapFocusBar');
     if (!bar) return;
-    const place = mapView.places.find((p) => p.key === mapView.focusKey);
-    bar.hidden = !place;
-    if (!place) return;
-    const first = place.entries[0].ev;
+    bar.hidden = !isMapFocused();
     const title = document.getElementById('mapFocusTitle');
-    if (title) title.textContent = `${first.district || first.location || '呢區'}｜${place.entries.length} 個活動`;
+    if (title) title.textContent = mapView.focusLabel;
+  }
+
+  // Bring the whole map box (with its 全港地圖 button) into view below the sticky top bar.
+  function revealMapBox() {
+    const wrap = document.querySelector('.map-canvas-wrap');
+    if (!wrap) return;
+    const topbar = document.querySelector('.topbar')?.offsetHeight || 0;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.top >= topbar && rect.bottom <= window.innerHeight) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topbar - 8), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function flyToSpots(spots, maxZoom) {
+    const L = mapView.L;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bounds = L.latLngBounds(spots);
+    const fitOpts = { paddingTopLeft: [32, 72], paddingBottomRight: [32, 48], maxZoom };
+    if (reduce) mapView.map.fitBounds(bounds, fitOpts);
+    else mapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
   }
 
   // Tap a district pin: zoom into that district and show each event on its own pin.
@@ -3684,18 +3738,18 @@
     const L = mapView.L;
     const place = mapView.places.find((p) => p.key === key);
     if (!L || !mapView.map || !place) return;
-    const already = mapView.focusKey === key;
-    if (!already && !mapView.focusKey) pushAppHistory('mapFocus');
-    mapView.focusKey = key;
+    if (!isMapFocused()) pushAppHistory('mapFocus');
+    mapView.focusKeys = new Set([key]);
+    mapView.userLoc = null;
+    const first = place.entries[0].ev;
+    mapView.focusLabel = `${first.district || first.location || '呢區'}｜${place.entries.length} 個活動`;
     renderMapMarkers();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    revealMapBox();
     const spots = spreadMapEntries(place);
     if (spots.length > 1) {
-      const bounds = L.latLngBounds(spots.map((s) => [s.lat, s.lng]));
-      const fitOpts = { paddingTopLeft: [32, 72], paddingBottomRight: [32, 48], maxZoom: 17 };
-      if (reduce) mapView.map.fitBounds(bounds, fitOpts);
-      else mapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
+      flyToSpots(spots.map((s) => [s.lat, s.lng]), 17);
     } else {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const marker = mapView.markers.get(key);
       if (reduce) mapView.map.setView([place.lat, place.lng], 15);
       else mapView.map.flyTo([place.lat, place.lng], 15, { duration: 0.6 });
@@ -3706,11 +3760,68 @@
     }
   }
 
+  function distanceKm(aLat, aLng, bLat, bLng) {
+    const rad = Math.PI / 180;
+    const dLat = (bLat - aLat) * rad;
+    const dLng = (bLng - aLng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+
+  const NEARBY_KM = 4;
+
+  // GPS button: zoom to where the phone is and open up every event within a few km.
+  function locateNearby() {
+    if (!navigator.geolocation) {
+      showToast('呢部機用唔到定位');
+      return;
+    }
+    const btn = document.getElementById('mapLocateBtn');
+    btn?.classList.add('is-busy');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        btn?.classList.remove('is-busy');
+        if (state.view !== 'map' || !mapView.map) return;
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        if (lat < 22.1 || lat > 22.6 || lng < 113.8 || lng > 114.5) {
+          showToast('你而家唔喺香港範圍，顯示返全港地圖');
+          return;
+        }
+        const ranked = mapView.places
+          .map((p) => ({ p, km: distanceKm(lat, lng, p.lat, p.lng) }))
+          .sort((a, b) => a.km - b.km);
+        let near = ranked.filter((r) => r.km <= NEARBY_KM);
+        // Nothing close by: still show the nearest few so the button always finds something.
+        if (!near.length) near = ranked.slice(0, 2);
+        if (!isMapFocused()) pushAppHistory('mapFocus');
+        mapView.userLoc = { lat, lng };
+        mapView.focusKeys = new Set(near.map((r) => r.p.key));
+        const total = countFocusedEvents();
+        mapView.focusLabel = total ? `你附近｜${total} 個活動` : '你附近暫時冇活動';
+        renderMapMarkers();
+        revealMapBox();
+        const spots = [[lat, lng]];
+        for (const r of near) for (const s of spreadMapEntries(r.p)) spots.push([s.lat, s.lng]);
+        flyToSpots(spots, 16);
+        if (!ranked.length) showToast('呢個日子範圍冇活動，試下揀「未來 14 日」');
+      },
+      (err) => {
+        btn?.classList.remove('is-busy');
+        showToast(err && err.code === 1 ? '請喺瀏覽器設定允許 GO KIDS 使用位置' : '暫時搵唔到你嘅位置，請稍後再試');
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  }
+
   function exitMapFocus(opts = {}) {
-    if (!mapView.focusKey) return false;
-    mapView.focusKey = null;
+    if (!isMapFocused()) return false;
+    mapView.focusKeys = new Set();
+    mapView.userLoc = null;
+    mapView.focusLabel = '';
     mapView.map?.closePopup();
     renderMapMarkers();
+    revealMapBox();
     fitMapOverview(true);
     if (!opts.fromPop) popAppHistoryLayer('mapFocus');
     return true;
@@ -3718,9 +3829,7 @@
 
   function focusMapPlace(key) {
     if (!mapView.map) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     enterMapFocus(key, { keepPopup: true });
-    document.getElementById('mapCanvas')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
 
   // On the map page the shared search/filter toolbar sits under the map; elsewhere it stays on top.
@@ -3742,8 +3851,9 @@
     if (!toolbar || !slot || !home) return;
     const onMap = state.view === 'map';
     // Leaving the map forgets the zoomed-in district; the map reopens on the whole of HK.
-    if (!onMap && mapView.focusKey) {
-      mapView.focusKey = null;
+    if (!onMap && isMapFocused()) {
+      mapView.focusKeys = new Set();
+      mapView.userLoc = null;
       mapView.fitKey = '';
     }
     if (onMap && toolbar.parentElement !== slot) slot.appendChild(toolbar);

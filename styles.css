@@ -44,6 +44,8 @@
   --shadow-md: 0 8px 24px rgba(29, 27, 24, 0.08);
   --backdrop: rgba(29, 27, 24, 0.42);
   --map-land: #f4f7e8; /* Lands Department basemap land colour, fills areas it does not cover */
+  --map-me: #2f6fdf; /* your-location dot on the map */
+  --map-me-halo: rgba(47, 111, 223, 0.2);
   /* Full-size photo viewer: same dark scrim in both themes */
   --scrim-strong: rgba(22, 17, 13, 0.94);
   --scrim-raised: rgba(248, 237, 223, 0.08);
@@ -115,6 +117,8 @@
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
   --backdrop: rgba(10, 9, 8, 0.64);
   --map-land: #93958c; /* land colour after the dark-mode tile dimming */
+  --map-me: #6f9cf0;
+  --map-me-halo: rgba(111, 156, 240, 0.25);
   /* Full-size photo viewer: same dark scrim in both themes */
   --scrim-strong: rgba(22, 17, 13, 0.94);
   --scrim-raised: rgba(248, 237, 223, 0.08);
@@ -4129,6 +4133,29 @@ body.has-lightbox {
   overflow: hidden;
   text-overflow: ellipsis;
   box-shadow: var(--shadow-sm);
+}
+
+.map-canvas .map-locate a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.map-canvas .map-locate a.is-busy {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.map-me {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background-color: var(--map-me);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 6px var(--map-me-halo);
 }
 
 .map-pin-name {
