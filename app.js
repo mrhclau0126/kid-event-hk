@@ -3202,8 +3202,17 @@
       return;
     }
 
+    // A newly opened event always starts at the top (re-renders of the same event keep the scroll).
+    const isNewEvent = drawer.hidden || content.dataset.eventId !== ev.id;
     backdrop.hidden = false;
     drawer.hidden = false;
+    if (isNewEvent) {
+      content.dataset.eventId = ev.id;
+      requestAnimationFrame(() => {
+        content.scrollTop = 0;
+        drawer.scrollTop = 0;
+      });
+    }
 
     const saved = state.savedIds.has(ev.id);
     const favCount = getEventFavCount(ev.id);
