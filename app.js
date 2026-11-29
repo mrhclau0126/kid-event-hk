@@ -65,6 +65,7 @@
     selectedDate: '2026-11-28',
     showOngoingInAgenda: null,
     mapScope: 'fortnight',
+    kindFilter: 'all', // 'all' | 'limited' | 'ongoing': the main way events are classified
     daySheet: null,
     mapLimitedOnly: false,
     activeEventId: null,
@@ -575,6 +576,10 @@
 
   // --- Origin & Distance Calculations ---
   function getActiveOrigin() {
+    // The start-point picker was removed; navigation hands the destination to Google Maps,
+    // where people choose driving or public transport themselves.
+    return { key: 'none', label: '全港', query: '', lat: null, lng: null };
+    // eslint-disable-next-line no-unreachable
     const preset = ORIGINS[state.originKey] || ORIGINS['none'];
     if (state.originKey === 'none') {
       return { key: 'none', label: '全港', query: '', lat: null, lng: null };
@@ -638,23 +643,14 @@
     return false;
   }
 
-  function googleMapsUrl(ev, modeOverride) {
-    const origin = getActiveOrigin();
+  function googleMapsUrl(ev) {
+    // Destination only: Google Maps opens on the user's location and lets them pick drive or transit.
     const dest = `${ev.location || ev.title} 香港`;
-    const mode = modeOverride || state.travelMode || 'transit';
-    if (origin.query) {
-      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin.query)}&destination=${encodeURIComponent(dest)}&travelmode=${encodeURIComponent(mode)}`;
-    }
-    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&travelmode=${encodeURIComponent(mode)}`;
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
   }
 
   function getRouteLabel() {
-    const origin = getActiveOrigin();
-    const modeText = state.travelMode === 'driving' ? '駕車導航' : '搭車路線';
-    if (origin.key !== 'none' && origin.label) {
-      return `由${origin.label}${modeText}`;
-    }
-    return `查${modeText}`;
+    return '路線導航';
   }
 
   // --- Supabase Client & Sync ---
@@ -1258,6 +1254,8 @@
     }
     const filter = params.get('filter');
     if (filter) state.filter = filter;
+    const kind = params.get('kind');
+    if (kind === 'limited' || kind === 'ongoing') state.kindFilter = kind;
     const district = params.get('district');
     if (district) state.district = district;
     const sharedEvent = params.get('event');
@@ -1277,7 +1275,7 @@
     if (state.view !== 'calendar') params.set('view', state.view);
     if (state.calMode !== '14days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
-    if (state.travelMode !== 'transit') params.set('travel', state.travelMode);
+    if (state.kindFilter !== 'all') params.set('kind', state.kindFilter);
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
     if (state.district && state.district !== 'all') params.set('district', state.district);
@@ -1478,7 +1476,14 @@
     sel.value = state.district || 'all';
   }
 
+  function matchesKind(ev, kind = state.kindFilter) {
+    if (kind === 'limited') return ev.scheduleType === 'dated';
+    if (kind === 'ongoing') return ev.scheduleType === 'ongoing';
+    return true;
+  }
+
   function matchesFilter(ev) {
+    if (!matchesKind(ev)) return false;
     if (!matchesDistrict(ev)) return false;
 
     if (state.filter !== 'all') {
@@ -1875,17 +1880,42 @@
     `;
   }
 
+  function renderKindFilter() {
+    // Counts respect every other filter, so the numbers match what each tab will show.
+    const others = getAllEvents().filter((ev) => matchesFilterIgnoringKind(ev));
+    const counts = {
+      all: others.length,
+      limited: others.filter((ev) => matchesKind(ev, 'limited')).length,
+      ongoing: others.filter((ev) => matchesKind(ev, 'ongoing')).length
+    };
+    document.querySelectorAll('[data-kind-filter]').forEach((btn) => {
+      const active = btn.dataset.kindFilter === state.kindFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('[data-kind-count]').forEach((el) => {
+      el.textContent = counts[el.dataset.kindCount] ?? '';
+    });
+  }
+
+  function matchesFilterIgnoringKind(ev) {
+    const saved = state.kindFilter;
+    state.kindFilter = 'all';
+    try {
+      return matchesFilter(ev);
+    } finally {
+      state.kindFilter = saved;
+    }
+  }
+
   function renderHeaderAndStats(filteredEvents) {
     const meta = (state.dataset && state.dataset.meta) || {};
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
     if (brandMeta) {
-      const modeName = state.travelMode === 'driving' ? '揸車' : '搭車';
-      brandMeta.textContent =
-        origin.key === 'none'
-          ? '幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！'
-          : `由${origin.label}${modeName}出發｜全港最新親子好去處`;
+      brandMeta.textContent = '幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！';
     }
+    renderKindFilter();
 
     const nearChip = document.getElementById('nearFilterChip');
     if (nearChip) {
@@ -2045,26 +2075,73 @@
     return scored.slice(0, 8);
   }
 
-  function buildFeaturedBannersHtml(filteredEvents) {
-    const picks = pickFeaturedBannerEvents(filteredEvents);
+  // Last day an event can still be visited (from today on), or null if it is already over.
+  function getLastOpenDate(ev, today) {
+    if (ev.scheduleType === 'dated') {
+      const future = (ev.dates || []).filter((d) => d >= today).sort();
+      return future.length ? future[future.length - 1] : null;
+    }
+    if (ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end >= today) return ev.ongoingRange.end;
+    return null;
+  }
+
+  function getNextOpenDate(ev, today) {
+    if (ev.scheduleType === 'dated') return (ev.dates || []).filter((d) => d >= today).sort()[0] || null;
+    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) return ev.ongoingRange.start > today ? ev.ongoingRange.start : today;
+    return null;
+  }
+
+  // 今日截止 first, then anything ending within a week.
+  function pickClosingEvents(filteredEvents) {
+    const today = getTodayIso();
+    const horizon = addDays(today, 6);
+    return filteredEvents
+      .map((ev) => ({ ev, last: getLastOpenDate(ev, today), next: getNextOpenDate(ev, today) }))
+      .filter((x) => x.last && x.next && x.last <= horizon)
+      .sort((a, b) => a.last.localeCompare(b.last) || (a.ev.scheduleType === 'dated' ? -1 : 1))
+      .map(({ ev, last, next }) => {
+        const daysLeft = Math.round((parseIso(last) - parseIso(today)) / 86400000);
+        const stamp = daysLeft === 0 ? '今日截止' : daysLeft === 1 ? '聽日截止' : `${daysLeft} 日後截止（${formatShortDate(last)}）`;
+        const kindWord = ev.scheduleType === 'dated' ? '限定' : '長駐';
+        return { ev, featureDate: next, featureNote: '', stamp: `${kindWord}｜${stamp}`, tone: daysLeft === 0 ? 'is-urgent' : 'is-soon' };
+      });
+  }
+
+  function pickOngoingEvents(filteredEvents) {
+    const today = getTodayIso();
+    return filteredEvents
+      .filter((ev) => ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end >= today && ev.ongoingRange.start <= addDays(today, 13))
+      .sort((a, b) => a.ongoingRange.end.localeCompare(b.ongoingRange.end))
+      .slice(0, 20)
+      .map((ev) => ({
+        ev,
+        featureDate: getNextOpenDate(ev, today),
+        featureNote: '',
+        stamp: ev.ongoingRange.start > today ? `長駐｜${formatShortDate(ev.ongoingRange.start)} 開始` : `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`,
+        tone: 'is-ongoing'
+      }));
+  }
+
+  function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
+    const picks = picksOverride || pickFeaturedBannerEvents(filteredEvents);
     if (!picks.length) return '';
 
     return picks
-      .map(({ ev, featureDate, featureNote }) => {
+      .map(({ ev, featureDate, featureNote, stamp, tone }) => {
         const planned = isPlanned(ev.id, featureDate);
         const distLabel = formatDistanceLabel(ev);
         const nearNow = isNearActiveOrigin(ev);
         const photo = renderEventPhoto(ev, 'banner-media-img');
-        const stampText = ev.scheduleType === 'dated' || featureNote
+        const stampText = stamp || (ev.scheduleType === 'dated' || featureNote
           ? `${formatShortDate(featureDate)} ${WEEKDAYS_ZH[parseIso(featureDate).getDay()].replace('星期', '週')}`
-          : '聖誕檔期熱選';
+          : '聖誕檔期熱選');
         const copy = featureNote || ev.summary || ev.dateText || '';
 
         return `
           <article class="featured-banner">
             ${photo ? `<button type="button" class="banner-media-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">${photo}</button>` : ''}
             <div class="banner-body">
-              <span class="banner-date-stamp">${esc(stampText)}</span>
+              <span class="banner-date-stamp${tone ? ` ${tone}` : ''}">${esc(stampText)}</span>
               <div class="item-badges">
                 ${eventCategoryTags(ev).slice(0, 2).join('')}
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
@@ -2076,7 +2153,7 @@
               <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
               <div class="item-meta-strip">
                 <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district || ev.location)}</span></span>
-                ${state.travelMode === 'driving' ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
+                ${ev.parkingShort ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
               </div>
               <div class="banner-actions">
                 <button type="button" class="btn btn-sm ${planned ? 'btn-planned' : 'btn-secondary btn-add-to-plan'}" data-quick-plan="${esc(ev.id)}" data-plan-date="${esc(featureDate)}">
@@ -2113,9 +2190,33 @@
       `;
     }).join('');
 
-    const html = buildFeaturedBannersHtml(filteredEvents);
+    // Top rail: what disappears soonest. Fall back to the weekend picks if nothing ends this week.
+    const closing = pickClosingEvents(filteredEvents);
+    const title = document.getElementById('featuredBannerTitle');
+    if (closing.length) {
+      const todayCount = closing.filter((p) => p.stamp.endsWith('今日截止')).length;
+      if (title) title.textContent = todayCount ? '今日截止／即將完結' : '即將完結';
+      dates.innerHTML = `
+        <span class="featured-wk-chip is-urgent"><span>今日截止 ${todayCount} 項</span></span>
+        <span class="featured-wk-chip"><span>7 日內完結 ${closing.length} 項</span></span>
+      `;
+    } else if (title) {
+      title.textContent = '週末親子精選';
+    }
+    const html = buildFeaturedBannersHtml(filteredEvents, closing.length ? closing.slice(0, 12) : null);
     rail.innerHTML = html;
     showcase.hidden = !html;
+
+    // Second rail: ongoing shows, soonest-ending first.
+    const ongoingShowcase = document.getElementById('ongoingShowcase');
+    const ongoingRail = document.getElementById('ongoingRail');
+    if (ongoingShowcase && ongoingRail) {
+      const ongoing = state.kindFilter === 'limited' ? [] : pickOngoingEvents(filteredEvents);
+      ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
+      ongoingShowcase.hidden = !ongoing.length;
+      const sub = document.getElementById('ongoingRailSub');
+      if (sub) sub.textContent = `${ongoing.length} 個長駐展覽，慢慢去都得；最快完結排先`;
+    }
   }
 
   function renderCalendarGrid(filteredEvents) {
@@ -2355,7 +2456,7 @@
             <div class="item-meta-strip">
               ${ev.primaryTime ? `<span class="meta-cell meta-mono">${ICONS.clock}<span>${esc(ev.primaryTime)}</span></span>` : ''}
               ${ev.district ? `<span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district)}</span></span>` : ''}
-              ${state.travelMode === 'driving' ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
+              ${ev.parkingShort ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
             </div>
             ${badges.length ? `<div class="item-badges">${badges.join('')}</div>` : ''}
             <div class="item-actions">
@@ -3051,8 +3152,7 @@
           <div class="detail-v">
             <span>${esc(ev.location || ev.district)}</span>
             <div class="link-list">
-              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${origin.key !== 'none' ? `由${esc(origin.label)}搭車路線` : 'Google Maps 搭車路線'}</span></a>
-              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev, 'driving'))}" target="_blank" rel="noopener noreferrer">${ICONS.car}<span>${origin.key !== 'none' ? `由${esc(origin.label)}駕車導航` : 'Google Maps 駕車導航'}</span></a>
+              <a class="ext-link-btn" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>Google Maps 路線（自選搭車／揸車）</span></a>
             </div>
           </div>
         </div>
@@ -3425,14 +3525,12 @@
     mapView.markers.clear();
     for (const place of places) {
       const count = place.entries.filter((e) => e.kind === place.kind).length;
-      const html =
-        place.kind === 'ongoing'
-          ? '<span class="map-dot"></span>'
-          : `<span class="map-pin is-${place.kind}">${formatShortDate(place.firstDate)}${count > 1 ? `<span class="map-pin-count">${count}</span>` : ''}</span>`;
+      const label = place.kind === 'ongoing' ? '長駐' : formatShortDate(place.firstDate);
+      const html = `<span class="map-pin is-${place.kind}">${label}${count > 1 ? `<span class="map-pin-count">${count}</span>` : ''}</span>`;
       const marker = L.marker([place.lat, place.lng], {
         icon: L.divIcon({ className: `map-marker is-${place.kind}`, html, iconSize: null }),
         title: place.entries.map((e) => e.ev.title).join('、'),
-        zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 500 : 0,
+        zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 600 : 300,
         keyboard: true
       });
       marker.bindPopup(renderMapPopup(place), { maxWidth: 300, minWidth: 240, autoPanPadding: [24, 24] });
@@ -3635,6 +3733,21 @@
       const mapFocusBtn = e.target.closest('[data-map-focus]');
       if (mapFocusBtn) {
         focusMapPlace(mapFocusBtn.dataset.mapFocus);
+        return;
+      }
+
+      const kindBtn = e.target.closest('[data-kind-filter]');
+      if (kindBtn) {
+        state.kindFilter = kindBtn.dataset.kindFilter;
+        renderAll();
+        return;
+      }
+
+      const railBtn = e.target.closest('[data-rail-scroll]');
+      if (railBtn) {
+        const rail = document.getElementById(railBtn.dataset.railScroll);
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (rail) rail.scrollBy({ left: Number(railBtn.dataset.railDir) * Math.max(280, rail.clientWidth * 0.8), behavior: reduce ? 'auto' : 'smooth' });
         return;
       }
 
