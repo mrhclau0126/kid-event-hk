@@ -4095,6 +4095,50 @@ body.has-lightbox {
   background-color: var(--map-land);
 }
 
+/* Zoomed into one district: back-to-overview bar + one pin per event */
+.map-focus-bar {
+  position: absolute;
+  top: var(--space-3);
+  left: 56px;
+  right: var(--space-3);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.map-focus-bar[hidden] {
+  display: none;
+}
+
+.map-focus-back {
+  pointer-events: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-focus-title {
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-pin-name {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1180px) {
   .calendar-grid.is-fortnight {

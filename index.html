@@ -450,6 +450,13 @@
         <div class="map-main">
         <div class="map-canvas-wrap">
           <div class="map-canvas" id="mapCanvas" role="region" aria-label="活動地圖"></div>
+          <div class="map-focus-bar" id="mapFocusBar" hidden>
+            <button type="button" class="btn btn-sm btn-secondary map-focus-back" id="mapFocusBack">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span>全港地圖</span>
+            </button>
+            <span class="map-focus-title" id="mapFocusTitle"></span>
+          </div>
           <div class="map-legend" aria-label="地圖圖例">
             <span class="legend-item"><span class="map-pin is-limited is-legend">12/5</span>限定活動</span>
             <span class="legend-item"><span class="map-pin is-session is-legend">12/5</span>特別場次</span>

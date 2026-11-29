@@ -3354,7 +3354,7 @@
   const MAP_ATTRIBUTION =
     '<a href="https://api.portal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noopener">&copy; 地政總署地圖資料</a>';
   const MAP_KIND_ORDER = { limited: 0, session: 1, ongoing: 2 };
-  const mapView = { promise: null, map: null, layer: null, tiles: null, markers: new Map(), fitKey: '' };
+  const mapView = { promise: null, map: null, layer: null, tiles: null, markers: new Map(), fitKey: '', places: [], focusKey: null, L: null };
 
   function loadLeaflet() {
     if (window.L) return Promise.resolve(window.L);
@@ -3555,53 +3555,171 @@
     canvas.classList.toggle('is-dark', document.documentElement.dataset.theme === 'dark');
     mapView.map.invalidateSize();
 
-    mapView.layer.clearLayers();
-    mapView.markers.clear();
-    for (const place of places) {
-      const count = place.entries.filter((e) => e.kind === place.kind).length;
-      const label = place.kind === 'ongoing' ? '長駐' : formatShortDate(place.firstDate);
-      const html = `<span class="map-pin is-${place.kind}">${label}${count > 1 ? `<span class="map-pin-count">${count}</span>` : ''}</span>`;
-      const marker = L.marker([place.lat, place.lng], {
-        icon: L.divIcon({ className: `map-marker is-${place.kind}`, html, iconSize: null }),
-        title: place.entries.map((e) => e.ev.title).join('、'),
-        zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 600 : 300,
-        keyboard: true
-      });
-      const narrow = window.matchMedia('(max-width: 768px)').matches;
-      marker.bindPopup(renderMapPopup(place), {
-        maxWidth: narrow ? 250 : 300,
-        minWidth: narrow ? 220 : 240,
-        maxHeight: narrow ? Math.round(canvas.clientHeight * 0.5) : 360,
-        autoPanPaddingTopLeft: [16, 16],
-        autoPanPaddingBottomRight: [16, 56]
-      });
-      marker.addTo(mapView.layer);
-      mapView.markers.set(place.key, marker);
+    mapView.L = L;
+    mapView.places = places;
+    // A district that no longer has events (range or filter changed) drops back to the overview.
+    if (mapView.focusKey && !places.some((p) => p.key === mapView.focusKey)) {
+      mapView.focusKey = null;
+      popAppHistoryLayer('mapFocus');
     }
-
-    const origin = getActiveOrigin();
-    if (Number.isFinite(origin.lat) && Number.isFinite(origin.lng)) {
-      L.marker([origin.lat, origin.lng], {
-        icon: L.divIcon({ className: 'map-marker is-home', html: `<span class="map-home">${esc(origin.label)}</span>`, iconSize: null }),
-        interactive: false,
-        zIndexOffset: 1500
-      }).addTo(mapView.layer);
-    }
+    renderMapMarkers();
 
     const fitKey = `${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.district}|${state.search || ''}|${places.length}`;
     if (fitKey !== mapView.fitKey && places.length) {
       mapView.fitKey = fitKey;
-      mapView.map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [40, 40], maxZoom: 14 });
+      if (!mapView.focusKey) fitMapOverview(false);
     }
   }
 
-  function focusMapPlace(key) {
-    const marker = mapView.markers.get(key);
-    if (!marker || !mapView.map) return;
+  function mapPinHtml(kind, label, count, name) {
+    return `<span class="map-pin is-${kind}">${label}${count > 1 ? `<span class="map-pin-count">${count}</span>` : ''}${name ? `<span class="map-pin-name">${esc(name)}</span>` : ''}</span>`;
+  }
+
+  function mapPopupOptions() {
+    const canvas = document.getElementById('mapCanvas');
+    const narrow = window.matchMedia('(max-width: 768px)').matches;
+    return {
+      maxWidth: narrow ? 250 : 300,
+      minWidth: narrow ? 220 : 240,
+      maxHeight: narrow ? Math.round((canvas?.clientHeight || 400) * 0.5) : 360,
+      autoPanPaddingTopLeft: [16, 56],
+      autoPanPaddingBottomRight: [16, 56]
+    };
+  }
+
+  // Events in one district share a single coordinate, so when a district is opened
+  // its events fan out in rings around that point (one pin per event).
+  function spreadMapEntries(place) {
+    const n = place.entries.length;
+    if (n === 1) return [{ entry: place.entries[0], lat: place.lat, lng: place.lng }];
+    const out = [];
+    const mPerLat = 111320;
+    const mPerLng = 111320 * Math.cos((place.lat * Math.PI) / 180);
+    let i = 0;
+    let ring = 0;
+    while (i < n) {
+      const perRing = 6 + ring * 6;
+      const radius = 120 + ring * 120;
+      const take = Math.min(perRing, n - i);
+      for (let k = 0; k < take; k += 1) {
+        const a = -Math.PI / 2 + (2 * Math.PI * k) / take + ring * 0.4;
+        out.push({
+          entry: place.entries[i + k],
+          lat: place.lat + (Math.sin(a) * radius) / mPerLat,
+          // Pins are wide labels, so the ring is stretched sideways to keep them apart.
+          lng: place.lng + (Math.cos(a) * radius * 1.9) / mPerLng
+        });
+      }
+      i += take;
+      ring += 1;
+    }
+    return out;
+  }
+
+  function renderMapMarkers() {
+    const L = mapView.L;
+    if (!L || !mapView.map) return;
+    mapView.layer.clearLayers();
+    mapView.markers.clear();
+    const popupOpts = mapPopupOptions();
+    for (const place of mapView.places) {
+      if (place.key === mapView.focusKey) {
+        for (const spot of spreadMapEntries(place)) {
+          const entry = spot.entry;
+          const label = entry.kind === 'ongoing' ? '長駐' : formatShortDate(entry.dates[0]);
+          const marker = L.marker([spot.lat, spot.lng], {
+            icon: L.divIcon({ className: `map-marker is-${entry.kind} is-spread`, html: mapPinHtml(entry.kind, label, 1, entry.ev.title), iconSize: null }),
+            title: entry.ev.title,
+            zIndexOffset: entry.kind === 'limited' ? 2000 : entry.kind === 'session' ? 1800 : 1600,
+            keyboard: true
+          });
+          marker.bindPopup(renderMapPopup({ ...place, entries: [entry] }), popupOpts);
+          marker.addTo(mapView.layer);
+        }
+        continue;
+      }
+      const count = place.entries.filter((e) => e.kind === place.kind).length;
+      const label = place.kind === 'ongoing' ? '長駐' : formatShortDate(place.firstDate);
+      const marker = L.marker([place.lat, place.lng], {
+        icon: L.divIcon({ className: `map-marker is-${place.kind}`, html: mapPinHtml(place.kind, label, place.entries.length > 1 ? place.entries.length : count), iconSize: null }),
+        title: place.entries.map((e) => e.ev.title).join('、'),
+        zIndexOffset: place.kind === 'limited' ? 1000 : place.kind === 'session' ? 600 : 300,
+        keyboard: true
+      });
+      if (place.entries.length > 1) {
+        marker.on('click', () => enterMapFocus(place.key));
+      } else {
+        marker.bindPopup(renderMapPopup(place), popupOpts);
+        marker.on('click', () => enterMapFocus(place.key, { keepPopup: true }));
+      }
+      marker.addTo(mapView.layer);
+      mapView.markers.set(place.key, marker);
+    }
+    updateMapFocusBar();
+  }
+
+  function fitMapOverview(animate) {
+    const L = mapView.L;
+    if (!L || !mapView.map || !mapView.places.length) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) mapView.map.setView(marker.getLatLng(), 15);
-    else mapView.map.flyTo(marker.getLatLng(), 15, { duration: 0.6 });
-    marker.openPopup();
+    const bounds = L.latLngBounds(mapView.places.map((p) => [p.lat, p.lng]));
+    if (animate && !reduce) mapView.map.flyToBounds(bounds, { padding: [40, 40], maxZoom: 14, duration: 0.6 });
+    else mapView.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+  }
+
+  function updateMapFocusBar() {
+    const bar = document.getElementById('mapFocusBar');
+    if (!bar) return;
+    const place = mapView.places.find((p) => p.key === mapView.focusKey);
+    bar.hidden = !place;
+    if (!place) return;
+    const first = place.entries[0].ev;
+    const title = document.getElementById('mapFocusTitle');
+    if (title) title.textContent = `${first.district || first.location || '呢區'}｜${place.entries.length} 個活動`;
+  }
+
+  // Tap a district pin: zoom into that district and show each event on its own pin.
+  // The phone's back button (or 全港地圖) zooms back out to the whole map.
+  function enterMapFocus(key, opts = {}) {
+    const L = mapView.L;
+    const place = mapView.places.find((p) => p.key === key);
+    if (!L || !mapView.map || !place) return;
+    const already = mapView.focusKey === key;
+    if (!already && !mapView.focusKey) pushAppHistory('mapFocus');
+    mapView.focusKey = key;
+    renderMapMarkers();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const spots = spreadMapEntries(place);
+    if (spots.length > 1) {
+      const bounds = L.latLngBounds(spots.map((s) => [s.lat, s.lng]));
+      const fitOpts = { paddingTopLeft: [32, 72], paddingBottomRight: [32, 48], maxZoom: 17 };
+      if (reduce) mapView.map.fitBounds(bounds, fitOpts);
+      else mapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
+    } else {
+      const marker = mapView.markers.get(key);
+      if (reduce) mapView.map.setView([place.lat, place.lng], 15);
+      else mapView.map.flyTo([place.lat, place.lng], 15, { duration: 0.6 });
+      if (marker) {
+        if (opts.keepPopup) mapView.map.once('moveend', () => marker.openPopup());
+        else marker.openPopup();
+      }
+    }
+  }
+
+  function exitMapFocus(opts = {}) {
+    if (!mapView.focusKey) return false;
+    mapView.focusKey = null;
+    mapView.map?.closePopup();
+    renderMapMarkers();
+    fitMapOverview(true);
+    if (!opts.fromPop) popAppHistoryLayer('mapFocus');
+    return true;
+  }
+
+  function focusMapPlace(key) {
+    if (!mapView.map) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    enterMapFocus(key, { keepPopup: true });
     document.getElementById('mapCanvas')?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
   }
 
@@ -3623,6 +3741,11 @@
     const home = document.getElementById('toolbarHome');
     if (!toolbar || !slot || !home) return;
     const onMap = state.view === 'map';
+    // Leaving the map forgets the zoomed-in district; the map reopens on the whole of HK.
+    if (!onMap && mapView.focusKey) {
+      mapView.focusKey = null;
+      mapView.fitKey = '';
+    }
     if (onMap && toolbar.parentElement !== slot) slot.appendChild(toolbar);
     else if (!onMap && toolbar.parentElement === slot) home.after(toolbar);
     toolbar.classList.toggle('is-in-map', onMap);
@@ -3782,6 +3905,11 @@
             heading.scrollIntoView({ block: 'start' });
           }
         }
+        return;
+      }
+
+      if (e.target.closest('#mapFocusBack')) {
+        exitMapFocus();
         return;
       }
 
@@ -4393,6 +4521,7 @@
       if (closeAddEventModal({ fromPop: true })) return;
       if (closeDetail({ fromPop: true })) return;
       if (closeDaySheet({ fromPop: true })) return;
+      if (state.view === 'map' && exitMapFocus({ fromPop: true })) return;
       if (state.view !== 'calendar') {
         const targetView = e.state && e.state.gokids && e.state.view && ['calendar', 'weekends', 'directory', 'plan', 'map'].includes(e.state.view)
           ? e.state.view
