@@ -3660,6 +3660,8 @@
     if (onMap && toolbar.parentElement !== slot) slot.appendChild(toolbar);
     else if (!onMap && toolbar.parentElement === slot) home.after(toolbar);
     toolbar.classList.toggle('is-in-map', onMap);
+    // 收藏 is a personal list: no search or filters there.
+    toolbar.hidden = state.view === 'plan';
   }
 
   function renderAll() {
