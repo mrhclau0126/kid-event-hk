@@ -3245,7 +3245,7 @@
         <button type="button" class="btn btn-secondary" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享畀朋友</span></button>
         <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
           ${ICONS.heart}
-          <span>${saved ? '已收藏' : '收藏'}</span>
+          <span>${saved ? '已收藏' : window.GK_I18N && window.GK_I18N.lang === 'en' ? 'Save' : '收藏'}</span>
           ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
         </button>
       </div>
@@ -4010,7 +4010,29 @@
     toolbar.hidden = state.view === 'plan';
   }
 
+  // English site: swap each event's text for its English copy (events-en.js). Tags and districts
+  // stay Chinese in the data because filters match on them; i18n.js translates them on screen.
+  const EN_EVENT_FIELDS = ['title', 'summary', 'location', 'dateText', 'costAge', 'costSummary', 'parking', 'parkingShort'];
+  function applyEventLanguage() {
+    if (!window.GK_I18N || window.GK_I18N.lang !== 'en' || !state.dataset) return;
+    const en = window.__KID_EVENTS_EN__ || {};
+    for (const ev of state.dataset.events || []) {
+      if (ev._enApplied) continue;
+      ev._enApplied = true;
+      const t = en[ev.id];
+      if (!t) continue;
+      for (const k of EN_EVENT_FIELDS) if (t[k]) ev[k] = t[k];
+      (ev.specialDates || []).forEach((s, i) => {
+        if (t.notes && t.notes[i]) s.note = t.notes[i];
+      });
+      (ev.links || []).forEach((l, i) => {
+        if (t.linkLabels && t.linkLabels[i]) l.label = t.linkLabels[i];
+      });
+    }
+  }
+
   function renderAll() {
+    applyEventLanguage();
     placeToolbar();
     placeKindFilter();
     resolveEventAliases();

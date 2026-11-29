@@ -1,0 +1,323 @@
+/* GO KIDS HK — English interface.
+ * The app is written in Chinese; in English mode this file swaps every on-screen phrase
+ * (text, placeholders, aria-labels, titles) for its English version as the page renders.
+ * Event text comes from events-en.js (see translate-events.mjs). */
+(function () {
+  'use strict';
+
+  const LANG_KEY = 'kidEventHk.lang';
+
+  function detectLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'zh') {
+        localStorage.setItem(LANG_KEY, q);
+        return q;
+      }
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch (_) {}
+    // First visit: follow the phone's language (Chinese phones stay Chinese).
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'zh'];
+    return /^zh/i.test(langs[0] || '') ? 'zh' : 'en';
+  }
+
+  const lang = detectLang();
+
+  // Exact phrases. Keys are the Chinese text as it appears on screen.
+  const DICT = {
+    // Districts & regions
+    '全港': 'All HK', '青衣': 'Tsing Yi', '荃灣': 'Tsuen Wan', '葵涌／葵芳': 'Kwai Chung / Kwai Fong', '屯門': 'Tuen Mun',
+    '元朗': 'Yuen Long', '天水圍': 'Tin Shui Wai', '沙田': 'Sha Tin', '大埔': 'Tai Po', '粉嶺／上水': 'Fanling / Sheung Shui',
+    '將軍澳': 'Tseung Kwan O', '西貢': 'Sai Kung', '尖沙咀／佐敦': 'Tsim Sha Tsui / Jordan', '旺角／奧運': 'Mong Kok / Olympic',
+    '九龍塘／長沙灣': 'Kowloon Tong / Cheung Sha Wan', '觀塘／九龍灣／啟德': 'Kwun Tong / Kowloon Bay / Kai Tak',
+    '觀塘／九龍灣': 'Kwun Tong / Kowloon Bay', '中環／金鐘': 'Central / Admiralty', '灣仔／銅鑼灣': 'Wan Chai / Causeway Bay',
+    '太古／北角／港島東': 'Taikoo / North Point / Island East', '香港仔／港島南': 'Aberdeen / Island South', '北區': 'North District',
+    '葵涌': 'Kwai Chung', '港島東': 'Island East', '紅磡': 'Hung Hom', '啟德／鑽石山': 'Kai Tak / Diamond Hill', '馬鞍山': 'Ma On Shan',
+    '東涌／大嶼山': 'Tung Chung / Lantau', '全港多區': 'Multiple districts', '昂坪': 'Ngong Ping', '港島南': 'Island South',
+    '西九龍／九龍站': 'West Kowloon / Kowloon Station', '香港': 'Hong Kong', '九龍東': 'Kowloon East', '九龍西': 'Kowloon West',
+    '新界西': 'New Territories West', '新界東': 'New Territories East', '青衣／荃灣': 'Tsing Yi / Tsuen Wan', '港島': 'HK Island',
+    '葵青': 'Kwai Tsing', '大嶼山': 'Lantau', '其他地區': 'Other areas', '香港島（全部）': 'HK Island (all)', '香港島': 'Hong Kong Island',
+    '九龍（全部）': 'Kowloon (all)', '九龍': 'Kowloon', '新界及離島（全部）': 'NT & Islands (all)', '新界': 'New Territories', '離島': 'Outlying Islands',
+    '全部地區': 'All districts', '分區總覽': 'Regions', '按細分地區': 'Districts', '同區': 'Same district', '呢區': 'This area', '自訂出發點': 'Custom start point', '查看紀錄': 'View record',
+    // Weekdays
+    '星期日': 'Sunday', '星期一': 'Monday', '星期二': 'Tuesday', '星期三': 'Wednesday', '星期四': 'Thursday', '星期五': 'Friday', '星期六': 'Saturday',
+    '日': 'Sun', '一': 'Mon', '二': 'Tue', '三': 'Wed', '四': 'Thu', '五': 'Fri', '六': 'Sat', '週六': 'Sat', '週日': 'Sun', '週一': 'Mon', '週二': 'Tue', '週三': 'Wed', '週四': 'Thu', '週五': 'Fri',
+    '有車場': 'Car park', '設商場／場地停車場': 'Mall / venue car park', '附近有車場（須自查）': 'Car parks nearby (please check)', '視乎場地安排': 'Depends on venue',
+    '每日自動更新全港最新親子活動｜免費註冊即可收藏及新增自家活動': 'Updated daily with the latest family events | sign up free to save events and add your own', '星期': '', '週': '',
+    // Tags & categories
+    '戶外': 'Outdoor', '展覽': 'Exhibition', '免費': 'Free', '工作坊': 'Workshop', '商場活動': 'Mall event', '見面會': 'Meet & greet',
+    '要報名／預約': 'Booking needed', '要預約': 'Booking needed', '最近屋企': 'Near home', '市集': 'Market', 'NGO／社區': 'NGO / Community',
+    '大自然': 'Nature', '行山': 'Hiking', '收費活動': 'Paid', '新加入': 'New', '明確泊車': 'Confirmed parking', '已收藏': 'Saved',
+    // Kinds
+    '限定': 'Limited', '特別場次': 'Special session', '長駐': 'Ongoing', '限定活動': 'Limited', '長駐展覽': 'Ongoing',
+    '限定日期': 'Limited dates', '長駐檔期': 'Ongoing run', '只此一日': 'One day only', '最後一日': 'Last day', '長駐展覽特別場次': 'Special sessions at ongoing exhibitions',
+    '長駐最後一日': 'Ongoing — last day', '長駐展覽最後一日': 'Ongoing exhibitions — last day', '今日係最後一日': 'Last day today',
+    '長駐展覽今日完': 'Ongoing exhibition ends today', '限定活動（過咗就冇）': 'Limited events (gone after this)', '待確認': 'To be confirmed',
+    '日期待確認': 'Date to be confirmed', '已結束': 'Ended', '已結束（歸檔）': 'Ended (archived)',
+    // Navigation & headers
+    '月曆': 'Calendar', '活動': 'Events', '地圖': 'Map', '收藏': 'Saved', '全部': 'All', '地區': 'District', '重設': 'Reset', '讀取中': 'Loading',
+    '重設篩選': 'Reset filters', '重設全部篩選': 'Reset all filters', '重設篩選睇全部': 'Reset filters to see all', '全部活動一次睇晒': 'See all events',
+    '全部週末': 'All weekends', '回到今日': 'Today', '14 日視圖': '14 days', '整月': 'Month', '資料同步中': 'Syncing data',
+    '每日自動更新全港最新親子活動': 'Updated daily with the latest family events across Hong Kong',
+    '育兒活動集匯': 'Family events hub', '全部活動': 'All events', '限定場次同長駐活動，附泊車、距離同官方連結': 'Limited and ongoing events, with parking, distance and official links',
+    '排序方式': 'Sort by', '按預設順序': 'Default order', '最多人收藏（人氣優先）': 'Most saved first', '有明確泊車優先': 'Confirmed parking first', '免費活動優先': 'Free events first',
+    '我的收藏': 'My saved events', '心心收藏嘅活動同排好日子嘅行程都喺度；登入後可以跨裝置同步': 'Your saved events and planned days live here; sign in to sync across devices',
+    '香港地圖': 'Hong Kong map', '今日': 'Today', '今個週末': 'This weekend', '未來 14 日': 'Next 14 days', '全港地圖': 'All of HK',
+    '地圖上嘅活動': 'Events on the map', '返回主頁': 'Back to home', '返回 GO KIDS HK 主頁': 'Back to GO KIDS HK home', '週末親子精選': 'Weekend picks',
+    '一齊揀星期六、日嘅限定場次，順手睇埋距離同泊車': 'Pick Saturday and Sunday sessions, with distance and parking at a glance',
+    '慢慢去都得，按完結日排': 'No rush — sorted by end date', '今日截止／即將完結': 'Ending today / ending soon', '即將完結': 'Ending soon',
+    '聖誕檔期熱選': 'Christmas highlights', '今日截止': 'Ends today', '聽日截止': 'Ends tomorrow', '長駐展覽橫幅': 'Ongoing exhibitions banner',
+    // Event actions & detail
+    '查看詳情': 'Details', '分享': 'Share', '分享畀朋友': 'Share with friends', '加入日曆': 'Add to calendar', '連結': 'Link', '收藏活動': 'Save event',
+    '取消收藏': 'Unsave', '日期時間': 'Date & time', '地點與交通': 'Location & transport', 'Google Maps 路線（自選搭車／揸車）': 'Google Maps directions (transit or drive)',
+    '停車場': 'Parking', '費用與年齡': 'Price & age', '活動內容': 'About this event', '官方來源': 'Official source', '前往官方主頁': 'Open official page',
+    '官網相片來源': 'Photo: official website', '備忘（會一齊加入日曆）': 'Note (added to your calendar)', '選擇日期': 'Choose date',
+    '備忘（例如：14:30 到、帶替換衫）': 'Note (e.g. arrive 14:30, bring spare clothes)', '路線導航': 'Directions', '開啟官方連結': 'Open official link',
+    '詳見詳情': 'See details', '詳見活動頁': 'See event page', '請見官方頁': 'See official page', '暫無額外內容': 'No further details',
+    '未列停車場資料，出發前請自行查詢': 'No parking info listed — please check before you go', '未列泊車資料': 'No parking info',
+    '此活動已結束並自動歸檔，資料僅供參考。': 'This event has ended and been archived; details are for reference only.',
+    '此活動日期或場次標記為待確認，出發前請核實官方頁面。': 'Dates or sessions are unconfirmed — please check the official page before going.',
+    '此為戶外或天氣敏感活動，出發前留意天氣狀況。': 'Outdoor or weather-dependent event — check the weather before you go.',
+    '加入時間或泊車備忘（例如：14:00 出發、泊一期車場）': 'Add a time or parking note (e.g. leave 14:00, park in Phase 1)',
+    '標記已完成': 'Mark done', '移除行程': 'Remove plan', '移除': 'Remove', '已排入行程': 'Planned', '已排行程': 'Planned', '當日家庭行程': 'Family plan for the day',
+    // Day sheet & agenda
+    '限定／特別場次': 'Limited / special', '呢日冇限定活動': 'No limited events this day', '呢日冇長駐展覽開放': 'No ongoing exhibitions open this day',
+    '當日限定與特別活動（過咗就冇）': 'Limited & special events today (gone after this)', '指定日子限定場次，睇準時間同小朋友去玩': 'Date-specific sessions — check the times',
+    '目前正套用篩選或搜尋條件，重設後可睇齊當日全部限定活動。': 'Filters or search are on — reset to see all limited events for the day.',
+    '可睇下方長駐商場裝置或常設親子景點。': 'See ongoing mall displays and permanent attractions below.',
+    '見面會、飄雪、巡遊或限定表演時段': 'Meet & greets, snow shows, parades and special performances', '提早留意提示': 'Heads-up',
+    '當日休館提醒': 'Closed today', '這天沒有符合篩選的限定活動': 'No limited events match your filters this day', '這天沒有限定活動': 'No limited events this day',
+    '冇限定活動，可睇長駐展覽': 'No limited events — see ongoing exhibitions', '點擊收合商場主題裝置與常設展覽': 'Tap to collapse mall displays and exhibitions',
+    '點擊展開睇齊商場主題裝置與常設展覽': 'Tap to show all mall displays and exhibitions', '目前正套用篩選，重設後可睇齊當日全部活動。': 'Filters are on — reset to see everything for the day.',
+    '可以睇「長駐展覽」分頁。': 'Try the “Ongoing exhibitions” tab.', '呢段日子冇限定活動': 'No limited events in this period',
+    '目前正套用篩選或搜尋條件，重設後可睇齊全部活動。': 'Filters or search are on — reset to see all events.', '可以揀「未來 14 日」或者睇地圖上嘅長駐展覽。': 'Try “Next 14 days” or the ongoing exhibitions on the map.',
+    '找不到符合條件的活動': 'No events match', '請嘗試清除搜尋關鍵字或切換篩選分類。': 'Try clearing the search or changing filters.',
+    '活動名稱與標籤': 'Event & tags', '日期與場次': 'Dates & sessions', '地點、距離與泊車': 'Location, distance & parking', '操作': 'Actions',
+    '暫時未有已排定行程或收藏活動': 'No saved events or plans yet', '瀏覽週末精選': 'Browse weekend picks', '已收藏心水活動': 'Saved events',
+    '在「月曆」、「週末精選」或「全部活動」點擊心心收藏或「加入當日行程」，都會自動集中顯示喺呢度，方便一鍵加入行事曆。': 'Tap the heart on any event and it will show up here, ready to add to your calendar.',
+    // Map
+    '地圖載入唔到，請檢查網絡後再試；右邊清單仍然可用。': 'The map could not load — check your connection. The list still works.',
+    '你而家喺度': 'You are here', '呢部機用唔到定位': 'Location is not available on this device', '你而家唔喺香港範圍，顯示返全港地圖': 'You are outside Hong Kong — showing the whole map',
+    '你附近暫時冇活動': 'No events near you right now', '呢個日子範圍冇活動，試下揀「未來 14 日」': 'No events in this range — try “Next 14 days”',
+    '請喺瀏覽器設定允許 GO KIDS 使用位置': 'Please allow GO KIDS to use your location in browser settings', '暫時搵唔到你嘅位置，請稍後再試': 'Could not find your location — please try again',
+    '搵我附近嘅活動': 'Find events near me', '地圖日子範圍': 'Map date range', '活動地圖': 'Event map', '地圖圖例': 'Map legend', '圖例': 'Legend',
+    '&copy; 地政總署地圖資料': '© Lands Department map data', '© 地政總署地圖資料': '© Lands Department map data',
+    // Account & auth
+    '會員': 'Member', '登入／註冊': 'Sign in / Sign up', '登入或註冊帳號': 'Sign in or sign up', '會員帳號': 'Account', '電郵帳號': 'Email account',
+    'Google 帳號': 'Google account', 'Apple 帳號': 'Apple account', 'Outlook / Microsoft 帳號': 'Outlook / Microsoft account', '已以': 'Signed in as',
+    '自家新增活動': 'My own events', '已排家庭行程': 'Family plans', '登出帳號': 'Sign out', '新增自家活動': 'Add my own event', '完成': 'Done',
+    '免費註冊 GO KIDS HK 帳號': 'Create a free GO KIDS HK account', '會員登入': 'Sign in', '寄出登入連結': 'Email me a sign-in link', '免費註冊帳號': 'Sign up free',
+    '登入帳號': 'Sign in', '註冊新帳號': 'Sign up', '密碼登入': 'Password', '免密碼連結': 'Email link', '電郵登入方式': 'Email sign-in method',
+    '電郵地址（支援 Gmail、iCloud、Outlook）': 'Email (Gmail, iCloud, Outlook supported)', '設定密碼（最少 6 位字元）': 'Choose a password (at least 6 characters)',
+    '密碼': 'Password', '記住我的登入（下次打開自動保持登入）': 'Keep me signed in', '點擊收件箱連結即完成登入': 'Tap the link in your inbox to sign in',
+    '註冊後自動保存收藏與自家活動': 'Your saves and own events are kept after signing up', '使用 Google 繼續': 'Continue with Google',
+    '使用 Apple 繼續': 'Continue with Apple', '使用 Outlook / Microsoft 繼續': 'Continue with Outlook / Microsoft', '或用 Google / Apple / Outlook 電郵': 'or use your email',
+    '請先註冊或登入帳號，即可收藏心水活動並於不同裝置隨時查閱。': 'Sign up or sign in to save events and see them on any device.',
+    '請先登入帳號，即可查看及篩選你收藏嘅親子活動。': 'Sign in to see and filter your saved events.',
+    '請先註冊或登入帳號，即可新增並管理自家親子活動。': 'Sign up or sign in to add and manage your own events.',
+    '免費建立帳號即可使用「收藏活動」及「新增自家活動」，瀏覽全港活動則毋須登入。': 'A free account lets you save events and add your own. Browsing needs no account.',
+    '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
+    '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
+    '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
+    '歡迎返嚟，已登入帳號': 'Welcome back — you are signed in', '已登出帳號': 'Signed out',
+    // Toasts & misc
+    '已複製活動資料同連結，可以貼畀朋友': 'Event details and link copied — paste them to a friend', '已取消收藏': 'Removed from saved',
+    '已加入收藏（喺底部「收藏」睇返）': 'Saved (find it under “Saved” at the bottom)', '已收藏喺呢部機；登入後可跨裝置同步': 'Saved on this device; sign in to sync across devices',
+    '已從當日行程移除': 'Removed from the day plan', '尚未有可匯出嘅行程': 'No plans to export yet', '已重設全部篩選': 'All filters reset',
+    '再按一次上一頁即可離開 GO KIDS HK': 'Press back again to leave GO KIDS HK', '已複製 GO KIDS HK 分享連結': 'GO KIDS HK link copied',
+    '已刪除該行程': 'Plan deleted', '已儲存自訂親子活動': 'Your event has been saved', '已切換為揸車模式（顯示泊車資訊）': 'Switched to driving (parking shown)',
+    '已切換為搭車模式（公共交通路線）': 'Switched to public transport',
+    '上網資料散而多，又怕睇漏眼，等 GO KIDS 幫你掃一轉，擺靚靚，方便你隨時查閱、bookmark、加入日曆，預先規劃或即時部署下一站，P人 T人，大人細路都鍾意': 'Family event info is scattered all over the web. GO KIDS gathers it in one tidy place so you can browse, bookmark, add to your calendar and plan ahead — or decide on the spot. Planners and spontaneous types, grown-ups and kids alike',
+    // Accessibility labels & form
+    '主要視圖': 'Main views', '分享 GO KIDS HK 連結': 'Share GO KIDS HK', '分享網站連結': 'Share site link', '活動類別、地區、搜尋與篩選': 'Event type, district, search and filters',
+    '活動類別（主要分類）': 'Event type', '按地區篩選活動': 'Filter by district', '搜尋活動': 'Search events', '活動分類篩選': 'Category filters',
+    '日曆視圖': 'Calendar view', '上一張精選橫幅': 'Previous banner', '下一張精選橫幅': 'Next banner', '即將完結活動橫幅': 'Ending soon banner',
+    '上一張長駐展覽': 'Previous exhibition', '下一張長駐展覽': 'Next exhibition', '上一時段': 'Previous period', '下一時段': 'Next period', '日曆顯示模式': 'Calendar mode',
+    '活動日曆': 'Event calendar', '週末精選視圖': 'Weekend view', '全部活動清單': 'All events list', '家庭行程表': 'Family plan', '手機底部導覽': 'Bottom navigation',
+    '關閉詳情': 'Close details', '關閉當日活動': 'Close day view', '活動類別': 'Event type', '當日活動分類篩選': 'Day category filters', '關閉視窗': 'Close',
+    '縮放相片': 'Zoom photo', '縮小相片': 'Zoom out', '縮小': 'Zoom out', '放大': 'Zoom in', '重設縮放至 100%': 'Reset zoom to 100%', '重設大小': 'Reset size',
+    '放大相片': 'Zoom in', '關閉相片': 'Close photo', '上一張相片': 'Previous photo', '下一張相片': 'Next photo', '跳到主要內容': 'Skip to content',
+    '拖曳移動・雙指／滾輪縮放': 'Drag to move · pinch or scroll to zoom', '新增自訂親子活動': 'Add your own event', '活動名稱': 'Event name', '日期': 'Date',
+    '時間': 'Time', '地點': 'Location', '停車場備註': 'Parking note', '官方或報名連結': 'Official or booking link', '活動內容與備忘': 'Details & notes',
+    '同時加入當日家庭行程': 'Also add to the family plan for that day', '取消': 'Cancel', '儲存活動': 'Save event', '例如：西九海濱親子草地野餐': 'e.g. Picnic at West Kowloon harbourfront',
+    '場地或商場名稱': 'Venue or mall name', '例如：商場停車場 $24/小時': 'e.g. Mall car park $24/hr', '免費入場，適合小朋友': 'Free entry, good for kids',
+    '備註事項、要帶物件或預約細節': 'Notes, things to bring or booking details', '自訂活動': 'My event', '自訂地點': 'My location', '自訂': 'Custom',
+    '活動連結': 'Event link', '家長手動新增': 'Added by parent', '自訂新增': 'Added manually', '香港親子活動資料庫': 'Hong Kong family events',
+    'GO KIDS HK｜育兒活動集匯': 'GO KIDS HK | Family events, all in one place', 'GO KIDS HK：香港親子週末活動日曆': 'GO KIDS HK: Hong Kong family events calendar'
+  };
+
+  // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
+  const PATTERNS = [
+    ['{#} 月 {#} 日 {}', '{2}, {1}/{0}'], ['{} 月 {} 日至 {} 月 {} 日', '{1}/{0} – {3}/{2}'], ['{} 月 {} 日', '{1}/{0}'], ['{} 年 {} 月', '{1}/{0}'],
+    ['{}（第 {} 張）', '{0} (photo {1})'], ['第 {} 張相片', 'Photo {0}'], ['放大睇 {} 嘅相片', 'View photos of {0}'], ['更多官方相片（{} 張）', 'More official photos ({0})'],
+    ['約 {} km', 'about {0} km'], ['{}（已有 {} 人收藏）', '{0} ({1} saved)'], ['備忘：{}', 'Note: {0}'], ['加入日曆 {}', 'Add to calendar {0}'],
+    ['分享 {}', 'Share {0}'], ['將 {}（{}）加入日曆', 'Add {0} ({1}) to calendar'], ['全部地區 ({})', 'All districts ({0})'], ['{} ({#})', '{0} ({1})'],
+    ['尚餘 {} 日', '{0} days left'], ['{} 項限定活動', '{0} limited events'], ['{} 項特別場次', '{0} special sessions'], ['{} 項長駐展覽', '{0} ongoing exhibitions'],
+    ['{} 項長駐展覽最後一日', '{0} ongoing exhibitions end today'], ['{} 項已排行程', '{0} planned'], ['已加入 {} 家庭行程', 'Added to the family plan for {0}'],
+    ['時間：{}', 'Time: {0}'], ['泊車：{}', 'Parking: {0}'], ['費用／年齡：{}', 'Price / age: {0}'], ['家庭備忘：{}', 'Family note: {0}'], ['連結：{}', 'Link: {0}'],
+    ['會員帳號：{}', 'Account: {0}'], ['已登入 {}｜收藏與自家活動會自動保存', 'Signed in as {0} | saves and own events are kept'], ['近{}', 'Near {0}'],
+    ['顯示 {} / {} 項活動（已歸檔 {} 項）', 'Showing {0} / {1} events ({2} archived)'], ['顯示 {} / {} 項活動', 'Showing {0} / {1} events'],
+    ['地區「{}」', 'District “{0}”'], ['分類「{}」', 'Category “{0}”'], ['搜尋「{}」', 'Search “{0}”'], ['目前正套用篩選：{}（顯示 {} / {} 項活動）', 'Filters on: {0} (showing {1} / {2} events)'],
+    ['{}，㩒一下重設', '{0} — tap to reset'], ['育兒活動集匯｜最後更新：{}', 'Family events | last updated {0}'], ['{#} 日後截止（{}）', 'Ends in {0} days ({1})'],
+    ['長駐｜{} 開始', 'Ongoing | from {0}'], ['長駐｜至 {}', 'Ongoing | until {0}'], ['查看 {} 詳情', 'View {0} details'], 
+    ['今日截止 {} 項', '{0} end today'], ['7 日內完結 {} 項', '{0} end within 7 days'], ['{} 個長駐展覽，慢慢去都得；最快完結排先', '{0} ongoing exhibitions — no rush; soonest ending first'],
+    ['{} 月 {} 日至 {} 月 {} 日', '{1}/{0} – {3}/{2}'], ['限定，{}', 'Limited, {0}'], ['長駐展覽特別場次，{}', 'Special session, {0}'], ['長駐最後一日 {} 項', '{0} ongoing end today'],
+    ['提早留意 {} 項', '{0} heads-up'], ['已排 {}', 'Planned {0}'], ['其餘 +{#} 場', '+{0} more'], ['長駐 {} 項', '{0} ongoing'], ['+{} 場', '+{0}'], ['長駐 {}', 'Ongoing {0}'],
+    ['限定活動 {}', 'Limited {0}'], ['特別場次 {}', 'Special {0}'], ['長駐開放 {}', 'Ongoing open {0}'], ['已排行程 {}', 'Planned {0}'], ['{#} 項', '{0} items'],
+    ['當日開放長駐／商場裝置（{} 項）', 'Ongoing exhibitions & mall displays open today ({0})'], ['{}（六）至 {}（日）', '{0} (Sat) – {1} (Sun)'],
+    ['{}（日・本週末餘下場次）', '{0} (Sun · rest of this weekend)'], ['共 {} 場限定活動', '{0} limited events'], ['{} 場限定', '{0} limited'], ['{} 至 {}', '{0} – {1}'],
+    ['已結束活動歸檔（{} 項・已自動隱藏）', 'Ended events archive ({0}, hidden)'], ['{} 結束', 'Ended {0}'], ['{} 項活動', '{0} events'], ['{} 項收藏', '{0} saved'],
+    ['限定 {}｜特別場次 {}｜長駐 {}｜已排 {}', 'Limited {0} | Special {1} | Ongoing {2} | Planned {3}'], ['限定 {}｜特別場次 {}｜長駐 {}', 'Limited {0} | Special {1} | Ongoing {2}'],
+    ['限定／特別場次 {}', 'Limited / special {0}'], ['長駐展覽 {}', 'Ongoing {0}'], ['長駐至 {}', 'Ongoing until {0}'], ['{}｜只此一日', '{0} | one day only'],
+    ['{}一帶｜{} 個活動', 'Around {0} | {1} events'], ['限定 {}｜場次 {}｜長駐 {}', 'Limited {0} | Sessions {1} | Ongoing {2}'], ['長駐展覽・{} 項', 'Ongoing exhibitions · {0}'],
+    ['你附近｜{} 個活動', 'Near you | {0} events'], ['{}｜{} 個活動', '{0} | {1} events'], ['至{d}', 'until {0}'], ['共 {} 日', '{0} days'],
+    ['已準備行事曆（共 {} 項），開啟即可加入手機行事曆', 'Calendar file ready ({0} items) — open it to add to your phone'],
+    ['登入連結已寄到 {}，請打開收件箱點擊連結即可自動登入（支援 Gmail、iCloud、Outlook）。', 'Sign-in link sent to {0} — open your inbox and tap the link.'],
+    ['驗證電郵已寄出至 {}，請到收件箱點擊確認連結即可完成註冊並啟用收藏及新增活動功能。', 'Verification email sent to {0} — tap the link in it to finish signing up.'],
+    ['寄出登入連結失敗：{}', 'Could not send the sign-in link: {0}'], ['註冊失敗：{}', 'Sign-up failed: {0}'], ['未能連接 {}：{}', 'Could not connect {0}: {1}'],
+    ['出發點已切換為「{}」', 'Start point set to “{0}”'], ['{}（{#} 項活動）', '{0} ({1} events)'],
+    ['有車場（{}/小時）', 'Car park ({0}/hr)'], ['有車場（每小時{}）', 'Car park ({0}/hr)'], ['有車場（{}）', 'Car park ({0})'],
+    // Generic shapes last, so the specific ones above win.
+    ['{}｜{}', '{0} | {1}'], ['{}：{}', '{0}: {1}'], ['{} {#} 場', '{0} {1} sessions'], ['{}（{}）', '{0} ({1})']
+  ];
+
+  const compiled = PATTERNS.map(([zh, en]) => {
+    // {} = any text, {#} = a number, {d} = a short date like 1/31
+    const TOKENS = { '{}': '(.+?)', '{#}': '([\\d,.]+)', '{d}': '([\\d/]+)' };
+    const source = zh
+      .split(/(\{\}|\{#\}|\{d\})/)
+      .map((p) => TOKENS[p] || p.replace(/[.*+?^$()|[\]\\]/g, '\\$&'))
+      .join('');
+    return { re: new RegExp(`^${source}$`), en, comma: zh.includes('，') };
+  });
+
+  function translate(text, depth) {
+    if (!text || !/[㐀-鿿]/.test(text)) return null;
+    const trimmed = text.trim();
+    if (Object.prototype.hasOwnProperty.call(DICT, trimmed)) {
+      return text.replace(trimmed, () => DICT[trimmed]);
+    }
+    if ((depth || 0) > 4) return null;
+    // Whole phrases that themselves contain ， go first.
+    for (const { re, en, comma } of compiled) {
+      if (!comma) continue;
+      const m = trimmed.match(re);
+      if (m) return text.replace(trimmed, () => en.replace(/\{(\d)\}/g, (_, i) => translate(m[Number(i) + 1] || '', (depth || 0) + 1) ?? (m[Number(i) + 1] || '')));
+    }
+    // A list joined with ， (e.g. screen-reader labels): translate each piece.
+    if (trimmed.includes('，')) {
+      const parts = trimmed.split('，').map((p) => translate(p, (depth || 0) + 1) ?? p);
+      return text.replace(trimmed, () => parts.join(', '));
+    }
+    for (const { re, en } of compiled) {
+      const m = trimmed.match(re);
+      if (!m) continue;
+      const out = en.replace(/\{(\d)\}/g, (_, i) => {
+        const v = m[Number(i) + 1] || '';
+        return translate(v, (depth || 0) + 1) ?? v;
+      });
+      return text.replace(trimmed, () => out);
+    }
+    return null;
+  }
+
+  const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
+
+  function translateNode(root) {
+    if (!root) return;
+    if (root.nodeType === 3) {
+      const t = translate(root.data);
+      if (t != null && t !== root.data) root.data = t;
+      return;
+    }
+    if (root.nodeType !== 1 || SKIP.has(root.nodeName)) return;
+    for (const a of ATTRS) {
+      const v = root.getAttribute(a);
+      if (v) {
+        const t = translate(v);
+        if (t != null && t !== v) root.setAttribute(a, t);
+      }
+    }
+    if (root.nodeName === 'INPUT' && (root.type === 'button' || root.type === 'submit')) {
+      const t = translate(root.value);
+      if (t != null) root.value = t;
+    }
+    if (root.nodeName === 'OPTION') {
+      const t = translate(root.textContent);
+      if (t != null && t !== root.textContent) root.textContent = t;
+      return;
+    }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.nodeType === 1 && SKIP.has(n.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    let n = walker.nextNode();
+    const nodes = [];
+    while (n) {
+      nodes.push(n);
+      n = walker.nextNode();
+    }
+    for (const node of nodes) {
+      if (node.nodeType === 3) {
+        // Text typed into a textarea is the user's own, never translate it.
+        if (node.parentNode && node.parentNode.nodeName === 'TEXTAREA') continue;
+        const t = translate(node.data);
+        if (t != null && t !== node.data) node.data = t;
+      } else {
+        for (const a of ATTRS) {
+          const v = node.getAttribute(a);
+          if (v) {
+            const t = translate(v);
+            if (t != null && t !== v) node.setAttribute(a, t);
+          }
+        }
+        if (node.nodeName === 'OPTION') {
+          const t = translate(node.textContent);
+          if (t != null && t !== node.textContent) node.textContent = t;
+        }
+      }
+    }
+  }
+
+  function setLang(next) {
+    try {
+      localStorage.setItem(LANG_KEY, next);
+    } catch (_) {}
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    location.replace(url.toString());
+  }
+
+  function start() {
+    const btn = document.getElementById('langToggleBtn');
+    if (btn) {
+      btn.textContent = lang === 'en' ? '中' : 'EN';
+      btn.setAttribute('aria-label', lang === 'en' ? '轉做中文' : 'Switch to English');
+      btn.setAttribute('lang', lang === 'en' ? 'zh-HK' : 'en');
+      btn.addEventListener('click', () => setLang(lang === 'en' ? 'zh' : 'en'));
+    }
+    if (lang !== 'en') return;
+    document.documentElement.lang = 'en';
+    const tt = translate(document.title);
+    if (tt) document.title = tt;
+    translateNode(document.body);
+    new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === 'characterData') translateNode(r.target);
+        else if (r.type === 'attributes') {
+          // Only the changed attribute, not the whole subtree.
+          const v = r.target.getAttribute(r.attributeName);
+          const t = v ? translate(v) : null;
+          if (t != null && t !== v) r.target.setAttribute(r.attributeName, t);
+        }
+        else r.addedNodes.forEach((node) => translateNode(node));
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+
+  window.GK_I18N = { lang, translate, t: (s) => (lang === 'en' ? translate(s) ?? s : s) };
+  if (lang === 'en') document.documentElement.lang = 'en';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

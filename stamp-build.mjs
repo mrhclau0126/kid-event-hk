@@ -8,13 +8,13 @@ import { fileURLToPath } from 'node:url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-const ASSETS = ['app.js', 'styles.css', 'parser.js', 'events-data.js'];
+const ASSETS = ['app.js', 'styles.css', 'parser.js', 'events-data.js', 'events-en.js', 'i18n.js'];
 
 // Normalise the stamps away so the hash only changes when real content changes.
 const strip = (html) =>
   html
     .replace(/<meta name="gokids-build" content="[^"]*">/, '')
-    .replace(/(\.\/(?:app\.js|styles\.css|parser\.js|events-data\.js))\?v=[\w-]+/g, '$1');
+    .replace(/(\.\/(?:app\.js|styles\.css|parser\.js|events-data\.js|events-en\.js|i18n\.js))\?v=[\w-]+/g, '$1');
 
 let html = read('index.html');
 const hash = crypto.createHash('sha1');

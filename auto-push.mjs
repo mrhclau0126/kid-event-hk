@@ -233,6 +233,14 @@ function main() {
     log('Supabase already has this dataset, skipped upload.');
   }
 
+  // English copies of new or changed events (uses the local claude CLI; the site falls back to Chinese if this fails).
+  try {
+    const out = execFileSync(process.execPath, [path.join(__dirname, 'translate-events.mjs')], { cwd: __dirname, encoding: 'utf8', timeout: 30 * 60 * 1000 });
+    log(out.trim().split(/\r?\n/).pop());
+  } catch (err) {
+    log(`English translation skipped: ${(err.message || '').split(/\r?\n/)[0]}`);
+  }
+
   // Stamp a build id so open tabs / the installed app reload into the new version.
   log(execFileSync(process.execPath, [path.join(__dirname, 'stamp-build.mjs')], { cwd: __dirname, encoding: 'utf8' }).trim());
 

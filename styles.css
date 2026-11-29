@@ -775,6 +775,16 @@ a:hover {
   margin-inline: calc(-1 * var(--space-1));
 }
 
+/* 中／EN language switch in the top bar */
+.lang-btn {
+  min-width: var(--touch-target);
+  padding-inline: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* Category chips inside the one-day sheet */
 .day-sheet-filters {
   display: grid;
