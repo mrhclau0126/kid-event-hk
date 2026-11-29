@@ -1,7 +1,7 @@
 {
   "name": "GO KIDS HK",
   "short_name": "GO KIDS HK",
-  "description": "幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！支援自選出發點、搭車及揸車路線與家庭行程同步",
+  "description": "GO KIDS HK 育兒活動集匯：上網資料散而多，等 GO KIDS 幫你掃一轉擺靚靚，隨時查閱、bookmark、加入日曆。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

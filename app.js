@@ -2013,7 +2013,7 @@
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
     if (brandMeta) {
-      brandMeta.textContent = '幫繁忙嘅香港 Daddy Mammy，集齊全港最新帶小朋友去玩好去處！';
+      brandMeta.textContent = '育兒活動集匯';
     }
     renderKindFilter();
 
@@ -2096,7 +2096,7 @@
     if (sourceStamp) {
       const syncedRaw = meta.syncedAt || '';
       const syncedDate = syncedRaw ? syncedRaw.slice(0, 10) : getTodayIso();
-      sourceStamp.textContent = `幫繁忙嘅香港 Daddy Mammy 集齊全港最新親子好去處｜最後更新：${syncedDate}`;
+      sourceStamp.textContent = `育兒活動集匯｜最後更新：${syncedDate}`;
     }
 
     renderSyncUi();
