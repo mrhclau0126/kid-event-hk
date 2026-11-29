@@ -63,7 +63,7 @@
     '育兒活動集匯': 'Family events hub', '全部活動': 'All events', '限定場次同長駐活動，附泊車、距離同官方連結': 'Limited and ongoing events, with parking, distance and official links',
     '排序方式': 'Sort by', '按預設順序': 'Default order', '最多人收藏（人氣優先）': 'Most saved first', '有明確泊車優先': 'Confirmed parking first', '免費活動優先': 'Free events first',
     '我的收藏': 'My saved events', '心心收藏嘅活動同排好日子嘅行程都喺度；登入後可以跨裝置同步': 'Your saved events and planned days live here; sign in to sync across devices',
-    '香港地圖': 'Hong Kong map', '今日': 'Today', '今個週末': 'This weekend', '未來 14 日': 'Next 14 days', '全港地圖': 'All of HK',
+    '香港地圖': 'Hong Kong map', '按區域搵下，睇下有咩活動進行中，Join！': 'Browse by district, see what’s on right now — and join in!', '今日': 'Today', '今個週末': 'This weekend', '未來 14 日': 'Next 14 days', '全港地圖': 'All of HK',
     '地圖上嘅活動': 'Events on the map', '返回主頁': 'Back to home', '返回 GO KIDS HK 主頁': 'Back to GO KIDS HK home', '週末親子精選': 'Weekend picks',
     '一齊揀星期六、日嘅限定場次，順手睇埋距離同泊車': 'Pick Saturday and Sunday sessions, with distance and parking at a glance',
     '慢慢去都得，按完結日排': 'No rush — sorted by end date', '今日截止／即將完結': 'Ending today / ending soon', '即將完結': 'Ending soon',

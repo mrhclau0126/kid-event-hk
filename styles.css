@@ -4152,6 +4152,13 @@ body.has-lightbox {
   display: none;
 }
 
+/* Map page punchline under the header */
+.map-punchline {
+  order: 3;
+  flex-basis: 100%;
+  margin: 0;
+}
+
 /* Map page header: title + date range */
 .map-head {
   display: flex;
@@ -4890,6 +4897,11 @@ body.has-lightbox {
     align-items: stretch;
     gap: var(--space-3);
     margin-bottom: var(--space-3);
+  }
+
+  .map-punchline {
+    order: 0;
+    margin-top: calc(-1 * var(--space-2));
   }
 
   .map-scope {
