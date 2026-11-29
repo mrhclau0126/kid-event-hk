@@ -4052,9 +4052,14 @@ body.has-lightbox {
   padding: var(--space-3);
 }
 
+/* Same order as the other pages: 地區 + 搜尋 on one row, then categories, then 全部／限定／長駐 */
+.toolbar.is-in-map .district-control {
+  grid-column: 1;
+  min-width: 0;
+}
+
 .toolbar.is-in-map .search-field {
-  order: -1;
-  grid-column: 1 / -1;
+  grid-column: 2;
   width: 100%;
 }
 
@@ -4064,6 +4069,7 @@ body.has-lightbox {
 }
 
 .toolbar.is-in-map .kind-filter {
+  order: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
