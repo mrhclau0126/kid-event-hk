@@ -35,10 +35,14 @@ function runCmd(cmd, opts = {}) {
   });
 }
 
-function uploadToSupabase(merged) {
+function uploadToSupabase(merged, datasetHash = '') {
   const tag = `kidevt_${Date.now()}`;
   const metaJson = JSON.stringify(merged.meta || {});
   const eventsJson = JSON.stringify(merged.events || []);
+  const filesJson = JSON.stringify((merged.meta && merged.meta.files) || []);
+  const winStart = (merged.meta && merged.meta.windowStart) || '';
+  const winEnd = (merged.meta && merged.meta.windowEnd) || '';
+  const updatedNote = (merged.meta && merged.meta.updated) || '';
   const sql = `
 insert into public.kid_events_dataset (id, meta, events, synced_at, updated_by)
 values (
@@ -53,6 +57,19 @@ on conflict (id) do update set
   events = excluded.events,
   synced_at = excluded.synced_at,
   updated_by = excluded.updated_by;
+
+insert into public.kid_import_history (
+  synced_at, updated_by, total_events, window_start, window_end, source_files, updated_note, dataset_hash
+) values (
+  now(),
+  'auto-push',
+  ${(merged.events || []).length},
+  $${tag}$${winStart}$${tag}$,
+  $${tag}$${winEnd}$${tag}$,
+  $${tag}$${filesJson}$${tag}$::jsonb,
+  $${tag}$${updatedNote}$${tag}$,
+  $${tag}$${datasetHash}$${tag}$
+);
 `;
   const tmpSql = path.join(__dirname, `.tmp-sync-${Date.now()}.sql`);
   fs.writeFileSync(tmpSql, sql, 'utf8');
@@ -206,7 +223,7 @@ function main() {
   const supabaseStale = datasetHash !== lastUploadedHash;
   if (!args.has('--no-supabase') && (supabaseStale || args.has('--force'))) {
     try {
-      uploadToSupabase(merged);
+      uploadToSupabase(merged, datasetHash);
       fs.writeFileSync(supabaseHashPath, datasetHash + '\n');
     } catch (err) {
       syncedSupabase = false;

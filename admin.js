@@ -1,0 +1,542 @@
+(function () {
+  'use strict';
+
+  const SUPABASE_URL = 'https://kzffxoaqjexgelhhhmyq.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6ZmZ4b2FxamV4Z2VsaGhobXlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzkzODEsImV4cCI6MjExMTQ1NTM4MX0.uKN_hM-cUVExBhCes6SimKduhGev7jBIqbEzzko81BY';
+
+  const ORIGIN_LABELS = {
+    none: '全港（不限）',
+    'tsing-yi': '青衣',
+    'tsuen-wan': '荃灣',
+    'kwai-chung': '葵涌／葵芳',
+    'tuen-mun': '屯門',
+    'yuen-long': '元朗',
+    'tin-shui-wai': '天水圍',
+    'sha-tin': '沙田',
+    'tai-po': '大埔',
+    north: '粉嶺／上水',
+    'tseung-kwan-o': '將軍澳',
+    'sai-kung': '西貢',
+    tst: '尖沙咀／佐敦',
+    'mong-kok': '旺角／奧運',
+    'kowloon-tong': '九龍塘／長沙灣',
+    'kwun-tong': '觀塘／九龍灣／啟德',
+    central: '中環／金鐘',
+    'wan-chai': '灣仔／銅鑼灣',
+    'island-east': '太古／北角／港島東',
+    'island-south': '香港仔／港島南',
+    custom: '自訂出發點'
+  };
+
+  const sb = window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      })
+    : null;
+
+  const state = {
+    user: null,
+    snapshot: null,
+    activeTab: 'crm',
+    search: ''
+  };
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtDt(iso) {
+    if (!iso) return '—';
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString('zh-HK', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+    } catch {
+      return String(iso).slice(0, 16);
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 2600);
+  }
+
+  function setAuthError(msg) {
+    const el = document.getElementById('authError');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function getEventLookup() {
+    const map = new Map();
+    const localEvents = (window.__KID_EVENTS_DATA__ && window.__KID_EVENTS_DATA__.events) || [];
+    for (const ev of localEvents) map.set(ev.id, ev);
+    return map;
+  }
+
+  function renderKpis() {
+    const el = document.getElementById('kpiStrip');
+    if (!el || !state.snapshot) return;
+    const members = state.snapshot.members || [];
+    const imports = state.snapshot.imports || [];
+    const dataset = state.snapshot.dataset || {};
+    const totalFavs = members.reduce((sum, m) => sum + Number(m.saved_count || 0), 0);
+    const active7d = members.filter((m) => {
+      if (!m.last_sign_in_at) return false;
+      return Date.now() - new Date(m.last_sign_in_at).getTime() <= 7 * 86400000;
+    }).length;
+    const lastSync = dataset.synced_at ? fmtDt(dataset.synced_at) : '—';
+
+    el.innerHTML = `
+      <div class="kpi-cell">
+        <span class="kpi-label">註冊會員總數</span>
+        <span class="kpi-value">${members.length}</span>
+        <span class="kpi-sub">過去 7 日活躍：${active7d} 人</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">累積收藏次數</span>
+        <span class="kpi-value">${totalFavs}</span>
+        <span class="kpi-sub">跨會員心心收藏合計</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">資料庫活動總數</span>
+        <span class="kpi-value">${dataset.total_events || 0}</span>
+        <span class="kpi-sub">匯入紀錄共 ${imports.length} 次</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">最近雲端同步</span>
+        <span class="kpi-value mono">${esc(lastSync.split(' ')[0] || '—')}</span>
+        <span class="kpi-sub mono">${esc(lastSync)}</span>
+      </div>
+    `;
+  }
+
+  function renderCrmTable() {
+    const wrap = document.getElementById('crmTableWrap');
+    if (!wrap || !state.snapshot) return;
+    const q = state.search.trim().toLowerCase();
+    const members = (state.snapshot.members || []).filter((m) => {
+      if (!q) return true;
+      const originName = ORIGIN_LABELS[m.origin_key] || m.origin_key || '';
+      const hay = `${m.email || ''} ${originName} ${m.origin_custom || ''} ${m.crm_note || ''} ${(m.crm_tags || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (!members.length) {
+      wrap.innerHTML = '<div class="empty-box">未搵到符合條件嘅會員紀錄。</div>';
+      return;
+    }
+
+    const rows = members
+      .map((m) => {
+        const originText =
+          m.origin_key === 'custom' && m.origin_custom
+            ? `自訂：${m.origin_custom}`
+            : ORIGIN_LABELS[m.origin_key] || m.origin_key || '全港';
+        return `
+          <tr>
+            <td>
+              <strong>${esc(m.email || '（無電郵）')}</strong>
+              <div><span class="pill">${esc(m.provider || 'email')}</span></div>
+            </td>
+            <td class="mono">${esc(fmtDt(m.created_at))}</td>
+            <td class="mono">${esc(fmtDt(m.last_sign_in_at))}</td>
+            <td>${esc(originText)}</td>
+            <td class="mono">${Number(m.saved_count || 0)} 收藏 ／ ${Number(m.custom_events_count || 0)} 自訂</td>
+            <td>
+              <form class="crm-note-form" data-save-note="${esc(m.user_id)}">
+                <input type="text" class="crm-note-input" name="note" value="${esc(m.crm_note || '')}" placeholder="輸入內部備註（如 VIP / KOL / 回饋）">
+                <button type="submit" class="btn btn-sm btn-secondary">儲存</button>
+              </form>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    wrap.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>會員電郵</th>
+            <th>註冊時間</th>
+            <th>最後登入</th>
+            <th>常用出發點</th>
+            <th>互動統計</th>
+            <th>CRM 備註</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  }
+
+  function renderImportHistory() {
+    const filesWrap = document.getElementById('currentFilesWrap');
+    const histWrap = document.getElementById('importHistoryWrap');
+    if (!filesWrap || !histWrap || !state.snapshot) return;
+
+    const meta = (state.snapshot.dataset && state.snapshot.dataset.meta) || {};
+    const files = meta.files || [];
+    if (!files.length) {
+      filesWrap.innerHTML = '<div class="empty-box">未有來源檔紀錄。</div>';
+    } else {
+      filesWrap.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Markdown 檔案名稱</th>
+              <th>解析活動數</th>
+              <th>檔案標記更新時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${files
+              .map(
+                (f) => `
+                <tr>
+                  <td class="mono"><strong>${esc(f.name)}</strong></td>
+                  <td class="mono">${Number(f.count || 0)} 項</td>
+                  <td>${esc(f.updated || '—')}</td>
+                </tr>
+              `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const imports = state.snapshot.imports || [];
+    if (!imports.length) {
+      histWrap.innerHTML = '<div class="empty-box">未有歷史同步紀錄。</div>';
+    } else {
+      histWrap.innerHTML = `
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>同步時間</th>
+              <th>觸發來源</th>
+              <th>總活動數</th>
+              <th>視窗範圍</th>
+              <th>來源檔案</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${imports
+              .map((h) => {
+                const sf = Array.isArray(h.source_files) ? h.source_files : [];
+                const badges = sf
+                  .map((f) => `<span class="pill mono">${esc(f.name)} (${Number(f.count || 0)})</span>`)
+                  .join('');
+                return `
+                  <tr>
+                    <td class="mono">${esc(fmtDt(h.synced_at))}</td>
+                    <td><span class="pill pill-green">${esc(h.updated_by || 'auto-push')}</span></td>
+                    <td class="mono"><strong>${Number(h.total_events || 0)}</strong></td>
+                    <td class="mono">${esc(h.window_start || '—')} 至 ${esc(h.window_end || '—')}</td>
+                    <td><div class="file-list">${badges || '—'}</div></td>
+                    <td>${esc(h.updated_note || '—')}</td>
+                  </tr>
+                `;
+              })
+              .join('')}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  function renderPopular() {
+    const wrap = document.getElementById('popularTableWrap');
+    if (!wrap || !state.snapshot) return;
+    const popular = state.snapshot.popular || [];
+    const evMap = getEventLookup();
+    if (!popular.length) {
+      wrap.innerHTML = '<div class="empty-box">暫時未有會員收藏數據。</div>';
+      return;
+    }
+
+    wrap.innerHTML = `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>活動名稱</th>
+            <th>地區</th>
+            <th>收費</th>
+            <th>收藏人數</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${popular
+            .map((p, idx) => {
+              const ev = evMap.get(p.event_id);
+              return `
+                <tr>
+                  <td class="mono">#${idx + 1}</td>
+                  <td><strong>${esc(ev ? ev.title : p.event_id)}</strong></td>
+                  <td>${esc(ev ? ev.district || '—' : '—')}</td>
+                  <td>${esc(ev ? ev.costSummary || '—' : '—')}</td>
+                  <td class="mono"><span class="pill pill-accent">${Number(p.fav_count || 0)} 人收藏</span></td>
+                </tr>
+              `;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function renderAudit() {
+    const stack = document.getElementById('auditStack');
+    if (!stack || !state.snapshot) return;
+    const meta = (state.snapshot.dataset && state.snapshot.dataset.meta) || {};
+    const blocks = [];
+
+    if (meta.upcoming && meta.upcoming.length) {
+      blocks.push(`
+        <div class="audit-group">
+          <h3 class="audit-heading">提早留意項目（${meta.upcoming.length} 項）</h3>
+          <ul class="audit-list">
+            ${meta.upcoming.map((u) => `<li>${esc(u.text)}</li>`).join('')}
+          </ul>
+        </div>
+      `);
+    }
+
+    if (meta.unverified && meta.unverified.length) {
+      blocks.push(`
+        <div class="audit-group">
+          <h3 class="audit-heading">未能證實、暫未收錄項目（${meta.unverified.length} 項）</h3>
+          <ul class="audit-list">
+            ${meta.unverified.map((line) => `<li>${esc(line)}</li>`).join('')}
+          </ul>
+        </div>
+      `);
+    }
+
+    if (meta.notes && meta.notes.length) {
+      blocks.push(`
+        <div class="audit-group">
+          <h3 class="audit-heading">資料來源及核實備註</h3>
+          <ul class="audit-list">
+            ${meta.notes.map((line) => `<li>${esc(line)}</li>`).join('')}
+          </ul>
+        </div>
+      `);
+    }
+
+    stack.innerHTML = blocks.join('') || '<div class="empty-box">目前未有額外核實備註。</div>';
+  }
+
+  function renderAll() {
+    renderKpis();
+    renderCrmTable();
+    renderImportHistory();
+    renderPopular();
+    renderAudit();
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    ['crm', 'imports', 'popular', 'audit'].forEach((id) => {
+      const panel = document.getElementById(`panel-${id}`);
+      if (panel) panel.hidden = id !== tab;
+    });
+  }
+
+  function exportMembersCsv() {
+    if (!state.snapshot) return;
+    const members = state.snapshot.members || [];
+    const header = ['Email', 'Provider', 'CreatedAt', 'LastSignIn', 'Origin', 'SavedCount', 'CustomEvents', 'CRMNote'];
+    const csvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+    const lines = [
+      header.join(','),
+      ...members.map((m) =>
+        [
+          m.email,
+          m.provider,
+          m.created_at,
+          m.last_sign_in_at,
+          ORIGIN_LABELS[m.origin_key] || m.origin_key,
+          m.saved_count,
+          m.custom_events_count,
+          m.crm_note
+        ]
+          .map(csvCell)
+          .join(',')
+      )
+    ];
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gokids-hk-crm-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`已匯出 ${members.length} 位會員 CRM CSV`);
+  }
+
+  async function loadAdminSnapshot() {
+    if (!sb) return;
+    setAuthError('');
+    const { data, error } = await sb.rpc('get_admin_crm_snapshot');
+    if (error) {
+      document.getElementById('authGate').hidden = false;
+      document.getElementById('adminDashboard').hidden = true;
+      document.getElementById('refreshBtn').hidden = true;
+      document.getElementById('signOutBtn').hidden = !state.user;
+      setAuthError(
+        error.code === '42501'
+          ? `帳號 ${state.user ? state.user.email : ''} 並未列入管理員白名單，無法查閱後台資料。`
+          : `讀取後台資料失敗：${error.message}`
+      );
+      return;
+    }
+
+    state.snapshot = data;
+    document.getElementById('authGate').hidden = true;
+    document.getElementById('adminDashboard').hidden = false;
+    document.getElementById('refreshBtn').hidden = false;
+    document.getElementById('signOutBtn').hidden = false;
+    const badge = document.getElementById('adminEmailBadge');
+    if (badge && state.user) {
+      badge.textContent = state.user.email || 'Admin';
+      badge.hidden = false;
+    }
+    renderAll();
+  }
+
+  async function initSession() {
+    if (!sb) {
+      setAuthError('Supabase 客戶端未能載入，請重新整理頁面。');
+      return;
+    }
+    const { data } = await sb.auth.getSession();
+    state.user = data && data.session ? data.session.user : null;
+    if (state.user) {
+      await loadAdminSnapshot();
+    }
+    sb.auth.onAuthStateChange(async (_event, session) => {
+      state.user = session ? session.user : null;
+      if (state.user) {
+        await loadAdminSnapshot();
+      } else {
+        state.snapshot = null;
+        document.getElementById('authGate').hidden = false;
+        document.getElementById('adminDashboard').hidden = true;
+        document.getElementById('refreshBtn').hidden = true;
+        document.getElementById('signOutBtn').hidden = true;
+        document.getElementById('adminEmailBadge').hidden = true;
+      }
+    });
+  }
+
+  function bindEvents() {
+    const savedTheme = localStorage.getItem('kidEventHk.theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+
+    document.getElementById('themeBtn')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('kidEventHk.theme', next);
+    });
+
+    document.getElementById('googleSignInBtn')?.addEventListener('click', async () => {
+      if (!sb) return;
+      setAuthError('');
+      const redirectTo = `${window.location.origin}/admin`;
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+      if (error) setAuthError(error.message);
+    });
+
+    document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!sb) return;
+      setAuthError('');
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      if (error) setAuthError(`登入失敗：${error.message}`);
+    });
+
+    document.getElementById('signOutBtn')?.addEventListener('click', async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      showToast('已登出後台');
+    });
+
+    document.getElementById('refreshBtn')?.addEventListener('click', async () => {
+      await loadAdminSnapshot();
+      showToast('已重新載入最新 CRM 與匯入紀錄');
+    });
+
+    document.getElementById('exportCsvBtn')?.addEventListener('click', exportMembersCsv);
+
+    document.getElementById('crmSearch')?.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCrmTable();
+    });
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('.tab-btn[data-tab]');
+      if (tabBtn) switchTab(tabBtn.dataset.tab);
+    });
+
+    document.addEventListener('submit', async (e) => {
+      const form = e.target.closest('.crm-note-form[data-save-note]');
+      if (!form || !sb || !state.user) return;
+      e.preventDefault();
+      const userId = form.dataset.saveNote;
+      const note = form.querySelector('input[name="note"]').value.trim();
+      const { error } = await sb.from('kid_crm_notes').upsert({
+        user_id: userId,
+        note,
+        updated_at: new Date().toISOString(),
+        updated_by: state.user.email || 'admin'
+      });
+      if (error) {
+        showToast(`儲存失敗：${error.message}`);
+      } else {
+        const target = (state.snapshot.members || []).find((m) => m.user_id === userId);
+        if (target) target.crm_note = note;
+        showToast('已儲存會員 CRM 備註');
+      }
+    });
+  }
+
+  bindEvents();
+  initSession();
+})();

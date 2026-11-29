@@ -2068,9 +2068,9 @@
 
     const sourceStamp = document.getElementById('sourceStamp');
     if (sourceStamp) {
-      const files = (meta.files || []).map((f) => f.name).join('、') || meta.sourceFile || '活動清單.md';
-      const updated = meta.updated ? `更新：${meta.updated}` : '';
-      sourceStamp.textContent = updated ? `${files} — ${updated}` : files;
+      const syncedRaw = meta.syncedAt || '';
+      const syncedDate = syncedRaw ? syncedRaw.slice(0, 10) : getTodayIso();
+      sourceStamp.textContent = `幫繁忙嘅香港 Daddy Mammy 集齊全港最新親子好去處｜最後更新：${syncedDate}`;
     }
 
     renderSyncUi();
@@ -2915,7 +2915,6 @@
     }
 
     if (extraEl) {
-      const meta = (state.dataset && state.dataset.meta) || {};
       const blocks = [];
       const archived = getArchivedEvents();
       if (archived.length > 0) {
@@ -2942,36 +2941,6 @@
                 })
                 .join('')}
             </div>
-          </details>
-        `);
-      }
-      if (meta.upcoming && meta.upcoming.length > 0) {
-        blocks.push(`
-          <details class="note-disclosure" open>
-            <summary>12 月中之後提早留意（${meta.upcoming.length} 項）</summary>
-            <ul class="note-list">
-              ${meta.upcoming.map((u) => `<li>${esc(u.text)}</li>`).join('')}
-            </ul>
-          </details>
-        `);
-      }
-      if (meta.unverified && meta.unverified.length > 0) {
-        blocks.push(`
-          <details class="note-disclosure">
-            <summary>今次未能證實、未收錄項目（${meta.unverified.length} 項）</summary>
-            <ul class="note-list">
-              ${meta.unverified.map((line) => `<li>${esc(line)}</li>`).join('')}
-            </ul>
-          </details>
-        `);
-      }
-      if (meta.notes && meta.notes.length > 0) {
-        blocks.push(`
-          <details class="note-disclosure">
-            <summary>資料來源及核實備註</summary>
-            <ul class="note-list">
-              ${meta.notes.map((line) => `<li>${esc(line)}</li>`).join('')}
-            </ul>
           </details>
         `);
       }
