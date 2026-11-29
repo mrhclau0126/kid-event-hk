@@ -791,10 +791,15 @@
         state.plans = Array.from(planMap.values()).sort((a, b) => a.date.localeCompare(b.date));
         savePlansLocal();
 
-        // Union saved IDs
+        // Union saved IDs, then re-apply taps the cloud has not received yet.
         const mergedSaved = new Set([...(data.saved_ids || []), ...Array.from(state.savedIds)]);
+        for (const [id, added] of pendingSaveEdits) {
+          if (added) mergedSaved.add(id);
+          else mergedSaved.delete(id);
+        }
         state.savedIds = mergedSaved;
         saveBookmarksLocal();
+        if (pendingSaveEdits.size) scheduleCloudSave();
 
         // Merge custom events by id
         const customMap = new Map();
@@ -820,6 +825,7 @@
     if (!sbClient || !state.user) return;
     state.syncState = 'syncing';
     renderSyncUi();
+    const sentEdits = new Map(pendingSaveEdits);
     try {
       const { error } = await sbClient.from('kid_user_state').upsert({
         user_id: state.user.id,
@@ -831,6 +837,9 @@
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
+      for (const [id, added] of sentEdits) {
+        if (pendingSaveEdits.get(id) === added) pendingSaveEdits.delete(id);
+      }
       state.syncState = 'synced';
       pullFavoriteCountsFromSupabase();
     } catch (_) {
@@ -1635,24 +1644,38 @@
     return true;
   }
 
+  // Favourite taps not yet confirmed by the cloud: eventId -> true (added) / false (removed).
+  // A cloud pull must never undo these, otherwise un-favouriting snaps back.
+  const pendingSaveEdits = new Map();
+  const savesInFlight = new Set();
+
   async function toggleSaved(eventId) {
-    const user = await ensureSignedInUser();
-    if (!user) {
-      setPendingAuthAction({ type: 'save', eventId });
-      openAuthModal('save');
-      return;
+    // A second tap while the first is still checking the login would cancel it out.
+    if (savesInFlight.has(eventId)) return;
+    savesInFlight.add(eventId);
+    try {
+      const user = await ensureSignedInUser();
+      if (!user) {
+        setPendingAuthAction({ type: 'save', eventId });
+        openAuthModal('save');
+        return;
+      }
+      if (state.savedIds.has(eventId)) {
+        state.savedIds.delete(eventId);
+        pendingSaveEdits.set(eventId, false);
+        state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
+        showToast('已取消收藏');
+      } else {
+        state.savedIds.add(eventId);
+        pendingSaveEdits.set(eventId, true);
+        state.favCounts[eventId] = getEventFavCount(eventId) + 1;
+        showToast('已加入收藏（亦會顯示於「家庭行程」）');
+      }
+      saveBookmarks();
+      renderAll();
+    } finally {
+      savesInFlight.delete(eventId);
     }
-    if (state.savedIds.has(eventId)) {
-      state.savedIds.delete(eventId);
-      state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
-      showToast('已取消收藏');
-    } else {
-      state.savedIds.add(eventId);
-      state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-      showToast('已加入收藏（亦會顯示於「家庭行程」）');
-    }
-    saveBookmarks();
-    renderAll();
   }
 
   function exportSingleOrAllIcs(items) {

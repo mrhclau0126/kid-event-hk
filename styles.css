@@ -534,10 +534,18 @@ a:hover {
   height: 40px;
 }
 
-[data-toggle-save]:is(:hover, [aria-pressed="true"]) {
+[data-toggle-save][aria-pressed="true"] {
   color: var(--accent-ink);
   background-color: var(--accent-soft);
   border-color: var(--accent);
+}
+
+/* Phones keep :hover after a tap; showing it there made an unsaved heart look saved. */
+@media (hover: hover) {
+  [data-toggle-save]:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
 }
 
 [data-toggle-save][aria-pressed="true"] svg {
