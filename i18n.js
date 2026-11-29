@@ -128,7 +128,7 @@
     '再按一次上一頁即可離開 GO KIDS HK': 'Press back again to leave GO KIDS HK', '已複製 GO KIDS HK 分享連結': 'GO KIDS HK link copied',
     '已刪除該行程': 'Plan deleted', '已儲存自訂親子活動': 'Your event has been saved', '已切換為揸車模式（顯示泊車資訊）': 'Switched to driving (parking shown)',
     '已切換為搭車模式（公共交通路線）': 'Switched to public transport',
-    '上網資料散而多，又怕睇漏眼，等 GO KIDS 幫你掃一轉，擺靚靚，方便你隨時查閱、bookmark、加入日曆，預先規劃或即時部署下一站，P人 T人，大人細路都鍾意': 'Family event info is scattered all over the web. GO KIDS gathers it in one tidy place so you can browse, bookmark, add to your calendar and plan ahead — or decide on the spot. Planners and spontaneous types, grown-ups and kids alike',
+    '上網資料散而多，又怕睇漏眼，等 GO KIDS 幫你掃一轉，擺靚靚，方便你隨時查閱、bookmark、加入日曆，預先規劃或即時部署下一站，大人細路都鍾意': 'Family event info is scattered all over the web. GO KIDS gathers it in one tidy place so you can browse, bookmark, add to your calendar and plan ahead — or decide on the spot. Fun for grown-ups and kids alike',
     // Accessibility labels & form
     '主要視圖': 'Main views', '分享 GO KIDS HK 連結': 'Share GO KIDS HK', '分享網站連結': 'Share site link', '活動類別、地區、搜尋與篩選': 'Event type, district, search and filters',
     '活動類別（主要分類）': 'Event type', '按地區篩選活動': 'Filter by district', '搜尋活動': 'Search events', '活動分類篩選': 'Category filters',
