@@ -124,7 +124,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-30T04:07:42.609Z"
+    "syncedAt": "2026-11-30T07:00:19.070Z"
   },
   "events": [
     {
@@ -6079,14 +6079,18 @@ window.__KID_EVENTS_DATA__ = {
       "parkingShort": "設商場／場地停車場",
       "costAge": "免費入場，適合親子家庭及各年齡小朋友",
       "costSummary": "免費",
-      "summary": "以香港原生樹木保育為主題嘅戶外免費嘉年華，有植物拓印體驗、手機樹木攝影及「拼出原生樹」等互動攤位，完成挑戰換取紀念品。戶外球場，天氣敏感。",
+      "summary": "由香港社建協會（HKCCA）主辦、生態協會協辦、環境及自然保育基金資助嘅戶外免費嘉年華，設植物拓印體驗、手機樹木攝影、環保工作坊及「拼出原生樹」等互動攤位遊戲，完成挑戰可換取獎品（數量有限，派完即止；查詢：2967 0000）。戶外球場，天氣敏感。",
       "links": [
         {
-          "label": "活動詳情介紹",
-          "url": "https://www.etnet.com.hk/"
+          "label": "香港社建協會 HKCCA 官方專頁",
+          "url": "https://www.facebook.com/hkcca2009"
+        },
+        {
+          "label": "etnet 活動詳情",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/5973/%E7%89%9B%E9%A0%AD%E8%A7%92%E5%85%AC%E5%9C%92%EF%BD%9C%E6%A3%AE%E6%A3%AE%E4%B8%8D%E6%81%AF%EF%BC%9A%E6%88%90%E6%9E%9C%E5%88%86%E4%BA%AB%E6%9A%A8%E5%98%89%E5%B9%B4%E8%8F%AF"
         }
       ],
-      "sourceLabel": "活動詳情介紹",
+      "sourceLabel": "香港社建協會 HKCCA 官方專頁、etnet 活動詳情",
       "sourceFile": "新增-2026-11-30.md",
       "isAlert": false,
       "nearHome": false,
@@ -6104,7 +6108,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–18:00"
+      "primaryTime": "12:00–18:00",
+      "imageUrl": "./official-photos/hkcca-tree-carnival-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/5973/%E7%89%9B%E9%A0%AD%E8%A7%92%E5%85%AC%E5%9C%92%EF%BD%9C%E6%A3%AE%E6%A3%AE%E4%B8%8D%E6%81%AF%EF%BC%9A%E6%88%90%E6%9E%9C%E5%88%86%E4%BA%AB%E6%9A%A8%E5%98%89%E5%B9%B4%E8%8F%AF"
     },
     {
       "id": "愛協-毛孩感恩大派對-市集-青衣賽馬會百周年中心",
