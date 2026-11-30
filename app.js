@@ -794,6 +794,69 @@
     return `<ol class="install-steps">${steps.map((step) => `<li>${step}</li>`).join('')}</ol>`;
   }
 
+  // Picture guide for iPhone Safari: small drawings of each screen with the button to tap ringed.
+  const IOS_SHARE_PATH = '<path d="M12 3v12"></path><path d="m8 7 4-4 4 4"></path><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"></path>';
+  const IOS_ADD_PATH = '<rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path>';
+
+  function iosFigure(label, inner, height) {
+    return `<svg class="ig" viewBox="0 0 280 ${height}" role="img" aria-label="${esc(label)}"><rect class="ig-screen" x="1" y="1" width="278" height="${height - 2}" rx="12"></rect>${inner}</svg>`;
+  }
+
+  function iosIcon(path, x, y, cls) {
+    return `<g class="${cls}" transform="translate(${x} ${y}) scale(0.75)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</g>`;
+  }
+
+  function iosGuideSteps() {
+    const bar = iosFigure(
+      'Safari 底部工具列，最右邊係「⋯」掣',
+      `<rect class="ig-bar" x="12" y="16" width="256" height="40" rx="20"></rect>
+       <path class="ig-line" d="M36 28l-8 8 8 8"></path>
+       <rect class="ig-pill" x="52" y="24" width="158" height="24" rx="12"></rect>
+       <text class="ig-text" x="131" y="40" text-anchor="middle">gokids-hk.com</text>
+       <circle class="ig-hl" cx="240" cy="36" r="16"></circle>
+       <circle class="ig-dot" cx="233" cy="36" r="2"></circle><circle class="ig-dot" cx="240" cy="36" r="2"></circle><circle class="ig-dot" cx="247" cy="36" r="2"></circle>`,
+      72
+    );
+    const menu = iosFigure(
+      '撳「⋯」之後彈出嘅選單，揀「分享」',
+      `<rect class="ig-row" x="16" y="12" width="248" height="30" rx="8"></rect>
+       <text class="ig-text" x="52" y="32">加入書籤</text>
+       <rect class="ig-hl" x="16" y="46" width="248" height="30" rx="8"></rect>
+       ${iosIcon(IOS_SHARE_PATH, 25, 51, 'ig-hl-icon')}
+       <text class="ig-hl-text" x="52" y="66">分享</text>
+       <rect class="ig-row" x="16" y="80" width="248" height="30" rx="8"></rect>
+       <text class="ig-text" x="52" y="100">新增分頁</text>`,
+      122
+    );
+    const sheet = iosFigure(
+      '分享選單向上碌，揀「加入主畫面」',
+      `<rect class="ig-row" x="16" y="12" width="248" height="30" rx="8"></rect>
+       <text class="ig-text" x="52" y="32">拷貝</text>
+       <rect class="ig-row" x="16" y="46" width="248" height="30" rx="8"></rect>
+       <text class="ig-text" x="52" y="66">加入閱讀列表</text>
+       <rect class="ig-hl" x="16" y="80" width="248" height="30" rx="8"></rect>
+       ${iosIcon(IOS_ADD_PATH, 25, 86, 'ig-hl-icon')}
+       <text class="ig-hl-text" x="52" y="100">加入主畫面</text>`,
+      122
+    );
+    const confirm = iosFigure(
+      '「加入主畫面」畫面右上角嘅「新增」',
+      `<text class="ig-text" x="20" y="34">取消</text>
+       <text class="ig-title" x="140" y="34" text-anchor="middle">加入主畫面</text>
+       <rect class="ig-hl" x="214" y="16" width="52" height="28" rx="14"></rect>
+       <text class="ig-hl-text" x="240" y="35" text-anchor="middle">新增</text>
+       <rect class="ig-app" x="20" y="56" width="36" height="36" rx="9"></rect>
+       <text class="ig-text" x="68" y="79">GO KIDS HK</text>`,
+      104
+    );
+    return `<ol class="install-steps install-steps-pics">
+      <li><span>撳 Safari 底部最右邊嘅「⋯」</span>${bar}<span class="field-hint">舊版 iPhone 底部中間有「分享」掣，直接撳佢，跳去第 3 步。</span></li>
+      <li><span>揀「分享」</span>${menu}</li>
+      <li><span>向上碌，揀「加入主畫面」（見唔到就撳「查看更多」）</span>${sheet}</li>
+      <li><span>撳右上角「新增」，主畫面就有 GO KIDS HK</span>${confirm}</li>
+    </ol>`;
+  }
+
   function renderInstallModalBody() {
     const body = document.getElementById('installModalBody');
     if (!body) return;
@@ -813,7 +876,7 @@
     } else if (IN_APP_NAME && IS_IOS) {
       html = `
         <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器裝唔到 App，要先轉去 Safari：</p>
-        ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '喺 Safari 撳「分享」掣', '揀「加入主畫面」，再撳「新增」'])}
+        ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '去到 Safari 再撳一次「App」，跟住圖解裝'])}
         ${copyBtn}`;
     } else if (IS_IOS) {
       // iOS 26 Safari tucks 分享 inside the ⋯ button; older Safari shows it in the bottom bar; Chrome, Edge
@@ -830,8 +893,8 @@
         <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「App」。</p>
         ${copyBtn}`
         : `
-        <p class="modal-desc">iPhone Safari 三步裝好：</p>
-        ${installSteps([`撳屏幕底部嘅 ${shareKey} 掣。如果底部冇呢個掣（iOS 26），就撳最右邊嘅 ${moreKey}，再揀「分享」`, `喺彈出嚟嘅選單向上碌，揀 ${addKey}（見唔到就撳「查看更多」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
+        <p class="modal-desc">iPhone Safari 四步裝好，跟住圖撳：</p>
+        ${iosGuideSteps()}
         <p class="field-hint">底部條工具列唔見咗？輕輕向下碌一下或者撳一下網址，工具列就會出返嚟。</p>`;
     } else if (IS_ANDROID) {
       html = `
@@ -3680,18 +3743,10 @@
 
   // --- 我的行程 calendar: a Google-Calendar-style time grid of the parent's own events and saved events
   // they gave a time to. Members only; signed-out parents see the empty grid with a sign-in card on top.
-  const PLAN_CAL_FIRST_HOUR = 7;
-  const PLAN_CAL_LAST_HOUR = 22;
-  const PLAN_CAL_HOUR_PX = 48;
   const PLAN_CAL_WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
-
-  function getPlanCalDayCount() {
-    return window.matchMedia('(max-width: 640px)').matches ? 3 : 7;
-  }
 
   function getPlanCalStart() {
     const anchor = state.planCalAnchor || getTodayIso();
-    if (getPlanCalDayCount() !== 7) return anchor;
     const dow = (parseIso(anchor).getDay() + 6) % 7; // Monday first
     return addDays(anchor, -dow);
   }
@@ -3715,153 +3770,61 @@
     return String(ev && ev.id).startsWith('custom-');
   }
 
-  // Side-by-side lanes for blocks that overlap, like a desktop calendar.
-  function layoutPlanBlocks(blocks) {
-    blocks.sort((a, b) => a.start - b.start || b.end - a.end);
-    let cluster = [];
-    let clusterEnd = -1;
-    const flush = () => {
-      const lanes = Math.max(1, ...cluster.map((b) => b.lane + 1));
-      cluster.forEach((b) => {
-        b.lanes = lanes;
-      });
-      cluster = [];
-    };
-    for (const b of blocks) {
-      if (cluster.length && b.start >= clusterEnd) flush();
-      const laneEnds = [];
-      cluster.forEach((c) => {
-        laneEnds[c.lane] = Math.max(laneEnds[c.lane] || 0, c.end);
-      });
-      let lane = 0;
-      while (laneEnds[lane] != null && laneEnds[lane] > b.start) lane += 1;
-      b.lane = lane;
-      cluster.push(b);
-      clusterEnd = Math.max(clusterEnd, b.end);
-    }
-    if (cluster.length) flush();
-    return blocks;
-  }
-
+  // One row per day of the week. Most days are empty, so an empty day is a single short row with a +.
   function renderPlanCalendar(allMap) {
     const host = document.getElementById('planCalendar');
     if (!host) return;
     const signedIn = Boolean(state.user);
     const today = getTodayIso();
-    const dayCount = getPlanCalDayCount();
     const start = getPlanCalStart();
-    const days = Array.from({ length: dayCount }, (_, i) => addDays(start, i));
-    const end = days[days.length - 1];
+    const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
+    const end = days[6];
     const plans = signedIn ? state.plans.filter((p) => allMap.has(p.eventId)) : [];
 
-    const firstMin = PLAN_CAL_FIRST_HOUR * 60;
-    const lastMin = PLAN_CAL_LAST_HOUR * 60;
-    const gridHeight = (PLAN_CAL_LAST_HOUR - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX;
-
-    const headCells = days
+    const rows = days
       .map((d) => {
         const dt = parseIso(d);
         const isToday = d === today;
         const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
-        return `<div class="pc-day-head${isToday ? ' is-today' : ''}${isWeekend ? ' is-weekend' : ''}"><span class="pc-dow">${PLAN_CAL_WEEKDAYS[dt.getDay()]}</span><span class="pc-date">${dt.getDate()}</span></div>`;
-      })
-      .join('');
-
-    const allDayCells = days
-      .map((d) => {
-        const chips = [];
-        for (const p of plans) {
-          if (p.date !== d || p.time) continue;
-          const ev = allMap.get(p.eventId);
-          chips.push(`<button type="button" class="pc-chip ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}" data-plan-open="${esc(p.id)}" title="${esc(ev.title)}">${esc(ev.title)}</button>`);
-        }
-        // Saved one-off events on their own dates, not given a time yet: a dashed chip to tap and schedule.
+        const items = plans
+          .filter((p) => p.date === d)
+          .sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
+          .map((p) => {
+            const ev = allMap.get(p.eventId);
+            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${p.done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
+          });
+        // Saved one-off events on their own dates, not scheduled yet: tap to give them a time.
         for (const id of signedIn ? state.savedIds : []) {
           const ev = allMap.get(id);
           if (!ev || ev.scheduleType !== 'dated' || !(ev.dates || []).includes(d)) continue;
           if (plans.some((p) => p.eventId === id && p.date === d)) continue;
-          chips.push(`<button type="button" class="pc-chip is-saved" data-plan-schedule="${esc(id)}" data-date="${esc(d)}" title="${esc(ev.title)}">${esc(ev.title)}</button>`);
+          items.push(`<button type="button" class="pc-item is-saved" data-plan-schedule="${esc(id)}" data-date="${esc(d)}"><span class="pc-item-time">收藏</span><span class="pc-item-title">${esc(ev.title)}</span></button>`);
         }
-        const shown = chips.slice(0, 3).join('');
-        const more = chips.length > 3 ? `<span class="pc-more">+${chips.length - 3}</span>` : '';
-        return `<div class="pc-allday-cell">${shown}${more}</div>`;
+        return `
+          <div class="pc-day${isToday ? ' is-today' : ''}${items.length ? '' : ' is-empty'}">
+            <div class="pc-day-label${isWeekend ? ' is-weekend' : ''}">
+              <span class="pc-date">${dt.getDate()}</span>
+              <span class="pc-dow">${PLAN_CAL_WEEKDAYS[dt.getDay()]}</span>
+            </div>
+            <div class="pc-day-items">${items.join('')}</div>
+            <button type="button" class="icon-btn pc-add" data-plan-slot="${d}|" aria-label="${esc(`新增 ${formatShortDate(d)} 我的活動`)}">${ICONS.plus}</button>
+          </div>`;
       })
       .join('');
 
-    const hourLabels = [];
-    for (let h = PLAN_CAL_FIRST_HOUR; h < PLAN_CAL_LAST_HOUR; h += 1) {
-      hourLabels.push(`<div class="pc-hour-label" style="height:${PLAN_CAL_HOUR_PX}px">${pad2(h)}:00</div>`);
-    }
-
-    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-    const columns = days
-      .map((d) => {
-        const slots = [];
-        for (let h = PLAN_CAL_FIRST_HOUR; h < PLAN_CAL_LAST_HOUR; h += 1) {
-          slots.push(
-            `<button type="button" class="pc-slot" style="top:${(h - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX}px;height:${PLAN_CAL_HOUR_PX}px" data-plan-slot="${d}|${pad2(h)}:00" aria-label="${esc(`新增 ${formatShortDate(d)} ${pad2(h)}:00 我的活動`)}" tabindex="-1"></button>`
-          );
-        }
-        const blocks = layoutPlanBlocks(
-          plans
-            .filter((p) => p.date === d && p.time)
-            .map((p) => {
-              const s = Math.max(firstMin, Math.min(lastMin - 30, timeToMinutes(p.time)));
-              const rawEnd = timeToMinutes(p.endTime);
-              const e = Math.min(lastMin, rawEnd != null && rawEnd > s ? rawEnd : s + 60);
-              return { p, start: s, end: Math.max(e, s + 30) };
-            })
-        );
-        const blocksHtml = blocks
-          .map((b) => {
-            const ev = allMap.get(b.p.eventId);
-            const top = ((b.start - firstMin) / 60) * PLAN_CAL_HOUR_PX;
-            const height = ((b.end - b.start) / 60) * PLAN_CAL_HOUR_PX - 2;
-            const width = 100 / b.lanes;
-            return `<button type="button" class="pc-block ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${b.p.done ? ' is-done' : ''}" data-plan-open="${esc(b.p.id)}" style="top:${top}px;height:${height}px;left:calc(${width * b.lane}% + 2px);width:calc(${width}% - 4px)"><span class="pc-block-time">${esc(formatPlanTime(b.p))}</span><span class="pc-block-title">${esc(ev.title)}</span></button>`;
-          })
-          .join('');
-        const nowLine =
-          d === today && nowMin >= firstMin && nowMin < lastMin
-            ? `<div class="pc-now" style="top:${((nowMin - firstMin) / 60) * PLAN_CAL_HOUR_PX}px" aria-hidden="true"></div>`
-            : '';
-        return `<div class="pc-col${d === today ? ' is-today' : ''}" style="height:${gridHeight}px">${slots.join('')}${blocksHtml}${nowLine}</div>`;
-      })
-      .join('');
-
-    const rangeLabel =
-      dayCount === 1 ? formatShortDate(start) : `${formatShortDate(start)} – ${formatShortDate(end)}`;
     const scheduledCount = plans.filter((p) => p.date >= start && p.date <= end).length;
-    const cols = `--pc-days:${dayCount}`;
-
-    const prevScroll = host.querySelector('.pc-scroll')?.scrollTop;
     host.innerHTML = `
-      <div class="pc-card${signedIn ? '' : ' is-locked'}" style="${cols}">
+      <div class="pc-card${signedIn ? '' : ' is-locked'}">
         <div class="pc-toolbar">
           <div class="pc-nav">
-            <button type="button" class="icon-btn" data-plan-cal-nav="-1" aria-label="上一段日子"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+            <button type="button" class="icon-btn" data-plan-cal-nav="-1" aria-label="上一個星期"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
             <button type="button" class="btn btn-quiet btn-sm" data-plan-cal-nav="0">今日</button>
-            <button type="button" class="icon-btn" data-plan-cal-nav="1" aria-label="下一段日子"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
-            <span class="pc-range">${esc(rangeLabel)}</span>
+            <button type="button" class="icon-btn" data-plan-cal-nav="1" aria-label="下一個星期"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+            <span class="pc-range">${esc(`${formatShortDate(start)} – ${formatShortDate(end)}`)}</span>
           </div>
           ${signedIn ? `<span class="mono-stat pc-count">${scheduledCount} 項行程</span>` : ''}
         </div>
-        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>
-          <div class="pc-head-row">
-            <div class="pc-gutter-head"></div>
-            ${headCells}
-          </div>
-          <div class="pc-allday-row">
-            <div class="pc-gutter-head pc-allday-label">全日</div>
-            ${allDayCells}
-          </div>
-          <div class="pc-scroll">
-            <div class="pc-body">
-              <div class="pc-gutter">${hourLabels.join('')}</div>
-              ${columns}
-            </div>
-          </div>
-        </div>
+        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${rows}</div>
         ${
           signedIn
             ? ''
@@ -3874,8 +3837,6 @@
         }
       </div>
     `;
-    const scroller = host.querySelector('.pc-scroll');
-    if (scroller) scroller.scrollTop = prevScroll != null ? prevScroll : (9 - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX;
   }
 
   // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
@@ -3984,7 +3945,7 @@
       const nav = e.target.closest('[data-plan-cal-nav]');
       if (nav) {
         const dir = Number(nav.dataset.planCalNav);
-        state.planCalAnchor = dir === 0 ? getTodayIso() : addDays(getPlanCalStart(), dir * getPlanCalDayCount());
+        state.planCalAnchor = dir === 0 ? getTodayIso() : addDays(getPlanCalStart(), dir * 7);
         renderPlanView();
         return;
       }
@@ -4001,7 +3962,7 @@
       const slot = e.target.closest('[data-plan-slot]');
       if (slot) {
         const [date, time] = slot.dataset.planSlot.split('|');
-        openAddEventModal({ date, time, endTime: minutesToTime(timeToMinutes(time) + 60) });
+        openAddEventModal(time ? { date, time, endTime: minutesToTime(timeToMinutes(time) + 60) } : { date });
       }
     });
     document.getElementById('scheduleForm')?.addEventListener('submit', submitSchedule);
@@ -4021,9 +3982,6 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeScheduleModal();
-    });
-    window.matchMedia('(max-width: 640px)').addEventListener?.('change', () => {
-      if (state.view === 'plan') renderPlanView();
     });
   }
 
