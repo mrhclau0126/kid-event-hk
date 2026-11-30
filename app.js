@@ -143,6 +143,7 @@
     activeEventId: null,
     user: null,
     favCounts: {},
+    hiddenCounts: {}, // how many parents marked each event 我不感興趣
     syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
     authMode: 'signup', // 'signup' | 'signin' | 'magic'
     authReason: '', // '' | 'save' | 'savedFilter' | 'addEvent'
@@ -1204,15 +1205,41 @@
   async function pullFavoriteCountsFromSupabase() {
     if (!sbClient) return;
     try {
-      const { data, error } = await sbClient.rpc('get_event_favorite_counts');
-      if (error || !Array.isArray(data)) return;
-      const next = {};
-      for (const row of data) {
-        if (row && row.event_id) next[row.event_id] = Math.max(0, Number(row.fav_count) || 0);
+      const [fav, hid] = await Promise.all([
+        sbClient.rpc('get_event_favorite_counts'),
+        sbClient.rpc('get_event_hidden_counts')
+      ]);
+      if (!fav.error && Array.isArray(fav.data)) {
+        const next = {};
+        for (const row of fav.data) {
+          if (row && row.event_id) next[row.event_id] = Math.max(0, Number(row.fav_count) || 0);
+        }
+        state.favCounts = next;
       }
-      state.favCounts = next;
+      if (!hid.error && Array.isArray(hid.data)) {
+        const next = {};
+        for (const row of hid.data) {
+          if (row && row.event_id) next[row.event_id] = Math.max(0, Number(row.hidden_count) || 0);
+        }
+        state.hiddenCounts = next;
+      }
       renderAll();
     } catch (_) {}
+  }
+
+  // Carousels push events many parents skipped towards the end: 2+ marks start counting,
+  // more marks sit further back. Order is otherwise kept.
+  const HIDDEN_DEMOTE_MIN = 2;
+  function getHiddenPenalty(ev) {
+    const n = Math.max(0, Number((state.hiddenCounts && state.hiddenCounts[ev.id]) || 0));
+    return n >= HIDDEN_DEMOTE_MIN ? n : 0;
+  }
+
+  function demoteWidelyHidden(picks) {
+    return picks
+      .map((p, i) => ({ p, i, pen: getHiddenPenalty(p.ev) }))
+      .sort((a, b) => a.pen - b.pen || a.i - b.i)
+      .map((x) => x.p);
   }
 
   function getEventFavCount(eventId) {
@@ -1449,7 +1476,7 @@
       }
 
       // Register listener before getSession so auth callback events are never missed.
-      sbClient.auth.onAuthStateChange(async (event, session) => {
+      sbClient.auth.onAuthStateChange((event, session) => {
         const wasSignedIn = Boolean(state.user);
         state.user = session ? session.user : null;
         if (state.user) {
@@ -1462,10 +1489,13 @@
           } catch (_) {}
           renderSyncUi();
           closeAuthModal();
-          await pullUserStateFromSupabase();
-          if (!wasSignedIn || event === 'SIGNED_IN') {
-            replayPendingAuthAction();
-          }
+          // supabase-js deadlocks if this callback awaits another Supabase call; run the sync after it returns.
+          setTimeout(async () => {
+            await pullUserStateFromSupabase();
+            if (!wasSignedIn || event === 'SIGNED_IN') {
+              replayPendingAuthAction();
+            }
+          }, 0);
         } else if (event === 'SIGNED_OUT') {
           state.syncState = 'idle';
           state.savedIds = new Set();
@@ -2641,7 +2671,7 @@
       if (picks.some((p) => p.ev.id === ev.id)) continue;
       picks.push({ ev, featureDate: today, featureNote: '', stamp: '長駐｜今日截止', tone: 'is-urgent', endsToday: true });
     }
-    return sortNewestAddedFirst(picks).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
+    return demoteWidelyHidden(sortNewestAddedFirst(picks)).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
   }
 
   // Second rail: the rest of the week (tomorrow to 6 days on) — events starting and events ending, by date.
@@ -2668,7 +2698,7 @@
         }
       }
     }
-    return sortNewestAddedFirst(picks).sort((a, b) => a.key.localeCompare(b.key));
+    return demoteWidelyHidden(sortNewestAddedFirst(picks).sort((a, b) => a.key.localeCompare(b.key)));
   }
 
   function pickOngoingEvents(filteredEvents) {
@@ -2695,7 +2725,7 @@
   }
 
   function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
-    const picks = picksOverride || sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents));
+    const picks = picksOverride || demoteWidelyHidden(sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents)));
     if (!picks.length) return '';
 
     return picks
@@ -2799,7 +2829,7 @@
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
-      const ongoing = state.kindFilter === 'limited' ? [] : sortNewestAddedFirst(pickOngoingEvents(filteredEvents));
+      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(sortNewestAddedFirst(pickOngoingEvents(filteredEvents)));
       ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
       ongoingShowcase.hidden = !ongoing.length;
       const sub = document.getElementById('ongoingRailSub');

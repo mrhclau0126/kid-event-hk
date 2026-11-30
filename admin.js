@@ -496,10 +496,37 @@
     showToast(`已匯出 ${members.length} 位會員 CRM CSV`);
   }
 
-  async function loadAdminSnapshot() {
+  // One load at a time: sign-in, the auth event and the stored session can all ask at once.
+  let snapshotLoading = null;
+  function loadAdminSnapshot() {
+    if (!snapshotLoading) {
+      snapshotLoading = loadAdminSnapshotOnce().finally(() => {
+        snapshotLoading = null;
+      });
+    }
+    return snapshotLoading;
+  }
+
+  async function loadAdminSnapshotOnce() {
     if (!sb) return;
     setAuthError('');
-    const { data, error } = await sb.rpc('get_admin_crm_snapshot');
+    setAuthInfo('登入成功，載入後台資料中…');
+    let result;
+    try {
+      result = await Promise.race([
+        sb.rpc('get_admin_crm_snapshot'),
+        new Promise((resolve) => setTimeout(() => resolve({ error: { code: 'timeout', message: 'timeout' } }), 20000))
+      ]);
+    } catch (err) {
+      result = { error: { code: 'network', message: (err && err.message) || 'network' } };
+    }
+    setAuthInfo('');
+    const { data, error } = result;
+    if (error && (error.code === 'timeout' || error.code === 'network')) {
+      document.getElementById('signOutBtn').hidden = !state.user;
+      setAuthError('載入後台資料太耐，請檢查網絡後重新整理頁面再試。');
+      return;
+    }
     if (error) {
       document.getElementById('authGate').hidden = false;
       document.getElementById('adminDashboard').hidden = true;
@@ -536,19 +563,24 @@
     if (state.user) {
       await loadAdminSnapshot();
     }
-    sb.auth.onAuthStateChange(async (_event, session) => {
-      state.user = session ? session.user : null;
-      if (state.user) {
-        await loadAdminSnapshot();
-      } else {
-        state.snapshot = null;
-        document.getElementById('authGate').hidden = false;
-        document.getElementById('adminDashboard').hidden = true;
-        document.getElementById('refreshBtn').hidden = true;
-        document.getElementById('signOutBtn').hidden = true;
-        document.getElementById('adminEmailBadge').hidden = true;
-      }
+    // supabase-js deadlocks if the callback awaits another Supabase call, so the work runs after it returns.
+    sb.auth.onAuthStateChange((_event, session) => {
+      setTimeout(() => handleAuthChange(session), 0);
     });
+  }
+
+  async function handleAuthChange(session) {
+    state.user = session ? session.user : null;
+    if (state.user) {
+      await loadAdminSnapshot();
+    } else {
+      state.snapshot = null;
+      document.getElementById('authGate').hidden = false;
+      document.getElementById('adminDashboard').hidden = true;
+      document.getElementById('refreshBtn').hidden = true;
+      document.getElementById('signOutBtn').hidden = true;
+      document.getElementById('adminEmailBadge').hidden = true;
+    }
   }
 
   function bindEvents() {
@@ -615,9 +647,21 @@
       }
       const btn = document.getElementById('loginSubmitBtn');
       btn.disabled = true;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
+      setAuthInfo('登入中…');
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
       btn.disabled = false;
-      if (error) setAuthError(`登入失敗：${error.message}`);
+      if (error) {
+        setAuthInfo('');
+        setAuthError(
+          /invalid login credentials/i.test(error.message)
+            ? '電郵或密碼唔啱。可以改用上面「寄登入連結到電郵」。'
+            : `登入失敗：${error.message}`
+        );
+        return;
+      }
+      // Load straight away instead of waiting for the auth event.
+      state.user = data && data.user ? data.user : state.user;
+      await loadAdminSnapshot();
     });
 
     document.getElementById('signOutBtn')?.addEventListener('click', async () => {
