@@ -209,6 +209,15 @@
     '登入中…': 'Signing in…',
     '電郵未完成驗證：請到收件箱撳確認連結，再返嚟登入。': 'Your email is not confirmed yet. Open the confirmation link in your inbox, then sign in.',
     '電郵或密碼唔啱。密碼已保留，可以撳眼仔睇下有冇打錯字；唔記得就撳「忘記密碼？」。': 'Wrong email or password. Your password is kept, so tap the eye to check for typos, or tap Forgot password?.',
+    '用電郵連結登入': 'Sign in with an email link',
+    '繼續': 'Continue',
+    '密碼（新用戶就即場設定，最少 6 位）': 'Password (new here? choose one now, at least 6 characters)',
+    '新電郵會即刻開好帳號，唔使收驗證信': 'A new email gets an account right away, no confirmation email',
+    '改用密碼登入': 'Use a password instead',
+    '唔想用密碼？寄登入連結到電郵': 'No password? Email me a sign-in link',
+    '呢個電郵之前註冊咗但未驗證：請撳下面「寄登入連結到電郵」，一撳就登入。': 'This email signed up before but was never confirmed. Tap Email me a sign-in link below to get in.',
+    '已開好帳號並登入': 'Account created and signed in',
+    '密碼唔啱。密碼已保留，可以撳眼仔睇下有冇打錯字；唔記得就撳「忘記密碼？」。': 'Wrong password. It is kept, so tap the eye to check for typos, or tap Forgot password?.',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
@@ -241,6 +250,7 @@
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
   const PATTERNS = [
+    ['登入唔到：{}', 'Could not sign in: {0}'],
     ['{} 項行程', '{0} planned'],
     ['已排入 {}', 'Added to schedule: {0}'],
     ['新增 {} 我的活動', 'Add my event at {0}'],

@@ -1047,6 +1047,17 @@
     }
   }
 
+  // Auth lock that only queues work inside this tab. The default navigator.locks one is shared with every
+  // GO KIDS tab and the installed app; when Android freezes a background tab mid-refresh it never lets go,
+  // and then this tab cannot read its session (looks signed out) or sign out.
+  const tabAuthLocks = {};
+  function tabAuthLock(name, _timeout, fn) {
+    const prev = tabAuthLocks[name] || Promise.resolve();
+    const run = prev.catch(() => {}).then(() => fn());
+    tabAuthLocks[name] = run.catch(() => {});
+    return run;
+  }
+
   function initSupabaseClient() {
     if (window.supabase && typeof window.supabase.createClient === 'function') {
       sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -1054,7 +1065,8 @@
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,
-          storage: window.localStorage
+          storage: window.localStorage,
+          lock: tabAuthLock
         }
       });
     }
@@ -2452,7 +2464,7 @@
       return;
     }
 
-    if (titleEl) titleEl.textContent = state.authMode === 'signup' ? '免費註冊 GO KIDS HK 帳號' : state.authMode === 'reset' ? '重設密碼' : '會員登入';
+    if (titleEl) titleEl.textContent = state.authMode === 'magic' ? '用電郵連結登入' : '登入／免費註冊';
 
     const reasonText =
       state.authReason === 'save'
@@ -2467,9 +2479,9 @@
                 ? '「我的行程」日曆係會員功能。登入後可以加入自己嘅活動、幫收藏活動排時間。'
                 : '';
 
+    // One form for both: an existing email signs in, a new email gets an account on the spot (no confirmation email).
     const isMagic = state.authMode === 'magic';
-    const isSignup = state.authMode === 'signup';
-    const submitLabel = isMagic ? '寄出登入連結' : isSignup ? '免費註冊帳號' : '登入帳號';
+    const submitLabel = isMagic ? '寄出登入連結' : '繼續';
 
     body.innerHTML = `
       ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費建立帳號即可使用「收藏活動」及「新增自家活動」，瀏覽全港活動則毋須登入。</p>'}
@@ -2490,12 +2502,6 @@
 
       <div class="auth-divider"><span>或用 Google / Apple / Outlook 電郵</span></div>
 
-      <div class="segmented auth-mode-tabs" role="tablist" aria-label="電郵登入方式">
-        <button type="button" class="seg-btn${isSignup ? ' is-active' : ''}" role="tab" aria-selected="${isSignup}" data-auth-mode="signup">註冊新帳號</button>
-        <button type="button" class="seg-btn${state.authMode === 'signin' ? ' is-active' : ''}" role="tab" aria-selected="${state.authMode === 'signin'}" data-auth-mode="signin">密碼登入</button>
-        <button type="button" class="seg-btn${isMagic ? ' is-active' : ''}" role="tab" aria-selected="${isMagic}" data-auth-mode="magic">免密碼連結</button>
-      </div>
-
       <form class="form-stack" id="authEmailForm">
         <div class="form-row">
           <label class="field-label" for="authEmail">電郵地址（支援 Gmail、iCloud、Outlook）</label>
@@ -2505,12 +2511,12 @@
           isMagic
             ? ''
             : `<div class="form-row">
-                <label class="field-label" for="authPassword">${isSignup ? '設定密碼（最少 6 位字元）' : '密碼'}</label>
+                <label class="field-label" for="authPassword">密碼（新用戶就即場設定，最少 6 位）</label>
                 <div class="password-wrap">
-                  <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? '設定至少 6 位密碼' : '輸入密碼'}">
+                  <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="current-password" placeholder="輸入密碼">
                   ${PASSWORD_TOGGLE}
                 </div>
-                ${isSignup ? '' : '<button type="button" class="text-btn auth-forgot-btn" data-auth-mode="reset">忘記密碼？</button>'}
+                <button type="button" class="text-btn auth-forgot-btn" data-auth-mode="reset">忘記密碼？</button>
               </div>`
         }
         <label class="checkbox-row auth-remember-row">
@@ -2519,9 +2525,10 @@
         </label>
         ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" hidden></div>'}
         <div class="modal-footer">
-          <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '註冊後自動保存收藏與自家活動'}</span>
+          <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '新電郵會即刻開好帳號，唔使收驗證信'}</span>
           <button type="submit" class="btn btn-primary" id="authSubmitBtn">${submitLabel}</button>
         </div>
+        <button type="button" class="text-btn auth-alt-btn" data-auth-mode="${isMagic ? 'signin' : 'magic'}">${isMagic ? '改用密碼登入' : '唔想用密碼？寄登入連結到電郵'}</button>
       </form>
     `;
     restoreTyped();
@@ -5347,7 +5354,15 @@
         return;
       }
       if (e.target.closest('#signOutBtn')) {
-        if (sbClient) await sbClient.auth.signOut();
+        // Sign out on this device even if Supabase is slow to answer.
+        if (sbClient) {
+          await Promise.race([sbClient.auth.signOut({ scope: 'local' }).catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
+        }
+        try {
+          Object.keys(localStorage)
+            .filter((k) => /^sb-.*-auth-token$/.test(k))
+            .forEach((k) => localStorage.removeItem(k));
+        } catch (_) {}
         state.user = null;
         state.syncState = 'idle';
         state.savedIds = new Set();
@@ -5494,59 +5509,49 @@
           return;
         }
 
-        if (state.authMode === 'signup') {
-          if (!password || password.length < 6) {
-            state.authNotice = { kind: 'error', text: '請輸入最少 6 位密碼。' };
-            renderAuthModalBody();
-            return;
-          }
-          const { data, error } = await sbClient.auth.signUp({
-            email,
-            password,
-            options: { emailRedirectTo: redirectTo }
-          });
-          if (error) {
-            state.authNotice = { kind: 'error', text: `註冊失敗：${error.message}` };
-            renderAuthModalBody();
-          } else if (data && data.session && data.session.user) {
-            state.user = data.session.user;
-            renderSyncUi();
-            closeAuthModal();
-            showToast('註冊成功，已自動登入！');
-          } else {
-            state.authNotice = {
-              kind: 'ok',
-              text: `驗證電郵已寄出至 ${email}，請到收件箱點擊確認連結即可完成註冊並啟用收藏及新增活動功能。`
-            };
-            renderAuthModalBody();
-          }
+        if (!password || password.length < 6) {
+          state.authNotice = { kind: 'error', text: '請輸入最少 6 位密碼。' };
+          renderAuthModalBody();
           return;
         }
-
-        // Password sign in
         if (submitBtn) submitBtn.textContent = '登入中…';
-        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
-        if (error) {
-          const unconfirmed = /not confirmed/i.test(error.message || '');
-          state.authNotice = {
-            kind: 'error',
-            text: unconfirmed
-              ? '電郵未完成驗證：請到收件箱撳確認連結，再返嚟登入。'
-              : '電郵或密碼唔啱。密碼已保留，可以撳眼仔睇下有冇打錯字；唔記得就撳「忘記密碼？」。'
-          };
-          renderAuthModalBody();
-          const pw = document.getElementById('authPassword');
-          if (pw) {
-            pw.focus();
-            pw.setSelectionRange?.(pw.value.length, pw.value.length);
-          }
-        } else {
-          if (data && data.user) {
-            state.user = data.user;
+        const onSignedIn = (user, msg) => {
+          if (user) {
+            state.user = user;
             renderSyncUi();
           }
           closeAuthModal();
-          showToast('歡迎返嚟，已登入帳號');
+          showToast(msg);
+        };
+        const signIn = await sbClient.auth.signInWithPassword({ email, password });
+        if (!signIn.error) {
+          onSignedIn(signIn.data && signIn.data.user, '歡迎返嚟，已登入帳號');
+          return;
+        }
+        if (/not confirmed/i.test(signIn.error.message || '')) {
+          state.authNotice = { kind: 'error', text: '呢個電郵之前註冊咗但未驗證：請撳下面「寄登入連結到電郵」，一撳就登入。' };
+          renderAuthModalBody();
+          return;
+        }
+        // Wrong password, or a new email: try making the account. An existing email refuses, so it was the password.
+        const signUp = await sbClient.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } });
+        if (!signUp.error && signUp.data && signUp.data.session) {
+          onSignedIn(signUp.data.session.user, '已開好帳號並登入');
+          return;
+        }
+        const exists = (signUp.error && /already|registered|exists/i.test(signUp.error.message || '')) ||
+          (signUp.data && signUp.data.user && Array.isArray(signUp.data.user.identities) && signUp.data.user.identities.length === 0);
+        state.authNotice = {
+          kind: 'error',
+          text: exists || !signUp.error
+            ? '密碼唔啱。密碼已保留，可以撳眼仔睇下有冇打錯字；唔記得就撳「忘記密碼？」。'
+            : `登入唔到：${signUp.error.message}`
+        };
+        renderAuthModalBody();
+        const pw = document.getElementById('authPassword');
+        if (pw) {
+          pw.focus();
+          pw.setSelectionRange?.(pw.value.length, pw.value.length);
         }
       }
     });

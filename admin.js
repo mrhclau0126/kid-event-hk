@@ -28,9 +28,19 @@
     custom: '自訂出發點'
   };
 
+
+  // Tab-only auth lock: the shared navigator.locks one can be held forever by a frozen background tab.
+  const tabAuthLocks = {};
+  function tabAuthLock(name, _timeout, fn) {
+    const prev = tabAuthLocks[name] || Promise.resolve();
+    const run = prev.catch(() => {}).then(() => fn());
+    tabAuthLocks[name] = run.catch(() => {});
+    return run;
+  }
+
   const sb = window.supabase
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: tabAuthLock }
       })
     : null;
 

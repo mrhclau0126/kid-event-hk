@@ -5508,3 +5508,45 @@ body.has-lightbox {
     min-height: var(--touch-target);
   }
 }
+
+/* Banner card buttons: a tidy 2 x 2 grid, every button the same height */
+.banner-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.banner-actions > .btn {
+  width: 100%;
+  min-width: 0;
+  height: var(--touch-target);
+  justify-content: center;
+}
+
+.banner-actions .banner-icon-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.banner-actions .hide-label-btn {
+  width: 100%;
+  height: var(--touch-target);
+  justify-content: center;
+}
+
+.banner-actions .banner-icon-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.banner-actions .banner-icon-group .icon-btn {
+  width: 100%;
+  height: var(--touch-target);
+}
+
+.auth-alt-btn {
+  align-self: center;
+}
