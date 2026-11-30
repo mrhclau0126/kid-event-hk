@@ -5048,3 +5048,38 @@ body.has-lightbox {
     justify-content: center;
   }
 }
+
+/* 收藏: ended events folded into one collapsed row at the bottom */
+.plan-ended-summary {
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background-color: var(--surface-raised);
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-ended-summary::-webkit-details-marker {
+  display: none;
+}
+
+.plan-ended-chevron {
+  flex-shrink: 0;
+  transition: transform var(--dur-micro) var(--ease);
+}
+
+.plan-ended[open] .plan-ended-chevron {
+  transform: rotate(90deg);
+}
+
+.plan-ended .plan-row {
+  background-color: var(--surface-raised);
+  color: var(--ink-2);
+}

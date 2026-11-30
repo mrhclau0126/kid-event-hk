@@ -208,7 +208,7 @@
     ['限定活動 {}', 'Limited {0}'], ['特別場次 {}', 'Special {0}'], ['長駐開放 {}', 'Ongoing open {0}'], ['已排行程 {}', 'Planned {0}'], ['{#} 項', '{0} items'],
     ['當日開放長駐／商場裝置（{} 項）', 'Ongoing exhibitions & mall displays open today ({0})'], ['{}（六）至 {}（日）', '{0} (Sat) – {1} (Sun)'],
     ['{}（日・本週末餘下場次）', '{0} (Sun · rest of this weekend)'], ['共 {} 場限定活動', '{0} limited events'], ['{} 場限定', '{0} limited'], ['{} 至 {}', '{0} – {1}'],
-    ['已結束活動歸檔（{} 項・已自動隱藏）', 'Ended events archive ({0}, hidden)'], ['{} 結束', 'Ended {0}'], ['{} 項活動', '{0} events'], ['{} 項收藏', '{0} saved'],
+    ['已結束活動歸檔（{} 項・已自動隱藏）', 'Ended events archive ({0}, hidden)'], ['{} 結束', 'Ended {0}'], ['{} 項活動', '{0} events'], ['{} 項收藏', '{0} saved'], ['已結束 {} 項', 'Ended ({0})'],
     ['限定 {}｜特別場次 {}｜長駐 {}｜已排 {}', 'Limited {0} | Special {1} | Ongoing {2} | Planned {3}'], ['限定 {}｜特別場次 {}｜長駐 {}', 'Limited {0} | Special {1} | Ongoing {2}'],
     ['限定／特別場次 {}', 'Limited / special {0}'], ['長駐展覽 {}', 'Ongoing {0}'], ['長駐至 {}', 'Ongoing until {0}'], ['{}｜只此一日', '{0} | one day only'],
     ['{}一帶｜{} 個活動', 'Around {0} | {1} events'], ['限定 {}｜場次 {}｜長駐 {}', 'Limited {0} | Sessions {1} | Ongoing {2}'], ['長駐展覽・{} 項', 'Ongoing exhibitions · {0}'],

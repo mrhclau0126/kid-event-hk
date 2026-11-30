@@ -3407,8 +3407,7 @@
 
     let savedHtml = '';
     if (savedEvents.length > 0) {
-      const savedRows = savedEvents
-        .map((ev) => {
+      const renderSavedRow = (ev) => {
           const planned = isPlanned(ev.id);
           const defaultDate =
             (ev.dates && ev.dates.find((d) => d >= today)) ||
@@ -3444,14 +3443,29 @@
               </div>
             </div>
           `;
-        })
-        .join('');
+      };
+      // Ended events sit in a collapsed group at the bottom so the live ones stay on top.
+      const endedEvents = savedEvents.filter((ev) => isEventExpired(ev, today));
+      const liveEvents = savedEvents.filter((ev) => !isEventExpired(ev, today));
+      const savedRows =
+        liveEvents.map(renderSavedRow).join('') +
+        (endedEvents.length
+          ? `
+            <details class="plan-ended" data-plan-ended${state.planEndedOpen ? ' open' : ''}>
+              <summary class="plan-ended-summary">
+                <span>已結束 ${endedEvents.length} 項</span>
+                <svg class="plan-ended-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+              </summary>
+              ${endedEvents.map(renderSavedRow).join('')}
+            </details>
+          `
+          : '');
 
       savedHtml = `
         <div class="plan-day-group plan-saved-group">
           <div class="plan-day-head">
             <span class="plan-day-title"><span class="plan-saved-head-icon">${ICONS.heart}</span><span>已收藏心水活動</span></span>
-            <span class="mono-stat">${savedEvents.length} 項收藏</span>
+            <span class="mono-stat">${liveEvents.length} 項收藏</span>
           </div>
           ${savedRows}
         </div>
@@ -3459,6 +3473,9 @@
     }
 
     container.innerHTML = savedHtml + groupsHtml;
+    container.querySelector('[data-plan-ended]')?.addEventListener('toggle', (e) => {
+      state.planEndedOpen = e.currentTarget.open;
+    });
   }
 
   function renderDetailDrawer() {
