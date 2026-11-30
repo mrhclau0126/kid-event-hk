@@ -40,6 +40,10 @@ const WATCH_SOURCES = [
   { id: 'hkhistory', tier: 'official', kind: 'html', name: '香港歷史博物館', url: 'https://hk.history.museum/tc/web/mh/index.html' },
   { id: 'science', tier: 'official', kind: 'html', name: '香港科學館', url: 'https://hk.science.museum/tc/web/scm/exhibition/cg.html' },
   { id: 'afcd', tier: 'official', kind: 'html', name: '漁護署郊野公園活動', url: 'https://www.afcd.gov.hk/tc_chi/country/cou_wha/event_announancement.html' },
+  { id: 'kfbg', tier: 'official', kind: 'html', name: '嘉道理農場暨植物園（農莊／自然工作坊）', url: 'https://www.kfbg.org/tc/events/' },
+  { id: 'producegreen', tier: 'official', kind: 'html', name: '綠田園基金（有機農莊／自然教育）', url: 'https://www.producegreen.org.hk/' },
+  { id: 'legoland', tier: 'official', kind: 'html', name: '香港樂高探索中心 LEGOLAND', url: 'https://www.legolanddiscoverycentre.com/hong-kong/' },
+  { id: 'monopolydreams', tier: 'official', kind: 'html', name: '大富翁夢想世界 Monopoly Dreams', url: 'https://www.monopolydreams.com/hk' },
 
   // --- Major HK Malls ---
   { id: 'onenorth', tier: 'official', kind: 'html', name: '元朗朗壹廣場 One North', url: 'https://www.onenorth.com.hk/tc/whats-on/happenings/' },
@@ -74,7 +78,10 @@ const WATCH_SOURCES = [
   { id: 'timable_family', tier: 'radar', kind: 'html', name: 'Timable 親子活動線索雷達（須反查官網／單張核實）', url: 'https://timable.com/zh-hk/hk/events?cat=family' },
   { id: 'sundaykiss_radar', tier: 'radar', kind: 'html', name: 'SundayKiss 親子好去處（免登入媒體雷達）', url: 'https://www.sundaykiss.com/category/%E8%A6%AA%E5%AD%90%E5%A5%BD%E5%8E%BB%E8%99%95/' },
   { id: 'weekendhk_radar', tier: 'radar', kind: 'html', name: 'WeekendHK 新假期親子好去處（免登入媒體雷達）', url: 'https://www.weekendhk.com/tag/%E8%A6%AA%E5%AD%90%E5%A5%BD%E5%8E%BB%E8%99%95/' },
-  { id: 'hk01_parenting', tier: 'radar', kind: 'html', name: 'HK01 親子頻道（免登入媒體雷達）', url: 'https://www.hk01.com/channel/310/%E8%A6%AA%E5%AD%90' }
+  { id: 'hk01_parenting', tier: 'radar', kind: 'html', name: 'HK01 親子頻道（免登入媒體雷達）', url: 'https://www.hk01.com/channel/310/%E8%A6%AA%E5%AD%90' },
+  { id: 'hk01_space', tier: 'radar', kind: 'html', name: '01 空間（收費手作坊／親子體驗雷達）', url: 'https://space.hk01.com/' },
+  { id: 'eventbrite_hk', tier: 'radar', kind: 'html', name: 'Eventbrite HK 親子教育活動雷達（只收單次特色／節日場）', url: 'https://www.eventbrite.hk/b/hong-kong-sar/family-and-education/' },
+  { id: 'artmate_hk', tier: 'radar', kind: 'html', name: 'art-mate 香港演出／兒童劇場雷達', url: 'https://www.art-mate.net/' }
 ];
 
 function loadJson(p, fallback) {
