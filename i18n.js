@@ -58,7 +58,7 @@
     // Navigation & headers
     '月曆': 'Calendar', '活動': 'Events', '地圖': 'Map', '收藏': 'Saved', '全部': 'All', '地區': 'District', '重設': 'Reset', '讀取中': 'Loading',
     '重設篩選': 'Reset filters', '重設全部篩選': 'Reset all filters', '重設篩選睇全部': 'Reset filters to see all', '全部活動一次睇晒': 'See all events',
-    '全部週末': 'All weekends', '回到今日': 'Today', '14 日視圖': '14 days', '整月': 'Month', '資料同步中': 'Syncing data',
+    '全部週末': 'All weekends', '回到今日': 'Today', '14 日視圖': '14 days', '7 日視圖': '7 days', '整月': 'Month', '資料同步中': 'Syncing data',
     '每日自動更新全港最新親子活動': 'Updated daily with the latest family events across Hong Kong',
     '育兒活動集匯': 'Family events hub', '全部活動': 'All events', '限定場次同長駐活動，附泊車、距離同官方連結': 'Limited and ongoing events, with parking, distance and official links',
     '排序方式': 'Sort by', '按預設順序': 'Default order', '最多人收藏（人氣優先）': 'Most saved first', '有明確泊車優先': 'Confirmed parking first', '免費活動優先': 'Free events first',
@@ -66,7 +66,7 @@
     '香港地圖': 'Hong Kong map', '按區域搵下，睇下有咩活動進行中，Join！': 'Browse by district, see what’s on right now — and join in!', '今日': 'Today', '今個週末': 'This weekend', '未來 14 日': 'Next 14 days', '全港地圖': 'All of HK',
     '地圖上嘅活動': 'Events on the map', '返回主頁': 'Back to home', '返回 GO KIDS HK 主頁': 'Back to GO KIDS HK home', '週末親子精選': 'Weekend picks',
     '一齊揀星期六、日嘅限定場次，順手睇埋距離同泊車': 'Pick Saturday and Sunday sessions, with distance and parking at a glance',
-    '慢慢去都得，按完結日排': 'No rush — sorted by end date', '今日截止／即將完結': 'Ending today / ending soon', '即將完結': 'Ending soon',
+    '慢慢去都得，按完結日排': 'No rush — sorted by end date', '今日截止／即將完結': 'Ending today / ending soon', '今日進行中': 'On today', '今個星期即將舉行／完結': 'This week: starting and ending', '長駐｜今日特別場次': 'Ongoing | special session today', '今日進行中活動橫幅': 'On today banner', '本週即將舉行或完結活動橫幅': 'This week banner', '上一張本週活動': 'Previous', '下一張本週活動': 'Next', '即將完結': 'Ending soon',
     '聖誕檔期熱選': 'Christmas highlights', '今日截止': 'Ends today', '聽日截止': 'Ends tomorrow', '長駐展覽橫幅': 'Ongoing exhibitions banner',
     // Event actions & detail
     '查看詳情': 'Details', '分享': 'Share', '分享畀朋友': 'Share with friends', '加入日曆': 'Add to calendar', '連結': 'Link', '收藏活動': 'Save event',
@@ -202,7 +202,7 @@
     ['地區「{}」', 'District “{0}”'], ['分類「{}」', 'Category “{0}”'], ['搜尋「{}」', 'Search “{0}”'], ['目前正套用篩選：{}（顯示 {} / {} 項活動）', 'Filters on: {0} (showing {1} / {2} events)'],
     ['{}，㩒一下重設', '{0} — tap to reset'], ['育兒活動集匯｜最後更新：{}', 'Family events | last updated {0}'], ['{#} 日後截止（{}）', 'Ends in {0} days ({1})'],
     ['長駐｜{} 開始', 'Ongoing | from {0}'], ['長駐｜至 {}', 'Ongoing | until {0}'], ['查看 {} 詳情', 'View {0} details'], 
-    ['今日截止 {} 項', '{0} end today'], ['7 日內完結 {} 項', '{0} end within 7 days'], ['{} 個長駐展覽，慢慢去都得；最快完結排先', '{0} ongoing exhibitions — no rush; soonest ending first'],
+    ['今日截止 {} 項', '{0} end today'], ['今日有 {} 項', '{0} on today'], ['即將舉行 {} 項', '{0} starting'], ['本週完結 {} 項', '{0} ending this week'], ['限定｜今日・至 {}', 'Limited | today, until {0}'], ['長駐｜{} 截止', 'Ongoing | ends {0}'], ['7 日內完結 {} 項', '{0} end within 7 days'], ['{} 個長駐展覽，慢慢去都得；最快完結排先', '{0} ongoing exhibitions — no rush; soonest ending first'],
     ['{} 月 {} 日至 {} 月 {} 日', '{1}/{0} – {3}/{2}'], ['限定，{}', 'Limited, {0}'], ['長駐展覽特別場次，{}', 'Special session, {0}'], ['長駐最後一日 {} 項', '{0} ongoing end today'],
     ['提早留意 {} 項', '{0} heads-up'], ['已排 {}', 'Planned {0}'], ['其餘 +{#} 場', '+{0} more'], ['長駐 {} 項', '{0} ongoing'], ['+{} 場', '+{0}'], ['長駐 {}', 'Ongoing {0}'],
     ['限定活動 {}', 'Limited {0}'], ['特別場次 {}', 'Special {0}'], ['長駐開放 {}', 'Ongoing open {0}'], ['已排行程 {}', 'Planned {0}'], ['{#} 項', '{0} items'],

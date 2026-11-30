@@ -124,7 +124,7 @@
     originCustom: '',
     travelMode: 'transit', // 'transit' | 'driving'
     view: 'calendar',
-    calMode: '14days', // '14days' | 'month'
+    calMode: '7days', // '7days' | 'month'
     fortnightStart: '2026-11-28',
     filter: 'all',
     district: 'all',
@@ -1595,9 +1595,7 @@
       state.currentMonth = { year: y, month: m };
     }
     const mode = params.get('mode');
-    if (mode === 'month' || mode === '14days') {
-      state.calMode = mode;
-    }
+    if (mode === 'month') state.calMode = 'month';
     const filter = params.get('filter');
     if (filter) state.filter = filter;
     const kind = params.get('kind');
@@ -1619,7 +1617,7 @@
     if (!authReady && hasPendingAuthCallbackInUrl()) return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
-    if (state.calMode !== '14days') params.set('mode', state.calMode);
+    if (state.calMode !== '7days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
     if (state.kindFilter !== 'all') params.set('kind', state.kindFilter);
     if (state.selectedDate) params.set('date', state.selectedDate);
@@ -2540,20 +2538,54 @@
     return null;
   }
 
-  // 今日截止 first, then anything ending within a week.
-  function pickClosingEvents(filteredEvents) {
+  // Top rail: only what is on today. 今日截止 first, then the newest additions.
+  function pickTodayEvents(filteredEvents) {
     const today = getTodayIso();
-    const horizon = addDays(today, 6);
-    return filteredEvents
-      .map((ev) => ({ ev, last: getLastOpenDate(ev, today), next: getNextOpenDate(ev, today) }))
-      .filter((x) => x.last && x.next && x.last <= horizon)
-      .sort((a, b) => a.last.localeCompare(b.last) || (a.ev.scheduleType === 'dated' ? -1 : 1))
-      .map(({ ev, last, next }) => {
-        const daysLeft = Math.round((parseIso(last) - parseIso(today)) / 86400000);
-        const stamp = daysLeft === 0 ? '今日截止' : daysLeft === 1 ? '聽日截止' : `${daysLeft} 日後截止（${formatShortDate(last)}）`;
-        const kindWord = ev.scheduleType === 'dated' ? '限定' : '長駐';
-        return { ev, featureDate: next, featureNote: '', stamp: `${kindWord}｜${stamp}`, tone: daysLeft === 0 ? 'is-urgent' : 'is-soon' };
-      });
+    const bucket = getDayBucket(today, filteredEvents);
+    const picks = [];
+    for (const entry of bucket.dated) {
+      const ev = entry.event;
+      if (entry.isSpecialOnOngoing) {
+        picks.push({ ev, featureDate: today, featureNote: entry.highlight || '', stamp: '長駐｜今日特別場次', tone: 'is-soon', endsToday: false });
+        continue;
+      }
+      const last = getLastOpenDate(ev, today);
+      const endsToday = last === today;
+      const stamp = endsToday ? '限定｜今日截止' : `限定｜今日・至 ${formatShortDate(last)}`;
+      picks.push({ ev, featureDate: today, featureNote: entry.highlight || '', stamp, tone: endsToday ? 'is-urgent' : 'is-soon', endsToday });
+    }
+    for (const ev of bucket.ending) {
+      if (picks.some((p) => p.ev.id === ev.id)) continue;
+      picks.push({ ev, featureDate: today, featureNote: '', stamp: '長駐｜今日截止', tone: 'is-urgent', endsToday: true });
+    }
+    return sortNewestAddedFirst(picks).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
+  }
+
+  // Second rail: the rest of the week (tomorrow to 6 days on) — events starting and events ending, by date.
+  function pickWeekEvents(filteredEvents, todayIds) {
+    const today = getTodayIso();
+    const from = addDays(today, 1);
+    const to = addDays(today, 6);
+    const picks = [];
+    for (const ev of filteredEvents) {
+      if (ev.isAlert || todayIds.has(ev.id)) continue;
+      if (ev.scheduleType === 'dated') {
+        const next = getNextOpenDate(ev, from);
+        if (!next || next > to) continue;
+        const wd = WEEKDAYS_ZH[parseIso(next).getDay()].replace('星期', '週');
+        picks.push({ ev, key: next, kind: 'start', featureDate: next, featureNote: '', stamp: `限定｜${formatShortDate(next)} ${wd}`, tone: 'is-soon' });
+      } else if (ev.scheduleType === 'ongoing' && ev.ongoingRange) {
+        const { start, end } = ev.ongoingRange;
+        if (start >= from && start <= to) {
+          picks.push({ ev, key: start, kind: 'start', featureDate: start, featureNote: '', stamp: `長駐｜${formatShortDate(start)} 開始`, tone: 'is-soon' });
+        } else if (start <= today && end >= from && end <= to) {
+          const daysLeft = Math.round((parseIso(end) - parseIso(today)) / 86400000);
+          const stamp = daysLeft === 1 ? '長駐｜聽日截止' : `長駐｜${formatShortDate(end)} 截止`;
+          picks.push({ ev, key: end, kind: 'end', featureDate: getNextOpenDate(ev, today), featureNote: '', stamp, tone: 'is-soon' });
+        }
+      }
+    }
+    return sortNewestAddedFirst(picks).sort((a, b) => a.key.localeCompare(b.key));
   }
 
   function pickOngoingEvents(filteredEvents) {
@@ -2580,7 +2612,7 @@
   }
 
   function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
-    const picks = sortNewestAddedFirst(picksOverride || pickFeaturedBannerEvents(filteredEvents));
+    const picks = picksOverride || sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents));
     if (!picks.length) return '';
 
     return picks
@@ -2644,28 +2676,46 @@
       `;
     }).join('');
 
-    // Top rail: what disappears soonest. Fall back to the weekend picks if nothing ends this week.
-    const closing = pickClosingEvents(filteredEvents);
+    // Top rail: what is on today. Falls back to the weekend picks on a day with nothing on.
+    const todayPicks = pickTodayEvents(filteredEvents);
     const title = document.getElementById('featuredBannerTitle');
-    if (closing.length) {
-      const todayCount = closing.filter((p) => p.stamp.endsWith('今日截止')).length;
-      if (title) title.textContent = todayCount ? '今日截止／即將完結' : '即將完結';
+    if (todayPicks.length) {
+      const endingCount = todayPicks.filter((p) => p.endsToday).length;
+      if (title) title.textContent = '今日進行中';
       dates.innerHTML = `
-        <span class="featured-wk-chip is-urgent"><span>今日截止 ${todayCount} 項</span></span>
-        <span class="featured-wk-chip"><span>7 日內完結 ${closing.length} 項</span></span>
+        ${endingCount ? `<span class="featured-wk-chip is-urgent"><span>今日截止 ${endingCount} 項</span></span>` : ''}
+        <span class="featured-wk-chip"><span>今日有 ${todayPicks.length} 項</span></span>
       `;
     } else if (title) {
       title.textContent = '週末親子精選';
     }
-    const html = buildFeaturedBannersHtml(filteredEvents, closing.length ? closing : null);
+    const html = buildFeaturedBannersHtml(filteredEvents, todayPicks.length ? todayPicks : null);
     rail.innerHTML = html;
     showcase.hidden = !html;
 
-    // Second rail: ongoing shows, soonest-ending first.
+    // Second rail: rest of this week — starting soon or about to end.
+    const weekShowcase = document.getElementById('weekShowcase');
+    const weekRail = document.getElementById('weekRail');
+    if (weekShowcase && weekRail) {
+      const weekPicks = pickWeekEvents(filteredEvents, new Set(todayPicks.map((p) => p.ev.id)));
+      weekRail.innerHTML = weekPicks.length ? buildFeaturedBannersHtml(filteredEvents, weekPicks) : '';
+      weekShowcase.hidden = !weekPicks.length;
+      const weekDates = document.getElementById('weekRailDates');
+      if (weekDates) {
+        const starting = weekPicks.filter((p) => p.kind === 'start').length;
+        const ending = weekPicks.length - starting;
+        weekDates.innerHTML = `
+          ${starting ? `<span class="featured-wk-chip"><span>即將舉行 ${starting} 項</span></span>` : ''}
+          ${ending ? `<span class="featured-wk-chip"><span>本週完結 ${ending} 項</span></span>` : ''}
+        `;
+      }
+    }
+
+    // Third rail: ongoing shows, newest additions first, then soonest-ending.
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
-      const ongoing = state.kindFilter === 'limited' ? [] : pickOngoingEvents(filteredEvents);
+      const ongoing = state.kindFilter === 'limited' ? [] : sortNewestAddedFirst(pickOngoingEvents(filteredEvents));
       ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
       ongoingShowcase.hidden = !ongoing.length;
       const sub = document.getElementById('ongoingRailSub');
@@ -2680,7 +2730,7 @@
     const grid = document.getElementById('calendarGrid');
     if (!grid) return;
 
-    const isFortnight = state.calMode === '14days';
+    const isFortnight = state.calMode === '7days';
     if (workbench) workbench.classList.toggle('is-fortnight', isFortnight);
     grid.classList.toggle('is-fortnight', isFortnight);
     if (weekdayRow) weekdayRow.hidden = isFortnight;
@@ -2695,7 +2745,7 @@
 
     if (isFortnight) {
       const startIso = state.fortnightStart || state.selectedDate || todayIso;
-      const endIso = addDays(startIso, 13);
+      const endIso = addDays(startIso, 6);
       if (monthLabel) {
         const sDt = parseIso(startIso);
         const eDt = parseIso(endIso);
@@ -2703,7 +2753,7 @@
       }
 
       const cellsHtml = [];
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 7; i++) {
         const iso = addDays(startIso, i);
         const dt = parseIso(iso);
         const dow = dt.getDay();
@@ -4950,10 +5000,10 @@
       clearBtn.addEventListener('click', resetAllFilters);
     }
 
-    // Period navigation (14 days or Month)
+    // Period navigation (7 days or Month)
     document.getElementById('prevPeriodBtn')?.addEventListener('click', () => {
-      if (state.calMode === '14days') {
-        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, -14);
+      if (state.calMode === '7days') {
+        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, -7);
         state.selectedDate = state.fortnightStart;
         const [y, m] = state.selectedDate.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
@@ -4970,8 +5020,8 @@
     });
 
     document.getElementById('nextPeriodBtn')?.addEventListener('click', () => {
-      if (state.calMode === '14days') {
-        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, 14);
+      if (state.calMode === '7days') {
+        state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, 7);
         state.selectedDate = state.fortnightStart;
         const [y, m] = state.selectedDate.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
