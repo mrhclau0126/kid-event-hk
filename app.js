@@ -119,7 +119,8 @@
     dataset: null,
     datasetSource: 'local', // 'supabase' | 'local' | 'imported'
     customEvents: [],
-    plans: [], // [{ id, eventId, date, note, done }]
+    plans: [], // [{ id, eventId, date, time, endTime, note, done }]
+    planCalAnchor: null, // 我的行程 calendar: a date inside the shown range
     savedIds: new Set(),
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
@@ -575,6 +576,8 @@
     addToPlan: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-backpack-add"></use></svg>',
     chevronDown: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
     chevronUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
+    memberLock: '<svg class="member-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-lock"></use></svg>',
+    plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-plus"></use></svg>',
     trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>'
   };
 
@@ -1259,14 +1262,21 @@
   }
 
   function renderHideIconButton(ev) {
-    if (!state.user) return '';
-    const hidden = state.hiddenIds.has(ev.id);
-    const label = hidden ? '取消不感興趣' : '我不感興趣';
+    const hidden = Boolean(state.user) && state.hiddenIds.has(ev.id);
+    const label = !state.user ? '我不感興趣（會員功能，登入後可用）' : hidden ? '取消不感興趣' : '我不感興趣';
     return `<button type="button" class="icon-btn hide-btn" data-toggle-hide="${esc(ev.id)}" aria-label="${esc(label)}" aria-pressed="${hidden}" title="${esc(label)}">${ICONS.eyeOff}</button>`;
+  }
+
+  // Banner cards: a labelled button, so parents see the option (and the lock tells them it needs an account).
+  function renderHideLabelButton(ev) {
+    const hidden = Boolean(state.user) && state.hiddenIds.has(ev.id);
+    const label = !state.user ? '我不感興趣（會員功能，登入後可用）' : hidden ? '取消不感興趣' : '我不感興趣';
+    return `<button type="button" class="btn btn-sm btn-quiet hide-btn hide-label-btn" data-toggle-hide="${esc(ev.id)}" aria-label="${esc(label)}" aria-pressed="${hidden}" title="${esc(label)}">${ICONS.eyeOff}<span>${hidden ? '取消不感興趣' : '不感興趣'}</span>${ICONS.memberLock}</button>`;
   }
 
   function toggleHidden(eventId) {
     if (!state.user) {
+      setPendingAuthAction({ type: 'hide', eventId });
       openAuthModal('hide');
       return;
     }
@@ -1289,9 +1299,14 @@
     if (!chip) return;
     const signedIn = Boolean(state.user);
     if (!signedIn && state.filter === 'hidden') state.filter = 'all';
-    chip.hidden = !signedIn;
+    chip.hidden = false;
     const count = document.getElementById('chipHiddenCount');
-    if (count) count.textContent = String(state.hiddenIds.size);
+    if (count) {
+      count.textContent = String(state.hiddenIds.size);
+      count.hidden = !signedIn;
+    }
+    chip.querySelector('.member-lock')?.remove();
+    if (!signedIn) chip.insertAdjacentHTML('beforeend', ICONS.memberLock);
   }
 
   function renderSaveIconButton(ev) {
@@ -1387,7 +1402,8 @@
     return null;
   }
 
-  async function openAddEventModal() {
+  async function openAddEventModal(prefill) {
+    const pf = prefill && !(prefill instanceof Event) ? prefill : {};
     const user = await ensureSignedInUser();
     if (!user) {
       setPendingAuthAction({ type: 'addEvent' });
@@ -1395,7 +1411,11 @@
       return;
     }
     const dateInput = document.getElementById('customDate');
-    if (dateInput) dateInput.value = state.selectedDate;
+    if (dateInput) dateInput.value = pf.date || (state.view === 'plan' && state.planCalAnchor) || state.selectedDate;
+    const startInput = document.getElementById('customTime');
+    if (startInput) startInput.value = pf.time || '';
+    const endInput = document.getElementById('customEndTime');
+    if (endInput) endInput.value = pf.endTime || '';
     const addBackdrop = document.getElementById('addEventBackdrop');
     if (addBackdrop) {
       const wasHidden = addBackdrop.hidden;
@@ -1431,6 +1451,8 @@
       renderAll();
     } else if (action.type === 'addEvent') {
       openAddEventModal();
+    } else if (action.type === 'hide' && action.eventId) {
+      if (!state.hiddenIds.has(action.eventId)) toggleHidden(action.eventId);
     }
   }
 
@@ -1488,7 +1510,13 @@
             }
           } catch (_) {}
           renderSyncUi();
-          closeAuthModal();
+          if (event === 'PASSWORD_RECOVERY') {
+            state.authMode = 'recover';
+            state.authNotice = null;
+            setTimeout(() => openAuthModal(), 0);
+          } else if (state.authMode !== 'recover') {
+            closeAuthModal();
+          }
           // supabase-js deadlocks if this callback awaits another Supabase call; run the sync after it returns.
           setTimeout(async () => {
             await pullUserStateFromSupabase();
@@ -2266,8 +2294,14 @@
 
       lines.push('BEGIN:VEVENT');
       lines.push(`UID:${item.id}@kideventhk.local`);
-      lines.push(`DTSTART;VALUE=DATE:${dtCompact}`);
-      lines.push(`DTEND;VALUE=DATE:${nextCompact}`);
+      if (item.time) {
+        const endT = item.endTime || minutesToTime(timeToMinutes(item.time) + 60);
+        lines.push(`DTSTART:${dtCompact}T${item.time.replace(':', '')}00`);
+        lines.push(`DTEND:${dtCompact}T${endT.replace(':', '')}00`);
+      } else {
+        lines.push(`DTSTART;VALUE=DATE:${dtCompact}`);
+        lines.push(`DTEND;VALUE=DATE:${nextCompact}`);
+      }
       lines.push(`SUMMARY:${safeTitle}`);
       if (safeLoc) lines.push(`LOCATION:${safeLoc}`);
       if (safeDesc) lines.push(`DESCRIPTION:${safeDesc}`);
@@ -2290,6 +2324,7 @@
 
   // --- Rendering ---
   function renderSyncUi() {
+    document.body.classList.toggle('is-signed-in', Boolean(state.user));
     const authBtn = document.getElementById('openAuthBtn');
     const authLabel = document.getElementById('authBtnLabel');
     if (authLabel) {
@@ -2320,10 +2355,63 @@
     }
   }
 
+  const PASSWORD_TOGGLE = `<button type="button" class="icon-btn password-toggle" data-toggle-password aria-label="顯示密碼" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye"></use></svg></button>`;
+
   function renderAuthModalBody() {
     const body = document.getElementById('authModalBody');
     const titleEl = document.getElementById('authModalTitle');
     if (!body) return;
+    // Re-rendering must not wipe what the parent typed (a wrong password is often one letter off).
+    const typedEmail = document.getElementById('authEmail')?.value;
+    const typedPassword = document.getElementById('authPassword')?.value;
+    const restoreTyped = () => {
+      const em = document.getElementById('authEmail');
+      if (em && typedEmail) em.value = typedEmail;
+      const pw = document.getElementById('authPassword');
+      if (pw && typedPassword) pw.value = typedPassword;
+    };
+
+    if (state.authMode === 'recover' && state.user) {
+      if (titleEl) titleEl.textContent = '設定新密碼';
+      body.innerHTML = `
+        <p class="modal-desc">你已經用重設連結登入 ${esc(state.user.email || '')}。請設定新密碼，下次就用新密碼登入。</p>
+        <form class="form-stack" id="authNewPasswordForm">
+          <div class="form-row">
+            <label class="field-label" for="authNewPassword">新密碼（最少 6 位字元）</label>
+            <div class="password-wrap">
+              <input type="password" id="authNewPassword" class="text-input" required minlength="6" autocomplete="new-password">
+              ${PASSWORD_TOGGLE}
+            </div>
+          </div>
+          ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}">${esc(state.authNotice.text)}</div>` : ''}
+          <div class="modal-footer">
+            <span class="info-text">設定後會保持登入</span>
+            <button type="submit" class="btn btn-primary" id="authNewPasswordBtn">儲存新密碼</button>
+          </div>
+        </form>
+      `;
+      return;
+    }
+
+    if (state.authMode === 'reset' && !state.user) {
+      if (titleEl) titleEl.textContent = '重設密碼';
+      body.innerHTML = `
+        <p class="modal-desc">輸入註冊時用嘅電郵，我哋會寄一條重設密碼連結畀你。撳連結返嚟就可以設定新密碼。</p>
+        <form class="form-stack" id="authEmailForm">
+          <div class="form-row">
+            <label class="field-label" for="authEmail">電郵地址</label>
+            <input type="email" id="authEmail" class="text-input" required autocomplete="email" value="${esc(state.rememberedEmail || '')}" placeholder="name@gmail.com">
+          </div>
+          ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : ''}
+          <div class="modal-footer">
+            <button type="button" class="text-btn" data-auth-mode="signin">返回密碼登入</button>
+            <button type="submit" class="btn btn-primary" id="authSubmitBtn">寄重設密碼連結</button>
+          </div>
+        </form>
+      `;
+      restoreTyped();
+      return;
+    }
 
     if (state.user) {
       if (titleEl) titleEl.textContent = '會員帳號';
@@ -2364,7 +2452,7 @@
       return;
     }
 
-    if (titleEl) titleEl.textContent = state.authMode === 'signup' ? '免費註冊 GO KIDS HK 帳號' : '會員登入';
+    if (titleEl) titleEl.textContent = state.authMode === 'signup' ? '免費註冊 GO KIDS HK 帳號' : state.authMode === 'reset' ? '重設密碼' : '會員登入';
 
     const reasonText =
       state.authReason === 'save'
@@ -2374,8 +2462,10 @@
           : state.authReason === 'addEvent'
             ? '請先註冊或登入帳號，即可新增並管理自家親子活動。'
             : state.authReason === 'hide'
-              ? '請先登入帳號，即可將唔啱嘅活動移去「我不感興趣」。'
-              : '';
+              ? '「我不感興趣」係會員功能。登入後，唔啱嘅活動會由橫幅同清單收起。'
+              : state.authReason === 'plan'
+                ? '「我的行程」日曆係會員功能。登入後可以加入自己嘅活動、幫收藏活動排時間。'
+                : '';
 
     const isMagic = state.authMode === 'magic';
     const isSignup = state.authMode === 'signup';
@@ -2416,7 +2506,11 @@
             ? ''
             : `<div class="form-row">
                 <label class="field-label" for="authPassword">${isSignup ? '設定密碼（最少 6 位字元）' : '密碼'}</label>
-                <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? '設定至少 6 位密碼' : '輸入密碼'}">
+                <div class="password-wrap">
+                  <input type="password" id="authPassword" class="text-input" required minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}" placeholder="${isSignup ? '設定至少 6 位密碼' : '輸入密碼'}">
+                  ${PASSWORD_TOGGLE}
+                </div>
+                ${isSignup ? '' : '<button type="button" class="text-btn auth-forgot-btn" data-auth-mode="reset">忘記密碼？</button>'}
               </div>`
         }
         <label class="checkbox-row auth-remember-row">
@@ -2430,6 +2524,7 @@
         </div>
       </form>
     `;
+    restoreTyped();
     applyOAuthAvailability();
   }
 
@@ -2760,7 +2855,7 @@
               <div class="banner-actions">
                 ${renderCalendarLink(ev, featureDate)}
                 <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
-                <span class="banner-icon-actions">${renderHideIconButton(ev)}${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span>
+                <span class="banner-icon-actions">${renderHideLabelButton(ev)}<span class="banner-icon-group">${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span></span>
               </div>
             </div>
           </article>
@@ -3501,11 +3596,361 @@
     }
   }
 
+  // --- 我的行程 calendar: a Google-Calendar-style time grid of the parent's own events and saved events
+  // they gave a time to. Members only; signed-out parents see the empty grid with a sign-in card on top.
+  const PLAN_CAL_FIRST_HOUR = 7;
+  const PLAN_CAL_LAST_HOUR = 22;
+  const PLAN_CAL_HOUR_PX = 48;
+  const PLAN_CAL_WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+  function getPlanCalDayCount() {
+    return window.matchMedia('(max-width: 640px)').matches ? 3 : 7;
+  }
+
+  function getPlanCalStart() {
+    const anchor = state.planCalAnchor || getTodayIso();
+    if (getPlanCalDayCount() !== 7) return anchor;
+    const dow = (parseIso(anchor).getDay() + 6) % 7; // Monday first
+    return addDays(anchor, -dow);
+  }
+
+  function timeToMinutes(t) {
+    const m = /^(\d{1,2}):(\d{2})/.exec(t || '');
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  }
+
+  function minutesToTime(min) {
+    const clamped = Math.max(0, Math.min(23 * 60 + 59, min));
+    return `${pad2(Math.floor(clamped / 60))}:${pad2(clamped % 60)}`;
+  }
+
+  function formatPlanTime(p) {
+    if (!p.time) return '';
+    return p.endTime ? `${p.time}–${p.endTime}` : p.time;
+  }
+
+  function isOwnEvent(ev) {
+    return String(ev && ev.id).startsWith('custom-');
+  }
+
+  // Side-by-side lanes for blocks that overlap, like a desktop calendar.
+  function layoutPlanBlocks(blocks) {
+    blocks.sort((a, b) => a.start - b.start || b.end - a.end);
+    let cluster = [];
+    let clusterEnd = -1;
+    const flush = () => {
+      const lanes = Math.max(1, ...cluster.map((b) => b.lane + 1));
+      cluster.forEach((b) => {
+        b.lanes = lanes;
+      });
+      cluster = [];
+    };
+    for (const b of blocks) {
+      if (cluster.length && b.start >= clusterEnd) flush();
+      const laneEnds = [];
+      cluster.forEach((c) => {
+        laneEnds[c.lane] = Math.max(laneEnds[c.lane] || 0, c.end);
+      });
+      let lane = 0;
+      while (laneEnds[lane] != null && laneEnds[lane] > b.start) lane += 1;
+      b.lane = lane;
+      cluster.push(b);
+      clusterEnd = Math.max(clusterEnd, b.end);
+    }
+    if (cluster.length) flush();
+    return blocks;
+  }
+
+  function renderPlanCalendar(allMap) {
+    const host = document.getElementById('planCalendar');
+    if (!host) return;
+    const signedIn = Boolean(state.user);
+    const today = getTodayIso();
+    const dayCount = getPlanCalDayCount();
+    const start = getPlanCalStart();
+    const days = Array.from({ length: dayCount }, (_, i) => addDays(start, i));
+    const end = days[days.length - 1];
+    const plans = signedIn ? state.plans.filter((p) => allMap.has(p.eventId)) : [];
+
+    const firstMin = PLAN_CAL_FIRST_HOUR * 60;
+    const lastMin = PLAN_CAL_LAST_HOUR * 60;
+    const gridHeight = (PLAN_CAL_LAST_HOUR - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX;
+
+    const headCells = days
+      .map((d) => {
+        const dt = parseIso(d);
+        const isToday = d === today;
+        const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
+        return `<div class="pc-day-head${isToday ? ' is-today' : ''}${isWeekend ? ' is-weekend' : ''}"><span class="pc-dow">${PLAN_CAL_WEEKDAYS[dt.getDay()]}</span><span class="pc-date">${dt.getDate()}</span></div>`;
+      })
+      .join('');
+
+    const allDayCells = days
+      .map((d) => {
+        const chips = [];
+        for (const p of plans) {
+          if (p.date !== d || p.time) continue;
+          const ev = allMap.get(p.eventId);
+          chips.push(`<button type="button" class="pc-chip ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}" data-plan-open="${esc(p.id)}" title="${esc(ev.title)}">${esc(ev.title)}</button>`);
+        }
+        // Saved one-off events on their own dates, not given a time yet: a dashed chip to tap and schedule.
+        for (const id of signedIn ? state.savedIds : []) {
+          const ev = allMap.get(id);
+          if (!ev || ev.scheduleType !== 'dated' || !(ev.dates || []).includes(d)) continue;
+          if (plans.some((p) => p.eventId === id && p.date === d)) continue;
+          chips.push(`<button type="button" class="pc-chip is-saved" data-plan-schedule="${esc(id)}" data-date="${esc(d)}" title="${esc(ev.title)}">${esc(ev.title)}</button>`);
+        }
+        const shown = chips.slice(0, 3).join('');
+        const more = chips.length > 3 ? `<span class="pc-more">+${chips.length - 3}</span>` : '';
+        return `<div class="pc-allday-cell">${shown}${more}</div>`;
+      })
+      .join('');
+
+    const hourLabels = [];
+    for (let h = PLAN_CAL_FIRST_HOUR; h < PLAN_CAL_LAST_HOUR; h += 1) {
+      hourLabels.push(`<div class="pc-hour-label" style="height:${PLAN_CAL_HOUR_PX}px">${pad2(h)}:00</div>`);
+    }
+
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+    const columns = days
+      .map((d) => {
+        const slots = [];
+        for (let h = PLAN_CAL_FIRST_HOUR; h < PLAN_CAL_LAST_HOUR; h += 1) {
+          slots.push(
+            `<button type="button" class="pc-slot" style="top:${(h - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX}px;height:${PLAN_CAL_HOUR_PX}px" data-plan-slot="${d}|${pad2(h)}:00" aria-label="${esc(`新增 ${formatShortDate(d)} ${pad2(h)}:00 我的活動`)}" tabindex="-1"></button>`
+          );
+        }
+        const blocks = layoutPlanBlocks(
+          plans
+            .filter((p) => p.date === d && p.time)
+            .map((p) => {
+              const s = Math.max(firstMin, Math.min(lastMin - 30, timeToMinutes(p.time)));
+              const rawEnd = timeToMinutes(p.endTime);
+              const e = Math.min(lastMin, rawEnd != null && rawEnd > s ? rawEnd : s + 60);
+              return { p, start: s, end: Math.max(e, s + 30) };
+            })
+        );
+        const blocksHtml = blocks
+          .map((b) => {
+            const ev = allMap.get(b.p.eventId);
+            const top = ((b.start - firstMin) / 60) * PLAN_CAL_HOUR_PX;
+            const height = ((b.end - b.start) / 60) * PLAN_CAL_HOUR_PX - 2;
+            const width = 100 / b.lanes;
+            return `<button type="button" class="pc-block ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${b.p.done ? ' is-done' : ''}" data-plan-open="${esc(b.p.id)}" style="top:${top}px;height:${height}px;left:calc(${width * b.lane}% + 2px);width:calc(${width}% - 4px)"><span class="pc-block-time">${esc(formatPlanTime(b.p))}</span><span class="pc-block-title">${esc(ev.title)}</span></button>`;
+          })
+          .join('');
+        const nowLine =
+          d === today && nowMin >= firstMin && nowMin < lastMin
+            ? `<div class="pc-now" style="top:${((nowMin - firstMin) / 60) * PLAN_CAL_HOUR_PX}px" aria-hidden="true"></div>`
+            : '';
+        return `<div class="pc-col${d === today ? ' is-today' : ''}" style="height:${gridHeight}px">${slots.join('')}${blocksHtml}${nowLine}</div>`;
+      })
+      .join('');
+
+    const rangeLabel =
+      dayCount === 1 ? formatShortDate(start) : `${formatShortDate(start)} – ${formatShortDate(end)}`;
+    const scheduledCount = plans.filter((p) => p.date >= start && p.date <= end).length;
+    const cols = `--pc-days:${dayCount}`;
+
+    const prevScroll = host.querySelector('.pc-scroll')?.scrollTop;
+    host.innerHTML = `
+      <div class="pc-card${signedIn ? '' : ' is-locked'}" style="${cols}">
+        <div class="pc-toolbar">
+          <div class="pc-nav">
+            <button type="button" class="icon-btn" data-plan-cal-nav="-1" aria-label="上一段日子"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg></button>
+            <button type="button" class="btn btn-quiet btn-sm" data-plan-cal-nav="0">今日</button>
+            <button type="button" class="icon-btn" data-plan-cal-nav="1" aria-label="下一段日子"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>
+            <span class="pc-range">${esc(rangeLabel)}</span>
+          </div>
+          ${signedIn ? `<span class="mono-stat pc-count">${scheduledCount} 項行程</span>` : ''}
+        </div>
+        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>
+          <div class="pc-head-row">
+            <div class="pc-gutter-head"></div>
+            ${headCells}
+          </div>
+          <div class="pc-allday-row">
+            <div class="pc-gutter-head pc-allday-label">全日</div>
+            ${allDayCells}
+          </div>
+          <div class="pc-scroll">
+            <div class="pc-body">
+              <div class="pc-gutter">${hourLabels.join('')}</div>
+              ${columns}
+            </div>
+          </div>
+        </div>
+        ${
+          signedIn
+            ? ''
+            : `<div class="pc-lock">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+                <p class="pc-lock-title">我的行程日曆係會員功能</p>
+                <p class="pc-lock-desc">登入後可以加入自己嘅活動、幫收藏活動排時間，手機同電腦都會同步。</p>
+                <button type="button" class="btn btn-primary" data-open-auth-plan>登入／免費註冊</button>
+              </div>`
+        }
+      </div>
+    `;
+    const scroller = host.querySelector('.pc-scroll');
+    if (scroller) scroller.scrollTop = prevScroll != null ? prevScroll : (9 - PLAN_CAL_FIRST_HOUR) * PLAN_CAL_HOUR_PX;
+  }
+
+  // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
+  let scheduleCtx = null;
+
+  function setScheduleStatus(msg) {
+    const el = document.getElementById('scheduleStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function openScheduleModal({ eventId, planId, date } = {}) {
+    if (!state.user) {
+      openAuthModal('plan');
+      return;
+    }
+    const plan = planId ? state.plans.find((p) => p.id === planId) : null;
+    const evId = plan ? plan.eventId : eventId;
+    const ev = getAllEventsIncludingArchived().find((x) => x.id === evId);
+    if (!ev) return;
+    const today = getTodayIso();
+    const defaultDate =
+      date ||
+      (ev.dates && ev.dates.find((d) => d >= today)) ||
+      (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
+      today;
+    scheduleCtx = { eventId: evId, planId: plan ? plan.id : null };
+    const set = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.value = v || '';
+    };
+    const name = document.getElementById('scheduleEventName');
+    if (name) name.textContent = ev.title;
+    set('scheduleDate', plan ? plan.date : defaultDate);
+    set('scheduleTime', plan ? plan.time : '');
+    set('scheduleEndTime', plan ? plan.endTime : '');
+    set('scheduleNote', plan ? plan.note : '');
+    const removeBtn = document.getElementById('scheduleRemoveBtn');
+    if (removeBtn) removeBtn.hidden = !plan;
+    setScheduleStatus('');
+    const b = document.getElementById('scheduleBackdrop');
+    if (!b) return;
+    const wasHidden = b.hidden;
+    b.hidden = false;
+    if (wasHidden) pushAppHistory('schedule');
+  }
+
+  function closeScheduleModal(opts = {}) {
+    const b = document.getElementById('scheduleBackdrop');
+    if (!b || b.hidden) return false;
+    b.hidden = true;
+    scheduleCtx = null;
+    if (!opts.fromPop) popAppHistoryLayer('schedule');
+    return true;
+  }
+
+  function submitSchedule(e) {
+    e.preventDefault();
+    if (!scheduleCtx) return;
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const date = val('scheduleDate');
+    const time = val('scheduleTime');
+    let endTime = val('scheduleEndTime');
+    if (!date) return setScheduleStatus('請揀日期');
+    if (endTime && !time) return setScheduleStatus('請先填開始時間');
+    if (time && endTime && timeToMinutes(endTime) <= timeToMinutes(time)) return setScheduleStatus('完結時間要遲過開始時間');
+    if (!time) endTime = '';
+    const note = val('scheduleNote').slice(0, 120);
+
+    let plan = scheduleCtx.planId ? state.plans.find((p) => p.id === scheduleCtx.planId) : null;
+    const clash = state.plans.find((p) => p.eventId === scheduleCtx.eventId && p.date === date && p !== plan);
+    if (!plan && clash) plan = clash;
+    else if (plan && clash) state.plans = state.plans.filter((p) => p !== clash);
+    if (plan) {
+      Object.assign(plan, { date, time, endTime, note });
+    } else {
+      state.plans.push({
+        id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        eventId: scheduleCtx.eventId,
+        date,
+        time,
+        endTime,
+        note,
+        done: false
+      });
+    }
+    state.plans.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+    savePlans();
+    state.planCalAnchor = date;
+    closeScheduleModal();
+    renderAll();
+    showToast(`已排入 ${formatShortDate(date)}${time ? ` ${time}` : ''} 我的行程`);
+  }
+
+  function initPlanCalendar() {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-add-event]')) {
+        openAddEventModal();
+        return;
+      }
+      if (e.target.closest('[data-open-auth-plan]')) {
+        openAuthModal('plan');
+        return;
+      }
+      const nav = e.target.closest('[data-plan-cal-nav]');
+      if (nav) {
+        const dir = Number(nav.dataset.planCalNav);
+        state.planCalAnchor = dir === 0 ? getTodayIso() : addDays(getPlanCalStart(), dir * getPlanCalDayCount());
+        renderPlanView();
+        return;
+      }
+      const openPlan = e.target.closest('[data-plan-open]');
+      if (openPlan) {
+        openScheduleModal({ planId: openPlan.dataset.planOpen });
+        return;
+      }
+      const sched = e.target.closest('[data-plan-schedule]');
+      if (sched) {
+        openScheduleModal({ eventId: sched.dataset.planSchedule, date: sched.dataset.date });
+        return;
+      }
+      const slot = e.target.closest('[data-plan-slot]');
+      if (slot) {
+        const [date, time] = slot.dataset.planSlot.split('|');
+        openAddEventModal({ date, time, endTime: minutesToTime(timeToMinutes(time) + 60) });
+      }
+    });
+    document.getElementById('scheduleForm')?.addEventListener('submit', submitSchedule);
+    document.getElementById('closeScheduleBtn')?.addEventListener('click', () => closeScheduleModal());
+    document.getElementById('cancelScheduleBtn')?.addEventListener('click', () => closeScheduleModal());
+    document.getElementById('scheduleRemoveBtn')?.addEventListener('click', () => {
+      if (!scheduleCtx || !scheduleCtx.planId) return;
+      state.plans = state.plans.filter((p) => p.id !== scheduleCtx.planId);
+      savePlans();
+      closeScheduleModal();
+      renderAll();
+      showToast('已移出我的行程');
+    });
+    const backdrop = document.getElementById('scheduleBackdrop');
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeScheduleModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeScheduleModal();
+    });
+    window.matchMedia('(max-width: 640px)').addEventListener?.('change', () => {
+      if (state.view === 'plan') renderPlanView();
+    });
+  }
+
   function renderPlanView() {
     const container = document.getElementById('planContainer');
     if (!container) return;
 
     const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
+    renderPlanCalendar(allMap);
     const savedEvents = Array.from(state.savedIds)
       .map((id) => allMap.get(id))
       .filter(Boolean);
@@ -3514,8 +3959,8 @@
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
-          <p class="empty-title">暫時未有已排定行程或收藏活動</p>
-          <p>在「月曆」、「週末精選」或「全部活動」點擊心心收藏或「加入當日行程」，都會自動集中顯示喺呢度，方便一鍵加入行事曆。</p>
+          <p class="empty-title">暫時未有收藏活動</p>
+          <p>喺「月曆」或「活動」撳心心收藏，就會喺呢度出現；再撳「排時間」就會放入上面嘅日曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
@@ -3548,12 +3993,14 @@
                       <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
                       <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
                     </div>
-                    <input type="text" class="plan-note-input" data-plan-note="${esc(p.id)}" value="${esc(p.note)}" placeholder="加入時間或泊車備忘（例如：14:00 出發、泊一期車場）">
+                    ${p.time ? `<span class="meta-cell plan-time">${ICONS.clock}<span>${esc(formatPlanTime(p))}</span></span>` : ''}
+                    <input type="text" class="plan-note-input" data-plan-note="${esc(p.id)}" value="${esc(p.note)}" placeholder="備忘（例如：泊一期車場、帶水壺）">
                   </div>
                 </div>
                 <div class="dir-actions">
                   <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                   ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
+                  <button type="button" class="btn btn-sm btn-quiet" data-plan-open="${esc(p.id)}">${ICONS.clock}<span>改時間</span></button>
                   <button type="button" class="icon-btn" data-plan-remove="${esc(p.id)}" aria-label="移除行程">${ICONS.trash}</button>
                 </div>
               </div>
@@ -3603,6 +4050,7 @@
                 </div>
               </div>
               <div class="dir-actions">
+                ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet" data-plan-schedule="${esc(ev.id)}">${ICONS.clock}<span>${planned ? '改時間' : '排時間'}</span></button>`}
                 ${renderCalendarLink(ev, defaultDate)}
                 <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
@@ -3722,7 +4170,7 @@
           <span>${saved ? '已收藏' : window.GK_I18N && window.GK_I18N.lang === 'en' ? 'Save' : '收藏'}</span>
           ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
         </button>
-        ${state.user ? `<button type="button" class="btn btn-secondary" data-toggle-hide="${esc(ev.id)}" aria-pressed="${state.hiddenIds.has(ev.id)}">${ICONS.eyeOff}<span>${state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣'}</span></button>` : ''}
+        <button type="button" class="btn btn-secondary hide-btn" data-toggle-hide="${esc(ev.id)}" aria-pressed="${Boolean(state.user) && state.hiddenIds.has(ev.id)}">${ICONS.eyeOff}<span>${state.user && state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣'}</span>${ICONS.memberLock}</button>
       </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -4718,6 +5166,10 @@
 
       const filterChip = e.target.closest('#filterStrip .chip:not(.chip-reset)');
       if (filterChip) {
+        if (filterChip.dataset.filter === 'hidden' && !(await ensureSignedInUser())) {
+          openAuthModal('hide');
+          return;
+        }
         if (filterChip.dataset.filter === 'saved') {
           const user = await ensureSignedInUser();
           if (!user) {
@@ -4956,6 +5408,44 @@
       }
     });
 
+    document.addEventListener('click', (e) => {
+      const toggle = e.target.closest('[data-toggle-password]');
+      if (!toggle) return;
+      const input = toggle.parentElement?.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(show));
+      toggle.setAttribute('aria-label', show ? '隱藏密碼' : '顯示密碼');
+      toggle.querySelector('use')?.setAttribute('href', show ? '#glyph-eye-off' : '#glyph-eye');
+    });
+
+    document.addEventListener('submit', async (e) => {
+      if (!e.target || e.target.id !== 'authNewPasswordForm') return;
+      e.preventDefault();
+      if (!sbClient) return;
+      const pw = (document.getElementById('authNewPassword')?.value || '');
+      if (pw.length < 6) {
+        state.authNotice = { kind: 'error', text: '請輸入最少 6 位密碼。' };
+        renderAuthModalBody();
+        return;
+      }
+      const btn = document.getElementById('authNewPasswordBtn');
+      if (btn) btn.disabled = true;
+      const { error } = await sbClient.auth.updateUser({ password: pw });
+      if (error) {
+        state.authNotice = { kind: 'error', text: `改唔到密碼：${error.message}` };
+        renderAuthModalBody();
+        const input = document.getElementById('authNewPassword');
+        if (input) input.value = pw;
+        return;
+      }
+      state.authMode = 'signin';
+      state.authNotice = null;
+      closeAuthModal();
+      showToast('新密碼已儲存，下次用新密碼登入');
+    });
+
     // Email Auth form submit (Sign up / Password sign in / Magic link)
     document.addEventListener('submit', async (e) => {
       if (e.target && e.target.id === 'authEmailForm') {
@@ -4977,6 +5467,15 @@
           : 'https://gokids-hk.com/';
 
         if (submitBtn) submitBtn.disabled = true;
+
+        if (state.authMode === 'reset') {
+          const { error } = await sbClient.auth.resetPasswordForEmail(email, { redirectTo });
+          state.authNotice = error
+            ? { kind: 'error', text: `寄唔到重設連結：${error.message}` }
+            : { kind: 'ok', text: `重設密碼連結已寄到 ${email}。打開電郵撳連結，返嚟就可以設定新密碼（睇埋垃圾郵件）。` };
+          renderAuthModalBody();
+          return;
+        }
 
         if (state.authMode === 'magic') {
           const { error } = await sbClient.auth.signInWithOtp({
@@ -5025,10 +5524,22 @@
         }
 
         // Password sign in
+        if (submitBtn) submitBtn.textContent = '登入中…';
         const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
         if (error) {
-          state.authNotice = { kind: 'error', text: '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。' };
+          const unconfirmed = /not confirmed/i.test(error.message || '');
+          state.authNotice = {
+            kind: 'error',
+            text: unconfirmed
+              ? '電郵未完成驗證：請到收件箱撳確認連結，再返嚟登入。'
+              : '電郵或密碼唔啱。密碼已保留，可以撳眼仔睇下有冇打錯字；唔記得就撳「忘記密碼？」。'
+          };
           renderAuthModalBody();
+          const pw = document.getElementById('authPassword');
+          if (pw) {
+            pw.focus();
+            pw.setSelectionRange?.(pw.value.length, pw.value.length);
+          }
         } else {
           if (data && data.user) {
             state.user = data.user;
@@ -5295,6 +5806,7 @@
       if (closeLightbox({ fromPop: true })) return;
       if (closeAuthModal({ fromPop: true })) return;
       if (closeAddEventModal({ fromPop: true })) return;
+      if (closeScheduleModal({ fromPop: true })) return;
       if (closeDetail({ fromPop: true })) return;
       if (closeDaySheet({ fromPop: true })) return;
       if (state.view === 'map' && exitMapFocus({ fromPop: true })) return;
@@ -5354,6 +5866,9 @@
       if (!title || !date) return;
 
       const time = document.getElementById('customTime').value.trim();
+      let endTime = (document.getElementById('customEndTime')?.value || '').trim();
+      if (!time || (endTime && endTime <= time)) endTime = '';
+      const timeText = time ? (endTime ? `${time}–${endTime}` : time) : '';
       const location = document.getElementById('customLocation').value.trim();
       const parking = document.getElementById('customParking').value.trim();
       const costAge = document.getElementById('customCost').value.trim();
@@ -5367,7 +5882,7 @@
         id,
         title,
         tags: ['自訂活動'],
-        dateText: time ? `${date} ${time}` : date,
+        dateText: timeText ? `${date} ${timeText}` : date,
         location: location || '自訂地點',
         district: inferred ? inferred.label : location || '香港',
         region: '自訂',
@@ -5395,7 +5910,7 @@
         closedWeekdays: [],
         onlyWeekdays: null,
         needsConfirm: false,
-        primaryTime: time
+        primaryTime: timeText
       };
 
       state.customEvents.unshift(newEv);
@@ -5405,6 +5920,8 @@
           id: `plan-${Date.now()}`,
           eventId: id,
           date,
+          time,
+          endTime,
           note: '',
           done: false
         });
@@ -5414,10 +5931,11 @@
       e.target.reset();
       closeAddEventModal();
       state.selectedDate = date;
+      state.planCalAnchor = date;
       const [y, m] = date.split('-').map(Number);
       state.currentMonth = { year: y, month: m };
       renderAll();
-      showToast('已儲存自訂親子活動');
+      showToast(addToPlan ? '已加入我的行程' : '已儲存我的活動');
     });
 
     document.addEventListener('keydown', (e) => {
@@ -5447,6 +5965,7 @@
     bindEvents();
     initInstallApp();
     initEventTips();
+    initPlanCalendar();
     loadOAuthAvailability();
     trackView('open');
     renderAll();

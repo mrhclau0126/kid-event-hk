@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="75d5e6e457">
+  <meta name="gokids-build" content="d7b22fa656">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=75d5e6e457">
+  <link rel="stylesheet" href="./styles.css?v=d7b22fa656">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -113,6 +113,15 @@
     </symbol>
     <symbol id="glyph-eye-off" viewBox="0 0 24 24">
       <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"></path><path d="m2 2 20 20"></path>
+    </symbol>
+    <symbol id="glyph-lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+    </symbol>
+    <symbol id="glyph-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
     </symbol>
     <symbol id="glyph-megaphone" viewBox="0 0 24 24">
       <path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
@@ -438,6 +447,17 @@
           </div>
         </div>
       </div>
+      <div class="tip-cta mine-cta">
+        <div class="tip-cta-text">
+          <p class="tip-cta-title">有自己嘅活動？</p>
+          <p class="tip-cta-desc">生日會、playdate、興趣班都可以加入「我的行程」，同收藏活動一齊喺日曆睇（會員功能）</p>
+        </div>
+        <button type="button" class="btn btn-outline tip-cta-btn" data-open-add-event>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          <span>新增我的活動</span>
+          <svg class="member-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+        </button>
+      </div>
       <div class="tip-cta">
         <div class="tip-cta-text">
           <p class="tip-cta-title">知道有親子活動未上架？</p>
@@ -517,13 +537,19 @@
           <div class="section-title-row">
             <img class="section-mascot" src="./mascot-favorite.png?v=2" alt="" width="64" height="64" aria-hidden="true">
             <div>
-              <h2 class="section-title">我的收藏</h2>
-              <p class="section-desc">心心收藏嘅活動同排好日子嘅行程都喺度；登入後可以跨裝置同步</p>
+              <h2 class="section-title">我的行程</h2>
+              <p class="section-desc">自己嘅活動、排咗時間嘅收藏活動都喺日曆度；登入後手機同電腦同步</p>
             </div>
           </div>
         </div>
+        <button type="button" class="btn btn-primary plan-add-btn" data-open-add-event>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+          <span>新增我的活動</span>
+          <svg class="member-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+        </button>
       </div>
 
+      <div class="plan-calendar" id="planCalendar"></div>
       <div class="plan-container" id="planContainer"></div>
     </section>
 
@@ -736,7 +762,7 @@
   <div class="modal-backdrop" id="addEventBackdrop" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="addEventModalTitle">
       <div class="modal-head">
-        <h2 class="modal-title" id="addEventModalTitle">新增自訂親子活動</h2>
+        <h2 class="modal-title" id="addEventModalTitle">新增我的活動</h2>
         <button type="button" class="icon-btn" id="closeAddEventBtn" aria-label="關閉視窗">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
         </button>
@@ -746,14 +772,18 @@
           <label class="field-label" for="customTitle">活動名稱</label>
           <input type="text" id="customTitle" class="text-input" required placeholder="例如：西九海濱親子草地野餐">
         </div>
+        <div class="form-row">
+          <label class="field-label" for="customDate">日期</label>
+          <input type="date" id="customDate" class="text-input" required>
+        </div>
         <div class="form-grid-2">
           <div class="form-row">
-            <label class="field-label" for="customDate">日期</label>
-            <input type="date" id="customDate" class="text-input" required>
+            <label class="field-label" for="customTime">開始時間</label>
+            <input type="time" id="customTime" class="text-input" step="900">
           </div>
           <div class="form-row">
-            <label class="field-label" for="customTime">時間</label>
-            <input type="text" id="customTime" class="text-input" placeholder="14:00–17:00">
+            <label class="field-label" for="customEndTime">完結時間</label>
+            <input type="time" id="customEndTime" class="text-input" step="900">
           </div>
         </div>
         <div class="form-grid-2">
@@ -783,11 +813,53 @@
         <div class="modal-footer">
           <label class="checkbox-row">
             <input type="checkbox" id="customAddToPlan" checked>
-            <span>同時加入當日家庭行程</span>
+            <span>同時加入我的行程日曆</span>
           </label>
           <div class="modal-btn-group">
             <button type="button" class="btn btn-secondary" id="cancelAddEventBtn">取消</button>
             <button type="submit" class="btn btn-primary">儲存活動</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Schedule a saved or own event into 我的行程 -->
+  <div class="modal-backdrop" id="scheduleBackdrop" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="scheduleModalTitle">排入我的行程</h2>
+        <button type="button" class="icon-btn" id="closeScheduleBtn" aria-label="關閉視窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
+        </button>
+      </div>
+      <form class="modal-body form-stack" id="scheduleForm" novalidate>
+        <p class="schedule-event-name" id="scheduleEventName"></p>
+        <div class="form-row">
+          <label class="field-label" for="scheduleDate">日期</label>
+          <input type="date" id="scheduleDate" class="text-input" required>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="scheduleTime">開始時間</label>
+            <input type="time" id="scheduleTime" class="text-input" step="900">
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="scheduleEndTime">完結時間</label>
+            <input type="time" id="scheduleEndTime" class="text-input" step="900">
+          </div>
+        </div>
+        <p class="field-hint">唔填時間就放喺日曆頂嘅「全日」</p>
+        <div class="form-row">
+          <label class="field-label" for="scheduleNote">備忘</label>
+          <input type="text" id="scheduleNote" class="text-input" maxlength="120" placeholder="例如：泊一期停車場、帶水壺">
+        </div>
+        <p class="status-msg is-error" id="scheduleStatus" role="status" hidden></p>
+        <div class="modal-footer">
+          <button type="button" class="text-btn" id="scheduleRemoveBtn" hidden>移出行程</button>
+          <div class="modal-btn-group">
+            <button type="button" class="btn btn-secondary" id="cancelScheduleBtn">取消</button>
+            <button type="submit" class="btn btn-primary">儲存</button>
           </div>
         </div>
       </form>
@@ -829,10 +901,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=75d5e6e457"></script>
-  <script src="./events-data.js?v=75d5e6e457"></script>
-  <script src="./events-en.js?v=75d5e6e457"></script>
-  <script src="./i18n.js?v=75d5e6e457"></script>
-  <script src="./app.js?v=75d5e6e457"></script>
+  <script src="./parser.js?v=d7b22fa656"></script>
+  <script src="./events-data.js?v=d7b22fa656"></script>
+  <script src="./events-en.js?v=d7b22fa656"></script>
+  <script src="./i18n.js?v=d7b22fa656"></script>
+  <script src="./app.js?v=d7b22fa656"></script>
 </body>
 </html>

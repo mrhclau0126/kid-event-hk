@@ -5134,8 +5134,13 @@ body.has-lightbox {
     background-color: var(--surface);
   }
 
-  .filter-strip .chip.chip-hidden svg {
+  .filter-strip .chip.chip-hidden svg:not(.member-lock) {
     display: none;
+  }
+
+  .filter-strip .chip.chip-hidden .member-lock {
+    width: 14px;
+    height: 14px;
   }
 
   .filter-strip .chip.chip-hidden span:not(.chip-count) {
@@ -5143,5 +5148,363 @@ body.has-lightbox {
     white-space: normal;
     line-height: 1.15;
     text-align: center;
+  }
+}
+
+/* Member-only features: a small lock shows until the parent signs in */
+.member-lock {
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+
+.is-signed-in .member-lock {
+  display: none;
+}
+
+/* Banner cards: 不感興趣 labelled on the left, heart and share on the right */
+.banner-icon-actions {
+  width: 100%;
+  margin-left: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-icon-group {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.hide-label-btn {
+  min-height: 36px;
+  gap: var(--space-1);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+
+.plan-add-btn {
+  gap: var(--space-2);
+}
+
+/* Password field with show/hide, forgot-password link */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .text-input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  transform: translateY(-50%);
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.password-toggle:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+.auth-forgot-btn {
+  align-self: flex-end;
+}
+
+/* Schedule sheet */
+.schedule-event-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+#scheduleStatus {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.plan-time {
+  color: var(--ink-2);
+}
+
+/* 我的行程: time-grid calendar */
+.plan-calendar {
+  margin-bottom: var(--space-5);
+}
+
+.pc-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.pc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.pc-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pc-range {
+  margin-left: var(--space-2);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-head-row,
+.pc-allday-row,
+.pc-body {
+  display: grid;
+  grid-template-columns: 48px repeat(var(--pc-days), minmax(0, 1fr));
+}
+
+.pc-head-row {
+  border-bottom: 1px solid var(--border);
+}
+
+.pc-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.pc-day-head.is-weekend .pc-dow {
+  color: var(--accent-ink);
+}
+
+.pc-date {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.pc-day-head.is-today .pc-date {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.pc-allday-row {
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.pc-allday-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.pc-allday-cell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-left: 1px solid var(--border);
+}
+
+.pc-chip {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pc-chip.is-own,
+.pc-block.is-own {
+  background-color: var(--green-soft);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.pc-chip.is-plan,
+.pc-block.is-plan {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+
+.pc-chip.is-saved {
+  background-color: transparent;
+  border: 1px dashed var(--border-strong);
+  color: var(--ink-2);
+}
+
+.pc-more {
+  padding: 0 var(--space-1);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.pc-scroll {
+  max-height: 528px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pc-body {
+  position: relative;
+}
+
+.pc-hour-label {
+  padding-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-3);
+}
+
+.pc-col {
+  position: relative;
+  border-left: 1px solid var(--border);
+}
+
+.pc-col.is-today {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+}
+
+.pc-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.pc-slot:hover {
+  background-color: var(--surface-hover);
+}
+
+.pc-block {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  overflow: hidden;
+}
+
+.pc-block.is-done {
+  opacity: 0.6;
+}
+
+.pc-block-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pc-block-title {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.pc-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 2px;
+  background-color: var(--danger);
+  pointer-events: none;
+}
+
+.pc-card.is-locked .pc-scroll {
+  max-height: 336px;
+  overflow: hidden;
+}
+
+.pc-card.is-locked .pc-frame {
+  opacity: 0.5;
+}
+
+.pc-lock {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  z-index: 3;
+  width: min(320px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  text-align: center;
+}
+
+.pc-lock-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pc-lock-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+  .pc-head-row,
+  .pc-allday-row,
+  .pc-body {
+    grid-template-columns: 40px repeat(var(--pc-days), minmax(0, 1fr));
+  }
+
+  .pc-toolbar {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .hide-label-btn {
+    min-height: var(--touch-target);
   }
 }
