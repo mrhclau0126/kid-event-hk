@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="633711c8b1">
+  <meta name="gokids-build" content="1d25927d4d">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=633711c8b1">
+  <link rel="stylesheet" href="./styles.css?v=1d25927d4d">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -110,6 +110,9 @@
     </symbol>
     <symbol id="glyph-chevron-right" viewBox="0 0 24 24">
       <path d="m9.5 6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="glyph-megaphone" viewBox="0 0 24 24">
+      <path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
     </symbol>
     <symbol id="glyph-download" viewBox="0 0 24 24">
       <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3m-8-12v12m-4-4 4 4 4-4"></path>
@@ -406,6 +409,16 @@
           </div>
         </div>
       </div>
+      <div class="tip-cta">
+        <div class="tip-cta-text">
+          <p class="tip-cta-title">知道有親子活動未上架？</p>
+          <p class="tip-cta-desc">家長、社企、NGO、小團體都歡迎報料，我哋核實後免費刊登</p>
+        </div>
+        <button type="button" class="btn btn-outline tip-cta-btn" data-open-tip>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+          <span>免費報料</span>
+        </button>
+      </div>
       <p class="brand-intro-note">
         上網資料散而多，又怕睇漏眼，等 GO KIDS 幫你掃一轉，擺靚靚，方便你隨時查閱、bookmark、加入日曆，預先規劃或即時部署下一站，大人細路都鍾意
         <svg class="inline-heart" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg>
@@ -456,6 +469,16 @@
       <div class="directory-table" id="directoryList"></div>
 
       <div class="extra-notes" id="extraNotes"></div>
+      <div class="tip-cta">
+        <div class="tip-cta-text">
+          <p class="tip-cta-title">知道有親子活動未上架？</p>
+          <p class="tip-cta-desc">家長、社企、NGO、小團體都歡迎報料，我哋核實後免費刊登</p>
+        </div>
+        <button type="button" class="btn btn-outline tip-cta-btn" data-open-tip>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+          <span>免費報料</span>
+        </button>
+      </div>
     </section>
 
     <!-- View 4: My Family Plan -->
@@ -610,6 +633,63 @@
     </div>
   </div>
 
+  <!-- Event tip (報料) -->
+  <div class="modal-backdrop" id="tipBackdrop" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+      <div class="modal-head">
+        <h2 class="modal-title" id="tipModalTitle">免費報料：推介親子活動</h2>
+        <button type="button" class="icon-btn" id="closeTipBtn" aria-label="關閉視窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
+        </button>
+      </div>
+      <form class="modal-body form-stack" id="tipForm" novalidate>
+        <p class="modal-desc">填幾項就得。我哋會向主辦方官方資料核實，啱嘅就免費刊登。</p>
+        <div class="form-row">
+          <label class="field-label" for="tipTitle">活動名稱（必填）</label>
+          <input type="text" id="tipTitle" class="text-input" maxlength="150" required placeholder="例如：親子農莊收割體驗日">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="tipDate">日期同時間（必填）</label>
+          <input type="text" id="tipDate" class="text-input" maxlength="200" required placeholder="例如：12 月 14 日（六）10:00–13:00">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="tipUrl">活動連結或帖文網址</label>
+          <input type="url" id="tipUrl" class="text-input" maxlength="500" inputmode="url" placeholder="https://（Facebook／IG／Threads／官網都得）">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="tipImage">或者上載海報（最大 5 MB）</label>
+          <input type="file" id="tipImage" class="text-input file-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+          <p class="field-hint">連結同海報最少要有一樣</p>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="tipDetails">簡介／地點／收費</label>
+          <textarea id="tipDetails" class="text-input text-area" rows="3" maxlength="1000" placeholder="例如：上水農莊，$120／家庭，適合 3–10 歲，要預約"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="tipOrg">機構名（可選）</label>
+            <input type="text" id="tipOrg" class="text-input" maxlength="100" autocomplete="organization">
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="tipContact">聯絡電郵（可選）</label>
+            <input type="email" id="tipContact" class="text-input" maxlength="150" autocomplete="email" placeholder="有問題先會聯絡你">
+          </div>
+        </div>
+        <div class="tip-hp" aria-hidden="true">
+          <label for="tipWebsite">Website</label>
+          <input type="text" id="tipWebsite" tabindex="-1" autocomplete="off">
+        </div>
+        <p class="status-msg" id="tipStatus" role="status" hidden></p>
+        <div class="modal-footer">
+          <div class="modal-btn-group">
+            <button type="button" class="btn btn-secondary" id="cancelTipBtn">取消</button>
+            <button type="submit" class="btn btn-primary" id="tipSubmitBtn">送出報料</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Install as app -->
   <div class="modal-backdrop" id="installBackdrop" hidden>
     <div class="modal-panel install-modal-panel" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
@@ -720,10 +800,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=633711c8b1"></script>
-  <script src="./events-data.js?v=633711c8b1"></script>
-  <script src="./events-en.js?v=633711c8b1"></script>
-  <script src="./i18n.js?v=633711c8b1"></script>
-  <script src="./app.js?v=633711c8b1"></script>
+  <script src="./parser.js?v=1d25927d4d"></script>
+  <script src="./events-data.js?v=1d25927d4d"></script>
+  <script src="./events-en.js?v=1d25927d4d"></script>
+  <script src="./i18n.js?v=1d25927d4d"></script>
+  <script src="./app.js?v=1d25927d4d"></script>
 </body>
 </html>

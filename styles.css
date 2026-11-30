@@ -4974,3 +4974,77 @@ body.has-lightbox {
     padding-inline: 0;
   }
 }
+
+/* 報料 — invite parents and organisers to send events we have not listed */
+.tip-cta {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.tip-cta-text {
+  min-width: 0;
+}
+
+.tip-cta-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tip-cta-desc {
+  margin-top: var(--space-1);
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.tip-cta-btn {
+  flex-shrink: 0;
+  gap: var(--space-2);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.file-input {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+}
+
+.tip-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#tipStatus {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+#tipStatus.is-error {
+  color: var(--danger);
+}
+
+@media (max-width: 560px) {
+  .tip-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tip-cta-btn {
+    justify-content: center;
+  }
+}

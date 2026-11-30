@@ -633,6 +633,133 @@
     return { sat, sun: addDays(sat, 1) };
   }
 
+  // --- Event tips (報料): parents and organisers send events we have not listed yet ---
+  // Rows go to kid_event_submissions as 'pending'; nothing shows on the site until it is checked.
+  const TIP_BUCKET = 'kid-event-submissions';
+  const TIP_IMAGE_MAX = 5 * 1024 * 1024;
+
+  function setTipStatus(msg, isError) {
+    const el = document.getElementById('tipStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+    el.classList.toggle('is-error', Boolean(isError));
+    if (msg) el.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openTipModal() {
+    setTipStatus('');
+    const b = document.getElementById('tipBackdrop');
+    if (!b) return;
+    b.hidden = false;
+    trackView('tip');
+    setTimeout(() => document.getElementById('tipTitle')?.focus(), 50);
+  }
+
+  function closeTipModal() {
+    const b = document.getElementById('tipBackdrop');
+    if (!b || b.hidden) return false;
+    b.hidden = true;
+    return true;
+  }
+
+  async function uploadTipImage(file) {
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg';
+    const path = `tips/${getVisitorId()}/${Date.now()}.${ext}`;
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${TIP_BUCKET}/${path}`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': file.type || 'image/jpeg'
+      },
+      body: file
+    });
+    if (!res.ok) throw new Error('upload');
+    return path;
+  }
+
+  async function submitTip(e) {
+    e.preventDefault();
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    if (val('tipWebsite')) return; // bots fill the hidden field
+    const title = val('tipTitle');
+    const dateText = val('tipDate');
+    let url = val('tipUrl');
+    const file = document.getElementById('tipImage')?.files?.[0] || null;
+
+    if (title.length < 2) return setTipStatus('請填活動名稱', true);
+    if (!dateText) return setTipStatus('請填日期同時間', true);
+    if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`;
+    if (url) {
+      try {
+        new URL(url);
+      } catch (_) {
+        return setTipStatus('活動連結格式唔啱，請貼返完整網址', true);
+      }
+    }
+    if (!url && !file) return setTipStatus('請貼活動連結，或者上載海報', true);
+    if (file && file.size > TIP_IMAGE_MAX) return setTipStatus('海報太大，請揀 5 MB 以下嘅圖片', true);
+    if (file && file.type && !/^image\//.test(file.type)) return setTipStatus('海報要係圖片檔', true);
+
+    const btn = document.getElementById('tipSubmitBtn');
+    if (btn) btn.disabled = true;
+    setTipStatus('送出中…');
+    try {
+      const imagePath = file ? await uploadTipImage(file) : null;
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/kid_event_submissions`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          title: title.slice(0, 150),
+          date_text: dateText.slice(0, 200),
+          url: url ? url.slice(0, 500) : null,
+          details: val('tipDetails').slice(0, 1000) || null,
+          org_name: val('tipOrg').slice(0, 100) || null,
+          contact: val('tipContact').slice(0, 150) || null,
+          image_path: imagePath,
+          lang: window.GK_I18N && window.GK_I18N.lang === 'en' ? 'en' : 'zh',
+          visitor_id: getVisitorId()
+        })
+      });
+      if (!res.ok) {
+        const body = await res.text();
+        throw new Error(/too many/.test(body) ? 'rate' : 'save');
+      }
+      document.getElementById('tipForm')?.reset();
+      closeTipModal();
+      showToast('多謝報料！我哋核實後會盡快刊登');
+    } catch (err) {
+      setTipStatus(
+        err && err.message === 'rate' ? '你啱啱報咗好多項，請遲啲再試' : '送唔到，請檢查網絡再試一次',
+        true
+      );
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function initEventTips() {
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-tip]')) openTipModal();
+    });
+    document.getElementById('closeTipBtn')?.addEventListener('click', closeTipModal);
+    document.getElementById('cancelTipBtn')?.addEventListener('click', closeTipModal);
+    const backdrop = document.getElementById('tipBackdrop');
+    backdrop?.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeTipModal();
+    });
+    document.getElementById('tipForm')?.addEventListener('submit', submitTip);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTipModal();
+    });
+  }
+
   // --- Install as app (home-screen PWA) ---
   let installPromptEvent = null;
   const UA = navigator.userAgent || '';
@@ -5126,6 +5253,7 @@
     syncOriginInputs();
     bindEvents();
     initInstallApp();
+    initEventTips();
     loadOAuthAvailability();
     trackView('open');
     renderAll();
