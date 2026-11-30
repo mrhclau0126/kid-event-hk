@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="3e8b4ffc3f">
+  <meta name="gokids-build" content="b24a0b6d22">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -58,7 +58,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3e8b4ffc3f">
+  <link rel="stylesheet" href="./styles.css?v=b24a0b6d22">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -110,6 +110,9 @@
     </symbol>
     <symbol id="glyph-chevron-right" viewBox="0 0 24 24">
       <path d="m9.5 6 6 6-6 6"></path>
+    </symbol>
+    <symbol id="glyph-eye-off" viewBox="0 0 24 24">
+      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"></path><path d="m2 2 20 20"></path>
     </symbol>
     <symbol id="glyph-megaphone" viewBox="0 0 24 24">
       <path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
@@ -275,6 +278,11 @@
         <button type="button" class="chip" data-filter="工作坊">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-workshop"></use></svg>
           <span>工作坊</span>
+        </button>
+        <button type="button" class="chip chip-hidden" id="chipHiddenBtn" data-filter="hidden" aria-label="我不感興趣" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye-off"></use></svg>
+          <span>不感興趣</span>
+          <span class="chip-count" id="chipHiddenCount">0</span>
         </button>
         <button type="button" class="chip chip-reset" id="chipResetBtn" data-reset-filters aria-label="重設全部篩選" hidden>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
@@ -821,10 +829,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=3e8b4ffc3f"></script>
-  <script src="./events-data.js?v=3e8b4ffc3f"></script>
-  <script src="./events-en.js?v=3e8b4ffc3f"></script>
-  <script src="./i18n.js?v=3e8b4ffc3f"></script>
-  <script src="./app.js?v=3e8b4ffc3f"></script>
+  <script src="./parser.js?v=b24a0b6d22"></script>
+  <script src="./events-data.js?v=b24a0b6d22"></script>
+  <script src="./events-en.js?v=b24a0b6d22"></script>
+  <script src="./i18n.js?v=b24a0b6d22"></script>
+  <script src="./app.js?v=b24a0b6d22"></script>
 </body>
 </html>

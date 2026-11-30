@@ -5083,3 +5083,65 @@ body.has-lightbox {
   background-color: var(--surface-raised);
   color: var(--ink-2);
 }
+
+/* 我不感興趣 — signed-in only filter chip, row tag and hide buttons */
+.chip.chip-hidden[hidden] {
+  display: none;
+}
+
+.chip-count {
+  min-width: 20px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-raised);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tag.tag-hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--ink-3);
+}
+
+.tag.tag-hidden svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hide-btn[aria-pressed="true"] {
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .filter-strip .chip.chip-hidden {
+    position: relative;
+    padding-inline: var(--space-1);
+  }
+
+  .filter-strip .chip.chip-hidden .chip-count {
+    position: absolute;
+    top: calc(-1 * var(--space-2));
+    right: calc(-1 * var(--space-1));
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+  }
+
+  .filter-strip .chip.chip-hidden svg {
+    display: none;
+  }
+
+  .filter-strip .chip.chip-hidden span:not(.chip-count) {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+}

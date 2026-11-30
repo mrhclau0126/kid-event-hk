@@ -78,6 +78,7 @@
     theme: 'kidEventHk.theme',
     plans: 'kidEventHk.plans.v1',
     saved: 'kidEventHk.saved.v1',
+    hidden: 'kidEventHk.hidden.v1',
     customEvents: 'kidEventHk.customEvents.v1',
     importedDataset: 'kidEventHk.importedDataset.v1',
     originKey: 'kidEventHk.originKey.v2',
@@ -120,6 +121,7 @@
     customEvents: [],
     plans: [], // [{ id, eventId, date, note, done }]
     savedIds: new Set(),
+    hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
     originCustom: '',
     travelMode: 'transit', // 'transit' | 'driving'
@@ -560,6 +562,7 @@
   let cloudSaveTimer = null;
 
   const ICONS = {
+    eyeOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye-off"></use></svg>',
     share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-share"></use></svg>',
     mapPin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
     nav: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-nav"></use></svg>',
@@ -1137,7 +1140,14 @@
         }
         state.savedIds = mergedSaved;
         saveBookmarksLocal();
-        if (pendingSaveEdits.size) scheduleCloudSave();
+        const mergedHidden = new Set(Array.isArray(data.hidden_ids) ? data.hidden_ids : []);
+        for (const [id, hidden] of pendingHideEdits) {
+          if (hidden) mergedHidden.add(id);
+          else mergedHidden.delete(id);
+        }
+        state.hiddenIds = mergedHidden;
+        saveHiddenLocal();
+        if (pendingSaveEdits.size || pendingHideEdits.size) scheduleCloudSave();
 
         // Merge custom events by id
         const customMap = new Map();
@@ -1164,6 +1174,7 @@
     state.syncState = 'syncing';
     renderSyncUi();
     const sentEdits = new Map(pendingSaveEdits);
+    const sentHideEdits = new Map(pendingHideEdits);
     try {
       const { error } = await sbClient.from('kid_user_state').upsert({
         user_id: state.user.id,
@@ -1171,12 +1182,16 @@
         origin_custom: state.originCustom,
         plans: state.plans,
         saved_ids: Array.from(state.savedIds),
+        hidden_ids: Array.from(state.hiddenIds),
         custom_events: state.customEvents,
         updated_at: new Date().toISOString()
       });
       if (error) throw error;
       for (const [id, added] of sentEdits) {
         if (pendingSaveEdits.get(id) === added) pendingSaveEdits.delete(id);
+      }
+      for (const [id, hidden] of sentHideEdits) {
+        if (pendingHideEdits.get(id) === hidden) pendingHideEdits.delete(id);
       }
       state.syncState = 'synced';
       pullFavoriteCountsFromSupabase();
@@ -1206,6 +1221,50 @@
 
   function renderShareIconButton(ev) {
     return `<button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>`;
+  }
+
+  // 我不感興趣: signed-in parents can send an event away. It drops out of every rail and list,
+  // and only comes back through the 我不感興趣 filter or a search.
+  const pendingHideEdits = new Map();
+
+  function isHiddenEvent(ev) {
+    return Boolean(ev) && state.hiddenIds.has(ev.id);
+  }
+
+  function renderHideIconButton(ev) {
+    if (!state.user) return '';
+    const hidden = state.hiddenIds.has(ev.id);
+    const label = hidden ? '取消不感興趣' : '我不感興趣';
+    return `<button type="button" class="icon-btn hide-btn" data-toggle-hide="${esc(ev.id)}" aria-label="${esc(label)}" aria-pressed="${hidden}" title="${esc(label)}">${ICONS.eyeOff}</button>`;
+  }
+
+  function toggleHidden(eventId) {
+    if (!state.user) {
+      openAuthModal('hide');
+      return;
+    }
+    if (state.hiddenIds.has(eventId)) {
+      state.hiddenIds.delete(eventId);
+      pendingHideEdits.set(eventId, false);
+      showToast('已還原，會再喺活動同橫幅出現');
+    } else {
+      state.hiddenIds.add(eventId);
+      pendingHideEdits.set(eventId, true);
+      showToast('已移去「我不感興趣」，喺篩選或搜尋可以搵返');
+    }
+    saveHiddenLocal();
+    scheduleCloudSave();
+    renderAll();
+  }
+
+  function updateHiddenChip() {
+    const chip = document.getElementById('chipHiddenBtn');
+    if (!chip) return;
+    const signedIn = Boolean(state.user);
+    if (!signedIn && state.filter === 'hidden') state.filter = 'all';
+    chip.hidden = !signedIn;
+    const count = document.getElementById('chipHiddenCount');
+    if (count) count.textContent = String(state.hiddenIds.size);
   }
 
   function renderSaveIconButton(ev) {
@@ -1410,11 +1469,14 @@
         } else if (event === 'SIGNED_OUT') {
           state.syncState = 'idle';
           state.savedIds = new Set();
+          state.hiddenIds = new Set();
+          pendingHideEdits.clear();
           state.customEvents = [];
           try {
             localStorage.removeItem(STORAGE_KEYS.saved);
+            localStorage.removeItem(STORAGE_KEYS.hidden);
           } catch (_) {}
-          if (state.filter === 'saved') state.filter = 'all';
+          if (state.filter === 'saved' || state.filter === 'hidden') state.filter = 'all';
           renderSyncUi();
           renderAll();
         }
@@ -1497,6 +1559,11 @@
           const arr = JSON.parse(savedRaw);
           if (Array.isArray(arr)) state.savedIds = new Set(arr);
         }
+        const hiddenRaw = localStorage.getItem(STORAGE_KEYS.hidden);
+        if (hiddenRaw) {
+          const arr = JSON.parse(hiddenRaw);
+          if (Array.isArray(arr)) state.hiddenIds = new Set(arr);
+        }
       }
     } catch (_) {}
 
@@ -1524,6 +1591,12 @@
   function savePlansLocal() {
     try {
       localStorage.setItem(STORAGE_KEYS.plans, JSON.stringify(state.plans));
+    } catch (_) {}
+  }
+
+  function saveHiddenLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.hidden, JSON.stringify(Array.from(state.hiddenIds)));
     } catch (_) {}
   }
 
@@ -1914,12 +1987,19 @@
     if (!matchesKind(ev)) return false;
     if (!matchesDistrict(ev)) return false;
 
+    // 我不感興趣: only in its own filter, or when the parent searches for it.
+    if (state.filter === 'hidden') {
+      if (!state.hiddenIds.has(ev.id)) return false;
+    } else if (state.hiddenIds.has(ev.id) && !state.search.trim()) {
+      return false;
+    }
+
     if (state.filter !== 'all') {
       if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
       else if (state.filter === 'parking' && ev.parkingLevel !== 'confirmed') return false;
       else if (state.filter === 'free' && !ev.isFree) return false;
       else if (state.filter === 'saved' && !state.savedIds.has(ev.id)) return false;
-      else if (!['near', 'parking', 'free', 'saved'].includes(state.filter)) {
+      else if (!['near', 'parking', 'free', 'saved', 'hidden'].includes(state.filter)) {
         const hasTag = (ev.tags || []).includes(state.filter);
         const bookingFallback = state.filter === '要報名／預約' && ev.needsBooking;
         const paidFallback = state.filter === '收費活動' && ev.isPaid;
@@ -2263,7 +2343,9 @@
           ? '請先登入帳號，即可查看及篩選你收藏嘅親子活動。'
           : state.authReason === 'addEvent'
             ? '請先註冊或登入帳號，即可新增並管理自家親子活動。'
-            : '';
+            : state.authReason === 'hide'
+              ? '請先登入帳號，即可將唔啱嘅活動移去「我不感興趣」。'
+              : '';
 
     const isMagic = state.authMode === 'magic';
     const isSignup = state.authMode === 'signup';
@@ -2422,7 +2504,8 @@
           free: '免費',
           near: `近${origin.label}`,
           parking: '明確泊車',
-          saved: '已收藏'
+          saved: '已收藏',
+          hidden: '我不感興趣'
         };
         const parts = [];
         if (state.district !== 'all') parts.push(`地區「${getDistrictOptionLabel(state.district)}」`);
@@ -2647,7 +2730,7 @@
               <div class="banner-actions">
                 ${renderCalendarLink(ev, featureDate)}
                 <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
-                <span class="banner-icon-actions">${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span>
+                <span class="banner-icon-actions">${renderHideIconButton(ev)}${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span>
               </div>
             </div>
           </article>
@@ -2656,7 +2739,8 @@
       .join('');
   }
 
-  function renderWeekendTicket(filteredEvents) {
+  function renderWeekendTicket(allFiltered) {
+    const filteredEvents = allFiltered.filter((ev) => !state.hiddenIds.has(ev.id));
     const showcase = document.getElementById('featuredShowcase');
     const dates = document.getElementById('weekendTicketDates');
     const rail = document.getElementById('featuredBanners');
@@ -2945,6 +3029,7 @@
     if (isKlookEvent(ev)) badges.push('<span class="tag tag-klook">from Klook</span>');
     if (ev.needsBooking) badges.push('<span class="tag tag-warn">要報名／預約</span>');
     if (ev.needsConfirm) badges.push('<span class="tag tag-warn">日期待確認</span>');
+    if (isHiddenEvent(ev)) badges.unshift(`<span class="tag tag-hidden">${ICONS.eyeOff}<span>不感興趣</span></span>`);
 
     return `
       <article class="agenda-item${entry ? ` is-${entryKind(entry)}` : ''}">
@@ -2954,6 +3039,7 @@
             ${entry ? renderKindLabel(entry, dateIso) : ''}
             <div class="agenda-item-top">
               <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+              ${renderHideIconButton(ev)}
               ${renderSaveIconButton(ev)}
             </div>
             ${highlightText ? `<div class="item-highlight${ev.isAlert ? ' is-alert' : ''}">${esc(highlightText)}</div>` : ''}
@@ -3317,6 +3403,7 @@
                 <div class="dir-col-stack">
                   <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                   <div class="item-badges">
+                    ${isHiddenEvent(ev) ? `<span class="tag tag-hidden">${ICONS.eyeOff}<span>不感興趣</span></span>` : ''}
                     ${isNewEvent(ev) ? NEW_TAG : ''}
                     ${typeBadge}
                     ${eventCategoryTags(ev).join('')}
@@ -3338,6 +3425,7 @@
               <div class="dir-actions">
                 ${renderCalendarLink(ev, defaultDate)}
                 ${renderSaveIconButton(ev)}
+                ${renderHideIconButton(ev)}
                 <button type="button" class="icon-btn" data-share-event="${esc(ev.id)}" aria-label="分享 ${esc(ev.title)}" title="分享畀朋友">${ICONS.share}</button>
                 ${firstLink ? `<a class="icon-btn" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer" aria-label="開啟官方連結">${ICONS.ext}</a>` : ''}
               </div>
@@ -3604,6 +3692,7 @@
           <span>${saved ? '已收藏' : window.GK_I18N && window.GK_I18N.lang === 'en' ? 'Save' : '收藏'}</span>
           ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
         </button>
+        ${state.user ? `<button type="button" class="btn btn-secondary" data-toggle-hide="${esc(ev.id)}" aria-pressed="${state.hiddenIds.has(ev.id)}">${ICONS.eyeOff}<span>${state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣'}</span></button>` : ''}
       </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
@@ -3781,7 +3870,7 @@
     // Same categories as the main filter row, so the day can be narrowed without closing the sheet.
     const filterBox = document.getElementById('daySheetFilters');
     if (filterBox) {
-      filterBox.innerHTML = [...document.querySelectorAll('#filterStrip .chip:not(.chip-reset)')]
+      filterBox.innerHTML = [...document.querySelectorAll('#filterStrip .chip:not(.chip-reset):not([hidden])')]
         .map((chip) => {
           const value = chip.dataset.filter;
           const active = value === state.filter;
@@ -4392,6 +4481,7 @@
     placeToolbar();
     placeKindFilter();
     resolveEventAliases();
+    updateHiddenChip();
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);
     if (state.view === 'calendar') {
@@ -4686,6 +4776,12 @@
       const saveBtn = e.target.closest('[data-toggle-save]');
       if (saveBtn) {
         toggleSaved(saveBtn.dataset.toggleSave);
+        return;
+      }
+
+      const hideBtn = e.target.closest('[data-toggle-hide]');
+      if (hideBtn) {
+        toggleHidden(hideBtn.dataset.toggleHide);
         return;
       }
 
