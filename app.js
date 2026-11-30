@@ -816,9 +816,23 @@
         ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '喺 Safari 撳「分享」掣', '揀「加入主畫面」，再撳「新增」'])}
         ${copyBtn}`;
     } else if (IS_IOS) {
-      html = `
-        <p class="modal-desc">iPhone 用 Safari 三步裝好：</p>
-        ${installSteps(['撳底部（或右上角）「分享」掣', '向下碌，揀「加入主畫面」', '撳「新增」，主畫面就有 GO KIDS HK'])}`;
+      // iOS 26 Safari tucks 分享 inside the ⋯ button; older Safari shows it in the bottom bar; Chrome, Edge
+      // and Firefox on iPhone put it beside the address bar.
+      const key = (inner, label) => `<span class="ios-key"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>${label ? `<span>${label}</span>` : ''}</span>`;
+      const shareKey = key('<path d="M12 3v12"></path><path d="m8 7 4-4 4 4"></path><path d="M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"></path>', '分享');
+      const moreKey = key('<circle cx="6" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="18" cy="12" r="1"></circle>', '');
+      const addKey = key('<rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path>', '加入主畫面');
+      const otherBrowser = /CriOS|EdgiOS|FxiOS/i.test(UA);
+      html = otherBrowser
+        ? `
+        <p class="modal-desc">iPhone 三步裝好：</p>
+        ${installSteps([`撳網址列右邊嘅 ${shareKey} 掣（喺頂部或者底部）`, `向上碌，揀 ${addKey}（見唔到就撳「查看更多」或「編輯動作」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
+        <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「App」。</p>
+        ${copyBtn}`
+        : `
+        <p class="modal-desc">iPhone Safari 三步裝好：</p>
+        ${installSteps([`撳屏幕底部嘅 ${shareKey} 掣。如果底部冇呢個掣（iOS 26），就撳最右邊嘅 ${moreKey}，再揀「分享」`, `喺彈出嚟嘅選單向上碌，揀 ${addKey}（見唔到就撳「查看更多」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
+        <p class="field-hint">底部條工具列唔見咗？輕輕向下碌一下或者撳一下網址，工具列就會出返嚟。</p>`;
     } else if (IS_ANDROID) {
       html = `
         <p class="modal-desc">用 Chrome 裝：</p>
@@ -2077,6 +2091,43 @@
     return true;
   }
 
+  const FILTER_GROUPS = { free: 'price', 收費活動: 'price', 見面會: 'type', 市集: 'type', 工作坊: 'type' };
+
+  function getFilterList() {
+    return state.filter && state.filter !== 'all' ? state.filter.split('+').filter(Boolean) : [];
+  }
+
+  function hasFilterValue(value) {
+    return getFilterList().includes(value);
+  }
+
+  // Tap a chip: turn it on or off and keep the others. 全部 clears; 不感興趣 is a view of its own.
+  function toggleFilterValue(value) {
+    if (!value || value === 'all') {
+      state.filter = 'all';
+      return;
+    }
+    if (value === 'hidden') {
+      state.filter = state.filter === 'hidden' ? 'all' : 'hidden';
+      return;
+    }
+    const list = getFilterList().filter((f) => f !== 'hidden');
+    const next = list.includes(value) ? list.filter((f) => f !== value) : [...list, value];
+    state.filter = next.length ? next.join('+') : 'all';
+  }
+
+  function matchesOneFilter(ev, f) {
+    if (f === 'near') return isNearActiveOrigin(ev);
+    if (f === 'parking') return ev.parkingLevel === 'confirmed';
+    if (f === 'free') return Boolean(ev.isFree);
+    if (f === 'saved') return state.savedIds.has(ev.id);
+    if ((ev.tags || []).includes(f)) return true;
+    if (f === '要報名／預約' && ev.needsBooking) return true;
+    if (f === '收費活動' && ev.isPaid) return true;
+    if (f === 'Klook' && isKlookEvent(ev)) return true;
+    return false;
+  }
+
   function matchesFilter(ev) {
     if (!matchesKind(ev)) return false;
     if (!matchesDistrict(ev)) return false;
@@ -2088,17 +2139,17 @@
       return false;
     }
 
-    if (state.filter !== 'all') {
-      if (state.filter === 'near' && !isNearActiveOrigin(ev)) return false;
-      else if (state.filter === 'parking' && ev.parkingLevel !== 'confirmed') return false;
-      else if (state.filter === 'free' && !ev.isFree) return false;
-      else if (state.filter === 'saved' && !state.savedIds.has(ev.id)) return false;
-      else if (!['near', 'parking', 'free', 'saved', 'hidden'].includes(state.filter)) {
-        const hasTag = (ev.tags || []).includes(state.filter);
-        const bookingFallback = state.filter === '要報名／預約' && ev.needsBooking;
-        const paidFallback = state.filter === '收費活動' && ev.isPaid;
-        const klookFallback = state.filter === 'Klook' && isKlookEvent(ev);
-        if (!hasTag && !bookingFallback && !paidFallback && !klookFallback) return false;
+    // Several chips can be on at once: chips in the same group widen the list (市集 or 工作坊),
+    // chips in different groups narrow it (收費 and 戶外).
+    if (state.filter !== 'all' && state.filter !== 'hidden') {
+      const groups = new Map();
+      for (const f of getFilterList()) {
+        const g = FILTER_GROUPS[f] || f;
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push(f);
+      }
+      for (const values of groups.values()) {
+        if (!values.some((f) => matchesOneFilter(ev, f))) return false;
       }
     }
 
@@ -2600,8 +2651,8 @@
     if (nearChip) {
       nearChip.hidden = origin.key === 'none';
       nearChip.textContent = `近${origin.label}`;
-      if (origin.key === 'none' && state.filter === 'near') {
-        state.filter = 'all';
+      if (origin.key === 'none' && hasFilterValue('near')) {
+        toggleFilterValue('near');
       }
     }
 
@@ -2665,7 +2716,7 @@
         };
         const parts = [];
         if (state.district !== 'all') parts.push(`地區「${getDistrictOptionLabel(state.district)}」`);
-        if (state.filter !== 'all') parts.push(`分類「${filterNames[state.filter] || state.filter}」`);
+        if (state.filter !== 'all') parts.push(`分類「${getFilterList().map((f) => filterNames[f] || f).join('＋')}」`);
         if (state.search.trim()) parts.push(`搜尋「${state.search.trim()}」`);
         if (state.view === 'directory' && state.dirType !== 'all') {
           parts.push(state.dirType === 'dated' ? '只睇限定日期' : '只睇長駐檔期');
@@ -2710,7 +2761,7 @@
     });
 
     document.querySelectorAll('#filterStrip .chip:not(.chip-reset)').forEach((chip) => {
-      const active = chip.dataset.filter === state.filter;
+      const active = chip.dataset.filter === 'all' ? state.filter === 'all' : hasFilterValue(chip.dataset.filter);
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
     });
@@ -3348,8 +3399,8 @@
 
     const autoExpandOngoing =
       Boolean(state.search.trim()) ||
-      state.filter === '收費活動' ||
-      state.filter === 'Klook';
+      hasFilterValue('收費活動') ||
+      hasFilterValue('Klook');
     const showOngoing =
       state.showOngoingInAgenda !== null
         ? state.showOngoingInAgenda
@@ -4382,7 +4433,7 @@
       filterBox.innerHTML = [...document.querySelectorAll('#filterStrip .chip:not(.chip-reset):not([hidden])')]
         .map((chip) => {
           const value = chip.dataset.filter;
-          const active = value === state.filter;
+          const active = value === 'all' ? state.filter === 'all' : hasFilterValue(value);
           return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${chip.innerHTML}</button>`;
         })
         .join('');
@@ -5175,7 +5226,7 @@
 
       const dayFilterBtn = e.target.closest('[data-day-filter]');
       if (dayFilterBtn) {
-        state.filter = dayFilterBtn.dataset.dayFilter;
+        toggleFilterValue(dayFilterBtn.dataset.dayFilter);
         renderAll();
         return;
       }
@@ -5209,7 +5260,7 @@
             return;
           }
         }
-        state.filter = filterChip.dataset.filter;
+        toggleFilterValue(filterChip.dataset.filter);
         state.showOngoingInAgenda = null;
         renderAll();
         return;

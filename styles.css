@@ -5550,3 +5550,19 @@ body.has-lightbox {
 .auth-alt-btn {
   align-self: center;
 }
+
+/* iPhone install steps: draw the Safari buttons so parents can match them on screen */
+.ios-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 28px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
