@@ -115,7 +115,7 @@
       {
         "name": "新增-2026-11-30.md",
         "updated": "2026年11月30日",
-        "count": 11
+        "count": 23
       },
       {
         "name": "活動清單.md",
@@ -123,7 +123,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-29T17:49:49.868Z"
+    "syncedAt": "2026-11-30T02:11:22.394Z"
   },
   "events": [
     {
@@ -6376,6 +6376,715 @@
       "imageUrl": "./official-photos/miffy-hysan-1.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.leegardens.com.hk/happenings?lang=zh-HK"
+    },
+    {
+      "id": "香港科學館專題展覽-遇見海洋",
+      "title": "香港科學館專題展覽「遇見海洋」",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "科學館",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月18日至2027年4月14日，星期一、二、五、六、日及公眾假期 10:00–21:00；星期三 10:00–19:00（逢星期四休館，公眾假期除外；票務處於休館前 1 小時關閉）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館地下特備展覽廳（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "香港科學館／歷史博物館鄰近設尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。全日制學生及星期三優惠票 $15、優惠票 $25、星期三標準票 $30、標準票 $50（票價已包常設展覽廳；4 歲以下由攜票成人陪同及博物館通行證持有人免票，星期三常設展免費安排不適用於本專題展）",
+      "costSummary": "$15–$50",
+      "summary": "香港科學館首個沉浸式光影藝術科學展，結合古海洋學、海洋生物學與數碼空間藝術，帶大小朋友探索不同地質時期嘅神祕海洋生態，室內全天候落雨照玩。門票於參觀日前 7 天起於城市售票網預售。",
+      "links": [
+        {
+          "label": "香港科學館官網",
+          "url": "https://hk.science.museum/tc/web/scm/exhibition/ocean2026.html"
+        },
+        {
+          "label": "城市售票網 URBTIX",
+          "url": "https://www.urbtix.hk/venue-detail/14/"
+        }
+      ],
+      "sourceLabel": "香港科學館官網、城市售票網 URBTIX",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-18",
+        "end": "2027-04-14"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        4
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–21:00",
+      "imageUrl": "./official-photos/20261130-science-ocean.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/exhibition/ocean2026.html"
+    },
+    {
+      "id": "南豐紗廠-sou-sou-暖意聖誕-及-chat-六廠毛氈工作坊",
+      "title": "南豐紗廠「SOU・SOU 暖意聖誕」及 CHAT 六廠毛氈工作坊",
+      "tags": [
+        "商場活動",
+        "展覽",
+        "工作坊",
+        "免費"
+      ],
+      "dateText": "2026年12月4日至2027年1月3日 10:00–22:00；SOU・SOU 香港聖誕快閃店 2026年12月4日至12月17日 11:00–19:00；CHAT 六廠聖誕毛氈拼貼工作坊 2026年12月5日 15:00–17:00、2026年12月12日 15:00–17:00",
+      "location": "荃灣白田壩街 45 號南豐紗廠六廠地下紗廠坊及 2 樓 CHAT 實驗室（港鐵荃灣站 A3 出口步行約 8 分鐘或乘免費穿梭巴士／荃灣西站 A2 出口步行約 10 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "南豐紗廠停車場，$25/小時（只收八達通）；平日消費滿 $200 換 1 小時、$300 換 2 小時；週末及公眾假期滿 $300 換 1 小時、$500 換 2 小時",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$25/小時）",
+      "costAge": "聖誕主題裝置及快閃店免費入場參觀，適合一家大小及寵物友善（CHAT 六廠週末毛氈拼貼工作坊另收材料費，3–4pm 預約、4–5pm 即場參加）",
+      "costSummary": "免費",
+      "summary": "南豐紗廠聯乘京都人氣品牌 SOU・SOU 打造 5 米高「十數」巨型聖誕樹及 3.5 米彩花拱門，同場有香港限定精品快閃店及 CHAT 六廠聖誕毛氈拼貼工作坊（$80 包材料，陪同家長免額外收費），室內文創空間落雨照行。",
+      "links": [
+        {
+          "label": "南豐紗廠官網",
+          "url": "https://www.themills.com.hk/event/%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0%E3%80%8Csou%E3%83%BBsou-%E6%9A%96%E6%84%8F%E8%81%96%E8%AA%95%E3%80%8D/"
+        }
+      ],
+      "sourceLabel": "南豐紗廠官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-04",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "CHAT 六廠聖誕毛氈拼貼工作坊 2026年12月5日…"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "CHAT 六廠聖誕毛氈拼貼工作坊 2026年12月5日…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/20261130-themills-sousou.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.themills.com.hk/event/%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0%E3%80%8Csou%E3%83%BBsou-%E6%9A%96%E6%84%8F%E8%81%96%E8%AA%95%E3%80%8D/"
+    },
+    {
+      "id": "愉景灣-winter-wonderland-意式冬日慶典-及露天聖誕市集",
+      "title": "愉景灣「Winter Wonderland 意式冬日慶典」及露天聖誕市集",
+      "tags": [
+        "戶外",
+        "市集",
+        "見面會",
+        "免費"
+      ],
+      "dateText": "即日至2027年1月3日；Handmade Hong Kong 愉景灣周末露天市集 2026年12月12日、12月13日 11:00–18:00；《廣東歌聖誕沙灘歷奇》2026年12月19日、12月20日 12:00–21:30；「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日、12月27日 12:00–20:00；與聖誕老人會面 2026年12月25日、12月26日 13:00–18:30（指定時段）",
+      "location": "大嶼山愉景灣愉景廣場露天廣場、愉景北商場、D'Deck 及大白灣沙灘（港鐵東涌站／欣澳站轉乘 DB01R／DB03R 巴士，或於渡輪碼頭乘船直達）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "愉景灣屬無私家車社區，一般私家車不可駛入；駕車家庭可泊東涌東薈城或欣澳停車場再轉乘愉景灣巴士（指定週末及公眾假期 11:30 中環 3 號碼頭設免費單程渡輪優惠，追蹤官方專頁並以八達通入閘先到先得）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀燈飾、露天市集、聖誕禮物大放送及與聖誕老人會面，適合 0–12 歲小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "以意大利穆拉諾玻璃工藝為主題，設巨型聖誕樹、沉浸式光影隧道、歐陸手作及可可聖誕村市集，加碼週末中環免費單程渡輪及大白灣沙灘放電空間，異國渡假感十足。戶外海濱，天氣敏感。",
+      "links": [
+        {
+          "label": "香港愉景灣官網",
+          "url": "https://www.visitdiscoverybay.com/tc/whats-hot-event/191"
+        },
+        {
+          "label": "Handmade Hong Kong",
+          "url": "https://www.handmadehongkong.com"
+        }
+      ],
+      "sourceLabel": "香港愉景灣官網、Handmade Hong Kong",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-12",
+          "note": "Handmade Hong Kong 愉景灣周末露天市集…"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "Handmade Hong Kong 愉景灣周末露天市集…"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "《廣東歌聖誕沙灘歷奇》2026年12月19日 等 2 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "《廣東歌聖誕沙灘歷奇》2026年12月19日 等 2 項"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日 等 3 項／角色見面會 13:00–18:30"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日 等 3 項／角色見面會 13:00–18:30"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日 等 3 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–18:00",
+      "imageUrl": "./official-photos/20261130-db-winter-wonderland.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.visitdiscoverybay.com/tc/whats-hot-event/191"
+    },
+    {
+      "id": "葵興-life-kcc-joy-kcc-萌羊抱抱過聖誕-及萌羊尋寶市集",
+      "title": "葵興 life@KCC × joy@KCC「萌羊抱抱過聖誕」及萌羊尋寶市集",
+      "tags": [
+        "商場活動",
+        "市集",
+        "工作坊",
+        "免費"
+      ],
+      "dateText": "即日至2027年1月3日 10:00–22:00；Merry SHEEPmas 萌羊尋寶市集（逢星期六、日至12月20日）12:00–19:00；萌羊聖誕手作工坊 2026年12月5日、12月12日、2027年1月2日 14:30–16:15；平安夜聖誕老人驚喜巡遊 2026年12月24日 12:30–14:30",
+      "location": "葵涌葵昌路 72–76 號 life@KCC（3 樓及空中花園）及 joy@KCC 2 樓中庭（港鐵葵興站 E 出口直達）",
+      "district": "葵涌",
+      "region": "葵青",
+      "lat": 22.3612,
+      "lng": 114.1292,
+      "parking": "九龍貿易中心（KCC）停車場（大連排道 51 號），星期一至五 $27/小時、週末及公眾假期 $23/小時；週末消費滿 $100 換 1 小時、滿 $200 換 2 小時免費泊車（平日滿 $150 換 1 小時、滿 $300 換 2 小時）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$27/小時）",
+      "costAge": "免費入場打卡及逛週末市集，適合 0–12 歲一家大小（聖誕 DIY 工作坊須憑商場即日電子消費滿額換領，每場限 8 名）",
+      "costSummary": "免費",
+      "summary": "粉紅「棉花糖」與粉藍「雲朵」兩隻可愛萌羊進駐 7 大雪國童話村場景，逢週末設手作尋寶市集與水晶球／穿線畫 DIY 工作坊，平安夜更有聖誕老人驚喜巡遊。",
+      "links": [
+        {
+          "label": "life@KCC 官網",
+          "url": "https://www.lifekcc.com/shk_promotion/lifekcc-%e8%90%8c%e7%be%8a%e6%8a%b1%e6%8a%b1%e9%81%8e%e8%81%96%e8%aa%95/"
+        }
+      ],
+      "sourceLabel": "life@KCC 官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "萌羊聖誕手作工坊 2026年12月5日、12月12日 等 3 項"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "萌羊聖誕手作工坊 2026年12月5日、12月12日 等 3 項"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "角色見面會 12:30–14:30"
+        },
+        {
+          "date": "2027-01-02",
+          "note": "萌羊聖誕手作工坊 2026年12月5日、12月12日 等 3 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/20261130-lifekcc-sheepmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lifekcc.com/shk_promotion/lifekcc-%e8%90%8c%e7%be%8a%e6%8a%b1%e6%8a%b1%e9%81%8e%e8%81%96%e8%aa%95/"
+    },
+    {
+      "id": "銅鑼灣時代廣場-santa-s-wonder-headquarters-聖誕奇妙總部",
+      "title": "銅鑼灣時代廣場「Santa's Wonder Headquarters 聖誕奇妙總部」",
+      "tags": [
+        "商場活動",
+        "戶外",
+        "工作坊",
+        "見面會",
+        "免費"
+      ],
+      "dateText": "2026年11月30日至2027年1月3日 10:00–22:00（11月30日 20:30 亮燈）",
+      "location": "銅鑼灣勿地臣街 1 號時代廣場地面露天廣場及 2 樓中庭（港鐵銅鑼灣站 A 出口直達）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "時代廣場地庫停車場，平日每半小時 $18、週末及公眾假期每半小時 $19；單一電子消費滿 $300 平日享 3 小時、週末享 2 小時免費泊車（星期日至五 16:00 後入車滿 $200 享 3 小時）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場打卡參觀及參與互動節日任務，適合一家大小（指定主題工作坊如香薰蠟燭及花環製作另須網上預約）",
+      "costSummary": "免費",
+      "summary": "首度公開聖誕老人秘密工作基地與夢幻村莊，設兩棵 8 米高巨型聖誕樹及 Santa Crew 互動節日任務，傍晚亮燈後氣氛濃郁，更可順道步行至利園區冬日小鎮看光影匯演。",
+      "links": [
+        {
+          "label": "時代廣場官網",
+          "url": "https://timessquare.com.hk/"
+        },
+        {
+          "label": "時代廣場工作坊專頁",
+          "url": "https://eshop.timessquare.com.hk/categories/santas-wonder-headquaters-workshop"
+        }
+      ],
+      "sourceLabel": "時代廣場官網、時代廣場工作坊專頁",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-11-30",
+          "note": "聖誕樹亮燈 18:30–19:30"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/20261130-timessquare-santa.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://timessquare.com.hk/"
+    },
+    {
+      "id": "第-60-屆工展會-銅鑼灣維多利亞公園",
+      "title": "第 60 屆工展會（銅鑼灣維多利亞公園）",
+      "tags": [
+        "收費活動",
+        "市集",
+        "戶外"
+      ],
+      "dateText": "2026年12月12日至2027年1月4日；2026年12月12日至2027年1月3日 11:00–21:00；2027年1月4日 11:00–20:00（最後入場為閉館前 30 分鐘，最後一天為閉館前 1 小時）",
+      "location": "銅鑼灣興發街 1 號維多利亞公園（港鐵銅鑼灣站 E 出口／天后站 A2 出口步行約 3–5 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "鄰近天后柏景臺、皇室堡或時代廣場停車場（展期週末銅鑼灣及維園周邊極為擠塞，強烈建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。早鳥電子票 $8、標準門票 $10（身高 1 米或以下小童、65 歲或以上長者、殘疾人士及每日 19:00 後入場免購票，最後一天 1 月 4 日除外）",
+      "costSummary": "$8–$10",
+      "summary": "全港歷史最悠久年度大型戶外展銷嘉年華迎來第 60 屆鑽禧慶典，設 11 大主題展區逾 900 個攤位、美食廣場、舞台表演及「鑽禧工展擲福大挑戰」，一家大小掃貨覓食熱鬧過節。戶外場地，天氣敏感。",
+      "links": [
+        {
+          "label": "工展會官網",
+          "url": "https://www.hkbpe.com.hk/web/index.php"
+        }
+      ],
+      "sourceLabel": "工展會官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-12",
+        "end": "2027-01-04"
+      },
+      "specialDates": [
+        {
+          "date": "2027-01-04",
+          "note": "11:00–20:00（最後入場為閉館前 30 分鐘 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–21:00",
+      "imageUrl": "./official-photos/20261130-hkbpe-60th-a.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkbpe.com.hk/web/index.php"
+    },
+    {
+      "id": "第-24-屆香港冬日美食節-灣仔會展",
+      "title": "第 24 屆香港冬日美食節（灣仔會展）",
+      "tags": [
+        "收費活動",
+        "市集",
+        "展覽"
+      ],
+      "dateText": "2026年12月24日至12月28日；12月24日至12月27日 10:00–20:00；12月28日 10:00–19:00（閉館前 15 分鐘停止進場）",
+      "location": "灣仔博覽道 1 號香港會議展覽中心 3 號館（港鐵會展站 B3 出口／灣仔站 A5 出口經天橋步行約 8 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "香港會議展覽中心地庫停車場或周邊中環廣場／鷹君中心停車場（聖誕長假會展車位極緊張，建議乘港鐵會展站直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。早場半價門票 $15（12月24日至27日 10:00–11:30 現場購票）、標準門票 $30（3 歲或以下小童及 65 歲或以上長者免購票；一票通行同期冬季購物節及家居博覽）",
+      "costSummary": "$15–$30",
+      "summary": "聖誕黃金檔期全港人氣室內美食及購物盛會，集齊日韓台及本地小食、甜點及國際佳餚，一票同時暢逛冬季購物節，室內冷氣寬敞無懼風雨。",
+      "links": [
+        {
+          "label": "香港冬日美食節官網",
+          "url": "https://food-expo.com.hk/%E9%A6%99%E6%B8%AF%E5%86%AC%E6%97%A5%E7%BE%8E%E9%A3%9F%E7%AF%80.html"
+        }
+      ],
+      "sourceLabel": "香港冬日美食節官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–20:00",
+      "imageUrl": "./official-photos/20261130-food-expo-24th.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://food-expo.com.hk/%E9%A6%99%E6%B8%AF%E5%86%AC%E6%97%A5%E7%BE%8E%E9%A3%9F%E7%AF%80.html"
+    },
+    {
+      "id": "西沙-go-park-sports-hkcta-青少年網球紅球賽-5-7-歲",
+      "title": "西沙 GO PARK Sports「HKCTA 青少年網球紅球賽（5–7 歲）」",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 14:00–16:00",
+      "location": "大埔西沙海映路 9 號西沙 GO PARK Sports 網球場（由大學站／烏溪沙站轉乘巴士或專線小巴至西沙 GO PARK）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "收費活動。$250／位（海報註明 5–7 歲初級至中級小童，官網報名欄為 4–7 歲；英語指導，名額 12 人，先到先得）",
+      "costSummary": "$250",
+      "summary": "由 HKCTA 網球會教練駐場指導嘅紅球循環對打體驗賽，無排名壓力，著重建立計分概念、場地意識與比賽自信，賽後可順道暢遊西沙 GO PARK 冬日歷險村。戶外網球場，天氣敏感。",
+      "links": [
+        {
+          "label": "西沙 GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M7KRPEDHY6HXNN5YG4VJJ9HA6375"
+        }
+      ],
+      "sourceLabel": "西沙 GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:00",
+      "imageUrl": "./official-photos/20261130-gopark-tennis-redball.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M7KRPEDHY6HXNN5YG4VJJ9HA6375"
+    },
+    {
+      "id": "西沙-go-park-sports-兒童滾軸溜冰單堂體驗班-5-12-歲",
+      "title": "西沙 GO PARK Sports「兒童滾軸溜冰單堂體驗班（5–12 歲）」",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 16:00–17:00（須於開課前 48 小時完成網上報名）",
+      "location": "大埔西沙海映路 9 號西沙 GO PARK Sports 平衡車區（由大學站／烏溪沙站轉乘巴士或專線小巴至西沙 GO PARK）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "收費活動。$220／位（適合 5–12 歲小童，小班名額 4 人，已包課堂借用滾軸溜冰鞋、頭盔及護具）",
+      "costSummary": "$220",
+      "summary": "由專業教練於安全場地帶領小朋友體驗前進滑行、煞車與安全跌倒保護技巧，訓練平衡力與專注力，零基礎初學者免自備裝備即可參加。戶外場地，天氣敏感。",
+      "links": [
+        {
+          "label": "西沙 GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M8AQVZEX7RM28AFH5NQZQN2E50C9"
+        }
+      ],
+      "sourceLabel": "西沙 GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "16:00–17:00",
+      "imageUrl": "./official-photos/20261130-gopark-roller-skating.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M8AQVZEX7RM28AFH5NQZQN2E50C9"
+    },
+    {
+      "id": "大角咀-super-sports-park-室內運動遊樂場-from-klook",
+      "title": "大角咀 Super Sports Park 室內運動遊樂場〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日 10:00–21:00（每日分 3 節入場：10:00–13:00、13:30–17:30、18:00–21:00）",
+      "location": "旺角大角咀海輝道 18 號銀海坊（一號銀海地下）G03 及 G05 號舖（港鐵奧運站 A2 出口經奧海城一期步行約 10 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "鄰近奧海城一期停車場（一號銀海停車場僅供住客使用，樂園不設泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（經 Klook 預訂，from Klook）。成人及 4 歲或以上小童同價，約 $190–$290（視平日／週末及時段；4 歲以下幼童由付費成人陪同免票，9 歲以下須由成人陪同）",
+      "costSummary": "$190–$290",
+      "summary": "全港最大逾 50,000 呎室內運動遊樂場，集齊空中滑索、攀石牆、彈床樂園、車軚滑梯、滾軸溜冰場及忍者障礙陣等逾 20 項放電設施，全天候落雨照玩。所有入場人士須穿著專用防滑襪（現場購買 $30/對，可重用）。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 門票預訂（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/83977-super-sports-park/"
+        },
+        {
+          "label": "Super Sports Park 官網",
+          "url": "https://www.supersportspark.com/"
+        }
+      ],
+      "sourceLabel": "Klook 門票預訂（from Klook）、Super Sports Park 官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–21:00",
+      "imageUrl": "./official-photos/20261130-supersportspark.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.supersportspark.com/"
+    },
+    {
+      "id": "bouncetopia-by-kiztopia-室內充氣彈床樂園-啟德-airside-奧海城-from-klook",
+      "title": "Bouncetopia by Kiztopia 室內充氣彈床樂園（啟德 AIRSIDE／奧海城）〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "商場活動",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日 10:00–20:00（分時段入場，出發前請查 Klook 頁面最新清潔維修公告）",
+      "location": "啟德協調道 2 號 AIRSIDE 4 樓 401 及 422 號舖（港鐵啟德站 C 出口直達）；另設奧海城分店（大角咀海庭道 18 號奧海城二期，港鐵奧運站 D 出口）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "AIRSIDE 停車場或奧海城停車場（兩間商場均設時租及電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（經 Klook 預訂，from Klook）。1 大 1 小 60 分鐘約 $158 起、90 分鐘約 $198 起（適合 2–10 歲兒童，12 歲以下須由成人陪同；12 個月以下嬰幼兒由付費小童陪同免票）",
+      "costSummary": "$158–$198",
+      "summary": "新加坡人氣親子品牌旗下室內充氣彈床樂園，啟德 AIRSIDE 逾 8,000 呎主打 54 米巨型城堡障礙彈床及巨型波波池，奧海城店設 14 大運動競技感統關卡，室內放電一流（須穿防滑襪）。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 啟德 AIRSIDE 店（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/99942-bouncetopia-by-kiztopia-hong-kong/"
+        },
+        {
+          "label": "Klook 奧海城店（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/171080-bouncetopia-by-kiztopia-in-olympian-city/"
+        },
+        {
+          "label": "Kiztopia 香港官網",
+          "url": "https://kiztopia.com.hk/brands/bouncetopia"
+        }
+      ],
+      "sourceLabel": "Klook 啟德 AIRSIDE 店（from Klook）、Klook 奧海城店（from Klook）、Kiztopia 香港官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–20:00",
+      "imageUrl": "./official-photos/20261130-bouncetopia.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://kiztopia.com.hk/brands/bouncetopia"
+    },
+    {
+      "id": "香港樂高-探索中心-legoland-discovery-centre-聖誕度假工作坊-尖沙咀-k11-musea-from-klook",
+      "title": "香港樂高®探索中心 LEGOLAND Discovery Centre「聖誕度假工作坊」（尖沙咀 K11 MUSEA）〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "商場活動",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月3日 11:00–19:00（最後入場 18:00；聖誕度假工作坊限定期）",
+      "location": "尖沙咀梳士巴利道 18 號 K11 MUSEA 地庫 1 樓 B131–133 號舖（港鐵尖東站 J3 出口步行約 3 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "K11 MUSEA 停車場（設時租及 KLUB 11 會員電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（經 Klook 預訂，from Klook）。標準門票大小同價約 $180–$250（視平假日；2 歲或以下幼童免票；成人必須陪同至少 1 名兒童方可入場）",
+      "costSummary": "$180–$250",
+      "summary": "室內樂高主題樂園設 10 大園區（迷你天地、古堡歷險、4D 動感影院及賽車場），聖誕檔期加推「聖誕度假工作坊」，小朋友可化身精靈拼砌馴鹿裝飾及薑餅人贏取迷你聖誕禮品。（from Klook）",
+      "links": [
+        {
+          "label": "Klook 門票預訂（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/53324-legoland-discovery-centre-ticket-hong-kong/"
+        },
+        {
+          "label": "香港樂高探索中心官網",
+          "url": "https://www.legolanddiscoverycentre.com/hong-kong/"
+        }
+      ],
+      "sourceLabel": "Klook 門票預訂（from Klook）、香港樂高探索中心官網",
+      "sourceFile": "新增-2026-11-30.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-30",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–19:00",
+      "imageUrl": "./official-photos/20261130-legoland-hk.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.legolanddiscoverycentre.com/hong-kong/"
     }
   ]
 }
