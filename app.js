@@ -1209,6 +1209,7 @@
       for (const [id, hidden] of sentHideEdits) {
         if (pendingHideEdits.get(id) === hidden) pendingHideEdits.delete(id);
       }
+      persistPendingEdits();
       state.syncState = 'synced';
       pullFavoriteCountsFromSupabase();
     } catch (_) {
@@ -1330,7 +1331,27 @@
     return `<button type="button" class="icon-btn fav-btn${count > 0 ? ' has-count' : ''}" data-toggle-save="${esc(ev.id)}" aria-label="${esc(label)}" aria-pressed="${saved}" title="${esc(label)}">${ICONS.heart}${count > 0 ? `<span class="fav-count">${count}</span>` : ''}</button>`;
   }
 
+  // Taps the cloud has not confirmed yet are kept on the phone, so a refresh or a failed save
+  // cannot bring back an event the parent marked 不感興趣 (or drop a new heart).
+  const PENDING_EDITS_KEY = 'kidEventHk.pendingEdits.v1';
+
+  function persistPendingEdits() {
+    try {
+      if (!pendingSaveEdits.size && !pendingHideEdits.size) localStorage.removeItem(PENDING_EDITS_KEY);
+      else localStorage.setItem(PENDING_EDITS_KEY, JSON.stringify({ save: [...pendingSaveEdits], hide: [...pendingHideEdits] }));
+    } catch (_) {}
+  }
+
+  function loadPendingEdits() {
+    try {
+      const j = JSON.parse(localStorage.getItem(PENDING_EDITS_KEY) || '{}');
+      (j.save || []).forEach(([id, v]) => pendingSaveEdits.set(id, Boolean(v)));
+      (j.hide || []).forEach(([id, v]) => pendingHideEdits.set(id, Boolean(v)));
+    } catch (_) {}
+  }
+
   function scheduleCloudSave() {
+    persistPendingEdits();
     if (!state.user) return;
     clearTimeout(cloudSaveTimer);
     cloudSaveTimer = setTimeout(() => {
@@ -1541,6 +1562,8 @@
           state.savedIds = new Set();
           state.hiddenIds = new Set();
           pendingHideEdits.clear();
+          pendingSaveEdits.clear();
+          persistPendingEdits();
           state.customEvents = [];
           try {
             localStorage.removeItem(STORAGE_KEYS.saved);
@@ -1629,6 +1652,7 @@
           const arr = JSON.parse(savedRaw);
           if (Array.isArray(arr)) state.savedIds = new Set(arr);
         }
+        loadPendingEdits();
         const hiddenRaw = localStorage.getItem(STORAGE_KEYS.hidden);
         if (hiddenRaw) {
           const arr = JSON.parse(hiddenRaw);
@@ -5366,12 +5390,17 @@
         state.user = null;
         state.syncState = 'idle';
         state.savedIds = new Set();
+        state.hiddenIds = new Set();
+        pendingHideEdits.clear();
+        pendingSaveEdits.clear();
+        persistPendingEdits();
         state.customEvents = [];
         try {
           localStorage.removeItem(STORAGE_KEYS.saved);
+          localStorage.removeItem(STORAGE_KEYS.hidden);
           localStorage.removeItem(STORAGE_KEYS.customEvents);
         } catch (_) {}
-        if (state.filter === 'saved') state.filter = 'all';
+        if (state.filter === 'saved' || state.filter === 'hidden') state.filter = 'all';
         closeAuthModal();
         renderSyncUi();
         renderAll();
