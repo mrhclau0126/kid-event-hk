@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 52
+        "count": 53
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T14:46:31.434Z"
+    "syncedAt": "2026-12-01T14:59:49.077Z"
   },
   "events": [
     {
@@ -9972,6 +9972,60 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-messymaker-pizza.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.threads.net/@messymakerhk"
+    },
+    {
+      "id": "屯門-uni-corner-彩虹心情-playgroup-六色積木-極小班親子工作坊-2-4-歲",
+      "title": "屯門 Uni.corner「彩虹心情 Playgroup × 六色積木」極小班親子工作坊（2–4 歲）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "室內",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月12日 15:00–16:00",
+      "location": "屯門新合里 1–3 號匯賢一號（港鐵屯門站步行約 6 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "匯賢一號或鄰近 V city／屯門站時租停車場（時租約 $22–$28）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。每對親子 $250（適合 2–4 歲幼兒及 1 位家長；極小班只收 4 對親子，歡迎 DM 主辦 `@uni.corner` 查詢及留位）",
+      "costSummary": "$250",
+      "summary": "由註冊社工 × Playgroup 導師共同帶領嘅極小班親子情緒與遊戲工作坊！結合「彩虹心情」主題與「六色積木（Six Bricks）」教具，喺輕鬆好玩嘅 4 對親子小班互動中，陪 2–4 歲幼兒認識情緒、訓練手眼協調同專注力。",
+      "links": [
+        {
+          "label": "Uni.corner Threads",
+          "url": "https://www.threads.net/@uni.corner"
+        },
+        {
+          "label": "Uni.corner Instagram",
+          "url": "https://www.instagram.com/uni.corner/"
+        }
+      ],
+      "sourceLabel": "Uni.corner Threads、Uni.corner Instagram",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–16:00",
+      "imageUrl": "./official-photos/20261201-unicorner-sixbricks.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.net/@uni.corner"
     }
   ]
 };
