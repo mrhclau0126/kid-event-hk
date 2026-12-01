@@ -25,7 +25,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 // Filter out mall retail/credit-card/beauty noise so AI scout only sees real family leads.
 const NOISE_RE = /(美妝|點數拍賣|印花賞|餐飲賞|迎新禮券|禮券包|AlipayHK|Mastercard|Citi|Visa|UnionPay|住戶優惠|住戶專享|泊車獎賞|午市泊車|消費獎賞|會員賞|大抽獎|立減高達|粵車南下|coupon|beauty\s*world|beauty\s*me|rebate|cashback|credit\s*card|wedding|婚宴|婚紗)/i;
-const SIGNAL_RE = /(event|promo|happen|what|xmas|christmas|kid|child|family|market|workshop|camp|aqua|carnival|exhibit|museum|市集|聖誕|冬日|新年|親子|兒童|小朋友|見面|工作坊|展|嘉年華|同樂|露營|探索|導賞|體驗|農莊|科學|太空|巴士|海洋|樂園)/i;
+const SIGNAL_RE = /(event|promo|happen|what|xmas|christmas|kid|child|family|market|workshop|camp|aqua|carnival|exhibit|museum|open.?day|heritage|expo|fair|toy|baby|book|市集|聖誕|冬日|新年|親子|兒童|小朋友|見面|工作坊|展|嘉年華|同樂|露營|探索|導賞|體驗|農莊|科學|太空|巴士|海洋|樂園|開放日|古蹟|書展|玩具|嬰|博覽|BB展)/i;
 
 const WATCH_SOURCES = [
   // --- New / Major Family Landmarks & Parks (Previously Blind Spots!) ---
@@ -53,6 +53,19 @@ const WATCH_SOURCES = [
   { id: 'fungyuen', tier: 'official', kind: 'html', name: '大埔鳳園蝴蝶保育區（環保協進會）', url: 'https://www.fungyuen.org/monthlybf' },
   { id: 'hkbws', tier: 'official', kind: 'html', name: '香港觀鳥會 HKBWS（魚塘／自然教育）', url: 'https://cms.hkbws.org.hk/cms/fishpond-biennial-event-2027' },
   { id: 'playright', tier: 'official', kind: 'html', name: '智樂兒童遊樂協會 Playright', url: 'https://www.playright.org.hk/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/' },
+
+  // --- HK Revitalised Historic Buildings & Heritage Open Days ---
+  { id: 'yha_events', tier: 'official', kind: 'html', name: 'YHA 美荷樓青年旅舍（開放日／文化活動）', url: 'https://www.yha.org.hk/zh/news-events/latest-events/' },
+  { id: 'pokfulamfarm', tier: 'official', kind: 'html', name: '薄鳧林牧場 The Pokfulam Farm（古蹟／親子工作坊）', url: 'https://www.pokfulamfarm.org.hk/zh/happenings' },
+  { id: 'greenhub', tier: 'official', kind: 'html', name: '大埔綠匯學苑（舊大埔警署開放日／市集）', url: 'https://www.greenhub.hk/tc/events-and-programmes/all' },
+  { id: 'vivabluehouse', tier: 'official', kind: 'html', name: '灣仔 We 嘩藍屋（古蹟導賞／社區活動）', url: 'https://vivabluehouse.hk/tc/' },
+  { id: 'jccac', tier: 'official', kind: 'html', name: '石硤尾 JCCAC 賽馬會創意藝術中心（手作市集／工作坊）', url: 'https://www.jccac.org.hk/?a=group&id=b_2' },
+  { id: 'openhousehk', tier: 'official', kind: 'html', name: '打開香港 Open House Hong Kong（建築開放日）', url: 'https://www.openhousehk.org/' },
+
+  // --- Major HK Kids / Baby / Toy / Book Expos (HKCEC & AsiaWorld-Expo) ---
+  { id: 'hkcec_events', tier: 'official', kind: 'html', name: '香港會議展覽中心 HKCEC（公眾 BB 展／玩具展／美食節）', url: 'https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95' },
+  { id: 'awe_events', tier: 'official', kind: 'html', name: '亞洲國際博覽館 AWE（兒童書展／親子用品展）', url: 'https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/' },
+  { id: 'childrensbookfair', tier: 'official', kind: 'html', name: '香港兒童書展暨超級親子用品展官網', url: 'https://www.childrensbookfair.com.hk/' },
 
   // --- Major HK Malls ---
   { id: 'onenorth', tier: 'official', kind: 'html', name: '元朗朗壹廣場 One North', url: 'https://www.onenorth.com.hk/tc/whats-on/happenings/' },
