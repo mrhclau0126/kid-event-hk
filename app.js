@@ -2384,7 +2384,7 @@
   }
 
   function isPlanned(eventId, dateIso) {
-    return state.plans.some((p) => p.eventId === eventId && (!dateIso || p.date === dateIso));
+    return state.plans.some((p) => p.eventId === eventId && !p.done && (!dateIso || p.date === dateIso));
   }
 
   function togglePlan(eventId, dateIso, note) {
@@ -2758,12 +2758,13 @@
 
     const navPlanCount = document.getElementById('navPlanCount');
     if (navPlanCount) {
-      const plannedEventIds = new Set(state.plans.map((p) => p.eventId));
+      const activePlans = state.plans.filter((p) => !p.done && !isVisited(p.eventId));
+      const plannedEventIds = new Set(activePlans.map((p) => p.eventId));
       let extraSaved = 0;
       for (const id of state.savedIds) {
-        if (!plannedEventIds.has(id)) extraSaved += 1;
+        if (!plannedEventIds.has(id) && !isVisited(id)) extraSaved += 1;
       }
-      navPlanCount.textContent = String(state.plans.length + extraSaved);
+      navPlanCount.textContent = String(activePlans.length + extraSaved);
     }
 
     populateDistrictSelect();
@@ -3981,7 +3982,9 @@
     const start = getPlanCalStart();
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     const end = days[6];
-    const plans = signedIn ? state.plans.filter((p) => allMap.has(p.eventId)) : [];
+    const plans = signedIn
+      ? state.plans.filter((p) => allMap.has(p.eventId) && !p.done && !isVisited(p.eventId))
+      : [];
 
     const rows = days
       .map((d) => {
@@ -3993,10 +3996,11 @@
           .sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
           .map((p) => {
             const ev = allMap.get(p.eventId);
-            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${p.done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
+            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
           });
         // Saved one-off events on their own dates, not scheduled yet: tap to give them a time.
         for (const id of signedIn ? state.savedIds : []) {
+          if (isVisited(id)) continue;
           const ev = allMap.get(id);
           if (!ev || ev.scheduleType !== 'dated' || !(ev.dates || []).includes(d)) continue;
           if (plans.some((p) => p.eventId === id && p.date === d)) continue;
