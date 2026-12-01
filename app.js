@@ -3670,6 +3670,53 @@
     container.innerHTML = html;
   }
 
+  // Default order only: lift one or two church / Bible events near the top (2nd-3rd and 5th-7th),
+  // picked at random once per visit so the list does not jump while scrolling. No badge, the rest stay put.
+  const FAITH_RE = /大衛|聖約翰座堂|St\.? John'?s Cathedral|Island ECC|Union Church|佑寧堂|Saddleback|恩福堂|The Vine|挪亞方舟|崇拜|聖嬰劇|報佳音|頌歌|感恩頌|基督|教會|聖經|church/i;
+
+  function getFaithSeed() {
+    try {
+      let seed = sessionStorage.getItem('kidEventHk.faithSeed');
+      if (!seed) {
+        seed = String(Math.floor(Math.random() * 1e9));
+        sessionStorage.setItem('kidEventHk.faithSeed', seed);
+      }
+      return seed;
+    } catch (_) {
+      return 'gk';
+    }
+  }
+
+  function seededRank(seed, id) {
+    let h = 2166136261;
+    for (const ch of `${seed}|${id}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return h >>> 0;
+  }
+
+  function weaveFaithPicks(rows) {
+    if (rows.length < 8) return rows;
+    const today = getTodayIso();
+    const seed = getFaithSeed();
+    const isFaith = (ev) => FAITH_RE.test([ev.title, ev.location, ev.summary, (ev.tags || []).join(' ')].join(' '));
+    const picks = rows
+      .filter((ev) => isFaith(ev) && !isEventExpired(ev, today) && getEventPhoto(ev))
+      .sort((a, b) => seededRank(seed, a.id) - seededRank(seed, b.id))
+      .slice(0, 1 + (seededRank(seed, 'count') % 2));
+    if (!picks.length) return rows;
+    const rest = rows.filter((ev) => !picks.includes(ev));
+    // Two bands (2nd-3rd, 5th-7th); inside a band, skip a spot that would sit next to another church event.
+    const bands = [[1, 2], [4, 5, 6]];
+    picks.forEach((ev, i) => {
+      const band = bands[i];
+      const first = seededRank(seed, `slot${i}`) % band.length;
+      const order = band.map((_, k) => band[(first + k) % band.length]);
+      const clear = (pos) => ![rest[pos - 1], rest[pos]].some((x) => x && isFaith(x));
+      const pos = order.find(clear) ?? order[0];
+      rest.splice(Math.min(pos, rest.length), 0, ev);
+    });
+    return rest;
+  }
+
   function renderDirectoryView(filteredEvents) {
     const listEl = document.getElementById('directoryList');
     const extraEl = document.getElementById('extraNotes');
@@ -3683,6 +3730,7 @@
     if (state.dirSort === 'default') {
       // Newest additions first (by the day they were added); older listings keep their order below.
       rows.sort((a, b) => getEventAddedDate(b).localeCompare(getEventAddedDate(a)));
+      rows = weaveFaithPicks(rows);
     } else if (state.dirSort === 'popular') {
       rows.sort((a, b) => getEventFavCount(b.id) - getEventFavCount(a.id));
     } else if (state.dirSort === 'near') {
