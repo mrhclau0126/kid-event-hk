@@ -5682,3 +5682,28 @@ body.has-lightbox {
     min-width: 44px;
   }
 }
+
+/* 活動 list rows: calendar button plus four icons on one line on phones */
+@media (max-width: 640px) {
+  .dir-actions.one-row-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .one-row-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .one-row-actions .btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .one-row-actions .icon-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+  }
+}

@@ -3716,7 +3716,7 @@
                 <span>${esc(ev.location || ev.district)}</span>
                 <span class="dir-subtext">${esc(ev.parkingShort)}</span>
               </div>
-              <div class="dir-actions">
+              <div class="dir-actions one-row-actions">
                 ${renderCalendarLink(ev, defaultDate)}
                 ${renderSaveIconButton(ev)}
                 ${renderHideIconButton(ev)}
