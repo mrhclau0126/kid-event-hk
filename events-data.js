@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 16
+        "count": 17
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T05:58:12.339Z"
+    "syncedAt": "2026-12-01T06:18:11.148Z"
   },
   "events": [
     {
@@ -8016,6 +8016,65 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-hkfyg-organicfarm.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.organicfarm.hk/zh-hant/pages/farm-tour"
+    },
+    {
+      "id": "馬鞍山-沙田-rainbow-tree-彩虹樹-第二季星期六-nel-自然體驗學習班-登高野炊-農耕飲食-叢林冒險",
+      "title": "馬鞍山／沙田「Rainbow Tree 彩虹樹」第二季星期六 NEL 自然體驗學習班（登高野炊 × 農耕飲食 × 叢林冒險）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月19日 10:15–12:15 及 15:15–17:15（馬鞍山郊野公園：登高＋柴火烤酸種麵包）；2027年1月23日 10:15–12:15 及 15:15–17:15（城市田源：親土愛種＋蘿蔔餅）；2027年2月27日 10:15–12:15 及 15:15–17:15（梅子林溪澗小營地：叢林探險）；另設星期一 NEL 班（12月7日、12月14日 15:15–17:15）",
+      "location": "沙田馬鞍山郊野公園、梅子林溪澗旁小營地及城市田源（郊遊場次一般於港鐵石門站集合乘旅遊巴往返；彩虹樹中心位於沙田石門安群街 3 號京瑞廣場一期 12 樓 N 室）",
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
+      "parking": "郊遊場次一般於港鐵石門站集合搭乘旅遊巴往返（鄰近石門京瑞廣場時租停車場）；營地／田園場次須自行到達，詳情於確認報名後通知",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。星期一 NEL 單堂體驗 $550／堂；星期六 NEL 第二季（B1 上午班／B2 下午班，共 3 堂）$1,860（每班限 12 位小朋友、師生比約 1:4，適合 2.5–6 歲幼兒，已包 1 位陪同成人，另可付費加一位額外成人陪同）",
+      "costSummary": "$550–$1,860",
+      "summary": "由彩虹樹兒童教育中心（Rainbow Tree HK）結合蒙特梭利理念舉辦嘅自然體驗季度興趣班，帶小朋友登高遠望、柴火烤酸種麵包、親手耕種整蘿蔔餅及梅子林叢林溪澗探險，建立自信與生活智慧。查詢 WhatsApp：6893 4430。戶外場地，天氣敏感。",
+      "links": [
+        {
+          "label": "Rainbow Tree HK 官方報名表",
+          "url": "https://forms.gle/gRXeXSqXrEAQeBrk7"
+        },
+        {
+          "label": "Rainbow Tree HK 官網",
+          "url": "https://rainbowtreehk.com/"
+        }
+      ],
+      "sourceLabel": "Rainbow Tree HK 官方報名表、Rainbow Tree HK 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-07",
+        "2026-12-14",
+        "2026-12-19",
+        "2027-01-23",
+        "2027-02-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:15–12:15",
+      "imageUrl": "./official-photos/20261201-rainbowtree-nel.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://forms.gle/gRXeXSqXrEAQeBrk7"
     }
   ]
 };
