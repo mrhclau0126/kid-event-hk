@@ -676,7 +676,7 @@
 
     document.getElementById('signOutBtn')?.addEventListener('click', async () => {
       if (!sb) return;
-      await sb.auth.signOut();
+      await sb.auth.signOut({ scope: 'local' });
       showToast('已登出後台');
     });
 

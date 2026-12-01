@@ -1599,13 +1599,12 @@
     try {
       const hadAuthCallback = hasPendingAuthCallbackInUrl();
 
-      // If user previously disabled "Remember my login" and reopened a fresh browser session (and is NOT arriving via an auth link), sign out cleanly.
-      const sessionOnly = localStorage.getItem(STORAGE_KEYS.sessionOnly) === '1';
-      const tabActive = sessionStorage.getItem('kidEventHk.sessionActive') === '1';
-      if (sessionOnly && !tabActive && !hadAuthCallback) {
-        await sbClient.auth.signOut();
+      // Logins always stay. (An old "don't remember me" option signed the account out everywhere
+      // whenever the app reopened, which parents read as "refresh logs me out".)
+      try {
         localStorage.removeItem(STORAGE_KEYS.sessionOnly);
-      }
+        localStorage.setItem(STORAGE_KEYS.rememberLogin, '1');
+      } catch (_) {}
 
       // Register listener before getSession so auth callback events are never missed.
       sbClient.auth.onAuthStateChange((event, session) => {
@@ -1713,8 +1712,7 @@
       const tMode = localStorage.getItem(STORAGE_KEYS.travelMode);
       if (tMode === 'transit' || tMode === 'driving') state.travelMode = tMode;
 
-      const rememberRaw = localStorage.getItem(STORAGE_KEYS.rememberLogin);
-      state.rememberLogin = rememberRaw !== '0';
+      state.rememberLogin = true;
       const emailRaw = localStorage.getItem(STORAGE_KEYS.rememberedEmail);
       if (emailRaw) state.rememberedEmail = emailRaw;
 
@@ -2657,10 +2655,6 @@
                 <button type="button" class="text-btn auth-forgot-btn" data-auth-mode="reset">忘記密碼？</button>
               </div>`
         }
-        <label class="checkbox-row auth-remember-row">
-          <input type="checkbox" id="authRememberCheck" ${state.rememberLogin ? 'checked' : ''}>
-          <span>記住我的登入（下次打開自動保持登入）</span>
-        </label>
         ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" hidden></div>'}
         <div class="modal-footer">
           <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '新電郵會即刻開好帳號，唔使收驗證信'}</span>
@@ -3611,8 +3605,8 @@
     }
 
     if (state.dirSort === 'default') {
-      // Newly added events otherwise land at the bottom of the list, so lift them to the top.
-      rows.sort((a, b) => (isNewEvent(b) ? getEventAddedDate(b) : '').localeCompare(isNewEvent(a) ? getEventAddedDate(a) : ''));
+      // Newest additions first (by the day they were added); older listings keep their order below.
+      rows.sort((a, b) => getEventAddedDate(b).localeCompare(getEventAddedDate(a)));
     } else if (state.dirSort === 'popular') {
       rows.sort((a, b) => getEventFavCount(b.id) - getEventFavCount(a.id));
     } else if (state.dirSort === 'near') {
