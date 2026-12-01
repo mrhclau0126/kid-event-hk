@@ -1110,5 +1110,40 @@
     "kind": "official-event",
     "via": "manual-capture",
     "note": "Official HKBWS Fishpond Biennial Event 2027 Fisherman Workshop banner verified visually"
+  },
+  "親子電影-愛美麗的奇幻世界-i-級得獎法國動畫-全港多區戲院": {
+    "url": "./official-photos/20261201-movie-amelie.jpg",
+    "source": "https://wmoov.com/movie/details/74120",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK theatrical poster for Little Amélie or the Character of Rain (Dec 3 2026) verified visually"
+  },
+  "親子電影-戴帽子的貓-粵語-英語版-全港多區戲院": {
+    "url": "./official-photos/20261201-movie-catinhat.jpg",
+    "source": "https://wmoov.com/movie/details/68475",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK theatrical poster for The Cat in the Hat (Dec 2026) verified visually"
+  },
+  "親子電影-大衛-王者降臨-粵語配音版-英皇戲院獨家": {
+    "url": "./official-photos/20261201-movie-david.jpg",
+    "source": "https://wmoov.com/movie/details/74413",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK theatrical poster for David animated musical (Dec 9 2026) verified visually"
+  },
+  "親子電影-劇場版-百變小櫻之再見magic咭-i-級-tvb-粵語配音-全港戲院": {
+    "url": "./official-photos/20261201-movie-sakura.jpg",
+    "source": "https://wmoov.com/movie/details/73499",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK theatrical poster for Cardcaptor Sakura The Movie 2 (Dec 10 2026) verified visually"
+  },
+  "親子電影-憤怒鳥大電影3-粵語-英語版-全港多區戲院": {
+    "url": "./official-photos/20261201-movie-angrybirds3.jpg",
+    "source": "https://wmoov.com/movie/details/64507",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK theatrical poster for The Angry Birds Movie 3 (Dec 31 2026) verified visually"
   }
 }

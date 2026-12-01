@@ -120,7 +120,7 @@
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 23
+        "count": 28
       },
       {
         "name": "活動清單.md",
@@ -128,7 +128,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T06:40:28.992Z"
+    "syncedAt": "2026-12-01T09:31:34.523Z"
   },
   "events": [
     {
@@ -8402,6 +8402,269 @@
       "imageUrl": "./official-photos/20261201-hkbws-fishpond.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://cms.hkbws.org.hk/cms/fishpond-biennial-event-2027"
+    },
+    {
+      "id": "親子電影-愛美麗的奇幻世界-i-級得獎法國動畫-全港多區戲院",
+      "title": "【親子電影】《愛美麗的奇幻世界》（I 級得獎法國動畫，全港多區戲院）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月3日至2027年1月3日（視各院線實際排片場次；片長約 77 分鐘）",
+      "location": "全港多區主要戲院（尖沙咀 K11 Art House／PREMIERE ELEMENTS、中環 PALACE ifc／娛樂行英皇、太古城 MOViE MOViE、旺角 MOKO、堅尼地城高先電影院及各區院線）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "各大商場戲院均設商場時租停車場，部分戲院憑即日戲飛可享商場免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童及早場戲票約 $50 起、正價約 $95–$130（視戲院及時段；**I 級**適合任何年齡，法語原聲配中英文字幕）",
+      "costSummary": "$50–$130",
+      "summary": "繼《汪汪夢裡人》《貓貓的奇幻漂流》後又一滿分治癒動畫，榮獲安錫國際動畫節觀眾票選獎、奧斯卡及金球獎最佳動畫提名，由《小王子》動畫團隊打造，帶大人細路以三歲女孩好奇視角看世界，室內歎冷氣落雨照睇。",
+      "links": [
+        {
+          "label": "WMOOV 場次及購票",
+          "url": "https://wmoov.com/movie/details/74120"
+        },
+        {
+          "label": "MCL 戲院訂票",
+          "url": "https://m.mclcinema.com/Ticketing/MovieSet?movieSetId=15002"
+        }
+      ],
+      "sourceLabel": "WMOOV 場次及購票、MCL 戲院訂票",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-03",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-movie-amelie.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/74120"
+    },
+    {
+      "id": "親子電影-戴帽子的貓-粵語-英語版-全港多區戲院",
+      "title": "【親子電影】《戴帽子的貓》（粵語／英語版，全港多區戲院）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月3日至2027年1月3日（視各院線實際排片場次）",
+      "location": "全港多區主要戲院（尖沙咀、旺角、銅鑼灣、太古城及港九新界各大百老匯／MCL／英皇院線）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "各大商場戲院均設商場時租停車場，部分戲院憑即日戲飛可享消費免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童及早場戲票約 $50 起、正價約 $95–$130（視戲院及時段；備有**粵語配音版**及英語版，適合一家大小）",
+      "costSummary": "$50–$130",
+      "summary": "改編自經典童書《The Cat in the Hat》，鬼馬嘅「戴帽子的貓」出動魔法帽為剛搬到新社區嘅姊弟打氣，節奏輕快色彩繽紛，睇完仲可以順道去九龍灣 MegaBox 影《戴帽子的貓》聖誕主題打卡位。",
+      "links": [
+        {
+          "label": "WMOOV 場次及購票",
+          "url": "https://wmoov.com/movie/details/68475"
+        },
+        {
+          "label": "百老匯院線",
+          "url": "https://www.cinema.com.hk/hk/movie/upcoming"
+        }
+      ],
+      "sourceLabel": "WMOOV 場次及購票、百老匯院線",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-03",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-movie-catinhat.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/68475"
+    },
+    {
+      "id": "親子電影-大衛-王者降臨-粵語配音版-英皇戲院獨家",
+      "title": "【親子電影】《大衛：王者降臨》（粵語配音版，英皇戲院獨家）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "人文",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月9日至2027年1月3日（視英皇戲院各分店排片場次）",
+      "location": "全港多區英皇戲院獨家上映（中環娛樂行、銅鑼灣時代廣場、尖沙咀 iSQUARE 及港九新界各區英皇戲院）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "各英皇戲院所在商場均設時租停車場及消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童及早場戲票約 $55 起、正價約 $95–$130（視戲院及時段；特設**粵語配音版**由王祖藍、關心妍及劉朝健聲演，另設英語版）",
+      "costSummary": "$55–$130",
+      "summary": "全球熱賣史詩式聖經音樂動畫鉅獻，講述牧羊少年大衛憑勇氣與信念迎戰巨人歌利亞嘅冒險故事，歌舞場面宏大感人，聖誕檔期帶小朋友感受音樂與勇氣。",
+      "links": [
+        {
+          "label": "WMOOV 場次及購票",
+          "url": "https://wmoov.com/movie/details/74413"
+        },
+        {
+          "label": "UHK 電影詳情",
+          "url": "https://hk.ulifestyle.com.hk/topic/detail/20120596/%E5%A4%A7%E8%A1%9B%E7%8E%8B%E8%80%85%E9%99%8D%E8%87%A8-%E9%A6%99%E6%B8%AF%E4%B8%8A%E6%98%A0-%E7%8E%8B%E7%A5%96%E8%97%8D%E9%97%9C%E5%BF%83%E5%A6%8D%E8%81%B2%E6%BC%94-%E5%8B%95%E7%95%AB%E9%9B%BB%E5%BD%B1"
+        }
+      ],
+      "sourceLabel": "WMOOV 場次及購票、UHK 電影詳情",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-09",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-movie-david.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/74413"
+    },
+    {
+      "id": "親子電影-劇場版-百變小櫻之再見magic咭-i-級-tvb-粵語配音-全港戲院",
+      "title": "【親子電影】《劇場版 百變小櫻之再見MAGIC咭》（I 級 TVB 粵語配音，全港戲院）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月10日至2027年1月3日（視各院線實際排片場次）",
+      "location": "全港多區主要戲院（旺角、尖沙咀、銅鑼灣及港九新界各大院線）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "各大商場戲院均設商場時租停車場及消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童及早場戲票約 $55 起、正價約 $95–$130（視戲院及時段；**I 級**老少咸宜，設經典 TVB 粵語配音版及日語原聲版）",
+      "costSummary": "$55–$130",
+      "summary": "經典魔法少女動畫《百變小櫻》劇場版首度登陸香港大銀幕，重現爸媽童年回憶嘅 TVB 原班粵語配音，兩代人一齊入場重溫小櫻同小狼嘅奇幻溫馨故事。",
+      "links": [
+        {
+          "label": "WMOOV 場次及購票",
+          "url": "https://wmoov.com/movie/details/73499"
+        }
+      ],
+      "sourceLabel": "WMOOV 場次及購票",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-10",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-movie-sakura.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/73499"
+    },
+    {
+      "id": "親子電影-憤怒鳥大電影3-粵語-英語版-全港多區戲院",
+      "title": "【親子電影】《憤怒鳥大電影3》（粵語／英語版，全港多區戲院）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月31日至2027年1月24日（跨年及元旦假期檔期，視各院線排片）",
+      "location": "全港多區主要戲院（尖沙咀、旺角、銅鑼灣、太古城及港九新界各大院線）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "各大商場戲院均設商場時租停車場及消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童及早場戲票約 $55 起、正價約 $95–$130（視戲院及時段；設**粵語配音版**由盧瀚霆、許軼等聲演及英語版，適合一家大小）",
+      "costSummary": "$55–$130",
+      "summary": "人氣合家歡動畫系列第三集壓軸登陸除夕及元旦長假！脾氣暴躁嘅阿雄升格做新手爸爸，又要照顧家庭又要化解世界危機，笑料百出啱晒一家大細輕鬆放電。",
+      "links": [
+        {
+          "label": "WMOOV 場次及購票",
+          "url": "https://wmoov.com/movie/details/64507"
+        }
+      ],
+      "sourceLabel": "WMOOV 場次及購票",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-31",
+        "end": "2027-01-24"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-movie-angrybirds3.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/64507"
     }
   ]
 }
