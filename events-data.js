@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 35
+        "count": 36
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T11:56:57.669Z"
+    "syncedAt": "2026-12-01T12:05:31.683Z"
   },
   "events": [
     {
@@ -9050,6 +9050,63 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-amazing-toy-show.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95"
+    },
+    {
+      "id": "沙頭角梅子林-森活節-2026-森活嘉年華-山中飛索-林間攀樹-森林木工-gym-及摘柑桔",
+      "title": "沙頭角梅子林「森活節 2026」森活嘉年華（山中飛索、林間攀樹、森林木工 Gym 及摘柑桔）",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "人文",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月19日 11:00–17:00；2026年12月20日 11:00–17:00",
+      "location": "沙頭角梅子林及蛤塘（經沙頭角碼頭乘大會專船前往，可由港鐵上水站轉乘 78K 巴士或 55K 小巴至沙頭角；亦可由馬料水乘街渡至荔枝窩步行約 30 分鐘）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "沙頭角屬禁區不設訪客私家車泊位（如經沙頭角出發須預先網上免費申請當日沙頭角禁區紙）；駕車家庭可泊港鐵上水站或馬料水碼頭附近停車場再轉乘公共交通或街渡",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。入場門票 $80（12月5日前早鳥 9 折；二人早鳥 $135、四人 $261；0–2 歲嬰兒免票；大小同價大會專船單程 $40、午餐券 $70；加購山中飛索／林間攀樹／導賞／手作工作坊 $80 起；不設年齡限制）",
+      "costSummary": "$80–$80",
+      "summary": "港大「森林村落」年度大型客家古村生態嘉年華！憑 $80 門票已包 6 項玩樂體驗：森林木工 Gym（推木雪橇／走繩）、動植物手繪面繪、原木加工坊、傳統木丫叉＆逼迫筒玩具賽、山林尋寶搵泥土小人偶、跟村長落梯田摘柑桔；另可加報山中飛索、林間攀樹、木哨子工作坊及野炊練習，極適合一家大小親近山林！",
+      "links": [
+        {
+          "label": "art-mate 森活節 2026 總覽及報名",
+          "url": "https://www.art-mate.net/fvf26"
+        },
+        {
+          "label": "森活嘉年華入場門票",
+          "url": "https://www.art-mate.net/doc/100840"
+        }
+      ],
+      "sourceLabel": "art-mate 森活節 2026 總覽及報名、森活嘉年華入場門票",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–17:00",
+      "imageUrl": "./official-photos/20261201-forest-village-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/100840"
     }
   ]
 };

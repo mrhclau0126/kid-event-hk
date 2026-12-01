@@ -61,6 +61,7 @@ const WATCH_SOURCES = [
   { id: 'vivabluehouse', tier: 'official', kind: 'html', name: '灣仔 We 嘩藍屋（古蹟導賞／社區活動）', url: 'https://vivabluehouse.hk/tc/' },
   { id: 'jccac', tier: 'official', kind: 'html', name: '石硤尾 JCCAC 賽馬會創意藝術中心（手作市集／工作坊）', url: 'https://www.jccac.org.hk/?a=group&id=b_2' },
   { id: 'openhousehk', tier: 'official', kind: 'html', name: '打開香港 Open House Hong Kong（建築開放日）', url: 'https://www.openhousehk.org/' },
+  { id: 'ccsg_hku', tier: 'official', kind: 'html', name: '港大公民社會與治理研究中心（森活節／梅子林／荔枝窩鄉村活動）', url: 'https://ccsg.hku.hk/zh-hk/' },
 
   // --- Major HK Kids / Baby / Toy / Book Expos (HKCEC & AsiaWorld-Expo) ---
   { id: 'hkcec_events', tier: 'official', kind: 'html', name: '香港會議展覽中心 HKCEC（公眾 BB 展／玩具展／美食節）', url: 'https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95' },
