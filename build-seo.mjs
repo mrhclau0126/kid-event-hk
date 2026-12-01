@@ -61,10 +61,30 @@ function eventUrl(id) {
   return `${SITE}/event/${encodeURIComponent(id)}`;
 }
 
+const HUB_PATHS = [
+  '/weekend',
+  '/free',
+  '/outdoor',
+  '/workshops',
+  '/markets',
+  '/meetups',
+  '/culture',
+  '/area/hk-island',
+  '/area/kowloon',
+  '/area/nt-west',
+  '/area/nt-east'
+];
+
 function buildSitemap(events, today) {
   const urls = [
     { loc: `${SITE}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE}/events`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    ...HUB_PATHS.map((p) => ({
+      loc: `${SITE}${p}`,
+      lastmod: today,
+      changefreq: 'daily',
+      priority: '0.9'
+    })),
     { loc: `${SITE}/?lang=en`, lastmod: today, changefreq: 'daily', priority: '0.8' }
   ];
 
@@ -259,7 +279,8 @@ export function runSeoBuild() {
   }
 
   const activeCount = events.filter((ev) => ev && ev.id && getEventEndIso(ev) >= today).length;
-  console.log(`SEO built: sitemap.xml (${events.length + 3} URLs, ${activeCount} active events) + index.html structured data.`);
+  const totalUrls = (sitemapXml.match(/<loc>/g) || []).length;
+  console.log(`SEO built: sitemap.xml (${totalUrls} URLs, ${activeCount} active events) + index.html structured data.`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

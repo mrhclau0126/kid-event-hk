@@ -8,6 +8,38 @@
     {
       "source": "/event/:id",
       "destination": "/api/event-page?id=:id"
+    },
+    {
+      "source": "/weekend",
+      "destination": "/api/hub-page?slug=weekend"
+    },
+    {
+      "source": "/free",
+      "destination": "/api/hub-page?slug=free"
+    },
+    {
+      "source": "/outdoor",
+      "destination": "/api/hub-page?slug=outdoor"
+    },
+    {
+      "source": "/workshops",
+      "destination": "/api/hub-page?slug=workshops"
+    },
+    {
+      "source": "/markets",
+      "destination": "/api/hub-page?slug=markets"
+    },
+    {
+      "source": "/meetups",
+      "destination": "/api/hub-page?slug=meetups"
+    },
+    {
+      "source": "/culture",
+      "destination": "/api/hub-page?slug=culture"
+    },
+    {
+      "source": "/area/:slug",
+      "destination": "/api/hub-page?slug=:slug"
     }
   ],
   "headers": [

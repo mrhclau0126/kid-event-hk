@@ -1,4 +1,4 @@
-// Shared helpers and warm-editorial styles for GO KIDS HK SSR SEO pages (/events and /event/:id).
+// Shared helpers, hub definitions, and warm-editorial styles for GO KIDS HK SSR SEO pages.
 const data = require('../events-data.json');
 let enMap = {};
 try {
@@ -35,6 +35,39 @@ function getTodayHkIso() {
   return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
+function addDaysIso(iso, delta) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + delta);
+  return d.toISOString().slice(0, 10);
+}
+
+function getUpcomingWeekendIsos(todayIso) {
+  const d = new Date(`${todayIso}T00:00:00Z`);
+  const dow = d.getUTCDay(); // 0 Sun .. 6 Sat
+  if (dow === 6) return [todayIso, addDaysIso(todayIso, 1)];
+  if (dow === 0) return [addDaysIso(todayIso, -1), todayIso];
+  const daysToSat = 6 - dow;
+  const sat = addDaysIso(todayIso, daysToSat);
+  return [sat, addDaysIso(sat, 1)];
+}
+
+function isEventOpenOnDate(ev, dateIso) {
+  if (!ev || !dateIso) return false;
+  if (ev.scheduleType === 'dated') {
+    return Array.isArray(ev.dates) && ev.dates.includes(dateIso);
+  }
+  if (ev.ongoingRange) {
+    const start = ev.ongoingRange.start || '2000-01-01';
+    const end = ev.ongoingRange.end || '2099-12-31';
+    if (dateIso < start || dateIso > end) return false;
+    const dow = new Date(`${dateIso}T00:00:00Z`).getUTCDay();
+    if (Array.isArray(ev.closedWeekdays) && ev.closedWeekdays.includes(dow)) return false;
+    if (Array.isArray(ev.onlyWeekdays) && ev.onlyWeekdays.length && !ev.onlyWeekdays.includes(dow)) return false;
+    return true;
+  }
+  return false;
+}
+
 function getEventEndIso(ev) {
   if (ev.ongoingRange && ev.ongoingRange.end) return ev.ongoingRange.end;
   if (ev.dates && ev.dates.length) return ev.dates[ev.dates.length - 1];
@@ -47,6 +80,31 @@ function getEventStartIso(ev, today) {
   }
   if (ev.ongoingRange && ev.ongoingRange.start) return ev.ongoingRange.start;
   return today;
+}
+
+function parseEventTimes(ev) {
+  const src = [ev.primaryTime, ev.dateText].filter(Boolean).join(' ');
+  const m = src.match(/(\d{1,2}):(\d{2})\s*[–—~-]\s*(\d{1,2}):(\d{2})/);
+  if (!m) return { startTime: '10:00:00', endTime: '20:00:00' };
+  const pad = (n) => String(Math.min(23, Math.max(0, Number(n)))).padStart(2, '0');
+  return {
+    startTime: `${pad(m[1])}:${m[2]}:00`,
+    endTime: `${pad(m[3])}:${m[4]}:00`
+  };
+}
+
+function deriveOrganizer(ev) {
+  const link = Array.isArray(ev.links) && ev.links.find((l) => l && /^https?:\/\//i.test(l.url || ''));
+  const name =
+    (ev.sourceLabel && String(ev.sourceLabel).trim()) ||
+    (link && link.label && String(link.label).replace(/（官方）|\(官方\)|官網/g, '').trim()) ||
+    ev.district ||
+    '香港活動主辦方';
+  return {
+    '@type': 'Organization',
+    name,
+    ...(link ? { url: link.url } : {})
+  };
 }
 
 function resolveImageUrl(url) {
@@ -87,6 +145,251 @@ function trimDesc(text, maxLen = 158) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLen) return clean;
   return clean.slice(0, maxLen - 1).trimEnd() + '…';
+}
+
+function hasTag(ev, list) {
+  const tags = Array.isArray(ev.tags) ? ev.tags : [];
+  return list.some((t) => tags.includes(t));
+}
+
+function getAreaSlugForEvent(ev) {
+  const r = ev.region || '';
+  if (r === '港島') return 'hk-island';
+  if (r === '九龍西' || r === '九龍東') return 'kowloon';
+  if (r === '新界東') return 'nt-east';
+  if (r === '新界西' || r === '青衣／荃灣' || r === '葵青' || r === '大嶼山') return 'nt-west';
+  return null;
+}
+
+const TOPIC_HUBS = [
+  {
+    slug: 'weekend',
+    path: '/weekend',
+    navZh: '今個週末',
+    navEn: 'This Weekend',
+    titleZh: '今個週末香港親子好去處｜星期六日限定活動及免費放電推介｜GO KIDS HK',
+    titleEn: 'Hong Kong Weekend Kids Events | Saturday & Sunday Family Activities | GO KIDS HK',
+    h1Zh: '今個週末香港親子好去處',
+    h1En: 'Hong Kong Weekend Kids & Family Events',
+    introZh: '精選今個星期六、日進行中嘅香港限定親子活動、免費市集、見面會、工作坊及商場展覽，附地點、泊車及官方來源，方便家長即刻計劃週末行程。',
+    introEn: 'Curated Hong Kong family events happening this Saturday and Sunday — limited sessions, markets, workshops, and ongoing mall exhibitions with parking details.',
+    appHref: '/?view=weekends',
+    match: (ev, today) => {
+      const [sat, sun] = getUpcomingWeekendIsos(today);
+      return isEventOpenOnDate(ev, sat) || isEventOpenOnDate(ev, sun);
+    },
+    faqsZh: [
+      {
+        q: '點樣搵今個週末香港免費親子活動？',
+        a: '你可以喺呢頁睇標註「免費」嘅週末活動，或者打開免費親子好去處專頁，亦可直接進入互動月曆按「免費」一鍵篩選。'
+      },
+      {
+        q: '週末活動資料幾時更新？',
+        a: '網站每日追蹤官方機構、商場及主辦方網站更新資料，並附官方來源連結，建議出發前再核實最新場次及天氣安排。'
+      }
+    ]
+  },
+  {
+    slug: 'free',
+    path: '/free',
+    navZh: '免費親子活動',
+    navEn: 'Free Events',
+    titleZh: '香港免費親子好去處｜免費商場展覽、市集、戶外放電活動合集｜GO KIDS HK',
+    titleEn: 'Free Kids & Family Activities in Hong Kong | GO KIDS HK',
+    h1Zh: '香港免費親子好去處合集',
+    h1En: 'Free Kids & Family Activities in Hong Kong',
+    introZh: '集合全港最新免費入場親子活動，包括商場節日主題展、週末市集、卡通見面會、戶外嘉年華及社區開放日，零門票都可以同小朋友開心放電。',
+    introEn: 'Free-admission Hong Kong family events including mall exhibitions, weekend markets, outdoor carnivals, character meet-and-greets, and community open days.',
+    appHref: '/?view=directory&filter=free',
+    match: (ev) => Boolean(ev.isFree),
+    faqsZh: [
+      {
+        q: '免費親子活動使唔使預先報名？',
+        a: '大部分商場展覽、市集及戶外打卡展都可以免費即場入場；部分見面會或工作坊需要即日排隊領籌或網上預約，每頁詳情均已標明。'
+      },
+      {
+        q: '有冇附設停車場資料？',
+        a: '每個活動詳情頁都盡量列出商場或附近停車場收費及免費泊車優惠，方便揸車家庭部署。'
+      }
+    ]
+  },
+  {
+    slug: 'outdoor',
+    path: '/outdoor',
+    navZh: '戶外及大自然',
+    navEn: 'Outdoor & Nature',
+    titleZh: '香港戶外親子好去處｜農莊、森林探索、海濱嘉年華、大自然體驗｜GO KIDS HK',
+    titleEn: 'Outdoor & Nature Kids Activities in Hong Kong | GO KIDS HK',
+    h1Zh: '香港戶外及大自然親子好去處',
+    h1En: 'Outdoor & Nature Family Activities in Hong Kong',
+    introZh: '精選全港戶外親子放電活動：親子有機農莊、森林自然體驗班、觀鳥生態導賞、海濱充氣嘉年華及草地市集，帶小朋友親近香港大自然。',
+    introEn: 'Outdoor Hong Kong kids activities from organic farms, forest school playgroups, and birdwatching walks to harbourfront carnivals and open-air markets.',
+    appHref: '/?view=directory&filter=%E6%88%B6%E5%A4%96',
+    match: (ev) => Boolean(ev.isOutdoor) || hasTag(ev, ['戶外', '大自然', '行山']),
+    faqsZh: [
+      {
+        q: '落雨或天氣唔好點算？',
+        a: '所有戶外活動均對天氣敏感，建議出發前查閱主辦方官方連結嘅惡劣天氣安排，或切換到商場展覽／文藝專頁作後備方案。'
+      }
+    ]
+  },
+  {
+    slug: 'workshops',
+    path: '/workshops',
+    navZh: '親子工作坊',
+    navEn: 'Workshops',
+    titleZh: '香港親子工作坊及兒童體驗班｜STEAM、烘焙、手作、森林自然班｜GO KIDS HK',
+    titleEn: 'Hong Kong Kids Workshops & Classes | STEAM, Baking & Crafts | GO KIDS HK',
+    h1Zh: '香港親子工作坊及兒童體驗班',
+    h1En: 'Hong Kong Kids Workshops & Hands-On Classes',
+    introZh: '搜羅全港最新親子工作坊：STEAM 科學體驗、親子烘焙、手作工藝、音樂律動及自然探索課，列出適合年齡、費用、地點及官方報名連結。',
+    introEn: 'Hands-on Hong Kong kids workshops covering STEAM, baking, crafts, music, and nature experiential classes with age guidance and booking links.',
+    appHref: '/?view=directory&filter=%E5%B7%A5%E4%BD%9C%E5%9D%8A',
+    match: (ev) => hasTag(ev, ['工作坊']),
+    faqsZh: [
+      {
+        q: '親子工作坊適合幾歲小朋友參加？',
+        a: '各個工作坊年齡要求唔同（由 1.5 歲幼兒親子班到小學 STEAM 班都有），請按活動詳情頁嘅「費用與適合年齡」及官方報名頁核對。'
+      }
+    ]
+  },
+  {
+    slug: 'markets',
+    path: '/markets',
+    navZh: '親子市集',
+    navEn: 'Markets',
+    titleZh: '香港週末親子市集及嘉年華｜聖誕市集、兒童市集、海濱市集｜GO KIDS HK',
+    titleEn: 'Hong Kong Family Markets & Weekend Carnivals | GO KIDS HK',
+    h1Zh: '香港週末親子市集及嘉年華',
+    h1En: 'Hong Kong Family Markets & Weekend Carnivals',
+    introZh: '整理港九新界週末市集、節日主題市集、兒童小檔主市集及親子嘉年華，一次睇清開放日期、地點、入場費同交通泊車。',
+    introEn: 'Weekend markets, festive fairs, kids markets, and family carnivals across Hong Kong Island, Kowloon, and the New Territories.',
+    appHref: '/?view=directory&filter=%E5%B8%82%E9%9B%86',
+    match: (ev) => hasTag(ev, ['市集']),
+    faqsZh: [
+      {
+        q: '香港親子市集通常星期幾開？',
+        a: '大部分市集集中在星期六、日及公眾假期開放，部分節日市集平日亦會營業，建議先睇詳情頁日期時間。'
+      }
+    ]
+  },
+  {
+    slug: 'meetups',
+    path: '/meetups',
+    navZh: '見面會及商場展',
+    navEn: 'Meetups & Mall Shows',
+    titleZh: '香港卡通見面會及商場親子展覽｜打卡佈置、飄雪、期間限定店｜GO KIDS HK',
+    titleEn: 'Hong Kong Character Meet & Greets & Mall Exhibitions | GO KIDS HK',
+    h1Zh: '香港卡通見面會及商場親子展覽',
+    h1En: 'Hong Kong Character Meet & Greets & Mall Exhibitions',
+    introZh: '一覽全港商場最新卡通主題展覽、角色見面會、飄雪光影匯演及打卡互動區，落雨天室內放電首選，附免費泊車及領籌須知。',
+    introEn: 'Indoor mall character exhibitions, meet-and-greets, snow shows, and interactive family zones across Hong Kong — ideal rainy-day outings.',
+    appHref: '/?view=directory&filter=%E8%A6%8B%E9%9D%A2%E6%9C%83',
+    match: (ev) => hasTag(ev, ['見面會', '商場活動']),
+    faqsZh: [
+      {
+        q: '商場卡通見面會要唔要提早攞籌？',
+        a: '人氣角色見面會多數需要即日排隊領免費入場券或憑商場電子消費換領，各活動頁已整理好官方換領時間及方法。'
+      }
+    ]
+  },
+  {
+    slug: 'culture',
+    path: '/culture',
+    navZh: '文藝及博物館',
+    navEn: 'Arts & Museums',
+    titleZh: '香港親子文藝、音樂會及博物館活動｜展覽、演出、社區開放日｜GO KIDS HK',
+    titleEn: 'Hong Kong Family Arts, Concerts & Museum Events | GO KIDS HK',
+    h1Zh: '香港親子文藝、音樂會及博物館活動',
+    h1En: 'Hong Kong Family Arts, Concerts & Museum Events',
+    introZh: '精選適合一家大細欣賞嘅兒童音樂會、芭蕾舞劇、博物館親子日、藝術展覽及 NGO 社區文化活動，培養小朋友藝術與文化興趣。',
+    introEn: 'Family concerts, ballet, museum family days, art exhibitions, and community cultural programs curated for Hong Kong families.',
+    appHref: '/?view=directory&filter=%E6%96%87%E8%97%9D',
+    match: (ev) => hasTag(ev, ['文藝', '人文', '展覽', 'NGO／社區']),
+    faqsZh: [
+      {
+        q: '兒童音樂會同演出有冇最低年齡限制？',
+        a: '不同演出場地（如香港文化中心、大會堂、故宮文化博物館）年齡限制由 0 歲至 6 歲不等，購票前請先核對詳情頁及官方票務規定。'
+      }
+    ]
+  }
+];
+
+const AREA_HUBS = [
+  {
+    slug: 'hk-island',
+    path: '/area/hk-island',
+    navZh: '港島好去處',
+    navEn: 'HK Island',
+    titleZh: '港島親子好去處｜中環、灣仔、銅鑼灣、太古、港島南最新活動｜GO KIDS HK',
+    titleEn: 'Hong Kong Island Kids & Family Events | Central, Wan Chai & Taikoo | GO KIDS HK',
+    h1Zh: '港島親子好去處及最新活動',
+    h1En: 'Hong Kong Island Kids & Family Events',
+    introZh: '整理香港島各區（中環、金鐘、灣仔、銅鑼灣、太古、北角、香港仔及港島南）最新親子活動、市集、海濱展覽及工作坊。',
+    introEn: 'Latest kids and family activities across Hong Kong Island including Central, Admiralty, Wan Chai, Causeway Bay, Taikoo, North Point, and Island South.',
+    appHref: '/?view=map',
+    match: (ev) => getAreaSlugForEvent(ev) === 'hk-island'
+  },
+  {
+    slug: 'kowloon',
+    path: '/area/kowloon',
+    navZh: '九龍好去處',
+    navEn: 'Kowloon',
+    titleZh: '九龍親子好去處｜尖沙咀、西九、旺角、九龍塘、觀塘、啟德活動｜GO KIDS HK',
+    titleEn: 'Kowloon Kids & Family Events | TST, West Kowloon, Kai Tak & Kwun Tong | GO KIDS HK',
+    h1Zh: '九龍親子好去處及最新活動',
+    h1En: 'Kowloon Kids & Family Events',
+    introZh: '集合九龍東西各區（尖沙咀、西九文化區、旺角、奧運、九龍塘、紅磡、觀塘、九龍灣、啟德及鑽石山）商場展覽、見面會、市集及親子工作坊。',
+    introEn: 'Family events across Kowloon including Tsim Sha Tsui, West Kowloon, Mong Kok, Olympic, Kowloon Tong, Kwun Tong, Kowloon Bay, and Kai Tak.',
+    appHref: '/?view=map',
+    match: (ev) => getAreaSlugForEvent(ev) === 'kowloon'
+  },
+  {
+    slug: 'nt-west',
+    path: '/area/nt-west',
+    navZh: '新界西及大嶼山',
+    navEn: 'NT West & Lantau',
+    titleZh: '新界西及大嶼山親子好去處｜荃灣、青衣、屯門、元朗、天水圍、東涌｜GO KIDS HK',
+    titleEn: 'New Territories West & Lantau Kids Events | Tsuen Wan, Tuen Mun & Yuen Long | GO KIDS HK',
+    h1Zh: '新界西及大嶼山親子好去處',
+    h1En: 'New Territories West & Lantau Family Events',
+    introZh: '搜羅荃灣、青衣、葵芳、屯門、元朗、天水圍、馬灣及東涌大嶼山最新商場活動、親子農莊、生態團及週末市集，附泊車資訊。',
+    introEn: 'Curated family outings across Tsuen Wan, Tsing Yi, Kwai Chung, Tuen Mun, Yuen Long, Tin Shui Wai, Ma Wan, Tung Chung, and Lantau.',
+    appHref: '/?view=map',
+    match: (ev) => getAreaSlugForEvent(ev) === 'nt-west'
+  },
+  {
+    slug: 'nt-east',
+    path: '/area/nt-east',
+    navZh: '新界東好去處',
+    navEn: 'NT East',
+    titleZh: '新界東親子好去處｜沙田、大埔、西沙、馬鞍山、將軍澳、西貢、北區｜GO KIDS HK',
+    titleEn: 'New Territories East Kids Events | Sha Tin, Tai Po, Sai Kung & TKO | GO KIDS HK',
+    h1Zh: '新界東親子好去處及最新活動',
+    h1En: 'New Territories East Kids & Family Events',
+    introZh: '一覽沙田、馬鞍山、大埔、西沙 GO PARK、將軍澳、西貢及粉嶺上水最新親子戶外探索、森林班、商場展覽及週末好去處。',
+    introEn: 'Family activities across Sha Tin, Ma On Shan, Tai Po, Sai Sha GO PARK, Tseung Kwan O, Sai Kung, Fanling, and Sheung Shui.',
+    appHref: '/?view=map',
+    match: (ev) => getAreaSlugForEvent(ev) === 'nt-east'
+  }
+];
+
+const ALL_HUBS = [...TOPIC_HUBS, ...AREA_HUBS];
+
+function renderHubNav(currentPath, isEn) {
+  const links = [
+    { path: '/events', label: isEn ? 'All Events' : '全部活動' },
+    ...ALL_HUBS.map((h) => ({ path: h.path, label: isEn ? h.navEn : h.navZh }))
+  ];
+  return `<nav class="hub-pills" aria-label="${isEn ? 'Browse by topic or region' : '按主題及地區瀏覽'}">
+    ${links
+      .map((item) => {
+        const href = `${item.path}${isEn ? '?lang=en' : ''}`;
+        const active = item.path === currentPath ? ' is-active' : '';
+        return `<a class="hub-pill${active}" href="${href}">${esc(item.label)}</a>`;
+      })
+      .join('')}
+  </nav>`;
 }
 
 const SHARED_CSS = `/* Hallmark · shape: app screen · genre: editorial · theme: warm-editorial · v2.0.0 */
@@ -199,6 +502,31 @@ a:focus-visible, button:focus-visible {
   margin: 0 0 var(--space-4);
 }
 .crumb a { color: var(--ink-2); }
+.hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+}
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+.hub-pill:hover { background: var(--surface-raised); text-decoration: none; color: var(--ink); }
+.hub-pill:active { transform: translateY(1px); }
+.hub-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -221,6 +549,7 @@ a:focus-visible, button:focus-visible {
   background: var(--surface-raised);
   color: var(--ink-2);
 }
+a.badge:hover { text-decoration: none; border-color: var(--border-strong); filter: brightness(0.96); }
 .badge-limited { background: var(--accent-soft); color: var(--accent); }
 .badge-ongoing { background: var(--slate-soft); color: var(--slate); }
 .badge-free { background: var(--green-soft); color: var(--green); }
@@ -318,14 +647,38 @@ h1 {
 }
 .event-card:hover { border-color: var(--border-strong); text-decoration: none; }
 .event-card:active { transform: translateY(1px); }
+.event-card-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  margin-bottom: var(--space-1);
+  display: block;
+}
 .event-card-title { font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--ink); }
 .event-card-meta { font-size: 14px; color: var(--ink-2); }
 .event-card-summary { font-size: 15px; color: var(--ink-3); margin: 0; }
+.faq-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.faq-item {
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.faq-q { margin: 0 0 var(--space-2); font-size: 16px; font-weight: 700; color: var(--ink); }
+.faq-a { margin: 0; font-size: 15px; color: var(--ink-2); }
 .source-list { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .source-list a {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -363,11 +716,21 @@ module.exports = {
   copyEsc,
   safeJsonLd,
   getTodayHkIso,
+  getUpcomingWeekendIsos,
+  isEventOpenOnDate,
   getEventEndIso,
   getEventStartIso,
+  parseEventTimes,
+  deriveOrganizer,
   resolveImageUrl,
   localizeEvent,
   parseOfferPrice,
   trimDesc,
+  hasTag,
+  getAreaSlugForEvent,
+  TOPIC_HUBS,
+  AREA_HUBS,
+  ALL_HUBS,
+  renderHubNav,
   SHARED_CSS
 };

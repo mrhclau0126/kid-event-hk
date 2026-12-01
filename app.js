@@ -1926,6 +1926,10 @@
   }
 
   function getEventShareUrl(ev) {
+    const isCustom = (state.customEvents || []).some((c) => c.id === ev.id);
+    if (!isCustom && window.location.protocol.startsWith('http')) {
+      return `${window.location.origin}/event/${encodeURIComponent(ev.id)}`;
+    }
     return `${getShareBaseUrl()}?event=${encodeURIComponent(ev.id)}`;
   }
 

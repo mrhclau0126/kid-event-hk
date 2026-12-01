@@ -276,6 +276,18 @@
     'GO KIDS HK｜育兒活動集匯': 'GO KIDS HK | Family events, all in one place',
     'GO KIDS HK｜香港親子活動月曆・週末親子好去處・免費小朋友活動地圖': 'GO KIDS HK | Hong Kong Kids & Family Events Calendar, Weekend Picks & Map',
     '香港親子活動完整目錄': 'Full HK kids events directory',
+    '今個週末好去處': 'This weekend',
+    '免費親子活動': 'Free events',
+    '戶外大自然': 'Outdoor & nature',
+    '親子工作坊': 'Workshops',
+    '週末市集': 'Weekend markets',
+    '見面會及商場展': 'Meetups & mall shows',
+    '文藝及博物館': 'Arts & museums',
+    '港島好去處': 'HK Island',
+    '九龍好去處': 'Kowloon',
+    '新界西及大嶼山': 'NT West & Lantau',
+    '新界東好去處': 'NT East',
+    '全部活動完整目錄': 'All events directory',
     'GO KIDS HK：香港親子週末活動日曆': 'GO KIDS HK: Hong Kong family events calendar'
   };
 

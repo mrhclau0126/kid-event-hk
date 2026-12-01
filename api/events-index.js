@@ -11,6 +11,7 @@ const {
   getEventStartIso,
   localizeEvent,
   trimDesc,
+  renderHubNav,
   SHARED_CSS
 } = require('./_seo-shared');
 
@@ -122,6 +123,7 @@ ${safeJsonLd(jsonLd)}
   </header>
 
   <main class="wrap">
+    ${renderHubNav('/events', isEn)}
     <div class="card">
       <h1>${isEn ? 'Hong Kong Kids & Family Events Directory' : '香港親子活動總覽目錄'}</h1>
       <p>${esc(metaDesc)}</p>

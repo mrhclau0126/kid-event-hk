@@ -10,10 +10,14 @@ const {
   getTodayHkIso,
   getEventEndIso,
   getEventStartIso,
+  parseEventTimes,
+  deriveOrganizer,
   resolveImageUrl,
   localizeEvent,
   parseOfferPrice,
   trimDesc,
+  getAreaSlugForEvent,
+  renderHubNav,
   SHARED_CSS
 } = require('./_seo-shared');
 
@@ -85,18 +89,20 @@ module.exports = (req, res) => {
   const metaDesc = trimDesc(rawDesc || ev.title, 158);
 
   const offer = parseOfferPrice(rawEv.costSummary, rawEv.isFree, rawEv.isPaid);
+  const { startTime, endTime } = parseEventTimes(rawEv);
   const eventSchema = {
     '@type': 'Event',
     name: ev.title,
     description: ev.summary || metaDesc,
     url: canonicalUrl,
-    startDate: `${startIso}T10:00:00+08:00`,
-    endDate: `${endIso}T20:00:00+08:00`,
+    startDate: `${startIso}T${startTime}+08:00`,
+    endDate: `${endIso}T${endTime}+08:00`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     inLanguage: isEn ? 'en-HK' : 'zh-HK',
     image: [ogImage],
     isAccessibleForFree: Boolean(rawEv.isFree && !rawEv.isPaid),
+    organizer: deriveOrganizer(rawEv),
     location: {
       '@type': 'Place',
       name: ev.location || ev.district || 'Hong Kong',
@@ -165,10 +171,16 @@ module.exports = (req, res) => {
         ? 'Ongoing exhibition'
         : '長駐展覽';
 
+  const areaSlug = getAreaSlugForEvent(rawEv);
+  const langSuffix = isEn ? '?lang=en' : '';
   const badgesHtml = [
     `<span class="badge ${rawEv.scheduleType === 'dated' ? 'badge-limited' : 'badge-ongoing'}">${esc(kindLabel)}</span>`,
-    rawEv.isFree ? `<span class="badge badge-free">${isEn ? 'Free' : '免費'}</span>` : '',
-    rawEv.district ? `<span class="badge">${esc(rawEv.district)}</span>` : '',
+    rawEv.isFree ? `<a class="badge badge-free" href="/free${langSuffix}">${isEn ? 'Free' : '免費'}</a>` : '',
+    rawEv.district
+      ? areaSlug
+        ? `<a class="badge" href="/area/${areaSlug}${langSuffix}">${esc(rawEv.district)}</a>`
+        : `<span class="badge">${esc(rawEv.district)}</span>`
+      : '',
     isEnded ? `<span class="badge">${isEn ? 'Ended (Archived)' : '已結束（歸檔）'}</span>` : ''
   ]
     .filter(Boolean)
@@ -297,6 +309,11 @@ ${safeJsonLd(jsonLd)}
           </section>`
         : ''
     }
+
+    <section aria-labelledby="hubsHeading">
+      <h2 class="section-title" id="hubsHeading">${isEn ? 'Browse by Topic or Region' : '按主題或地區搵更多親子好去處'}</h2>
+      ${renderHubNav('', isEn)}
+    </section>
   </main>
 
   <footer class="site-footer">
