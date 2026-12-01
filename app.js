@@ -1400,7 +1400,7 @@
   }
 
   function renderSaveIconButton(ev) {
-    const saved = state.savedIds.has(ev.id);
+    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
     const count = getEventFavCount(ev.id);
     const label = count > 0
       ? `${saved ? '取消收藏' : '收藏活動'}（已有 ${count} 人收藏）`
@@ -1550,6 +1550,7 @@
     if (action.type === 'save' && action.eventId) {
       if (!state.savedIds.has(action.eventId)) {
         state.savedIds.add(action.eventId);
+        pendingSaveEdits.set(action.eventId, true);
         state.favCounts[action.eventId] = getEventFavCount(action.eventId) + 1;
         saveBookmarks();
         renderAll();
@@ -2397,10 +2398,13 @@
     if (savesInFlight.has(eventId)) return;
     savesInFlight.add(eventId);
     try {
-      // No login needed: favourites live on this device and sync to the cloud once signed in.
-      // Respond instantly; the session check runs in the background (pending edits survive the cloud merge).
-      const user = state.user;
-      if (!user) ensureSignedInUser();
+      // Members only: signed out, the heart opens sign-in and saves the event right after.
+      const user = state.user || (await ensureSignedInUser());
+      if (!user) {
+        setPendingAuthAction({ type: 'save', eventId });
+        openAuthModal('save');
+        return;
+      }
       if (state.savedIds.has(eventId)) {
         state.savedIds.delete(eventId);
         pendingSaveEdits.set(eventId, false);
@@ -2410,7 +2414,7 @@
         state.savedIds.add(eventId);
         pendingSaveEdits.set(eventId, true);
         if (user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-        showToast(user ? '已加入收藏（喺底部「收藏」睇返）' : '已收藏喺呢部機；登入後可跨裝置同步');
+        showToast('已加入收藏（喺底部「收藏」睇返）');
       }
       saveBookmarks();
       renderAll();
@@ -3356,7 +3360,7 @@
 
   function renderEventAgendaRow(ev, dateIso, highlightText, entry) {
     const planned = isPlanned(ev.id, dateIso);
-    const saved = state.savedIds.has(ev.id);
+    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
     const firstLink = ev.links && ev.links[0];
     const distLabel = formatDistanceLabel(ev);
     const nearNow = isNearActiveOrigin(ev);
@@ -4133,6 +4137,10 @@
         openAuthModal('plan');
         return;
       }
+      if (e.target.closest('[data-open-auth-save]')) {
+        openAuthModal('save');
+        return;
+      }
       const nav = e.target.closest('[data-plan-cal-nav]');
       if (nav) {
         const dir = Number(nav.dataset.planCalNav);
@@ -4185,6 +4193,18 @@
     const savedEvents = Array.from(state.savedIds)
       .map((id) => allMap.get(id))
       .filter(Boolean);
+
+    if (!state.user) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
+          <p class="empty-title">收藏係會員功能</p>
+          <p>免費登入之後撳心心收藏活動，手機同電腦都會同步。</p>
+          <button type="button" class="btn btn-primary" data-open-auth-save>登入／免費註冊</button>
+        </div>
+      `;
+      return;
+    }
 
     if (state.plans.length === 0 && savedEvents.length === 0) {
       container.innerHTML = `
@@ -4356,7 +4376,7 @@
       });
     }
 
-    const saved = state.savedIds.has(ev.id);
+    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
     const favCount = getEventFavCount(ev.id);
     const expired = isEventExpired(ev);
     const origin = getActiveOrigin();

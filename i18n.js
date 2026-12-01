@@ -251,6 +251,8 @@
     '加入我的行程': 'Add to My plans',
     '備忘（會一齊加入我的行程）': 'Note (saved with the plan)',
     '揀日子': 'Pick a day',
+    '收藏係會員功能': 'Saving is for members',
+    '免費登入之後撳心心收藏活動，手機同電腦都會同步。': 'Sign in free, then tap the heart to save events. They sync across your phone and computer.',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
