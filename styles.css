@@ -32,6 +32,10 @@
   --slate-soft: #e3ecf2;
   --moss: #47592b;
   --moss-soft: #e9efd9;
+  --plum: #6b3a6e;
+  --plum-soft: #f1e6f0;
+  --teal: #1f5f5b;
+  --teal-soft: #e0efed;
   --danger: #a62c2b;
   --danger-soft: #f7e4e4;
 
@@ -105,6 +109,10 @@
   --slate-soft: #1b2832;
   --moss: #bfce9e;
   --moss-soft: #29301f;
+  --plum: #dcaad9;
+  --plum-soft: #2f2030;
+  --teal: #8fd0c8;
+  --teal-soft: #19302d;
   --danger: #ee7d7c;
   --danger-soft: #341d1d;
 
@@ -868,6 +876,18 @@ a:hover {
   --category-paper: var(--slate-soft);
 }
 
+.chip[data-filter="文藝"],
+.tag[data-category="文藝"] {
+  --category-ink: var(--plum);
+  --category-paper: var(--plum-soft);
+}
+
+.chip[data-filter="人文"],
+.tag[data-category="人文"] {
+  --category-ink: var(--teal);
+  --category-paper: var(--teal-soft);
+}
+
 .chip[data-filter="free"] {
   --category-ink: var(--green);
   --category-paper: var(--green-soft);
@@ -883,7 +903,7 @@ a:hover {
   --category-paper: var(--surface-sunday);
 }
 
-.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="free"], [data-filter="Klook"], [data-filter="saved"]):not(.is-active),
+.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="文藝"], [data-filter="人文"], [data-filter="free"], [data-filter="Klook"], [data-filter="saved"]):not(.is-active),
 .tag[data-category] {
   color: var(--category-ink);
   background-color: var(--category-paper);
