@@ -901,6 +901,21 @@
       "Kadoorie Farm official event page"
     ]
   },
+  "大埔綠匯學苑-舊大埔警署-幸福-a-z-綠匯開放日-2026-2027-12月及聖誕場": {
+    "hash": "f1a33cb51271",
+    "title": "Tai Po Green Hub (Old Tai Po Police Station) \"Happiness A–Z\" Green Hub Open Day 2026/2027 (December & Christmas Sessions)",
+    "summary": "The century-old Old Tai Po Police Station, revitalised by Kadoorie Farm and Botanic Garden, opens free every Sunday and over the Christmas holidays (25–27 Dec)! Families can explore the heritage buildings and gardens and browse the \"Mutual Aid Market\" to learn about low-carbon, sustainable living. On 13 Dec, a \"Happiness Salon\" features the owner of a second-hand bookshop in Tai Po Market sharing reading stories. Relaxing and educational.",
+    "location": "Green Hub, 11 Wan Tau Kok Lane, Tai Po (Grade I historic building, Old Tai Po Police Station; about 10 mins' walk from MTR Tai Po Market Station Exit A2)",
+    "dateText": "6 Dec 2026 10:00–16:30; 13 Dec 2026 10:00–16:30; 20 Dec 2026 10:00–16:30; 25 Dec 2026 10:00–16:30; 26 Dec 2026 10:00–16:30; 27 Dec 2026 10:00–16:30",
+    "costAge": "Free admission (main open day activities, heritage visits and the Mutual Aid Market are all free; some workshops charge a small material fee; suits families and the public)",
+    "costSummary": "Free",
+    "parking": "No public parking at Green Hub; drivers can park at Tai Po Hui Market or Uptown Plaza car parks and walk about 10 mins",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Green Hub website"
+    ]
+  },
   "大埔超級城-kakao-friends-ryan-10週年聖誕派對": {
     "hash": "f612c98d024a",
     "title": "Tai Po Mega Mall Kakao Friends \"Ryan 10th Anniversary Christmas Party\"",
@@ -1391,6 +1406,21 @@
       "Harbour City Christmas Togetherness"
     ]
   },
+  "深水埗-yha-美荷樓青年旅舍開放日暨聖誕大派對-玩具時光機-toy-time-machine": {
+    "hash": "eb7a5f655319",
+    "title": "Sham Shui Po YHA Mei Ho House Youth Hostel Open Day & Christmas Party: Toy Time Machine",
+    "summary": "A one-off Christmas open day at Grade II historic building Mei Ho House! Hong Kong Metropolitan University community museum management students have designed nostalgic game booths. Kids who complete the challenges get a \"Childhood Toy Collector Card\" and can use it to try three classic old-school toys. You can also visit the Heritage of Mei Ho House museum for free and learn about Hong Kong's public housing history.",
+    "location": "Forecourt, YHA Mei Ho House Youth Hostel, Block 41, Shek Kip Mei Estate, 70 Berwick Street, Sham Shui Po (Cheung Sha Wan / Sham Shui Po area; about 8 mins' walk from MTR Sham Shui Po Station Exit B2 or Shek Kip Mei Station Exit A)",
+    "dateText": "5 Dec 2026 12:00–18:00 (Heritage of Mei Ho House also offers public guided tours on 5–6 Dec)",
+    "costAge": "Free, drop-in (no booking needed; suits families and all ages)",
+    "costSummary": "Free",
+    "parking": "Shek Kip Mei Estate car park or nearby Garden Centre / Sham Shui Po public car parks (approx. $20–$26/hr)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "YHA Mei Ho House revitalisation project website"
+    ]
+  },
   "淺水灣影灣園聖誕市集": {
     "hash": "a96ccf255435",
     "title": "The Repulse Bay Christmas Market",
@@ -1424,6 +1454,37 @@
     "linkLabels": [
       "Hopewell Centre / Hopewell Mall official site",
       "Hopewell district official site"
+    ]
+  },
+  "灣仔會展-amazing-toy-show-2026-潮流玩具及模型展覽": {
+    "hash": "f53c96141272",
+    "title": "HKCEC Wan Chai: Amazing Toy Show 2026 Designer Toy & Model Exhibition",
+    "summary": "Asia's flagship designer toy show, held at the same time and venue as the ChopChop Baby expo at HKCEC! Over 100 international designer toy brands, original artist figures, the latest collectible cards, detailed model cars and show-exclusive toys. After the baby expo, pop over to the toy show to pick Christmas gifts for the kids.",
+    "location": "Hall 3DE, Hong Kong Convention and Exhibition Centre, 1 Expo Drive, Wan Chai (about 5 mins' walk from MTR Exhibition Centre Station Exit B3)",
+    "dateText": "11 Dec 2026 12:00–20:00; 12 Dec 2026 12:00–20:00; 13 Dec 2026 12:00–20:00",
+    "costAge": "Paid event. Child (aged 3–11) $30, adult $50, VIP priority entry ticket $300; free for children under 3 (suits families and toy fans of all ages)",
+    "costSummary": "$30–$300",
+    "parking": "HKCEC Harbour Road car park or Expo Drive Central car park (approx. $34–$38/hr)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Buy tickets on Ticketflap",
+      "HKCEC event calendar"
+    ]
+  },
+  "灣仔會展-chopchop-baby-嬰幼用品展-kidsmas-嘉年華-2026": {
+    "hash": "cfe9529fa53b",
+    "title": "HKCEC Wan Chai: ChopChop Baby Expo Kidsmas Carnival 2026",
+    "summary": "The big year-end baby expo and Christmas family shopping carnival of 2026! Over 300 maternity, parenting and kids' furniture brands offer their best deals of the year, with a Christmas toys and gifts zone and a kids' food zone. Staff explain products and you can try them on the spot. There are also several newborn parenting talks and kids' workshops – perfect for the whole family to shop for Christmas gifts.",
+    "location": "Hall 3B, Hong Kong Convention and Exhibition Centre, 1 Expo Drive, Wan Chai (about 5 mins' walk from MTR Exhibition Centre Station Exit B3)",
+    "dateText": "11 Dec 2026 11:00–20:30; 12 Dec 2026 11:00–20:30; 13 Dec 2026 11:00–19:30",
+    "costAge": "Paid event. Adult ticket $20; free for children aged 12 or under (register online for a newborn parenting talk or kids' workshop to get a free ticket; suits parents-to-be and families with kids aged 0–12)",
+    "costSummary": "$20",
+    "parking": "HKCEC Harbour Road car park or Expo Drive Central car park (approx. $34–$38/hr)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "ChopChop Baby website & talk registration"
     ]
   },
   "玩轉-ai-steam-power-up-體驗日": {
@@ -1486,21 +1547,37 @@
       "HKBPE website"
     ]
   },
-  "第十三屆兒童書展暨超級親子用品展": {
-    "hash": "f7e13f050963",
-    "title": "13th Children's Book Fair & Super Parent-Child Products Expo",
-    "summary": "Children's book fair and parent-child products exhibition. Friends of the Earth (HK)'s official Threads account lists it as a supporting organisation and mentions limited free tickets (first come, first served)",
-    "location": "AsiaWorld-Expo Hall 5 (event page gives only this name)",
-    "dateText": "11–13 Dec 2026; 11–12 Dec 10:00–20:00, 13 Dec 10:00–19:00",
-    "costAge": "Organiser's Ticket Tailor page: 3-day general admission pass, adult $120, child (aged 3–11) $50; free for under-3s, 65 or over and people with disabilities (limited free tickets, while stocks last). A child of about 3 sits right on the line between \"free under 3\" and \"child 3–11\", so check with the organiser which applies before you go. Children must be accompanied by a parent or guardian",
-    "costSummary": "$120–$50",
-    "parking": "Event page doesn't mention parking. The \"By car\" section of the official transport page currently shows no information, so check AsiaWorld-Expo car park details yourself before going",
-    "parkingShort": "No parking info listed",
+  "第三屆-打開香港-open-house-hong-kong-2026-灣仔藍屋等古蹟建築開放日": {
+    "hash": "eefeac9f2764",
+    "title": "The 3rd Open House Hong Kong 2026 × Wan Chai Blue House and Other Heritage Buildings Open Days",
+    "summary": "Open House Hong Kong, the city's annual architecture and culture event, is back! Over 50 historic buildings, revitalised heritage sites and creative spaces rarely open to the public, including Wan Chai's Grade I Viva Blue House (known for keeping both the building and its residents) and Mei Ho House in Sham Shui Po. Architects, designers and long-time residents lead immersive tours and neighbourhood walks, so kids can discover Hong Kong's stories on foot.",
+    "location": "Blue House Cluster, 72A Stone Nullah Lane, Wan Chai, and over 50 participating historic buildings across Hong Kong, Kowloon and the New Territories (about 6 mins' walk from MTR Wan Chai Station Exit A3)",
+    "dateText": "28 Nov 2026 to 13 Dec 2026 (held across weekends, with many heritage tours and themed neighbourhood walks in December)",
+    "costAge": "Free admission and participation (some popular heritage tours require advance registration on POPTICKET; suits families and the public)",
+    "costSummary": "Free",
+    "parking": "Hopewell Centre or Wu Chung House car parks, Wan Chai (approx. $32–$40/hr)",
+    "parkingShort": "Mall/venue car park available",
     "notes": [],
     "linkLabels": [
-      "Official Children's Book Fair page",
-      "Organiser's ticketing page",
-      "Friends of the Earth (HK) Threads"
+      "Open House Hong Kong website",
+      "Blue House tour registration"
+    ]
+  },
+  "第十三屆兒童書展暨超級親子用品展": {
+    "hash": "6a8501632365",
+    "title": "The 13th Children's Book Fair cum Super Parent-Child Products Expo",
+    "summary": "A big year-end family book fair and Greater Bay Area baby expo! Themed \"I Love Earth: ESG Consumption for a New Generation\", it has eight zones, including winter books and goodies, a kids' AI zone, a kids' inflatable playland, eco game workshops and Hong Kong's largest \"Christmas Super Baby Crawling & Doll-Carrying Race\". Register as a member on site to get 2 free play tokens.",
+    "location": "Hall 5, AsiaWorld-Expo, 1 Airport Expo Boulevard, Chek Lap Kok, Lantau (direct access from Airport Express AsiaWorld-Expo Station)",
+    "dateText": "11 Dec 2026 10:00–20:00; 12 Dec 2026 10:00–20:00; 13 Dec 2026 10:00–19:00",
+    "costAge": "Paid event. 3-day general admission: child (aged 3–11) $50, adult $120. Free for children under 3, seniors aged 65 or above and people with disabilities (suits babies, toddlers, school kids and families)",
+    "costSummary": "$50–$120",
+    "parking": "AsiaWorld-Expo SKYCITY public car park (approx. $24–$30/hr). Children aged 3–11 with a Child Octopus can ride the Airport Express to and from AsiaWorld-Expo Station free on the same day",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "AsiaWorld-Expo website",
+      "Children's Book Fair official details",
+      "Organiser ticketing page"
     ]
   },
   "統一派位選校講座暨親子-steam-體驗": {
@@ -1630,6 +1707,38 @@
     ],
     "linkLabels": [
       "Metroplaza official site"
+    ]
+  },
+  "薄鳧林牧場-牧場聖誕物語-christmas-tales-古蹟手造牛油坊-冬日營及毛孩同樂日": {
+    "hash": "60957e096247",
+    "title": "Pokfulam Farm \"Christmas Tales\": Heritage Handmade Butter Workshop, Winter Camp & Pet Fun Day",
+    "summary": "Enjoy a slow-paced Christmas at a heritage dairy farm dating from 1887, on its winter lawn! Four festive experiences: the \"Shake! Shake! Christmas Handmade Butter Workshop\" on 19 and 25 Dec (shake your own gingerbread-spice brown-sugar and black-truffle butter, served with scones), the \"Christmas Farm Explorer Winter Camp\" on 21 Dec, the \"Farm Christmas Table\" on 25 Dec, and the first-ever \"Christmas Pet Fun Day\" on 27 Dec.",
+    "location": "Pokfulam Farm, 141A Pok Fu Lam Road, Aberdeen / Pok Fu Lam (Grade I historic building, former Dairy Farm senior staff quarters; Citybus to \"Pok Fu Lam Village\" stop, then about 3 mins' walk)",
+    "dateText": "19 Dec 2026 11:00–17:30; 21 Dec 2026 11:00–17:30; 25 Dec 2026 11:00–17:30; 27 Dec 2026 11:00–17:30",
+    "costAge": "Paid event. Tickets must be bought in advance on POPTICKET (see the registration page for workshop/winter camp details and prices; suits families and pet owners)",
+    "costSummary": "Tickets required",
+    "parking": "No visitor parking at the farm; taking the bus is recommended",
+    "parkingShort": "Subject to venue arrangements",
+    "notes": [],
+    "linkLabels": [
+      "Pokfulam Farm website",
+      "Register on POPTICKET"
+    ]
+  },
+  "薄鳧林牧場-薄扶林村-薄扶林村聚落節-2026": {
+    "hash": "418f994046e8",
+    "title": "Pokfulam Farm × Pokfulam Village: Pokfulam Village Festival 2026",
+    "summary": "The annual heritage conservation festival of this old village! Villagers lead walks through the village lanes or the old hillside trails. Try plant-print crafts, watch juggling shows and share a villager-chosen country-style dinner at round tables, with a finale \"Village Night Talk Concert\". A chance for the whole family to feel the warmth of a village with over 200 years of history.",
+    "location": "Pokfulam Farm and Pokfulam Village, 141A Pok Fu Lam Road, Aberdeen / Pok Fu Lam (Citybus 4, 7, 30X, 40, 91, 970 to \"Pok Fu Lam Village\" stop, then about 3 mins' walk)",
+    "dateText": "6 Dec 2026 13:30–21:30",
+    "costAge": "Paid event. Single (aged 6 or above) $580 + platform fee; parent-child (one child under 6 and one parent) $680 + platform fee (40 places)",
+    "costSummary": "$580–$680",
+    "parking": "No visitor parking at the farm; taking the bus is recommended",
+    "parkingShort": "Subject to venue arrangements",
+    "notes": [],
+    "linkLabels": [
+      "Pokfulam Farm website",
+      "Register on POPTICKET"
     ]
   },
   "薯蛋頭夫婦-薯-不簡單聖誕狂想曲": {

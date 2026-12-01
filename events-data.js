@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 36
+        "count": 35
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T11:00:11.416Z"
+    "syncedAt": "2026-12-01T11:04:30.160Z"
   },
   "events": [
     {
@@ -5375,23 +5375,30 @@ window.__KID_EVENTS_DATA__ = {
       "id": "第十三屆兒童書展暨超級親子用品展",
       "title": "第十三屆兒童書展暨超級親子用品展",
       "tags": [
+        "收費活動",
         "展覽",
+        "文藝",
         "市集",
-        "工作坊"
+        "工作坊",
+        "室內"
       ],
-      "dateText": "2026年12月11–13日；11–12日 10:00–20:00，13日 10:00–19:00",
-      "location": "亞洲國際博覽館 5 號展覽廳（活動頁只寫此名稱）",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
-      "parking": "活動頁無寫停車場。官方交通詳情頁的「自行駕駛」欄今次顯示沒有資料，出發前請自行查亞洲國際博覽館停車場",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "主辦方 Ticket Tailor 購票頁：3 天通行一般入場，成人 $120，小童（3–11 歲）$50；3 歲以下、65 歲或以上及殘疾人士免費（免費門票數量有限，送完即止）。約 3 歲小朋友正好在「3 歲以下免費」與「小童 3–11 歲」的分界，出發前請向主辦確認適用哪一項。兒童須由家長或監護人陪同",
-      "costSummary": "$120–$50",
-      "summary": "兒童書展及親子用品展覽。香港地球之友官方 Threads 稱其為支持機構，並有限量免費門票（先到先得）",
+      "dateText": "2026年12月11日 10:00–20:00；2026年12月12日 10:00–20:00；2026年12月13日 10:00–19:00",
+      "location": "大嶼山赤鱲角航展道 1 號亞洲國際博覽館 5 號展覽廳（機場快綫博覽館站直達）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "亞洲國際博覽館航天城公眾停車場（時租約 $24–$30；3–11 歲小童用小童八達通即日來回機場快綫博覽館站更可享免車費優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。3 天通行一般入場門票：小童（3–11 歲）$50、成人 $120；3 歲以下小童、65 歲或以上長者及殘疾人士免票（適合嬰幼兒、學童及親子家庭）",
+      "costSummary": "$50–$120",
+      "summary": "年末全港大型親子書展暨大灣區 BB 展！以「我愛地球 ESG 消費新世代」為主題設八大展區，包括冬日圖書好物、兒童 AI 展區、兒童充氣樂園、環保遊戲工作坊及全港最大型「聖誕超級 BB 爬行＆搬公仔大賽」，現場登記會員送 2 枚遊樂代幣。",
       "links": [
+        {
+          "label": "亞洲國際博覽館官網",
+          "url": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/children-s-book-fair-2026-dec/"
+        },
         {
           "label": "兒童書展官方詳情頁",
           "url": "https://www.childrensbookfair.com.hk/Details"
@@ -5399,24 +5406,19 @@ window.__KID_EVENTS_DATA__ = {
         {
           "label": "主辦方購票頁",
           "url": "https://www.tickettailor.com/events/hongkongchildrensbookfair/2510360"
-        },
-        {
-          "label": "香港地球之友 Threads",
-          "url": "https://www.threads.com/@friends_of_the_earth_hk/post/DgPF-RfEZT1"
         }
       ],
-      "sourceLabel": "兒童書展官方詳情頁、主辦方購票頁、香港地球之友 Threads",
+      "sourceLabel": "亞洲國際博覽館官網、兒童書展官方詳情頁、主辦方購票頁",
       "sourceFile": "活動清單.md",
       "isAlert": false,
       "nearHome": false,
       "isFree": false,
-      "isPaid": false,
+      "isPaid": true,
       "needsBooking": false,
       "isOutdoor": false,
       "weatherSensitive": false,
       "scheduleType": "dated",
       "dates": [
-        "2026-11-13",
         "2026-12-11",
         "2026-12-12",
         "2026-12-13"
@@ -5427,9 +5429,9 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "10:00–20:00",
-      "imageUrl": "./official-photos/childrensbookfair-1.jpg",
+      "imageUrl": "./official-photos/20261201-cbf-awe.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.childrensbookfair.com.hk/Details"
+      "imageSourceUrl": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/children-s-book-fair-2026-dec/"
     },
     {
       "id": "黃埔天地-le-petit-prince-x-zu-and-pi-the-rose-tale",
@@ -8668,26 +8670,26 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://wmoov.com/movie/details/64507"
     },
     {
-      "id": "28-深水埗-yha-美荷樓青年旅舍開放日暨聖誕大派對-玩具時光機-toy-time-machine",
-      "title": "28. 深水埗 YHA 美荷樓青年旅舍開放日暨聖誕大派對《玩具時光機 Toy Time Machine》",
+      "id": "深水埗-yha-美荷樓青年旅舍開放日暨聖誕大派對-玩具時光機-toy-time-machine",
+      "title": "深水埗 YHA 美荷樓青年旅舍開放日暨聖誕大派對《玩具時光機 Toy Time Machine》",
       "tags": [
         "免費",
         "人文",
         "文藝",
         "戶外"
       ],
-      "dateText": "2026年12月5日（星期六，12:00–18:00；美荷樓生活館亦設免費公眾導賞）",
-      "location": "深水埗巴域街 70 號石硤尾邨 41 座 YHA 美荷樓青年旅舍前地堂",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "免費即場參與（無須預約）",
+      "dateText": "2026年12月5日 12:00–18:00（美荷樓生活館亦於 12月5日至6日設公眾導賞）",
+      "location": "深水埗巴域街 70 號石硤尾邨 41 座 YHA 美荷樓青年旅舍前地堂（長沙灣／深水埗區；港鐵深水埗站 B2 出口或石硤尾站 A 出口步行約 8 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "石硤尾邨停車場或鄰近嘉頓中心／深水埗公眾停車場（時租約 $20–$26）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費即場參與（無須預約；適合親子家庭及所有年齡公眾）",
       "costSummary": "免費",
-      "summary": "",
+      "summary": "二級歷史建築美荷樓限定聖誕開放日！由香港都會大學社區博物館管理學員設計懷舊攤位遊戲，小朋友完成挑戰即可獲贈「童年玩具收藏卡」，並憑卡親身試玩三款經典昔日懷舊玩具，順道免費參觀「美荷樓生活館」認識香港公屋歷史。",
       "links": [
         {
           "label": "YHA 美荷樓活化計劃官網",
@@ -8705,37 +8707,42 @@ window.__KID_EVENTS_DATA__ = {
       "weatherSensitive": false,
       "scheduleType": "dated",
       "dates": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ],
       "ongoingRange": null,
       "specialDates": [],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–18:00"
+      "primaryTime": "12:00–18:00",
+      "imageUrl": "./official-photos/20261201-meihohouse-toy.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.yha.org.hk/zh/get-involved/mei-ho-house-revitalisation-project/"
     },
     {
-      "id": "29-薄鳧林牧場-薄扶林村-薄扶林村聚落節-2026",
-      "title": "29. 薄鳧林牧場 × 薄扶林村「薄扶林村聚落節 2026」",
+      "id": "薄鳧林牧場-薄扶林村-薄扶林村聚落節-2026",
+      "title": "薄鳧林牧場 × 薄扶林村「薄扶林村聚落節 2026」",
       "tags": [
         "收費活動",
         "人文",
         "文藝",
         "工作坊",
-        "戶外"
+        "戶外",
+        "要報名／預約"
       ],
-      "dateText": "2026年12月6日（星期日，13:30–21:30）",
-      "location": "薄扶林道 141A 號薄鳧林牧場（一級歷史建築）及薄扶林村",
+      "dateText": "2026年12月6日 13:30–21:30",
+      "location": "香港仔／薄扶林道 141A 號薄鳧林牧場及薄扶林村（城巴 4、7、30X、40、91、970 至「薄扶林村」站步行約 3 分鐘）",
       "district": "港島南",
       "region": "港島",
       "lat": 22.2484,
       "lng": 114.1552,
-      "parking": "",
+      "parking": "牧場不設訪客泊車位，建議乘搭巴士前往",
       "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "收費活動（單人 6 歲或以上 $580＋平台費；親子一大一小／小童 6 歲以下 $680＋平台費）",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。單人（6 歲或以上）$580＋平台費；親子（一位 6 歲以下小童及一位家長）$680＋平台費（名額 40 人）",
       "costSummary": "$580–$680",
-      "summary": "",
+      "summary": "一年一度古村保育慶典！由薄扶林村村民親自帶路漫遊古村小巷或後山古道，體驗植物敲拓手作、雜耍演出、圍桌品嚐「村民發辦」鄉村風味晚宴，壓軸仲有「山村夜語音樂會」，一家大小深度感受逾二百年歷史村落嘅人情溫度。",
       "links": [
         {
           "label": "薄鳧林牧場官網",
@@ -8746,13 +8753,13 @@ window.__KID_EVENTS_DATA__ = {
           "url": "https://www.popticket.hk/pokfulam-village-festival-2026"
         }
       ],
-      "sourceLabel": "薄鳧林牧場官網 | POPTICKET 報名",
+      "sourceLabel": "薄鳧林牧場官網、POPTICKET 報名",
       "sourceFile": "新增-2026-12-01.md",
       "isAlert": false,
       "nearHome": false,
       "isFree": false,
       "isPaid": true,
-      "needsBooking": false,
+      "needsBooking": true,
       "isOutdoor": true,
       "weatherSensitive": false,
       "scheduleType": "dated",
@@ -8764,31 +8771,34 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "13:30–21:30"
+      "primaryTime": "13:30–21:30",
+      "imageUrl": "./official-photos/20261201-pokfulam-village.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.pokfulamfarm.org.hk/zh/happenings/imjkasvjvfwo2svrmwiysqifix8p9w"
     },
     {
-      "id": "30-薄鳧林牧場-牧場聖誕物語-christmas-tales-古蹟手造牛油坊-冬日營及毛孩同樂日",
-      "title": "30. 薄鳧林牧場「牧場聖誕物語 Christmas Tales」古蹟手造牛油坊、冬日營及毛孩同樂日",
+      "id": "薄鳧林牧場-牧場聖誕物語-christmas-tales-古蹟手造牛油坊-冬日營及毛孩同樂日",
+      "title": "薄鳧林牧場「牧場聖誕物語 Christmas Tales」古蹟手造牛油坊、冬日營及毛孩同樂日",
       "tags": [
         "收費活動",
         "人文",
         "文藝",
         "工作坊",
         "戶外",
-        "寵物友善"
+        "要報名／預約"
       ],
-      "dateText": "2026年12月19、21、25、27日（11:00–17:30，按各主題場次而定）",
-      "location": "薄扶林道 141A 號薄鳧林牧場（前舊牛奶公司高級職員宿舍）",
+      "dateText": "2026年12月19日 11:00–17:30；2026年12月21日 11:00–17:30；2026年12月25日 11:00–17:30；2026年12月27日 11:00–17:30",
+      "location": "香港仔／薄扶林道 141A 號薄鳧林牧場（一級歷史建築前舊牛奶公司高級職員宿舍；城巴至「薄扶林村」站步行約 3 分鐘）",
       "district": "港島南",
       "region": "港島",
       "lat": 22.2484,
       "lng": 114.1552,
-      "parking": "",
+      "parking": "牧場不設訪客泊車位，建議乘搭巴士前往",
       "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "收費活動（各工作坊／冬日營須於 POPTICKET 預先購票，詳情見報名頁）",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。須於 POPTICKET 預先購票（各工作坊／冬日營詳情及票價見報名頁；適合親子家庭及毛孩家長）",
       "costSummary": "須購票",
-      "summary": "",
+      "summary": "在 1887 年百年牧場古蹟與冬日草地過一個慢活聖誕！四大節日限定體驗包括：12/19 及 12/25「Shake! Shake! 聖誕手造牛油工作坊」（親手搖製薑餅香料黑糖及黑松露牛油配鬆餅）、12/21「聖誕牧場探險家冬日營」、12/25「牧場聖誕餐桌」及 12/27 首度舉辦嘅「聖誕毛孩同樂日」。",
       "links": [
         {
           "label": "薄鳧林牧場官網",
@@ -8799,7 +8809,7 @@ window.__KID_EVENTS_DATA__ = {
           "url": "https://www.popticket.hk/christmas-tales-pflf"
         }
       ],
-      "sourceLabel": "薄鳧林牧場官網 | POPTICKET 報名",
+      "sourceLabel": "薄鳧林牧場官網、POPTICKET 報名",
       "sourceFile": "新增-2026-12-01.md",
       "isAlert": false,
       "nearHome": false,
@@ -8820,11 +8830,14 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–17:30"
+      "primaryTime": "11:00–17:30",
+      "imageUrl": "./official-photos/20261201-pokfulam-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.pokfulamfarm.org.hk/zh/happenings/christmas-tales-at-the-pokfulam-farm"
     },
     {
-      "id": "31-大埔綠匯學苑-舊大埔警署-幸福-a-z-綠匯開放日-2026-2027-12月及聖誕特別場",
-      "title": "31. 大埔綠匯學苑（舊大埔警署）《幸福 A-Z》綠匯開放日 2026/2027（12月及聖誕特別場）",
+      "id": "大埔綠匯學苑-舊大埔警署-幸福-a-z-綠匯開放日-2026-2027-12月及聖誕場",
+      "title": "大埔綠匯學苑（舊大埔警署）《幸福 A-Z》綠匯開放日 2026/2027（12月及聖誕場）",
       "tags": [
         "免費",
         "人文",
@@ -8832,18 +8845,18 @@ window.__KID_EVENTS_DATA__ = {
         "市集",
         "戶外"
       ],
-      "dateText": "2026年12月6、13、20、25、26、27日（10:00–16:30）",
-      "location": "大埔運頭角里 11 號綠匯學苑（一級歷史建築舊大埔警署）",
+      "dateText": "2026年12月6日 10:00–16:30；2026年12月13日 10:00–16:30；2026年12月20日 10:00–16:30；2026年12月25日 10:00–16:30；2026年12月26日 10:00–16:30；2026年12月27日 10:00–16:30",
+      "location": "大埔運頭角里 11 號綠匯學苑（一級歷史建築舊大埔警署；港鐵大埔墟站 A2 出口步行約 10 分鐘）",
       "district": "大埔",
       "region": "新界東",
       "lat": 22.4508,
       "lng": 114.1642,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "免費入場（主要開放日活動、古蹟參觀及互助市集全免；個別工作坊另設少量材料費）",
+      "parking": "學苑不設公眾泊車位，駕車可泊大埔墟街市或新達廣場停車場再步行約 10 分鐘",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（主要開放日活動、古蹟參觀及互助市集全免；個別體驗坊設少量材料費；適合親子家庭及公眾）",
       "costSummary": "免費",
-      "summary": "",
+      "summary": "由嘉道理農場暨植物園活化嘅百年舊大埔警署逢週日及聖誕假期 12/25–27 免費開放！一家大小可遊走古蹟建築群與草木庭園、行「互助市集」認識低碳永續生活，12/13 更設「幸福沙龍」邀請大埔街市「解憂舊書店」店長分享閱讀故事，寫意又富教育意義。",
       "links": [
         {
           "label": "綠匯學苑官網",
@@ -8873,28 +8886,32 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "10:00–16:30"
+      "primaryTime": "10:00–16:30",
+      "imageUrl": "./official-photos/20261201-greenhub-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.greenhub.hk/tc/event/Openday2026-27/"
     },
     {
-      "id": "32-第三屆-打開香港-open-house-hong-kong-2026-灣仔藍屋等古蹟建築開放日",
-      "title": "32. 第三屆「打開香港」Open House Hong Kong 2026 × 灣仔藍屋等古蹟建築開放日",
+      "id": "第三屆-打開香港-open-house-hong-kong-2026-灣仔藍屋等古蹟建築開放日",
+      "title": "第三屆「打開香港」Open House Hong Kong 2026 × 灣仔藍屋等古蹟建築開放日",
       "tags": [
         "免費",
         "人文",
-        "文藝"
+        "文藝",
+        "要報名／預約"
       ],
-      "dateText": "2026年11月28日至12月13日（跨週末舉行，12月多場導賞及主題漫遊）",
-      "location": "灣仔石水渠街 72A 號藍屋建築群及港九新界超過 50 個參與歷史建築",
+      "dateText": "2026年11月28日至2026年12月13日（跨週末舉行，12月多場古蹟導賞及主題社區漫步）",
+      "location": "灣仔石水渠街 72A 號藍屋建築群及港九新界超過 50 個參與歷史建築（港鐵灣仔站 A3 出口步行約 6 分鐘）",
       "district": "灣仔／銅鑼灣",
       "region": "港島",
       "lat": 22.2783,
       "lng": 114.1795,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "免費（公眾免費開放及參與；部分熱門古蹟導賞須經 POPTICKET 預先登記）",
+      "parking": "灣仔合和中心或胡忠大廈停車場（時租約 $32–$40）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場及參與（部分人氣古蹟導賞須經 POPTICKET 預先登記；適合親子及公眾）",
       "costSummary": "免費",
-      "summary": "",
+      "summary": "全港年度建築文化盛事「打開香港」重臨！開放逾 50 個平時難得深入參觀嘅歷史建築、活化古蹟與創意空間，重點包括灣仔「留屋留人」一級歷史建築 We 嘩藍屋、深水埗美荷樓等，由建築師、設計師及舊街坊帶領全感導賞及社區漫步，帶小朋友用雙腳讀懂香港故事。",
       "links": [
         {
           "label": "Open House Hong Kong 官網",
@@ -8905,13 +8922,13 @@ window.__KID_EVENTS_DATA__ = {
           "url": "https://www.popticket.hk/event/ohhk26-s02"
         }
       ],
-      "sourceLabel": "Open House Hong Kong 官網 | 灣仔藍屋導賞登記",
+      "sourceLabel": "Open House Hong Kong 官網、灣仔藍屋導賞登記",
       "sourceFile": "新增-2026-12-01.md",
       "isAlert": false,
       "nearHome": false,
       "isFree": true,
       "isPaid": false,
-      "needsBooking": false,
+      "needsBooking": true,
       "isOutdoor": false,
       "weatherSensitive": false,
       "scheduleType": "ongoing",
@@ -8924,29 +8941,32 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": ""
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-bluehouse-tour.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/ohhk26-s02"
     },
     {
-      "id": "33-灣仔會展-chopchop-baby-嬰幼用品展-kidsmas-嘉年華-2026",
-      "title": "33. 灣仔會展「ChopChop Baby 嬰幼用品展 Kidsmas 嘉年華 2026」",
+      "id": "灣仔會展-chopchop-baby-嬰幼用品展-kidsmas-嘉年華-2026",
+      "title": "灣仔會展「ChopChop Baby 嬰幼用品展 Kidsmas 嘉年華 2026」",
       "tags": [
         "收費活動",
-        "親子展",
+        "展覽",
         "工作坊",
         "室內"
       ],
-      "dateText": "2026年12月11日至13日（12/11–12/12 11:00–20:30；12/13 11:00–19:30）",
-      "location": "灣仔博覽道 1 號香港會議展覽中心 Hall 3B",
+      "dateText": "2026年12月11日 11:00–20:30；2026年12月12日 11:00–20:30；2026年12月13日 11:00–19:30",
+      "location": "灣仔博覽道 1 號香港會議展覽中心 Hall 3B（港鐵會展站 B3 出口步行約 5 分鐘）",
       "district": "灣仔／銅鑼灣",
       "region": "港島",
       "lat": 22.2783,
       "lng": 114.1795,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "收費活動（成人 $20；12 歲或以下小童免票入場；網上成功報名育兒講座或兒童工作坊更可獲贈門票）",
+      "parking": "會展港灣道停車場或博覽道中停車場（時租約 $34–$38）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。成人門票 $20；12 歲或以下小童免票入場（網上成功報名初生育兒講座或兒童工作坊更可獲贈門票；適合準父母及 0–12 歲親子家庭）",
       "costSummary": "$20",
-      "summary": "",
+      "summary": "2026 年終壓軸大型 BB 展暨聖誕親子購物嘉年華！雲集超過 300 個母嬰、育兒及兒童傢俱品牌全年至抵優惠，特設聖誕玩具禮品區與兒童食品專區，現場提供專人講解任試產品，仲有多場初生育兒講座及兒童工作坊，啱晒一家大細掃聖誕禮物。",
       "links": [
         {
           "label": "ChopChop Baby 官網及講座報名",
@@ -8973,79 +8993,32 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "11:00–20:30"
+      "primaryTime": "11:00–20:30",
+      "imageUrl": "./official-photos/20261201-chopchop-kidsmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.chopchop.com.hk/ccb-baby-expo-dec2026?language=zh-HK"
     },
     {
-      "id": "34-亞洲國際博覽館-第十三屆兒童書展暨超級親子用品展-同場-大灣區-bb-展",
-      "title": "34. 亞洲國際博覽館「第十三屆兒童書展暨超級親子用品展」（同場：大灣區 BB 展）",
+      "id": "灣仔會展-amazing-toy-show-2026-潮流玩具及模型展覽",
+      "title": "灣仔會展「Amazing Toy Show 2026」潮流玩具及模型展覽",
       "tags": [
         "收費活動",
-        "親子展",
-        "文藝",
-        "工作坊",
-        "室內"
-      ],
-      "dateText": "2026年12月11日至13日（12/11–12/12 10:00–20:00；12/13 10:00–19:00）",
-      "location": "大嶼山赤鱲角航展道 1 號亞洲國際博覽館 5 號展覽廳",
-      "district": "東涌／大嶼山",
-      "region": "大嶼山",
-      "lat": 22.2893,
-      "lng": 113.9416,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "收費活動（3 天通行門票：小童 3–11 歲 $50、成人 $120；3 歲以下小童及 65 歲或以上長者免票）",
-      "costSummary": "$50–$120",
-      "summary": "",
-      "links": [
-        {
-          "label": "亞洲國際博覽館官網",
-          "url": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/children-s-book-fair-2026-dec/"
-        }
-      ],
-      "sourceLabel": "亞洲國際博覽館官網",
-      "sourceFile": "新增-2026-12-01.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-11",
-        "2026-12-12",
-        "2026-12-13"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:00–20:00"
-    },
-    {
-      "id": "35-灣仔會展-amazing-toy-show-2026-潮流玩具及模型展覽",
-      "title": "35. 灣仔會展「Amazing Toy Show 2026」潮流玩具及模型展覽",
-      "tags": [
-        "收費活動",
-        "親子展",
+        "展覽",
         "文藝",
         "室內"
       ],
-      "dateText": "2026年12月11日至13日（每日 12:00–20:00，最後入場 19:30）",
-      "location": "灣仔博覽道 1 號香港會議展覽中心 Hall 3DE",
+      "dateText": "2026年12月11日 12:00–20:00；2026年12月12日 12:00–20:00；2026年12月13日 12:00–20:00",
+      "location": "灣仔博覽道 1 號香港會議展覽中心 Hall 3DE（港鐵會展站 B3 出口步行約 5 分鐘）",
       "district": "灣仔／銅鑼灣",
       "region": "港島",
       "lat": 22.2783,
       "lng": 114.1795,
-      "parking": "",
-      "parkingLevel": "unknown",
-      "parkingShort": "未列泊車資料",
-      "costAge": "收費活動（小童 3–11 歲 $30、成人 $50、VIP 優先入場票 $300；3 歲以下小童免票）",
+      "parking": "會展港灣道停車場或博覽道中停車場（時租約 $34–$38）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。小童（3–11 歲）$30、成人 $50、VIP 優先入場票 $300；3 歲以下小童免票（適合親子家庭及大小朋友）",
       "costSummary": "$30–$300",
-      "summary": "",
+      "summary": "與 ChopChop Baby BB 展同場同期於灣仔會展舉行嘅亞洲旗艦級潮流玩具展！匯聚超過 100 個國際潮玩品牌、原創設計師公仔、最新收藏卡牌、精緻模型車及會場限定玩具，同日去完 BB 展可以順道行埋玩具展幫小朋友揀聖誕禮物。",
       "links": [
         {
           "label": "Ticketflap 購票",
@@ -9056,7 +9029,7 @@ window.__KID_EVENTS_DATA__ = {
           "url": "https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95"
         }
       ],
-      "sourceLabel": "Ticketflap 購票 | 香港會議展覽中心活動日曆",
+      "sourceLabel": "Ticketflap 購票、香港會議展覽中心活動日曆",
       "sourceFile": "新增-2026-12-01.md",
       "isAlert": false,
       "nearHome": false,
@@ -9076,7 +9049,10 @@ window.__KID_EVENTS_DATA__ = {
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–20:00"
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/20261201-amazing-toy-show.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95"
     }
   ]
 };

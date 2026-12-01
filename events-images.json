@@ -738,10 +738,11 @@
     "via": "manual-capture"
   },
   "第十三屆兒童書展暨超級親子用品展": {
-    "url": "./official-photos/childrensbookfair-1.jpg",
-    "source": "https://www.childrensbookfair.com.hk/Details",
+    "url": "./official-photos/20261201-cbf-awe.jpg",
+    "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/children-s-book-fair-2026-dec/",
     "kind": "official-event",
-    "via": "manual-capture"
+    "via": "manual-capture",
+    "note": "Official 13th Hong Kong Children Book Fair & Super Parents and Kids Expo Dec 2026 AWE banner verified visually"
   },
   "黃埔天地-le-petit-prince-x-zu-and-pi-the-rose-tale": {
     "url": "./official-photos/whampoa-lpp-1.jpg",
@@ -1145,5 +1146,54 @@
     "kind": "official-event",
     "via": "manual-capture",
     "note": "Official HK theatrical poster for The Angry Birds Movie 3 (Dec 31 2026) verified visually"
+  },
+  "深水埗-yha-美荷樓青年旅舍開放日暨聖誕大派對-玩具時光機-toy-time-machine": {
+    "url": "./official-photos/20261201-meihohouse-toy.jpg",
+    "source": "https://www.yha.org.hk/zh/get-involved/mei-ho-house-revitalisation-project/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official YHA Mei Ho House Open Day Toy Time Machine 2026 poster cropped and verified visually"
+  },
+  "薄鳧林牧場-薄扶林村-薄扶林村聚落節-2026": {
+    "url": "./official-photos/20261201-pokfulam-village.jpg",
+    "source": "https://www.pokfulamfarm.org.hk/zh/happenings/imjkasvjvfwo2svrmwiysqifix8p9w",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Pokfulam Farm Pokfulam Village Festival 2026 poster verified visually"
+  },
+  "薄鳧林牧場-牧場聖誕物語-christmas-tales-古蹟手造牛油坊-冬日營及毛孩同樂日": {
+    "url": "./official-photos/20261201-pokfulam-xmas.jpg",
+    "source": "https://www.pokfulamfarm.org.hk/zh/happenings/christmas-tales-at-the-pokfulam-farm",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Pokfulam Farm Christmas Tales 2026 poster verified visually"
+  },
+  "大埔綠匯學苑-舊大埔警署-幸福-a-z-綠匯開放日-2026-2027-12月及聖誕場": {
+    "url": "./official-photos/20261201-greenhub-xmas.jpg",
+    "source": "https://www.greenhub.hk/tc/event/Openday2026-27/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Green Hub Happiness A-Z Public Open Day 2026/2027 banner verified visually"
+  },
+  "第三屆-打開香港-open-house-hong-kong-2026-灣仔藍屋等古蹟建築開放日": {
+    "url": "./official-photos/20261201-bluehouse-tour.jpg",
+    "source": "https://www.popticket.hk/event/ohhk26-s02",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Open House Hong Kong 2026 Blue House graphic verified visually"
+  },
+  "灣仔會展-chopchop-baby-嬰幼用品展-kidsmas-嘉年華-2026": {
+    "url": "./official-photos/20261201-chopchop-kidsmas.jpg",
+    "source": "https://www.chopchop.com.hk/ccb-baby-expo-dec2026?language=zh-HK",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official ChopChop Baby Nursery & Baby Products Expo Kidsmas Carnival 2026 banner verified visually"
+  },
+  "灣仔會展-amazing-toy-show-2026-潮流玩具及模型展覽": {
+    "url": "./official-photos/20261201-amazing-toy-show.jpg",
+    "source": "https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Amazing Toy Show 2026 HKCEC event graphic verified visually"
   }
 }
