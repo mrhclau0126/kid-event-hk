@@ -4064,7 +4064,6 @@
             return `
               <div class="plan-row${p.done ? ' is-done' : ''}">
                 <div class="plan-left">
-                  <input type="checkbox" class="plan-check" data-plan-done="${esc(p.id)}" ${p.done ? 'checked' : ''} aria-label="標記已完成">
                   ${renderEventThumbnail(ev, 'plan-thumb-btn')}
                   <div class="dir-col-stack">
                     <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
@@ -4076,7 +4075,7 @@
                     <input type="text" class="plan-note-input" data-plan-note="${esc(p.id)}" value="${esc(p.note)}" placeholder="備忘（例如：泊一期車場、帶水壺）">
                   </div>
                 </div>
-                <div class="dir-actions">
+                <div class="dir-actions plan-actions">
                   <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                   ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
                   <button type="button" class="btn btn-sm btn-quiet" data-plan-open="${esc(p.id)}">${ICONS.clock}<span>改時間</span></button>

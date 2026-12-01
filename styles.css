@@ -5628,3 +5628,27 @@ body.has-lightbox {
   width: 14px;
   height: 14px;
 }
+
+/* Scheduled row buttons: one even row on phones, the bin at the end */
+@media (max-width: 640px) {
+  .dir-actions.plan-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .plan-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .plan-actions .btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .plan-actions .icon-btn {
+    flex: 0 0 44px;
+  }
+}
