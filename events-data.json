@@ -120,7 +120,7 @@
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 53
+        "count": 55
       },
       {
         "name": "活動清單.md",
@@ -128,7 +128,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T14:59:49.077Z"
+    "syncedAt": "2026-12-01T15:05:07.438Z"
   },
   "events": [
     {
@@ -10025,6 +10025,119 @@
       "imageUrl": "./official-photos/20261201-unicorner-sixbricks.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.threads.net/@uni.corner"
+    },
+    {
+      "id": "深水埗-walk-with-you-小小雙手-大大溫暖-街市愛心剩食回收親子義工行動-加開第二場",
+      "title": "深水埗 Walk With You「小小雙手，大大溫暖」街市愛心剩食回收親子義工行動（加開第二場）",
+      "tags": [
+        "免費",
+        "人文",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2027年1月8日 18:00–21:00（共 3 小時；12月30日首場已滿，最新加開 1 月 8 日第二場）",
+      "location": "深水埗區街市一帶（長沙灣／深水埗區；確實集合地點將於入群後通知）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "深水埗／長沙灣區公眾時租停車場（建議乘港鐵前往，並穿著防滑波鞋）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費義工行動（須預先報名，名額僅限 5 對親子，額滿即止；建議 4 歲或以上小朋友及家長參加，建議自備兒童手套）",
+      "costSummary": "免費",
+      "summary": "極具意義嘅「惜食與關愛」親子生命教育課！小朋友與家長一齊走入深水埗街市向檔主收集當日未賣出但依然新鮮嘅蔬果，親手分類整理並畫上祝福卡，再親自送到區內公公婆婆手中，用行動傳遞社區溫暖。",
+      "links": [
+        {
+          "label": "Walk With You HK Threads",
+          "url": "https://www.threads.net/@walkwithyou.hk"
+        },
+        {
+          "label": "Walk With You HK Instagram",
+          "url": "https://www.instagram.com/walkwithyou.hk/"
+        }
+      ],
+      "sourceLabel": "Walk With You HK Threads、Walk With You HK Instagram",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-30",
+        "2027-01-08"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "18:00–21:00",
+      "imageUrl": "./official-photos/20261201-walkwithyou-food.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.net/@walkwithyou.hk"
+    },
+    {
+      "id": "銅鑼灣誠品書店-the-sparkling-night-貴族松聖誕樹-聖誕樹擺設工作坊",
+      "title": "銅鑼灣誠品書店 × The Sparkling Night「貴族松聖誕樹＆聖誕樹擺設工作坊」",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "文藝",
+        "室內",
+        "商場活動",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月13日 14:00–18:00；2026年12月20日 12:00–16:00（12/13 貴族松場 14:00–16:00、擺設場 16:30–18:00；12/20 貴族松場 12:00–14:00、擺設場 14:30–16:00）",
+      "location": "銅鑼灣軒尼詩道 500 號希慎廣場誠品銅鑼灣店 9/F FORUM（港鐵銅鑼灣站 F2 出口直達）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "希慎廣場停車場或利園區停車場（消費可換免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。聖誕樹擺設工作坊 $420（專屬折扣碼 `26eslite01`）、新鮮貴族松聖誕樹工作坊 $580（專屬折扣碼 `26eslite02`，輸入指定折扣碼最多減 $100；適合親子及喜愛節日手作人士）",
+      "costSummary": "$420–$100",
+      "summary": "在誠品書店溫馨書香氛圍下慶祝聖誕！可揀選以散發天然松木香氣嘅新鮮貴族松親手紮製北歐風聖誕樹，或以風乾松樹、堅果及乾花創作專屬桌面聖誕樹擺設，完成品即堂帶返屋企佈置。",
+      "links": [
+        {
+          "label": "The Sparkling Night 官方報名頁",
+          "url": "https://www.thesparklingnight.com/workshop"
+        },
+        {
+          "label": "誠品香港活動頁",
+          "url": "https://meet.eslite.com/hk/tc/artshow/202611160007"
+        }
+      ],
+      "sourceLabel": "The Sparkling Night 官方報名頁、誠品香港活動頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–18:00",
+      "imageUrl": "./official-photos/20261201-eslite-xmastree.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.thesparklingnight.com/workshop"
     }
   ]
 }
