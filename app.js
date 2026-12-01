@@ -3104,6 +3104,30 @@
     }
   }
 
+  // The day a phone shows in 7-day mode: the picked day if it is in the range, else today, else the first day.
+  function getShownCalDay() {
+    const start = state.fortnightStart || state.selectedDate || getTodayIso();
+    const end = addDays(start, 6);
+    const inRange = (d) => d && d >= start && d <= end;
+    if (inRange(state.selectedDate)) return state.selectedDate;
+    if (inRange(getTodayIso())) return getTodayIso();
+    return start;
+  }
+
+  const isPhoneCal = () => window.matchMedia('(max-width: 640px)').matches;
+
+  // Phone arrows step one day; the 7-day strip slides a week when the day leaves it.
+  function stepCalDay(dir) {
+    const start = state.fortnightStart || state.selectedDate || getTodayIso();
+    const next = addDays(getShownCalDay(), dir);
+    if (next < start) state.fortnightStart = addDays(start, -7);
+    else if (next > addDays(start, 6)) state.fortnightStart = addDays(start, 7);
+    state.selectedDate = next;
+    const [y, m] = next.split('-').map(Number);
+    state.currentMonth = { year: y, month: m };
+    renderAll();
+  }
+
   function renderCalendarGrid(filteredEvents) {
     const workbench = document.getElementById('calendarWorkbench');
     const weekdayRow = document.getElementById('weekdayRow');
@@ -3112,6 +3136,8 @@
     if (!grid) return;
 
     const isFortnight = state.calMode === '7days';
+    const strip = document.getElementById('dayStrip');
+    if (strip && !isFortnight) strip.innerHTML = '';
     if (workbench) workbench.classList.toggle('is-fortnight', isFortnight);
     grid.classList.toggle('is-fortnight', isFortnight);
     if (weekdayRow) weekdayRow.hidden = isFortnight;
@@ -3133,6 +3159,22 @@
         monthLabel.textContent = `${sDt.getMonth() + 1} 月 ${sDt.getDate()} 日至 ${eDt.getMonth() + 1} 月 ${eDt.getDate()} 日`;
       }
 
+      // Phones show one day at a time: the strip picks the day, today has a ring.
+      const shownIso = getShownCalDay();
+      if (strip) {
+        strip.innerHTML = Array.from({ length: 7 }, (_, i) => {
+          const iso = addDays(startIso, i);
+          const dt = parseIso(iso);
+          const dow = dt.getDay();
+          const cls = ['strip-day'];
+          if (iso === shownIso) cls.push('is-shown');
+          if (iso === todayIso) cls.push('is-today');
+          if (dow === 0 || dow === 6) cls.push('is-weekend');
+          const n = getDayBucket(iso, filteredEvents).dated.length;
+          return `<button type="button" class="${cls.join(' ')}" role="tab" aria-selected="${iso === shownIso}" data-strip-date="${iso}"${iso === todayIso ? ' aria-current="date"' : ''}><span class="strip-dow">${WEEKDAYS_ZH[dow].replace('星期', '')}</span><span class="strip-num">${dt.getDate()}</span><span class="strip-dot${n ? '' : ' is-empty'}" aria-hidden="true"></span></button>`;
+        }).join('');
+      }
+
       const cellsHtml = [];
       for (let i = 0; i < 7; i++) {
         const iso = addDays(startIso, i);
@@ -3144,6 +3186,7 @@
         const bucket = getDayBucket(iso, filteredEvents);
 
         const classes = ['day-cell'];
+        if (iso === shownIso) classes.push('is-shown');
         if (isWeekend) classes.push('is-weekend');
         if (dow === 0) classes.push('is-sunday');
         if (isSelected) classes.push('is-selected');
@@ -5722,7 +5765,15 @@
     }
 
     // Period navigation (7 days or Month)
+    document.getElementById('dayStrip')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-strip-date]');
+      if (!btn) return;
+      state.selectedDate = btn.dataset.stripDate;
+      renderAll();
+    });
+
     document.getElementById('prevPeriodBtn')?.addEventListener('click', () => {
+      if (state.calMode === '7days' && isPhoneCal()) return stepCalDay(-1);
       if (state.calMode === '7days') {
         state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, -7);
         state.selectedDate = state.fortnightStart;
@@ -5741,6 +5792,7 @@
     });
 
     document.getElementById('nextPeriodBtn')?.addEventListener('click', () => {
+      if (state.calMode === '7days' && isPhoneCal()) return stepCalDay(1);
       if (state.calMode === '7days') {
         state.fortnightStart = addDays(state.fortnightStart || state.selectedDate, 7);
         state.selectedDate = state.fortnightStart;
