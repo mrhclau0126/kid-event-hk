@@ -5800,3 +5800,31 @@ body.has-lightbox {
     display: none;
   }
 }
+
+/* Privacy policy and data deletion links (footer and sign-in sheet) */
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  flex-basis: 100%;
+}
+
+.legal-links a,
+.auth-legal a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-links a:hover,
+.auth-legal a:hover {
+  color: var(--accent-ink);
+}
+
+.auth-legal {
+  margin: 0;
+  align-self: center;
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: center;
+}

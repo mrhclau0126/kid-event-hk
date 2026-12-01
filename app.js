@@ -2675,6 +2675,7 @@
           <button type="submit" class="btn btn-primary" id="authSubmitBtn">${submitLabel}</button>
         </div>
         <button type="button" class="text-btn auth-alt-btn" data-auth-mode="${isMagic ? 'signin' : 'magic'}">${isMagic ? '改用密碼登入' : '唔想用密碼？寄登入連結到電郵'}</button>
+        <p class="auth-legal">登入即表示同意<a href="/privacy" target="_blank" rel="noopener">私隱政策</a>・<a href="/data-deletion" target="_blank" rel="noopener">刪除資料</a></p>
       </form>
     `;
     restoreTyped();
