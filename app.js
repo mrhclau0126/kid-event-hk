@@ -3693,6 +3693,63 @@
     return h >>> 0;
   }
 
+  // When an event next happens. One-off dates and special sessions count on their day; a long run that
+  // is already open counts as a week out, so it does not crowd out this week's one-off events.
+  function getSoonKey(ev, today) {
+    if (ev.scheduleType === 'dated') return getNextOpenDate(ev, today) || '9999-12-31';
+    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) {
+      if (ev.ongoingRange.end && ev.ongoingRange.end < today) return '9999-12-31';
+      if (ev.ongoingRange.start > today) return ev.ongoingRange.start;
+      const special = (ev.specialDates || []).map((x) => x.date).filter((d) => d && d >= today).sort()[0];
+      const weekOut = addDays(today, 7);
+      return special && special < weekOut ? special : weekOut;
+    }
+    return '9999-12-31';
+  }
+
+  function sortBySoonest(rows) {
+    const today = getTodayIso();
+    const keys = new Map(rows.map((ev) => [ev.id, getSoonKey(ev, today)]));
+    return rows.slice().sort((a, b) =>
+      keys.get(a.id).localeCompare(keys.get(b.id)) || getEventAddedDate(b).localeCompare(getEventAddedDate(a))
+    );
+  }
+
+  // Rough kind of an event, only used to keep neighbours different.
+  function getMixBucket(ev) {
+    const tags = ev.tags || [];
+    const text = `${ev.title} ${tags.join(' ')}`;
+    if (/【親子電影】|電影|戲院|cinema/i.test(text)) return 'film';
+    if (tags.includes('市集') || tags.includes('工作坊')) return 'market';
+    if (tags.includes('戶外')) return 'outdoor';
+    if (tags.includes('人文')) return 'culture';
+    if (/展覽|博覽|Expo/i.test(text)) return 'expo';
+    if (tags.includes('文藝')) return 'arts';
+    if (tags.includes('見面會')) return 'meet';
+    if (/商場|廣場|Mall|中心/i.test(`${ev.location} ${tags.join(' ')}`)) return 'mall';
+    return 'other';
+  }
+
+  // Keep the soonest-first order but never put two of a kind side by side when something
+  // close behind (within the next 6) can go between them. Films keep two places apart.
+  function mixCategories(rows) {
+    const left = rows.slice();
+    const out = [];
+    const bucketOf = new Map(rows.map((ev) => [ev.id, getMixBucket(ev)]));
+    while (left.length) {
+      const prev = out.length ? bucketOf.get(out[out.length - 1].id) : '';
+      const prev2 = out.length > 1 ? bucketOf.get(out[out.length - 2].id) : '';
+      const fits = (ev) => {
+        const b = bucketOf.get(ev.id);
+        return b !== prev && !(b === 'film' && prev2 === 'film');
+      };
+      let i = left.slice(0, 6).findIndex(fits);
+      if (i < 0) i = 0;
+      out.push(left.splice(i, 1)[0]);
+    }
+    return out;
+  }
+
   function weaveFaithPicks(rows) {
     if (rows.length < 8) return rows;
     const today = getTodayIso();
@@ -3728,8 +3785,8 @@
     }
 
     if (state.dirSort === 'default') {
-      // Newest additions first (by the day they were added); older listings keep their order below.
-      rows.sort((a, b) => getEventAddedDate(b).localeCompare(getEventAddedDate(a)));
+      // Soonest first, kinds mixed so no run of films, then the quiet church picks.
+      rows = mixCategories(sortBySoonest(rows));
       rows = weaveFaithPicks(rows);
     } else if (state.dirSort === 'popular') {
       rows.sort((a, b) => getEventFavCount(b.id) - getEventFavCount(a.id));

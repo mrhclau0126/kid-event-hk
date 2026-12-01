@@ -238,6 +238,7 @@
     '上一個星期': 'Previous week',
     '下一個星期': 'Next week',
     '最新加入優先': 'Newest first',
+    '就快舉行優先': 'Happening soonest',
     '文藝': 'Arts',
     '人文': 'Culture',
     '教會': 'Church',
