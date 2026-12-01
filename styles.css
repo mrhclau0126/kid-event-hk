@@ -5652,3 +5652,33 @@ body.has-lightbox {
     flex: 0 0 44px;
   }
 }
+
+/* Saved rows: two even rows on phones, text buttons left, heart and share at the end */
+@media (max-width: 640px) {
+  .dir-actions.saved-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: var(--space-2);
+  }
+
+  .saved-actions .btn {
+    min-width: 0;
+    padding-inline: var(--space-2);
+  }
+
+  .saved-actions .btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .saved-actions .span-2 {
+    grid-column: span 2;
+  }
+
+  .saved-actions .icon-btn {
+    width: 100%;
+    min-width: 44px;
+  }
+}

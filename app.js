@@ -4127,12 +4127,12 @@
                   </div>
                 </div>
               </div>
-              <div class="dir-actions">
+              <div class="dir-actions saved-actions">
                 ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet" data-plan-schedule="${esc(ev.id)}">${ICONS.clock}<span>${planned ? '改時間' : '排時間'}</span></button>`}
-                ${renderCalendarLink(ev, defaultDate)}
-                <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
-                ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
+                ${renderCalendarLink(ev, defaultDate, expired ? 'span-2' : '')}
                 ${renderSaveIconButton(ev)}
+                <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
+                ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
                 ${renderShareIconButton(ev)}
               </div>
             </div>
