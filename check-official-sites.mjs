@@ -44,6 +44,11 @@ const WATCH_SOURCES = [
   { id: 'producegreen', tier: 'official', kind: 'html', name: '綠田園基金（有機農莊／自然教育）', url: 'https://www.producegreen.org.hk/' },
   { id: 'legoland', tier: 'official', kind: 'html', name: '香港樂高探索中心 LEGOLAND', url: 'https://www.legolanddiscoverycentre.com/hong-kong/' },
   { id: 'monopolydreams', tier: 'official', kind: 'html', name: '大富翁夢想世界 Monopoly Dreams', url: 'https://www.monopolydreams.com/hk' },
+  { id: 'oi_apo', tier: 'official', kind: 'html', name: '油街實現 Oi!（康文署免費藝術空間）', url: 'https://www.apo.hk/tc/web/apo/oi_projects_and_programmes.html' },
+  { id: 'hkpm_events', tier: 'official', kind: 'html', name: '香港故宮文化博物館（賽馬會家庭日／活動）', url: 'https://www.hkpm.org.hk/tc/event' },
+  { id: 'hkfyg_organicfarm', tier: 'official', kind: 'html', name: '青協賽馬會有機農莊', url: 'https://www.organicfarm.hk/zh-hant/pages/farm-tour' },
+  { id: 'ymca_wkscamp', tier: 'official', kind: 'html', name: 'YMCA 烏溪沙青年新村', url: 'https://wkscamp.ymca.org.hk/' },
+  { id: 'plk_fund', tier: 'official', kind: 'html', name: '保良局社區及慈善活動', url: 'https://www.poleungkuk.org.hk/support-us/fund-raising-activities' },
 
   // --- Major HK Malls ---
   { id: 'onenorth', tier: 'official', kind: 'html', name: '元朗朗壹廣場 One North', url: 'https://www.onenorth.com.hk/tc/whats-on/happenings/' },
