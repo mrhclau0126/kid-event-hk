@@ -1,0 +1,187 @@
+// Threads keyword search test area (admin only). Flow: connect Threads (OAuth) → type a keyword →
+// public posts come back as cards. The token lives in this browser tab's sessionStorage only.
+(() => {
+  const TOKEN_KEY = 'gk.threadsToken';
+  const STATE_KEY = 'gk.threadsState';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const store = {
+    get(k) {
+      try {
+        return sessionStorage.getItem(k) || '';
+      } catch (_) {
+        return '';
+      }
+    },
+    set(k, v) {
+      try {
+        if (v) sessionStorage.setItem(k, v);
+        else sessionStorage.removeItem(k);
+      } catch (_) {}
+    }
+  };
+
+  let config = null;
+  let notice = '';
+
+  // Back from /api/threads-callback: take the token out of the URL fragment straight away.
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const cameBack = hash.has('threads_token') || hash.has('threads_error');
+  if (cameBack) {
+    const expected = store.get(STATE_KEY);
+    const stateOk = !expected || hash.get('threads_state') === expected;
+    if (hash.get('threads_token') && stateOk) {
+      store.set(TOKEN_KEY, hash.get('threads_token'));
+      notice = '已連接 Threads。';
+    } else {
+      notice = `Threads 連接失敗：${hash.get('threads_error') || 'state mismatch'}`;
+    }
+    store.set(STATE_KEY, '');
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  async function api(params) {
+    const token = store.get(TOKEN_KEY);
+    const r = await fetch(`/api/threads-search?${new URLSearchParams(params).toString()}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const body = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((body.error && (body.error.message || body.error)) || `HTTP ${r.status}`);
+    return body;
+  }
+
+  async function loadConfig() {
+    try {
+      const r = await fetch('/api/threads-config', { cache: 'no-store' });
+      config = await r.json();
+    } catch (_) {
+      config = { ready: false };
+    }
+  }
+
+  function connectUrl() {
+    const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    store.set(STATE_KEY, state);
+    const p = new URLSearchParams({
+      client_id: config.appId,
+      redirect_uri: config.redirectUri,
+      scope: config.scopes.join(','),
+      response_type: 'code',
+      state
+    });
+    return `https://threads.net/oauth/authorize?${p.toString()}`;
+  }
+
+  async function renderStatus() {
+    const box = $('threadsStatus');
+    if (!box) return;
+    const token = store.get(TOKEN_KEY);
+    const form = $('threadsSearchForm');
+    if (form) form.hidden = !token;
+    if (!token) {
+      const ready = config && config.ready;
+      box.innerHTML = `
+        <p class="threads-status-text">未連接 Threads。${ready ? '' : '（Vercel 未設定 THREADS_APP_ID／THREADS_APP_SECRET）'}</p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-primary" id="threadsConnectBtn"${ready ? '' : ' disabled'}>用 Threads 登入並授權</button>
+        </div>
+        ${notice ? `<p class="threads-notice">${esc(notice)}</p>` : ''}`;
+      return;
+    }
+    box.innerHTML = '<p class="threads-status-text">檢查 Threads 帳號中…</p>';
+    try {
+      const me = await api({ me: '1' });
+      box.innerHTML = `
+        <p class="threads-status-text">已連接 Threads 帳號 <strong>@${esc(me.username || me.id)}</strong></p>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-secondary" id="threadsDisconnectBtn">中斷連接</button>
+        </div>
+        ${notice ? `<p class="threads-notice">${esc(notice)}</p>` : ''}`;
+    } catch (err) {
+      store.set(TOKEN_KEY, '');
+      notice = `Threads 權杖無效：${err.message}`;
+      renderStatus();
+    }
+  }
+
+  function renderResults(items, keyword) {
+    const wrap = $('threadsResults');
+    if (!wrap) return;
+    if (!items.length) {
+      wrap.innerHTML = `<div class="empty-box">搵唔到「${esc(keyword)}」嘅公開帖文。</div>`;
+      return;
+    }
+    wrap.innerHTML = `
+      <p class="threads-count">「${esc(keyword)}」共 ${items.length} 個公開帖文</p>
+      <div class="threads-grid">
+        ${items
+          .map((p) => {
+            const when = p.timestamp ? new Date(p.timestamp).toLocaleString('zh-HK', { hour12: false }) : '';
+            return `
+              <article class="threads-card">
+                <div class="threads-card-head">
+                  <span class="threads-author">@${esc(p.username || '')}</span>
+                  <span class="threads-time">${esc(when)}</span>
+                </div>
+                <p class="threads-text">${esc(p.text || '（冇文字）')}</p>
+                ${p.permalink ? `<a class="btn btn-sm btn-quiet" href="${esc(p.permalink)}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-ext"></use></svg><span>開原帖</span></a>` : ''}
+              </article>`;
+          })
+          .join('')}
+      </div>`;
+  }
+
+  async function runSearch(e) {
+    e.preventDefault();
+    const keyword = ($('threadsKeyword')?.value || '').trim();
+    const type = $('threadsType')?.value || 'TOP';
+    if (!keyword) return;
+    const wrap = $('threadsResults');
+    if (wrap) wrap.innerHTML = '<div class="empty-box">搜尋中…</div>';
+    try {
+      const body = await api({ q: keyword, type });
+      renderResults(body.data || [], keyword);
+    } catch (err) {
+      if (wrap) wrap.innerHTML = `<div class="empty-box">搜尋失敗：${esc(err.message)}</div>`;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#threadsConnectBtn') && config && config.ready) {
+      location.href = connectUrl();
+    } else if (e.target.closest('#threadsDisconnectBtn')) {
+      store.set(TOKEN_KEY, '');
+      notice = '已中斷連接，權杖已由呢個瀏覽器刪除。';
+      const wrap = $('threadsResults');
+      if (wrap) wrap.innerHTML = '';
+      renderStatus();
+    } else if (e.target.closest('.tab-btn[data-tab="threads"]')) {
+      renderStatus();
+    }
+  });
+
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'threadsSearchForm') runSearch(e);
+  });
+
+  loadConfig().then(() => {
+    renderStatus();
+    if (!cameBack) return;
+    // Open the Threads tab once the admin dashboard is showing.
+    let tries = 0;
+    const timer = setInterval(() => {
+      const dash = $('adminDashboard');
+      if ((dash && !dash.hidden) || ++tries > 40) {
+        clearInterval(timer);
+        document.querySelector('.tab-btn[data-tab="threads"]')?.click();
+      }
+    }, 250);
+  });
+})();

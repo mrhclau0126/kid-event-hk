@@ -36,6 +36,9 @@
     <symbol id="icon-logout" viewBox="0 0 24 24">
       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path>
     </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+    </symbol>
     <symbol id="icon-ext" viewBox="0 0 24 24">
       <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
     </symbol>
@@ -144,6 +147,10 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-shield"></use></svg>
           <span>核實備註與未收錄</span>
         </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="threads">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <span>Threads 搜尋</span>
+        </button>
       </nav>
 
       <!-- Tab 1: CRM -->
@@ -224,6 +231,28 @@
         </div>
         <div class="audit-stack" id="auditStack"></div>
       </section>
+
+      <!-- Tab 6: Threads keyword search (Meta threads_keyword_search) -->
+      <section class="tab-panel" id="panel-threads" hidden>
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Threads 公開帖文搜尋</h2>
+            <p class="panel-desc">用 Threads 官方 API（threads_basic、threads_keyword_search）搜尋香港親子活動嘅公開帖文，再去主辦單位官方頁核實先刊登。權杖只保存喺呢個瀏覽器分頁。</p>
+          </div>
+        </div>
+        <div class="sub-block threads-status" id="threadsStatus"><p class="threads-status-text">載入中…</p></div>
+        <form class="threads-form" id="threadsSearchForm" hidden>
+          <label for="threadsKeyword" class="sr-only">關鍵字</label>
+          <input type="search" id="threadsKeyword" class="text-input" placeholder="例如：親子工作坊" value="親子工作坊" required maxlength="100">
+          <label for="threadsType" class="sr-only">排序</label>
+          <select id="threadsType" class="text-input search-compact">
+            <option value="TOP">熱門 TOP</option>
+            <option value="RECENT">最新 RECENT</option>
+          </select>
+          <button type="submit" class="btn btn-primary">搜尋</button>
+        </form>
+        <div id="threadsResults"></div>
+      </section>
     </section>
   </main>
 
@@ -231,5 +260,6 @@
 
   <script src="./events-data.js"></script>
   <script src="./admin.js"></script>
+  <script src="./admin-threads.js"></script>
 </body>
 </html>

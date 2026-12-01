@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Deletion | GO KIDS HK</title>
+  <meta name="description" content="How to revoke Threads access and ask GO KIDS HK to delete your data.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=3">
+  <link rel="canonical" href="https://gokids-hk.com/data-deletion">
+  <link rel="stylesheet" href="./legal.css">
+</head>
+<body>
+  <main class="legal">
+    <a class="legal-head" href="./">
+      <img src="./icon-192.png" alt="" width="48" height="48">
+      <span class="legal-brand">GO KIDS HK 育兒活動集匯</span>
+    </a>
+
+    <h1>Data Deletion 資料刪除說明</h1>
+    <p class="legal-meta">Last updated 最後更新：1 December 2026</p>
+
+    <div class="legal-card" id="confirmBox" hidden>
+      <h2>Request received 已收到刪除要求</h2>
+      <p>Confirmation code 確認編號：<code id="confirmCode"></code></p>
+      <p>GO KIDS HK keeps no Threads data on its servers, so nothing is left to delete. Your request is complete. 我們嘅伺服器冇儲存任何 Threads 資料，刪除要求已完成。</p>
+    </div>
+
+    <h2>Threads data 關於 Threads 資料</h2>
+    <p>GO KIDS HK uses the Threads API only to search public posts about family events. We do not store Threads users’ personal data on our servers. The Threads access token stays in the editor’s browser session only.</p>
+    <p class="legal-zh">GO KIDS HK 只會用 Threads API 搜尋關於親子活動嘅公開帖文，伺服器唔會儲存 Threads 用戶個人資料；Threads 登入權杖只會保存喺編輯瀏覽器當次工作階段。</p>
+
+    <h2>1. Revoke access in Threads 喺 Threads 撤銷授權</h2>
+    <ol>
+      <li>Open the Threads app and go to your profile. 打開 Threads，去你嘅個人檔案。</li>
+      <li>Tap the menu, then <strong>Settings → Account → Website permissions</strong>. 撳選單，再揀「設定 → 帳戶 → 網站權限」。</li>
+      <li>Find <strong>GO KIDS HK</strong> and tap <strong>Remove</strong>. 搵到「GO KIDS HK」，撳「移除」。</li>
+    </ol>
+    <p>When you remove access, Meta tells us automatically and we confirm the deletion. 移除授權後，Meta 會自動通知我們，我們會確認刪除。</p>
+
+    <h2>2. Ask us by email 用電郵要求刪除</h2>
+    <p>Email <a href="mailto:hkgokids@gmail.com?subject=Data%20deletion%20request">hkgokids@gmail.com</a> with the subject “Data deletion request” and your Threads username or account email. We will delete any related data within 30 days and reply to confirm.</p>
+    <p class="legal-zh">請電郵至 hkgokids@gmail.com，標題寫「Data deletion request」，並附上你嘅 Threads 用戶名稱或帳號電郵。我們會喺 30 日內刪除相關資料並回覆確認。</p>
+
+    <h2>3. GO KIDS HK member accounts 網站會員帳號</h2>
+    <p>To delete a GO KIDS HK member account and its saved events, email us from the address you signed up with. 如要刪除 GO KIDS HK 會員帳號及收藏紀錄，請用註冊電郵聯絡我們。</p>
+
+    <p class="legal-foot"><a href="./">GO KIDS HK</a> · <a href="./privacy">Privacy Policy 私隱政策</a></p>
+  </main>
+  <script>
+    (function () {
+      var code = new URLSearchParams(location.search).get('code');
+      if (!code || !/^[A-Za-z0-9-]{4,64}$/.test(code)) return;
+      document.getElementById('confirmCode').textContent = code;
+      document.getElementById('confirmBox').hidden = false;
+    })();
+  </script>
+</body>
+</html>

@@ -465,7 +465,7 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
-    ['crm', 'imports', 'traffic', 'popular', 'audit'].forEach((id) => {
+    ['crm', 'imports', 'traffic', 'popular', 'audit', 'threads'].forEach((id) => {
       const panel = document.getElementById(`panel-${id}`);
       if (panel) panel.hidden = id !== tab;
     });
