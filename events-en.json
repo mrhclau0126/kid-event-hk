@@ -528,6 +528,36 @@
       "YOHO Fluffmas Garden"
     ]
   },
+  "上水-塱原自然生態公園-免費公眾-塱原深度遊-12-月冬日濕地觀鳥導賞": {
+    "hash": "55b3d7e0303e",
+    "title": "Long Valley Nature Park, Sheung Shui: Free Public \"Long Valley In-depth Tour\" (Dec Winter Wetland Birdwatching Tour)",
+    "summary": "Autumn and winter are peak season for migratory birds. AFCD eco-guides lead a 90-minute tour into Long Valley's farming and ecological zones, which few visitors reach. Kids can get a close look at paddy fields, reed beds, ponds and wintering wetland birds, a real lesson in Hong Kong's nature.",
+    "location": "Long Valley Nature Park farming and ecological zones (MTR Sheung Shui Station, then green minibus)",
+    "dateText": "13 Dec 2026; 19 Dec 2026; 27 Dec 2026 (about 90 min per session; registration: 13 Dec session 3–8 Dec; 19 Dec session 9–14 Dec; 27 Dec session 17–22 Dec)",
+    "costAge": "Free (free online registration by ballot; suits families who enjoy nature, hiking and birdwatching)",
+    "costSummary": "Free",
+    "parking": "No public parking at the park. Take the MTR to Sheung Shui Station, then a green minibus",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Long Valley Nature Park website"
+    ]
+  },
+  "上水-塱原自然生態公園-訪客區精華遊-聖誕特別版稻草環工作坊-免費抽籤": {
+    "hash": "e8a070be7146",
+    "title": "Long Valley Nature Park, Sheung Shui: Visitor Zone Highlights Tour + Christmas Straw Wreath Workshop (Free, by Ballot)",
+    "summary": "A free Christmas family activity at AFCD's new 37-hectare freshwater wetland park. A guide first leads a walk through the visitor zone's paddy field habitats and some birdwatching. Then, at the Nature Centre, you make your own Christmas straw wreath from rice straw grown in Long Valley to take home.",
+    "location": "Long Valley Nature Park and Long Valley Nature Centre (near MTR Sheung Shui Station or the Lok Ma Chau Spur Line; take green minibus 51K, or walk via Ho Sheung Heung / River Beas)",
+    "dateText": "6 Dec 2026; 12 Dec 2026; 20 Dec 2026; 26 Dec 2026 (about 80 min per session; enter the free online ballot during each session's window, e.g. 12 Dec session: 2–7 Dec; 20 Dec session: 10–15 Dec; 26 Dec session: 16–21 Dec)",
+    "costAge": "Free (free online registration by ballot; suits families; the workshop uses tools, so children must work with a parent)",
+    "costSummary": "Free",
+    "parking": "No public parking at the park. Take the MTR to Sheung Shui Station, then a green minibus",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Long Valley Nature Park website"
+    ]
+  },
   "上水廣場-snoopy-聖誕夢幻小鎮": {
     "hash": "8aa21e6d0e6f",
     "title": "Landmark North × Snoopy \"Christmas Dream Town\"",
@@ -625,6 +655,22 @@
     "linkLabels": [
       "St. John's Cathedral website",
       "Cecilian Singers website"
+    ]
+  },
+  "元朗-wwf-世界自然基金會-米埔自然保護區-冬季觀鳥公眾導賞團-黑臉琵鷺季": {
+    "hash": "f9c5a1390040",
+    "title": "WWF Mai Po Nature Reserve Winter Birdwatching Public Tour, Yuen Long (Black-faced Spoonbill Season)",
+    "summary": "Each winter, about 60,000 migratory birds come to spend the season at Mai Po, a Wetland of International Importance. A WWF guide leads you past traditional gei wai shrimp ponds, the mangrove floating boardwalk and the bird hides, where you use binoculars to look for rare Black-faced Spoonbills and other waterbirds. It's winter at Hong Kong's bird paradise.",
+    "location": "Mai Po Nature Reserve and Mai Po Education Centre (choose a tour with shuttle bus from Yuen Long Station, or take bus 76K from MTR Sheung Shui Station to Mai Po Tsuen and walk)",
+    "dateText": "1 Dec 2026 – 31 Jan 2027 (Sat, Sun and public holidays; about 3–4 hrs per session; book online with WWF in advance)",
+    "costAge": "Paid. Public tours cost about $200–$250 per person (depending on whether the shuttle bus is included; about $100 for seniors aged 60+; suits families and nature lovers)",
+    "costSummary": "$200–$100",
+    "parking": "The reserve has a limited number of parking spaces that must be booked online with WWF in advance. Alternatively, book a session that includes the Yuen Long Station shuttle bus",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "WWF Mai Po Nature Reserve booking",
+      "WWF public events"
     ]
   },
   "元朗八鄉-冬日親子農莊-齊來與皮皮化身小小探險家-speakable-hk-生命勵進基金會": {
@@ -1453,6 +1499,22 @@
       "The Repulse Bay Getting Here (official)"
     ]
   },
+  "港島徑第-34-屆-綠色力量環島行-2027-全新-10-公里山頂至香港仔親子行山路線": {
+    "hash": "29b8d66d5946",
+    "title": "34th Green Power Hike 2027 on the Hong Kong Trail (New 10 km Family Route from The Peak to Aberdeen)",
+    "summary": "Hong Kong's longest-running large-scale charity eco hike. This year's theme is \"Starting from the Forest\", and for the first time there is an easier 10 km route. It starts at The Peak, passes Pok Fu Lam Reservoir and descends to Aberdeen Country Park, promoting Leave No Trace hiking and nature conservation along the way. A good fit for active families who like hiking. Sign up early.",
+    "location": "Starts outside The Peak Galleria and goes via Pok Fu Lam Reservoir, finishing at the Wilderness Garden, Aberdeen Country Park (MTR Central Station, then the Peak Tram or bus 15 to The Peak)",
+    "dateText": "30 Jan 2027 (Sat; public registration closes 31 Dec 2026 or when full)",
+    "costAge": "Paid. Based on the minimum fundraising amount per individual or team (from $300; see the fundraising table on the official website). Includes the new 10 km route and family team categories; at least one team member aged 18+ must accompany participants under 18",
+    "costSummary": "$300",
+    "parking": "The Peak Galleria car park (about $40–$50/hr), or use public transport to and from the start and finish",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Green Power Hike official website",
+      "Key dates & registration"
+    ]
+  },
   "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華": {
     "hash": "02905ae8a61e",
     "title": "Hopewell Mall, Wan Chai × WHIMSY \"Christmas Bouncy Carnival\"",
@@ -1879,6 +1941,38 @@
     "notes": [],
     "linkLabels": [
       "GO PARK Sports official booking page"
+    ]
+  },
+  "西貢-wwf-世界自然基金會-海下灣海岸公園生態導賞團-玻璃底船賞珊瑚": {
+    "hash": "c452e6d0caf3",
+    "title": "WWF Hoi Ha Wan Marine Park Eco Tour, Sai Kung (Coral Viewing by Glass-bottom Boat)",
+    "summary": "See Hong Kong's coral reefs with your kids without getting wet. Hoi Ha Wan is home to over 60 species of hard coral and 120 species of fish. Every WWF public tour includes a glass-bottom boat ride for a close look at the coral communities, plus a visit to the interactive exhibition at the Marine Life Centre. It's one of the rarest marine experiences for families in Hong Kong.",
+    "location": "Jockey Club HSBC WWF Hong Kong Hoi Ha Marine Life Centre, Hoi Ha Wan Marine Park, Sai Kung (green minibus 7 from Sai Kung Town to Hoi Ha Village, then about a 10-min walk)",
+    "dateText": "1 Dec 2026 – 31 Jan 2027 (Sat, Sun and public holidays, 10:00–17:00; book a session online with WWF)",
+    "costAge": "Paid. A standard public eco tour costs about $300 per person (includes glass-bottom boat ride and guide; see the WWF booking page for details and age requirements for each session)",
+    "costSummary": "$300",
+    "parking": "Hoi Ha Road is a restricted country park road, so private cars cannot drive in. Drivers can park in Sai Kung Town or at Pak Tam Chung car park and take minibus 7",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "WWF Hoi Ha Marine Life Centre booking",
+      "WWF public events"
+    ]
+  },
+  "西貢鹽田梓-鹽光保育中心-海鹽製作體驗工作坊-客家古村-ar-生態遊": {
+    "hash": "055062c5d5e2",
+    "title": "Yim Tin Tsai, Sai Kung: Salt & Light Preservation Centre Sea Salt Making Workshop + Hakka Village AR Eco Tour",
+    "summary": "Visit Hong Kong's only restored historic salt pans, which won a UNESCO Asia-Pacific Award for Cultural Heritage Conservation. Kids can step into the salt pans to try a salinity meter and the traditional steps of channelling seawater, sun-drying and harvesting salt. You can also see the century-old St Joseph's Chapel and outdoor art installations, and use the \"智遊自在鹽田梓\" app for an AR nature treasure hunt to learn about local species.",
+    "location": "Yim Tin Tsai, Sai Kung (about 15 min by kaito ferry from Sai Kung Public Pier)",
+    "dateText": "1 Dec 2026 – 31 Jan 2027 (open Tue–Sun and public holidays; workshop about 1–2 hrs; book with the Salt & Light Preservation Centre in advance)",
+    "costAge": "Paid. The sea salt making workshop costs $100 per person (excludes the return kaito fare from Sai Kung; suits families and the public)",
+    "costSummary": "$100",
+    "parking": "Yim Tin Tsai is a car-free island. Families driving can use the public car parks near Man Nin Street, Wai Man Road or Sai Kung Tang Shiu Kin Sports Ground in Sai Kung Town, then board at the pier",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Salt & Light Preservation Centre sea salt workshop",
+      "Yim Tin Tsai official website"
     ]
   },
   "親子互動鼓舞同樂日-第二回": {

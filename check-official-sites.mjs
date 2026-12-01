@@ -63,6 +63,15 @@ const WATCH_SOURCES = [
   { id: 'openhousehk', tier: 'official', kind: 'html', name: '打開香港 Open House Hong Kong（建築開放日）', url: 'https://www.openhousehk.org/' },
   { id: 'ccsg_hku', tier: 'official', kind: 'html', name: '港大公民社會與治理研究中心（森活節／梅子林／荔枝窩鄉村活動）', url: 'https://ccsg.hku.hk/zh-hk/' },
 
+  // --- HK Countryside Conservation & Eco-Nature Peer NGOs ---
+  { id: 'cco_events', tier: 'official', kind: 'html', name: '鄉郊保育辦公室 CCO（受資助鄉郊保育村落活動日程）', url: 'https://cco.gov.hk/tc/event-calendar/ccfs-event' },
+  { id: 'wwf_centres', tier: 'official', kind: 'html', name: 'WWF 世界自然基金會香港分會（米埔／海下灣生態導賞）', url: 'https://www.wwf.org.hk/join-events/visitor_centres/' },
+  { id: 'greenpower', tier: 'official', kind: 'html', name: '綠色力量 Green Power（環島行／沙羅洞／生態導賞）', url: 'https://www.greenpower.org.hk/' },
+  { id: 'cahk_events', tier: 'official', kind: 'html', name: '長春社 CAHK（塱原／城鄉共生／生態保育活動）', url: 'https://www.cahk.org.hk/zh-hant/events/' },
+  { id: 'owlhk', tier: 'official', kind: 'html', name: '香港戶外生態教育協會 OWLHK（公眾自然教育活動）', url: 'https://www.owlhk.org/tc/activities/public' },
+  { id: 'hkcountryside', tier: 'official', kind: 'html', name: '香港鄉郊基金（荔枝窩／鄉郊保育體驗）', url: 'https://www.hkcountryside.org/' },
+  { id: 'yimtintsai', tier: 'official', kind: 'html', name: '西貢鹽田梓鹽光保育中心（海鹽工作坊／生態導賞）', url: 'https://yimtintsai.com/zh/workshop/' },
+
   // --- Major HK Kids / Baby / Toy / Book Expos (HKCEC & AsiaWorld-Expo) ---
   { id: 'hkcec_events', tier: 'official', kind: 'html', name: '香港會議展覽中心 HKCEC（公眾 BB 展／玩具展／美食節）', url: 'https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95' },
   { id: 'awe_events', tier: 'official', kind: 'html', name: '亞洲國際博覽館 AWE（兒童書展／親子用品展）', url: 'https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/' },

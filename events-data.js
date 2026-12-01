@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 36
+        "count": 42
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T12:05:31.683Z"
+    "syncedAt": "2026-12-01T12:12:18.211Z"
   },
   "events": [
     {
@@ -9107,6 +9107,342 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-forest-village-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.art-mate.net/doc/100840"
+    },
+    {
+      "id": "上水-塱原自然生態公園-訪客區精華遊-聖誕特別版稻草環工作坊-免費抽籤",
+      "title": "上水「塱原自然生態公園」訪客區精華遊＋聖誕特別版稻草環工作坊（免費抽籤）",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月6日；2026年12月12日；2026年12月20日；2026年12月26日（每節約 80 分鐘；各場須於指定時段網上免費抽籤報名，如 12/12 場於 12/2–12/7 報名、12/20 場於 12/10–12/15 報名、12/26 場於 12/16–12/21 報名）",
+      "location": "上水塱原自然生態公園及塱原自然生態中心（港鐵上水站或落馬洲支綫附近，乘 51K 專線小巴或步行經河上鄉／雙魚河前往）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "公園不設公眾泊車位，建議乘港鐵上水站轉專線小巴前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費（網上免費登記抽籤；適合親子家庭，工作坊需使用工具，兒童須由家長陪同協作）",
+      "costSummary": "免費",
+      "summary": "漁護署全新 37 公頃淡水濕地公園限定免費聖誕親子活動！先由導賞員帶領漫步訪客區稻米田生境及觀鳥，再於自然生態中心親手用塱原自家種植嘅稻草紮製獨一無二嘅「聖誕稻草環」帶返屋企留念。",
+      "links": [
+        {
+          "label": "漁護署塱原自然生態公園官網",
+          "url": "https://www.lvnp.gov.hk/tc/current_event.html"
+        }
+      ],
+      "sourceLabel": "漁護署塱原自然生態公園官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-12",
+        "2026-12-20",
+        "2026-12-26"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-lvnp-wreath.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lvnp.gov.hk/tc/current_event.html"
+    },
+    {
+      "id": "上水-塱原自然生態公園-免費公眾-塱原深度遊-12-月冬日濕地觀鳥導賞",
+      "title": "上水「塱原自然生態公園」免費公眾「塱原深度遊」（12 月冬日濕地觀鳥導賞）",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月13日；2026年12月19日；2026年12月27日（每節約 90 分鐘；12/13 場於 12/3–12/8 報名、12/19 場於 12/9–12/14 報名、12/27 場於 12/17–12/22 報名）",
+      "location": "上水塱原自然生態公園農業區及生態區（港鐵上水站轉乘專線小巴前往）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "公園不設公眾泊車位，建議乘港鐵上水站轉專線小巴前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費（網上免費登記抽籤；適合喜歡大自然及行山觀鳥嘅親子家庭）",
+      "costSummary": "免費",
+      "summary": "秋冬正值候鳥高峰期！由漁護署生態導賞員帶隊用 90 分鐘深入平時較少踏足嘅塱原農業區同生態區，近距離觀察稻田、蘆葦床、水池生境同過冬濕地野鳥，幫小朋友上最真實嘅香港自然生態課。",
+      "links": [
+        {
+          "label": "漁護署塱原自然生態公園官網",
+          "url": "https://www.lvnp.gov.hk/tc/current_event.html"
+        }
+      ],
+      "sourceLabel": "漁護署塱原自然生態公園官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-19",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-lvnp-tour.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lvnp.gov.hk/tc/current_event.html"
+    },
+    {
+      "id": "西貢-wwf-世界自然基金會-海下灣海岸公園生態導賞團-玻璃底船賞珊瑚",
+      "title": "西貢 WWF 世界自然基金會「海下灣海岸公園生態導賞團」（玻璃底船賞珊瑚）",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月1日至2027年1月31日（逢星期六、日及公眾假期 10:00–17:00，按 WWF 網上預約場次）",
+      "location": "西貢海下灣海岸公園「賽馬會匯豐世界自然（香港）基金會海下灣海洋生物中心」（西貢市中心乘 7 號綠色專線小巴直達海下村再步行約 10 分鐘）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "海下路屬郊野公園限制駛入路段，私家車不可直達；駕車可泊西貢市中心或北潭涌停車場轉乘 7 號小巴",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。標準公眾生態導賞團約 $300／位（包乘坐玻璃底船及導賞，詳情及各場年齡要求見 WWF 官方預約頁）",
+      "costSummary": "$300",
+      "summary": "帶小朋友免濕身睇香港海底珊瑚礁！海下灣棲息超過 60 種石珊瑚及 120 種魚類，WWF 所有公眾導賞團均包乘坐「玻璃底船」近距離探索珊瑚群落，並參觀海上生物中心互動展覽，係香港最難得嘅海洋生態親子體驗。",
+      "links": [
+        {
+          "label": "WWF 海下灣海洋生物中心預約",
+          "url": "https://www.wwf.org.hk/oceans/booking/"
+        },
+        {
+          "label": "WWF 公眾活動總覽",
+          "url": "https://www.wwf.org.hk/join-events/visitor_centres/"
+        }
+      ],
+      "sourceLabel": "WWF 海下灣海洋生物中心預約、WWF 公眾活動總覽",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:00–17:00",
+      "imageUrl": "./official-photos/20261201-wwf-hoihawan.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.wwf.org.hk/oceans/booking/"
+    },
+    {
+      "id": "元朗-wwf-世界自然基金會-米埔自然保護區-冬季觀鳥公眾導賞團-黑臉琵鷺季",
+      "title": "元朗 WWF 世界自然基金會「米埔自然保護區」冬季觀鳥公眾導賞團（黑臉琵鷺季）",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月1日至2027年1月31日（逢星期六、日及公眾假期，每節約 3 至 4 小時，須預先於 WWF 網上預約）",
+      "location": "元朗米埔自然保護區及米埔教育中心（可選含元朗站接駁巴士之導賞團，或由港鐵上水站乘 76K 巴士至米埔村再步行）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "保護區設有限量預約泊車位（須經 WWF 網上預先申請），或建議報含元朗站接駁巴士場次",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。公眾導賞團約 $200–$250／位（視乎是否包含接駁巴士；60 歲或以上長者優惠約 $100；適合親子家庭及自然愛好者）",
+      "costSummary": "$200–$100",
+      "summary": "每年冬天約有 60,000 隻候鳥飛抵米埔「國際重要濕地」渡冬！在 WWF 專業導賞員帶領下漫步傳統基圍蝦塘、紅樹林浮橋及觀鳥屋，透過望遠鏡尋找珍貴黑臉琵鷺同各類水鳥，感受香港「雀鳥天堂」嘅冬日奇觀。",
+      "links": [
+        {
+          "label": "WWF 米埔自然保護區預約",
+          "url": "https://www.wwf.org.hk/wetlands/booking/"
+        },
+        {
+          "label": "WWF 公眾活動總覽",
+          "url": "https://www.wwf.org.hk/join-events/visitor_centres/"
+        }
+      ],
+      "sourceLabel": "WWF 米埔自然保護區預約、WWF 公眾活動總覽",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-wwf-maipo.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.wwf.org.hk/wetlands/booking/"
+    },
+    {
+      "id": "西貢鹽田梓-鹽光保育中心-海鹽製作體驗工作坊-客家古村-ar-生態遊",
+      "title": "西貢鹽田梓「鹽光保育中心」海鹽製作體驗工作坊＋客家古村 AR 生態遊",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "人文",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月1日至2027年1月31日（逢星期二至日及公眾假期開放，工作坊約 1 至 2 小時，須預先向鹽光保育中心預約）",
+      "location": "西貢鹽田梓（於西貢公眾碼頭乘街渡約 15 分鐘直達）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "鹽田梓屬無車離島，駕車家庭可泊西貢市中心萬年街、惠民路或西貢鄧肇堅運動場附近公眾停車場再於碼頭上船",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。海鹽製作體驗工作坊 $100／位（不含西貢來回街渡船費；適合親子家庭及公眾）",
+      "costSummary": "$100",
+      "summary": "走進獲聯合國教科文組織亞太區文化遺產保護獎嘅香港唯一復修古鹽田！小朋友可親身落鹽田試用鹽度計、體驗傳統引水曬鹽及採鹽工序，順道參觀百年聖若瑟小堂、戶外藝術裝置，仲可以用「智遊自在鹽田梓」App 玩 AR 生態尋寶認識本地物種。",
+      "links": [
+        {
+          "label": "鹽光保育中心海鹽工作坊",
+          "url": "https://yimtintsai.com/zh/workshop/"
+        },
+        {
+          "label": "鹽田梓官網",
+          "url": "https://yimtintsai.com/"
+        }
+      ],
+      "sourceLabel": "鹽光保育中心海鹽工作坊、鹽田梓官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        2
+      ],
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-yimtintsai-salt.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://yimtintsai.com/zh/workshop/"
+    },
+    {
+      "id": "港島徑第-34-屆-綠色力量環島行-2027-全新-10-公里山頂至香港仔親子行山路線",
+      "title": "港島徑第 34 屆「綠色力量環島行 2027」（全新 10 公里山頂至香港仔親子行山路線）",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2027年1月30日（星期六；公開報名截止日期為 2026年12月31日，額滿即止）",
+      "location": "港島山頂廣場對開起步，經薄扶林水塘至香港仔郊野公園傷健樂園終點（港鐵中環站轉乘山頂纜車或 15 號巴士往山頂）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "山頂廣場停車場（時租約 $40–$50）或建議乘公共交通工具往返起終點",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。按個人／隊制最低籌款額計（$300 起，詳情見官網籌款表；設全新 10 公里路線及家庭／親子隊制，須最少 1 名年滿 18 歲隊員陪同未成年參加者）",
+      "costSummary": "$300",
+      "summary": "香港歷史最悠久大型慈善生態行山盛事！今屆以「由森出發」為主題並首度加推較輕鬆嘅 10 公里路線，由太平山頂出發途經薄扶林水塘直落香港仔郊野公園，沿途推廣「無痕行山」與香港自然保育，啱晒鍾意行山放電嘅親子家庭提早報名挑戰。",
+      "links": [
+        {
+          "label": "綠色力量環島行官網",
+          "url": "https://hike.greenpower.org.hk/"
+        },
+        {
+          "label": "重要日期及報名",
+          "url": "https://hike.greenpower.org.hk/important-dates"
+        }
+      ],
+      "sourceLabel": "綠色力量環島行官網、重要日期及報名",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-31",
+        "2027-01-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-greenpower-hike.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hike.greenpower.org.hk/"
     }
   ]
 };
