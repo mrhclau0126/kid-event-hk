@@ -5943,3 +5943,34 @@ body.has-lightbox {
     padding-inline: var(--space-4);
   }
 }
+
+/* 我的行程: days already gone this week fold into one row */
+.pc-past-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-raised);
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: left;
+}
+
+.pc-past-toggle:hover {
+  color: var(--ink);
+}
+
+.pc-past-toggle[aria-expanded="true"] .pc-past-chevron {
+  transform: rotate(90deg);
+}
+
+/* Schedule sheet: jump to the event or directions */
+.schedule-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}

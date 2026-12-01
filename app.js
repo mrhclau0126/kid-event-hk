@@ -121,6 +121,7 @@
     customEvents: [],
     plans: [], // [{ id, eventId, date, time, endTime, note, done }]
     planCalAnchor: null, // 我的行程 calendar: a date inside the shown range
+    planPastOpen: false, // 我的行程 calendar: show the days already gone this week
     savedIds: new Set(),
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
@@ -3983,7 +3984,11 @@
     const end = days[6];
     const plans = signedIn ? state.plans.filter((p) => allMap.has(p.eventId)) : [];
 
+    // Days already gone this week fold into one row so today sits near the top.
+    const pastDays = days.filter((d) => d < today);
+    const foldPast = pastDays.length > 0 && pastDays.length < 7 && !state.planPastOpen;
     const rows = days
+      .filter((d) => !(foldPast && d < today))
       .map((d) => {
         const dt = parseIso(d);
         const isToday = d === today;
@@ -4014,6 +4019,14 @@
       })
       .join('');
 
+    const pastPlanCount = plans.filter((p) => p.date >= start && p.date < today).length;
+    const pastToggle =
+      pastDays.length > 0 && pastDays.length < 7
+        ? `<button type="button" class="pc-past-toggle" data-plan-past-toggle aria-expanded="${!foldPast}">
+            <span>${foldPast ? `已過 ${pastDays.length} 日・${pastPlanCount} 項行程` : '收埋已過嘅日子'}</span>
+            <svg class="pc-past-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </button>`
+        : '';
     const scheduledCount = plans.filter((p) => p.date >= start && p.date <= end).length;
     host.innerHTML = `
       <div class="pc-card${signedIn ? '' : ' is-locked'}">
@@ -4026,7 +4039,7 @@
           </div>
           ${signedIn ? `<span class="mono-stat pc-count">${scheduledCount} 項行程</span>` : ''}
         </div>
-        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${rows}</div>
+        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${pastToggle}${rows}</div>
         ${
           signedIn
             ? ''
@@ -4057,6 +4070,7 @@
 
   // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
   let scheduleCtx = null;
+  let openEventHook = null; // set where the detail drawer opener lives
 
   function setScheduleStatus(msg) {
     const el = document.getElementById('scheduleStatus');
@@ -4088,6 +4102,8 @@
     };
     const name = document.getElementById('scheduleEventName');
     if (name) name.textContent = ev.title;
+    const route = document.getElementById('scheduleRouteLink');
+    if (route) route.href = googleMapsUrl(ev);
     set('scheduleDate', plan ? plan.date : defaultDate);
     const hours = plan ? null : getEventTimeRange(ev, defaultDate);
     set('scheduleTime', plan ? plan.time : hours.start);
@@ -4162,6 +4178,18 @@
       }
       if (e.target.closest('[data-open-auth-save]')) {
         openAuthModal('save');
+        return;
+      }
+      if (e.target.closest('[data-plan-past-toggle]')) {
+        state.planPastOpen = !state.planPastOpen;
+        renderPlanView();
+        return;
+      }
+      if (e.target.closest('#scheduleDetailBtn') && scheduleCtx) {
+        const evId = scheduleCtx.eventId;
+        closeScheduleModal();
+        // Let the sheet's history step settle before the detail drawer adds its own.
+        setTimeout(() => openEventHook && openEventHook(evId), 250);
         return;
       }
       const nav = e.target.closest('[data-plan-cal-nav]');
@@ -4241,57 +4269,7 @@
       return;
     }
 
-    const byDate = new Map();
-    for (const p of state.plans) {
-      if (!byDate.has(p.date)) byDate.set(p.date, []);
-      byDate.get(p.date).push(p);
-    }
-
     const today = getTodayIso();
-    const groupsHtml = Array.from(byDate.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([dateIso, items]) => {
-        const rowsHtml = items
-          .map((p) => {
-            const ev = allMap.get(p.eventId);
-            if (!ev) return '';
-            const firstLink = ev.links && ev.links[0];
-            return `
-              <div class="plan-row${p.done ? ' is-done' : ''}">
-                <div class="plan-left">
-                  ${renderEventThumbnail(ev, 'plan-thumb-btn')}
-                  <div class="dir-col-stack">
-                    <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-                    <div class="item-meta-strip">
-                      <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
-                      <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
-                    </div>
-                    ${p.time ? `<span class="meta-cell plan-time">${ICONS.clock}<span>${esc(formatPlanTime(p))}</span></span>` : ''}
-                    <input type="text" class="plan-note-input" data-plan-note="${esc(p.id)}" value="${esc(p.note)}" placeholder="備忘（例如：泊一期車場、帶水壺）">
-                  </div>
-                </div>
-                <div class="dir-actions plan-actions">
-                  <a class="btn btn-sm btn-quiet" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
-                  ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
-                  <button type="button" class="btn btn-sm btn-quiet" data-plan-open="${esc(p.id)}">${ICONS.clock}<span>改時間</span></button>
-                  <button type="button" class="icon-btn" data-plan-remove="${esc(p.id)}" aria-label="移除行程">${ICONS.trash}</button>
-                </div>
-              </div>
-            `;
-          })
-          .join('');
-
-        return `
-          <div class="plan-day-group">
-            <div class="plan-day-head">
-              <span class="plan-day-title">${esc(formatZhDate(dateIso))}（${esc(dateIso)}）</span>
-              <span class="mono-stat">${items.length} 項活動</span>
-            </div>
-            ${rowsHtml}
-          </div>
-        `;
-      })
-      .join('');
 
     let savedHtml = '';
     if (savedEvents.length > 0) {
@@ -4360,7 +4338,7 @@
       `;
     }
 
-    container.innerHTML = savedHtml + groupsHtml;
+    container.innerHTML = savedHtml;
     container.querySelector('[data-plan-ended]')?.addEventListener('toggle', (e) => {
       state.planEndedOpen = e.currentTarget.open;
     });
@@ -5349,6 +5327,7 @@
       renderAll();
     }
 
+    openEventHook = (id) => openEventDetail(id);
     function openEventDetail(eventId) {
       if (!eventId) return;
       const wasOpen = Boolean(state.activeEventId);

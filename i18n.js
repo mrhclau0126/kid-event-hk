@@ -269,6 +269,8 @@
     '所以就做咗 GO KIDS！定時每星期幫你掃一轉過百個網站，擺返靚靚，方便你隨時查閱，按時間、地區揀，可以 bookmark、預先規劃，甚至即時部署下一站，幫大人減省搵行程嘅時間，因為時間係用嚟享受同小朋友相處嘅。': 'So I made GO KIDS! Every week it checks over a hundred websites and lays everything out neatly, so you can look things up any time, pick by date or area, bookmark, plan ahead, or decide your next stop on the spot. Less time hunting for plans, because time is for enjoying the kids.',
     '畀個大大嘅肯定你哋先，你哋都好錫你嘅小朋友，祝你哋一家都有好多黃金記憶球！': 'First, a big well done to you: you clearly love your kids. Wishing your whole family lots of golden memories!',
     'GO KIDS HK 創辦人 - Gilbert Lau': 'Gilbert Lau, founder of GO KIDS HK',
+    '收埋已過嘅日子': 'Hide past days',
+    '活動詳情': 'Event details',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
@@ -316,6 +318,7 @@
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
   const PATTERNS = [
+    ['已過 {} 日・{} 項行程', '{0} past days · {1} planned'],
     ['排入我的行程 {}', 'Plan for {0}'],
     ['登入唔到：{}', 'Could not sign in: {0}'],
     ['{} 項行程', '{0} planned'],

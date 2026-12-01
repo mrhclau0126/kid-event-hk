@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="2241706b23">
+  <meta name="gokids-build" content="5c34f0e05c">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -888,7 +888,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2241706b23">
+  <link rel="stylesheet" href="./styles.css?v=5c34f0e05c">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1806,6 +1806,16 @@
       </div>
       <form class="modal-body form-stack" id="scheduleForm" novalidate>
         <p class="schedule-event-name" id="scheduleEventName"></p>
+        <div class="schedule-links">
+          <button type="button" class="btn btn-sm btn-quiet" id="scheduleDetailBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+            <span>活動詳情</span>
+          </button>
+          <a class="btn btn-sm btn-quiet" id="scheduleRouteLink" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-nav"></use></svg>
+            <span>路線導航</span>
+          </a>
+        </div>
         <div class="form-row">
           <label class="field-label" for="scheduleDate">日期</label>
           <input type="date" id="scheduleDate" class="text-input" required>
@@ -1872,10 +1882,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=2241706b23"></script>
-  <script src="./events-data.js?v=2241706b23"></script>
-  <script src="./events-en.js?v=2241706b23"></script>
-  <script src="./i18n.js?v=2241706b23"></script>
-  <script src="./app.js?v=2241706b23"></script>
+  <script src="./parser.js?v=5c34f0e05c"></script>
+  <script src="./events-data.js?v=5c34f0e05c"></script>
+  <script src="./events-en.js?v=5c34f0e05c"></script>
+  <script src="./i18n.js?v=5c34f0e05c"></script>
+  <script src="./app.js?v=5c34f0e05c"></script>
 </body>
 </html>
