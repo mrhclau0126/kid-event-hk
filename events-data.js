@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 42
+        "count": 52
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T12:12:18.211Z"
+    "syncedAt": "2026-12-01T14:46:31.434Z"
   },
   "events": [
     {
@@ -9443,6 +9443,535 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-greenpower-hike.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://hike.greenpower.org.hk/"
+    },
+    {
+      "id": "大埔林村-para-la-caba-a-winter-wood-be-fun-聖誕加開親子燒雞-diy-木頭車野炊木工體驗",
+      "title": "大埔林村 Para La Cabaña「WINTER WOOD BE FUN」聖誕加開親子燒雞＋DIY 木頭車野炊木工體驗",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月25日至2027年1月18日（12月25日 14:30 加開並延續至 1 月中，亦接受自選日子自組包場，須經官方 IG／WhatsApp 預約）",
+      "location": "大埔林村 Para La Cabaña 戶外農莊（港鐵太和站或大埔墟站乘 64K 巴士至林村一帶）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "林村農莊一帶設有限量訪客車位，駕車家庭建議預約時向主辦確認泊車安排",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。按每組家庭或人數收費（詳情及早鳥名額請經官方 IG `@para.lacabana` 或 WhatsApp 5565 2994 查詢報名；適合親子家庭及 3–10 歲兒童）",
+      "costSummary": "詳見活動頁",
+      "summary": "聖誕前週末火速爆滿、緊急加開至一月中嘅人氣戶外木工野炊體驗！小朋友喺大自然農莊親手戴護目鏡同安全手鋸 DIY 並上色專屬木頭車、試玩鑽木起火同翻土種植，仲可以一齊戶外原野烤全雞，放電又滿足！",
+      "links": [
+        {
+          "label": "Para La Cabaña 官網",
+          "url": "https://paralacabana.com/"
+        }
+      ],
+      "sourceLabel": "Para La Cabaña 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-25",
+        "end": "2027-01-18"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-25",
+          "note": "至2027年1月18日（12月25日 14:30 加開並延續至 1…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-paralacabana-wood.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://paralacabana.com/"
+    },
+    {
+      "id": "元朗-錦田鄉村俱樂部-免費入場親子農莊-2026-冬日士多啤梨園-親親羊兔豬及花海",
+      "title": "元朗「錦田鄉村俱樂部」免費入場親子農莊＋2026 冬日士多啤梨園、親親羊兔豬及花海",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外"
+      ],
+      "dateText": "2026年12月1日至2027年4月30日（星期一至五 10:00–18:00；星期六、日及公眾假期 10:00–22:00；12 月正值波斯菊百日菊花海及冬日士多啤梨開季）",
+      "location": "元朗錦田水尾村 230 號錦田鄉村俱樂部（港鐵錦上路站 C 出口或元朗站轉乘 601 專線小巴直達）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "設大型免費私家車停車場（先到先得不設預留）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀（小家庭散客無須預約；場內餵飼動物飼料、兒童跳彈床、碰碰車、DIY 手作、BBQ 及士多啤梨自摘按項收費，自攜食物野餐設清潔費；適合所有年齡親子）",
+      "costSummary": "免費",
+      "summary": "元朗高性價比老牌免費入場親子農莊＋大型免費泊車！12 月初起除咗有粉紫波斯菊及百日菊夢幻花海打卡，更有日、韓、法品種士多啤梨園（無低消按磅計）、親親小羊兔仔豬仔、跳彈床、碰碰車、單車及戶外燒烤，一家大細輕鬆玩足大半日。",
+      "links": [
+        {
+          "label": "錦田鄉村俱樂部官網",
+          "url": "https://www.yl.hk/ktcc/"
+        }
+      ],
+      "sourceLabel": "錦田鄉村俱樂部官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-04-30"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/20261201-ktcc-farm.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.yl.hk/ktcc/"
+    },
+    {
+      "id": "元朗錦田-有機薈低碳農莊-有機菠蘿園-親親澳洲羊駝-草泥馬-農莊放電體驗",
+      "title": "元朗錦田「有機薈低碳農莊（有機菠蘿園）」親親澳洲羊駝（草泥馬）＋農莊放電體驗",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月1日至2027年2月28日（星期一至日 10:00–18:00）",
+      "location": "元朗錦田四排石（港鐵錦上路站 A 出口步行約 3 至 5 分鐘直達）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "港鐵錦上路站旁設大型公眾時租停車場（步行約 3 分鐘即達農莊）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。親親羊駝套票約 $190 起（2 歲以下幼童免票；經網上預訂可享套票優惠；適合所有年齡親子）",
+      "costSummary": "$190",
+      "summary": "全港首間引入可愛澳洲羊駝（草泥馬）嘅低碳親子農莊，仲由港鐵錦上路站行幾分鐘就到！小朋友可以近距離親手餵飼羊駝、認識本地有機菠蘿園、大玩戶外繩網陣及兒童沙池，並順道品嚐新鮮菠蘿特飲及手作體驗。",
+      "links": [
+        {
+          "label": "永安旅遊套票詳情",
+          "url": "https://www.wingontravel.com/local/detail-2182"
+        }
+      ],
+      "sourceLabel": "永安旅遊套票詳情",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/20261201-pineapple-farm.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.wingontravel.com/local/detail-2182"
+    },
+    {
+      "id": "元朗八鄉-小白兔音樂農莊-10-萬呎大草地親親小白兔-滑草板-樹屋滑梯及手作坊",
+      "title": "元朗八鄉「小白兔音樂農莊」10 萬呎大草地親親小白兔、滑草板、樹屋滑梯及手作坊",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月1日至2027年2月28日（逢星期三至日及公眾假期 11:00–18:00；星期一、二休園，公眾假期除外）",
+      "location": "元朗八鄉橫台山芝麻嶺 1 號小白兔音樂農莊（離開時農莊提供免費專車接送至附近小巴站往錦上路站／元朗）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "農莊外設限量泊車位，駕車家庭建議預約時向農莊查詢車位安排",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。設親子一日入場票及 3 小時任食 BBQ 套票（包門票、小童紀念品及動物飼料約 $288 起；詳情見官網預訂；適合 2–10 歲及親子家庭）",
+      "costSummary": "$288",
+      "summary": "佔地逾 10 萬呎嘅療癒系動物音樂農莊！場內飼養多隻超可愛小白兔及小動物俾小朋友親近餵飼，更有過千呎大草地、滑草板、樹屋滑梯、戶外繩網陣，以及音樂表演互動與親子手作／烘焙工作坊。",
+      "links": [
+        {
+          "label": "小白兔音樂農莊官網",
+          "url": "https://www.bunnywonderland.com/"
+        }
+      ],
+      "sourceLabel": "小白兔音樂農莊官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        1,
+        2
+      ],
+      "onlyWeekdays": [
+        3
+      ],
+      "needsConfirm": false,
+      "primaryTime": "11:00–18:00",
+      "imageUrl": "./official-photos/20261201-bunny-wonderland.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.bunnywonderland.com/"
+    },
+    {
+      "id": "元朗-大棠有機生態園-冬日有機士多啤梨園-動物村騎馬-繩網陣及荔枝柴燒雞",
+      "title": "元朗「大棠有機生態園」冬日有機士多啤梨園、動物村騎馬、繩網陣及荔枝柴燒雞",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外"
+      ],
+      "dateText": "2026年12月1日至2027年3月31日（每日 09:00–18:00，最後售票 17:00；12 月至翌年 3–4 月為士多啤梨自摘季節）",
+      "location": "元朗大棠山道 11 號大棠有機生態園（港鐵朗屏站轉乘 K66 巴士至大棠山道站再步行約 10 分鐘）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "生態園設大型公眾時租停車場（週末建議提早到場）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。基本入場門票：平日小童（3–11 歲）及長者 $60、成人 $80；週末及假期小童及長者 $80、成人 $100（另設 $80 活動代用券套票可玩騎馬／餵動物／充氣彈床；適合所有年齡親子）",
+      "costSummary": "$60–$80",
+      "summary": "佔地逾百萬平方呎嘅元朗經典大型綜合農莊！冬日除咗可以帶小朋友即摘當造有機士多啤梨同車厘茄，仲有動物村餵羊餵鴕鳥、體驗騎馬、大玩充氣彈床同繩網陣，玩完更可歎埋園內馳名荔枝柴燒雞。",
+      "links": [
+        {
+          "label": "大棠有機生態園官網",
+          "url": "https://ttlv.hk/"
+        }
+      ],
+      "sourceLabel": "大棠有機生態園官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:00–18:00",
+      "imageUrl": "./official-photos/20261201-taitong-ecopark.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ttlv.hk/"
+    },
+    {
+      "id": "西九-m-博物館-親子隨玩現場-幻想遊樂園-免費無須預約-大型軟積木-free-play",
+      "title": "西九 M+ 博物館「親子隨玩現場：幻想遊樂園」（免費無須預約・大型軟積木 Free Play）",
+      "tags": [
+        "免費",
+        "室內",
+        "文藝",
+        "工作坊"
+      ],
+      "dateText": "2026年12月20日 14:00–16:45；2026年12月27日 14:00–16:45（每日 4 節：14:00–14:30、14:45–15:15、15:30–16:00、16:15–16:45；即場排隊參加）",
+      "location": "西九文化區博物館道 38 號 M+ 博物館會堂（港鐵九龍站 C1 或 D1 出口步行約 10 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園／M+ 地庫停車場（時租約 $28–$34）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（無須預約，名額先到先得，每節最多 15 位兒童；適合任何年齡兒童由一至兩位成人陪同參與）",
+      "costSummary": "免費",
+      "summary": "M+「家庭日」超人氣免費室內自主遊戲空間！場內放滿大小形狀不一嘅藍色巨型軟積木組件（Imagination Playground），大人同小朋友可以零框架自由拼砌城堡、太空船或臨時遊樂場，落雨或凍天都照樣放電發揮無限創意。",
+      "links": [
+        {
+          "label": "M+ 博物館官方活動頁",
+          "url": "https://www.mplus.org.hk/tc/events/family-drop-in-imagination-playground/"
+        }
+      ],
+      "sourceLabel": "M+ 博物館官方活動頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:45",
+      "imageUrl": "./official-photos/20261201-mplus-imagination.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mplus.org.hk/tc/events/family-drop-in-imagination-playground/"
+    },
+    {
+      "id": "西九-m-博物館-親子隨玩現場-日常的奇妙時刻-免費即場廣東話-英語繪本故事時間",
+      "title": "西九 M+ 博物館「親子隨玩現場：日常的奇妙時刻」（免費即場廣東話／英語繪本故事時間）",
+      "tags": [
+        "免費",
+        "室內",
+        "文藝",
+        "工作坊"
+      ],
+      "dateText": "2026年12月20日 14:00–16:50；2026年12月27日 14:00–16:50（每日 5 節：14:00、15:30、16:30 廣東話；14:30、16:00 英語；每節 20 分鐘即場參加）",
+      "location": "西九文化區博物館道 38 號 M+ 博物館（港鐵九龍站 C1 或 D1 出口步行約 10 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園／M+ 地庫停車場（時租約 $28–$34）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（無須預約，即場參加；適合親子家庭及幼兒、學齡兒童）",
+      "costSummary": "免費",
+      "summary": "配合 M+ 展覽《設計啊！感受日常設計之奇妙》舉行嘅免費親子繪本共讀現場！導師會以廣東話及英語輪流透過精選繪本故事，帶大人同小朋友一齊發掘日常生活中實用物件背後嘅設計巧思，同日仲可以順道玩埋「幻想遊樂園」巨型積木！",
+      "links": [
+        {
+          "label": "M+ 博物館官方活動頁",
+          "url": "https://www.mplus.org.hk/tc/events/family-drop-in-story-time-with-everyday-wonders/"
+        }
+      ],
+      "sourceLabel": "M+ 博物館官方活動頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:50",
+      "imageUrl": "./official-photos/20261201-mplus-storytime.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mplus.org.hk/tc/events/family-drop-in-story-time-with-everyday-wonders/"
+    },
+    {
+      "id": "荃灣南豐紗廠-chat-六廠-節日毛氈拼貼親子工作坊-設預約及即場參加時段",
+      "title": "荃灣南豐紗廠 CHAT 六廠「節日毛氈拼貼親子工作坊」（設預約及即場參加時段）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "文藝",
+        "工作坊",
+        "商場活動"
+      ],
+      "dateText": "2026年12月5日 15:00–17:00；2026年12月12日 15:00–17:00（15:00–16:00 須預約時段；16:00–17:00 即場參加時段，結束前 30 分鐘截止入場）",
+      "location": "荃灣白田壩街 45 號南豐紗廠 CHAT 六廠（港鐵荃灣站 A3 出口步行約 12 分鐘，或於荃灣站乘免費穿梭巴士）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "南豐紗廠停車場（消費可換免費泊車）或鄰近愉景新城 D·PARK 停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。材料費每套 $80（同行家長免費陪同參與，無須額外報名；適合 6 歲或以上兒童由一位成人陪同參與）",
+      "costSummary": "$80",
+      "summary": "荃灣文青地標南豐紗廠六廠紡織文化藝術館限定聖誕手作坊！小朋友與家長運用色彩繽紛嘅毛氈、鈕扣、珠飾等升級再造紡織材料，一小時內攜手創作獨一無二嘅聖誕樹或冬日節日拼貼掛飾帶返屋企，做完仲可以免費行埋六廠展覽。",
+      "links": [
+        {
+          "label": "CHAT 六廠官方報名頁",
+          "url": "https://www.mill6chat.org/zh-hant/event/festive-felt-collage-workshop"
+        }
+      ],
+      "sourceLabel": "CHAT 六廠官方報名頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–17:00",
+      "imageUrl": "./official-photos/20261201-chat-felt.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mill6chat.org/zh-hant/event/festive-felt-collage-workshop"
+    },
+    {
+      "id": "西九海濱-petals-genie-christmas-floral-picnic-草地野餐-新鮮松柏聖誕花環親子工作坊",
+      "title": "西九海濱 Petals Genie「Christmas Floral Picnic」草地野餐＋新鮮松柏聖誕花環親子工作坊",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月20日 15:30–17:30",
+      "location": "西九文化區海濱草地一帶（確實集合位置請於報名時向主辦 `@petalsgenie` 確認）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園地庫停車場（時租約 $28–$34）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。費用及名額請私訊主辦方 Threads／IG `@petalsgenie` 查詢報名（適合親子家庭及喜愛花藝手作人士）",
+      "costSummary": "詳見活動頁",
+      "summary": "超有聖誕氣氛嘅戶外花藝野餐體驗！一邊喺海濱大草地享受野餐美食，一邊用新鮮松柏同各款聖誕小裝飾親手紮製專屬聖誕花環帶返屋企掛起，打卡同親子手作一次滿足。",
+      "links": [
+        {
+          "label": "Petals Genie Threads",
+          "url": "https://www.threads.net/@petalsgenie"
+        },
+        {
+          "label": "Petals Genie Instagram",
+          "url": "https://www.instagram.com/petalsgenie/"
+        }
+      ],
+      "sourceLabel": "Petals Genie Threads、Petals Genie Instagram",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–17:30",
+      "imageUrl": "./official-photos/20261201-petalsgenie-picnic.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.net/@petalsgenie"
+    },
+    {
+      "id": "大埔林村-messy-maker-hk-farm-to-table-pizza-workshop-農田摘菜自製薄餅親子工作坊",
+      "title": "大埔林村 Messy Maker HK「Farm to Table Pizza Workshop」農田摘菜自製薄餅親子工作坊",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月20日（大埔墟集合及解散，設旅遊巴接送往返林村農田；另開放 12 月至 2 月自組班聚包場）",
+      "location": "大埔林村農田（港鐵大埔墟站集合乘旅遊巴接送）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "駕車家庭可泊大埔墟站旁新達廣場或大埔墟公眾停車場再於大埔墟集合上車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。適合 3 歲或以上小朋友參與（確實時間及收費請 WhatsApp 6124 1689 或私訊 `@messymakerhk` 查詢報名）",
+      "costSummary": "詳見活動頁",
+      "summary": "主打放手俾小朋友親身探索嘅農田料理體驗！孩子落田親手收割新鮮農作物，再一步步由麵團到配料自製熱辣辣薄餅（Farm to Table），培養獨立能力同珍惜食物意識，好玩又美味。",
+      "links": [
+        {
+          "label": "Messy Maker HK Threads",
+          "url": "https://www.threads.net/@messymakerhk"
+        },
+        {
+          "label": "Messy Maker HK Instagram",
+          "url": "https://www.instagram.com/messymakerhk/"
+        }
+      ],
+      "sourceLabel": "Messy Maker HK Threads、Messy Maker HK Instagram",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-messymaker-pizza.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.net/@messymakerhk"
     }
   ]
 };

@@ -72,6 +72,13 @@ const WATCH_SOURCES = [
   { id: 'hkcountryside', tier: 'official', kind: 'html', name: '香港鄉郊基金（荔枝窩／鄉郊保育體驗）', url: 'https://www.hkcountryside.org/' },
   { id: 'yimtintsai', tier: 'official', kind: 'html', name: '西貢鹽田梓鹽光保育中心（海鹽工作坊／生態導賞）', url: 'https://yimtintsai.com/zh/workshop/' },
 
+  // --- HK Family Farms, Woodwork/BBQ Camps & Museum Family Drop-in Workshops ---
+  { id: 'paralacabana', tier: 'official', kind: 'html', name: '大埔林村 Para La Cabaña（親子木工／燒雞／農莊體驗）', url: 'https://paralacabana.com/' },
+  { id: 'ktcc_farm', tier: 'official', kind: 'html', name: '元朗錦田鄉村俱樂部（免費入場農莊／士多啤梨／花海）', url: 'https://www.yl.hk/ktcc/' },
+  { id: 'bunnywonderland', tier: 'official', kind: 'html', name: '元朗八鄉小白兔音樂農莊（小動物／大草地／手作坊）', url: 'https://www.bunnywonderland.com/' },
+  { id: 'mplus_events', tier: 'official', kind: 'html', name: '西九 M+ 博物館（家庭日／親子隨玩現場免費工作坊）', url: 'https://www.mplus.org.hk/tc/events/' },
+  { id: 'chat_mill6', tier: 'official', kind: 'html', name: '荃灣南豐紗廠 CHAT 六廠（紡織藝術親子工作坊）', url: 'https://www.mill6chat.org/zh-hant/whats-on/' },
+
   // --- Major HK Kids / Baby / Toy / Book Expos (HKCEC & AsiaWorld-Expo) ---
   { id: 'hkcec_events', tier: 'official', kind: 'html', name: '香港會議展覽中心 HKCEC（公眾 BB 展／玩具展／美食節）', url: 'https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95' },
   { id: 'awe_events', tier: 'official', kind: 'html', name: '亞洲國際博覽館 AWE（兒童書展／親子用品展）', url: 'https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/' },

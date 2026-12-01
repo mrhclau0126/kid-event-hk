@@ -673,6 +673,36 @@
       "WWF public events"
     ]
   },
+  "元朗-大棠有機生態園-冬日有機士多啤梨園-動物村騎馬-繩網陣及荔枝柴燒雞": {
+    "hash": "509c49e85b1a",
+    "title": "Yuen Long: Tai Tong Organic EcoPark: Winter Organic Strawberry Picking, Animal Village, Horse Riding, Rope Nets & Lychee-Wood Roast Chicken",
+    "summary": "A classic large farm park in Yuen Long covering over a million sq ft. In winter, kids can pick in-season organic strawberries and cherry tomatoes, feed sheep and ostriches at the animal village, try horse riding and play on bouncy castles and rope nets. Afterwards, try the park's well-known lychee-wood roast chicken.",
+    "location": "Tai Tong Organic EcoPark, 11 Tai Tong Shan Road, Yuen Long (from MTR Long Ping Station take bus K66 to Tai Tong Shan Road stop, then walk about 10 min)",
+    "dateText": "1 Dec 2026 – 31 Mar 2027 (daily 09:00–18:00, last tickets 17:00; strawberry-picking season runs Dec to Mar–Apr)",
+    "costAge": "Paid event. Admission: weekdays child (3–11) & senior $60, adult $80; weekends & holidays child & senior $80, adult $100 (an $80 activity voucher package covers horse riding/animal feeding/bouncy castle; for all ages)",
+    "costSummary": "$60–$80",
+    "parking": "Large public hourly car park at the EcoPark (arrive early at weekends)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Tai Tong Organic EcoPark official site"
+    ]
+  },
+  "元朗-錦田鄉村俱樂部-免費入場親子農莊-2026-冬日士多啤梨園-親親羊兔豬及花海": {
+    "hash": "f5253b95c3d4",
+    "title": "Yuen Long: Kam Tin Country Club Free-Entry Family Farm + 2026 Winter Strawberry Farm, Sheep, Rabbits, Pigs & Flower Fields",
+    "summary": "A long-running, good-value family farm in Yuen Long with free entry and a large free car park. From early Dec there are pink and purple cosmos and zinnia fields for photos, a strawberry farm with Japanese, Korean and French varieties (no minimum spend, priced by the pound), lambs, rabbits and piglets to meet, trampolines, bumper cars, bikes and outdoor BBQ. Enough for most of a day out.",
+    "location": "Kam Tin Country Club, 230 Shui Mei Tsuen, Kam Tin, Yuen Long (MTR Kam Sheung Road Station Exit C, or green minibus 601 direct from Yuen Long Station)",
+    "dateText": "1 Dec 2026 – 30 Apr 2027 (Mon–Fri 10:00–18:00; Sat, Sun & public holidays 10:00–22:00; Dec is peak season for the cosmos and zinnia fields and the start of winter strawberry season)",
+    "costAge": "Free entry (no booking needed for small families and walk-ins; animal feed, kids' trampolines, bumper cars, DIY crafts, BBQ and strawberry picking are charged per item; a cleaning fee applies if you bring your own picnic food; for all ages)",
+    "costSummary": "Free",
+    "parking": "Large free car park (first come, first served, no reservations)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Kam Tin Country Club official site"
+    ]
+  },
   "元朗八鄉-冬日親子農莊-齊來與皮皮化身小小探險家-speakable-hk-生命勵進基金會": {
     "hash": "2b8ba24d2b76",
     "title": "Pat Heung, Yuen Long: \"Winter Family Farm: Become Little Explorers with Pipi\" (SpeakAble HK × 生命勵進基金會)",
@@ -686,6 +716,21 @@
     "notes": [],
     "linkLabels": [
       "Winter Family Farm official registration form"
+    ]
+  },
+  "元朗八鄉-小白兔音樂農莊-10-萬呎大草地親親小白兔-滑草板-樹屋滑梯及手作坊": {
+    "hash": "c40ea6363e80",
+    "title": "Pat Heung, Yuen Long: Little White Rabbit Music Farm: 100,000 sq ft Lawn, Bunnies, Grass Sledding, Treehouse Slide & Craft Workshops",
+    "summary": "A relaxing animal and music farm covering over 100,000 sq ft. Kids can get close to and feed lots of cute white rabbits and other small animals. There is also a lawn of over 1,000 sq ft, grass sledding, a treehouse slide, an outdoor rope net course, interactive music performances and family craft/baking workshops.",
+    "location": "Little White Rabbit Music Farm, 1 Chi Ma Ling, Wang Toi Shan, Pat Heung, Yuen Long (when leaving, the farm runs a free shuttle to a nearby minibus stop for Kam Sheung Road Station/Yuen Long)",
+    "dateText": "1 Dec 2026 – 28 Feb 2027 (Wed–Sun & public holidays 11:00–18:00; closed Mon & Tue except public holidays)",
+    "costAge": "Paid event. Family day passes and 3-hour all-you-can-eat BBQ packages (incl. admission, kids' souvenir and animal feed, from about $288; book on official site; for ages 2–10 and families)",
+    "costSummary": "$288",
+    "parking": "Limited parking outside the farm; families driving should ask the farm about parking when booking",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "Little White Rabbit Music Farm official site"
     ]
   },
   "元朗大棠-朗屏士多啤梨葡萄園-2026-冬日摘士多啤梨季": {
@@ -717,6 +762,21 @@
     "linkLabels": [
       "One North official site",
       "U Community review"
+    ]
+  },
+  "元朗錦田-有機薈低碳農莊-有機菠蘿園-親親澳洲羊駝-草泥馬-農莊放電體驗": {
+    "hash": "e69badde697f",
+    "title": "Kam Tin, Yuen Long: Organic Low-Carbon Farm (Organic Pineapple Farm): Meet Australian Alpacas + Farm Play",
+    "summary": "The first low-carbon family farm in Hong Kong to bring in Australian alpacas, just a few minutes' walk from MTR Kam Sheung Road Station. Kids can hand-feed the alpacas up close, learn about the local organic pineapple farm, play on the outdoor rope net course and in the sandpit, and try fresh pineapple drinks and crafts.",
+    "location": "Sei Pai Shek, Kam Tin, Yuen Long (about 3–5 min walk from MTR Kam Sheung Road Station Exit A)",
+    "dateText": "1 Dec 2026 – 28 Feb 2027 (Mon–Sun 10:00–18:00)",
+    "costAge": "Paid event. Alpaca package from about $190 (free for under-2s; discounted packages when booked online; for all ages)",
+    "costSummary": "$190",
+    "parking": "Large public hourly car park next to MTR Kam Sheung Road Station (about 3 min walk to the farm)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Wing On Travel package details"
     ]
   },
   "全城傳承交通安全日-2026-旺角麥花臣": {
@@ -945,6 +1005,39 @@
     "notes": [],
     "linkLabels": [
       "Kadoorie Farm official event page"
+    ]
+  },
+  "大埔林村-messy-maker-hk-farm-to-table-pizza-workshop-農田摘菜自製薄餅親子工作坊": {
+    "hash": "5ca52a10c0e4",
+    "title": "Messy Maker HK \"Farm to Table Pizza Workshop\" Family Farm-Picking and Pizza-Making, Lam Tsuen, Tai Po",
+    "summary": "A hands-on farm cooking experience that lets kids explore on their own. Children go into the fields to harvest fresh produce, then make their own hot pizza step by step, from dough to toppings (Farm to Table). It builds independence and teaches kids to value food. Fun and tasty.",
+    "location": "Farm in Lam Tsuen, Tai Po (meet at MTR Tai Po Market Station; coach transfer provided)",
+    "dateText": "20 Dec 2026 (meet and dismiss at Tai Po Market, with return coach transfer to the Lam Tsuen farm; private group bookings also available Dec to Feb)",
+    "costAge": "Paid event. For ages 3 and up (for exact times and fees, WhatsApp 6124 1689 or DM `@messymakerhk` to enquire and register)",
+    "costSummary": "See event page",
+    "parking": "Drivers can park at Uptown Plaza next to Tai Po Market Station or at the Tai Po Market public car park, then meet at Tai Po Market for the coach",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Messy Maker HK Threads",
+      "Messy Maker HK Instagram"
+    ]
+  },
+  "大埔林村-para-la-caba-a-winter-wood-be-fun-聖誕加開親子燒雞-diy-木頭車野炊木工體驗": {
+    "hash": "8570cace2744",
+    "title": "Lam Tsuen, Tai Po: Para La Cabaña \"WINTER WOOD BE FUN\" Extra Christmas Sessions: Family Roast Chicken + DIY Wooden Cart, Outdoor Cooking & Woodwork",
+    "summary": "This popular outdoor woodwork and cooking experience sold out fast for the weekends before Christmas, so extra sessions now run to mid-January. On a farm, kids wear safety goggles, use safety hand saws to build and paint their own wooden cart, try making fire by friction and turn soil to plant. Families also roast a whole chicken outdoors together.",
+    "location": "Para La Cabaña outdoor farm, Lam Tsuen, Tai Po (from MTR Tai Wo or Tai Po Market Station, take bus 64K to the Lam Tsuen area)",
+    "dateText": "25 Dec 2026 – 18 Jan 2027 (extra session added from 25 Dec 14:30, running to mid-Jan; private group bookings on dates you choose also accepted; book via official IG/WhatsApp)",
+    "costAge": "Paid event. Priced per family group or per person (for details and early-bird places, ask via official IG `@para.lacabana` or WhatsApp 5565 2994; for families and kids aged 3–10)",
+    "costSummary": "See event page",
+    "parking": "Limited visitor parking around the Lam Tsuen farm area; families driving should confirm parking with the organiser when booking",
+    "parkingShort": "Depends on venue",
+    "notes": [
+      "Until 18 Jan 2027 (extra session added from 25 Dec 14:30, running to 1…"
+    ],
+    "linkLabels": [
+      "Para La Cabaña official site"
     ]
   },
   "大埔綠匯學苑-舊大埔警署-幸福-a-z-綠匯開放日-2026-2027-12月及聖誕場": {
@@ -1720,6 +1813,21 @@
       "Toys\"R\"Us Citywalk 2 opening"
     ]
   },
+  "荃灣南豐紗廠-chat-六廠-節日毛氈拼貼親子工作坊-設預約及即場參加時段": {
+    "hash": "c45560a47011",
+    "title": "The Mills, Tsuen Wan: CHAT \"Festive Felt Collage Family Workshop\" (Booked and Drop-in Sessions)",
+    "summary": "A Christmas craft workshop at CHAT, the textile arts centre at The Mills in Tsuen Wan. Kids and parents use colourful felt, buttons, beads and other upcycled textile materials to make their own Christmas tree or winter festive collage ornament to take home in an hour. Afterwards, visit the CHAT exhibitions for free.",
+    "location": "CHAT, The Mills, 45 Pak Tin Par Street, Tsuen Wan (about 12 min walk from MTR Tsuen Wan Station Exit A3, or take the free shuttle bus from Tsuen Wan Station)",
+    "dateText": "5 Dec 2026 15:00–17:00; 12 Dec 2026 15:00–17:00 (15:00–16:00 booking required; 16:00–17:00 drop-in, last entry 30 min before end)",
+    "costAge": "Paid event. Materials $80 per set (accompanying parent joins free, no separate registration; for kids aged 6+ with one adult)",
+    "costSummary": "$80",
+    "parking": "The Mills car park (free parking with spending) or nearby Discovery Park D·PARK car park",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "CHAT official registration page"
+    ]
+  },
   "荃灣廣場-the-coolest-xmas-零度冰雪樂園": {
     "hash": "bfa4096bf35a",
     "title": "Tsuen Wan Plaza The Coolest Xmas Zero-Degree Snow Park",
@@ -1839,6 +1947,36 @@
       "Shatin Centre · Shatin Plaza official site"
     ]
   },
+  "西九-m-博物館-親子隨玩現場-幻想遊樂園-免費無須預約-大型軟積木-free-play": {
+    "hash": "5c70aa9c8163",
+    "title": "M+, West Kowloon: Family Drop-in: Imagination Playground (Free, No Booking, Giant Foam Blocks Free Play)",
+    "summary": "A very popular free indoor free-play space from M+ Family Day. The room is full of giant blue foam blocks in all shapes and sizes (Imagination Playground). Adults and kids build whatever they like: castles, spaceships or a pop-up playground. Works rain or cold.",
+    "location": "M+ Hall, M+, 38 Museum Drive, West Kowloon Cultural District (about 10 min walk from MTR Kowloon Station Exit C1 or D1)",
+    "dateText": "20 Dec 2026 14:00–16:45; 27 Dec 2026 14:00–16:45 (4 sessions daily: 14:00–14:30, 14:45–15:15, 15:30–16:00, 16:15–16:45; queue on the spot)",
+    "costAge": "Free (no booking, first come first served, max 15 kids per session; for kids of any age with one or two accompanying adults)",
+    "costSummary": "Free",
+    "parking": "West Kowloon Art Park / M+ basement car park (about $28–$34/hr)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "M+ official event page"
+    ]
+  },
+  "西九-m-博物館-親子隨玩現場-日常的奇妙時刻-免費即場廣東話-英語繪本故事時間": {
+    "hash": "5d899d9cc10b",
+    "title": "M+, West Kowloon: Family Drop-in: Everyday Wonders (Free Drop-in Cantonese/English Picture Book Storytime)",
+    "summary": "A free family picture-book reading session linked to the M+ exhibition on the wonder of everyday design. Facilitators take turns in Cantonese and English, using selected picture books to help adults and kids discover the design thinking behind everyday objects. On the same day you can also play at the Imagination Playground giant blocks.",
+    "location": "M+, 38 Museum Drive, West Kowloon Cultural District (about 10 min walk from MTR Kowloon Station Exit C1 or D1)",
+    "dateText": "20 Dec 2026 14:00–16:50; 27 Dec 2026 14:00–16:50 (5 sessions daily: 14:00, 15:30, 16:30 in Cantonese; 14:30, 16:00 in English; 20 min each, drop in)",
+    "costAge": "Free (no booking, drop in; for families with toddlers and school-age kids)",
+    "costSummary": "Free",
+    "parking": "West Kowloon Art Park / M+ basement car park (about $28–$34/hr)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "M+ official event page"
+    ]
+  },
   "西九文化區-西九聖誕小鎮及聖誕市集-2026": {
     "hash": "7e1426036aaa",
     "title": "WestK Christmas Town & Christmas Market 2026 at West Kowloon Cultural District",
@@ -1889,6 +2027,22 @@
     "linkLabels": [
       "West Kowloon \"Hong Kong Style\" Giant Inflatable Carnival (HKTB)",
       "Trip.com official ticketing platform"
+    ]
+  },
+  "西九海濱-petals-genie-christmas-floral-picnic-草地野餐-新鮮松柏聖誕花環親子工作坊": {
+    "hash": "c103e5ef8548",
+    "title": "Petals Genie \"Christmas Floral Picnic\" with Fresh Pine Christmas Wreath Family Workshop, West Kowloon Waterfront",
+    "summary": "A festive outdoor floral picnic. Enjoy picnic food on the big waterfront lawn, then make your own Christmas wreath from fresh pine and festive trimmings to take home and hang up. Photo spots and family crafting in one outing.",
+    "location": "Waterfront lawn area, West Kowloon Cultural District (confirm the exact meeting point with the organiser `@petalsgenie` when registering)",
+    "dateText": "20 Dec 2026 15:30–17:30",
+    "costAge": "Paid event. For fees and places, DM the organiser on Threads/IG `@petalsgenie` to enquire and register (suits families and anyone who loves floral crafts)",
+    "costSummary": "See event page",
+    "parking": "Art Park Basement Car Park, West Kowloon Cultural District (approx. $28–$34/hr)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Petals Genie Threads",
+      "Petals Genie Instagram"
     ]
   },
   "西沙-go-park-happy-go-ride-冬日歷險村": {
