@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T11:04:30.160Z"
+    "syncedAt": "2026-12-01T11:56:57.669Z"
   },
   "events": [
     {
@@ -4377,7 +4377,7 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "10:00–22:00",
-      "imageUrl": "./official-photos/metroplaza-roller-1.jpg",
+      "imageUrl": "./official-photos/metroplaza-icexmas-1.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.metroplaza.com.hk/"
     },
@@ -7624,12 +7624,9 @@ window.__KID_EVENTS_DATA__ = {
       "onlyWeekdays": null,
       "needsConfirm": false,
       "primaryTime": "19:15–20:30",
-      "imageUrl": "./official-photos/20261201-stjohns-cathedral.jpg",
+      "imageUrl": "./official-photos/20261201-stjohns-carols.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.stjohnscathedral.org.hk/",
-      "imageGallery": [
-        "./official-photos/20261201-stjohns-carols.jpg"
-      ]
+      "imageSourceUrl": "https://www.stjohnscathedral.org.hk/"
     },
     {
       "id": "island-ecc-鰂魚涌-kids-club-fx-聖誕親子音樂派對-及平安夜家庭崇拜",
