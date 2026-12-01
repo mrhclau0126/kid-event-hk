@@ -3836,6 +3836,20 @@
     `;
   }
 
+  // The event's own hours (a note for that day first, then its usual time, then the date text), as HH:MM.
+  function getEventTimeRange(ev, date) {
+    const special = (ev.specialDates || []).find((x) => x.date === date);
+    const sources = [special && special.note, ev.primaryTime, ev.dateText];
+    for (const text of sources) {
+      const m = /(\d{1,2})[:：](\d{2})(?:\s*(?:–|-|—|－|至|to)\s*(\d{1,2})[:：](\d{2}))?/.exec(text || '');
+      if (!m) continue;
+      const start = `${pad2(Number(m[1]))}:${m[2]}`;
+      const end = m[3] ? `${pad2(Number(m[3]))}:${m[4]}` : '';
+      return { start, end: end && end > start ? end : '' };
+    }
+    return { start: '', end: '' };
+  }
+
   // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
   let scheduleCtx = null;
 
@@ -3869,8 +3883,9 @@
     const name = document.getElementById('scheduleEventName');
     if (name) name.textContent = ev.title;
     set('scheduleDate', plan ? plan.date : defaultDate);
-    set('scheduleTime', plan ? plan.time : '');
-    set('scheduleEndTime', plan ? plan.endTime : '');
+    const hours = plan ? null : getEventTimeRange(ev, defaultDate);
+    set('scheduleTime', plan ? plan.time : hours.start);
+    set('scheduleEndTime', plan ? plan.endTime : hours.end);
     set('scheduleNote', plan ? plan.note : '');
     const removeBtn = document.getElementById('scheduleRemoveBtn');
     if (removeBtn) removeBtn.hidden = !plan;
