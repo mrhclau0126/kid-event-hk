@@ -864,11 +864,14 @@ a:hover {
   transform: scale(0.98);
 }
 
+/* Selected chip keeps its own colour and gets a ring around it, so several picks stay easy to read */
 .chip.is-active {
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background-color: var(--category-paper, var(--surface));
+  border-color: var(--category-ink, var(--accent-ink));
+  color: var(--category-ink, var(--accent-ink));
+  outline: 2px solid var(--category-ink, var(--accent-ink));
+  outline-offset: 2px;
+  font-weight: 700;
 }
 
 .chip[data-filter="見面會"],
