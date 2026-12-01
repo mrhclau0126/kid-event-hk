@@ -138,8 +138,12 @@ function buildHomepageJsonLd(events, today) {
         '@type': 'Organization',
         '@id': `${SITE}/#organization`,
         name: 'GO KIDS HK',
-        alternateName: ['GO KIDS HONG KONG', 'GO KIDS HK 香港親子活動月曆'],
+        alternateName: ['Go Kids', 'GoKids', 'Go Kids HK', 'GoKids HK', 'GO KIDS HONG KONG', 'GO KIDS HK 香港親子活動月曆'],
         url: `${SITE}/`,
+        sameAs: [
+          'https://www.instagram.com/hkgokids/',
+          'https://www.threads.com/@hkgokids'
+        ],
         logo: {
           '@type': 'ImageObject',
           url: `${SITE}/icon-512.png`,
