@@ -1374,5 +1374,41 @@
     "kind": "official-event",
     "via": "manual-capture",
     "url": "./official-photos/jccac-lifemart-christmas-2026.jpg"
+  },
+  "中環置地廣塲-landmark-告羅士打酒店-聖誕傳奇-巨型螺旋滑梯-親子手藝工作坊": {
+    "url": "./official-photos/landmark-gloucester-hotel-christmas-2026.jpg",
+    "source": "https://www.landmark.hk/tc/whats-on/happenings/christmas-at-the-gloucester-hotel-2026/christmas-at-the-gloucester-hotel",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "將軍澳中心-kiztopia-聖誕叢林大冒險-逾-50-米充氣障礙賽道": {
+    "url": "./official-photos/parkcentral-kiztopia-christmas-2026.jpg",
+    "source": "https://ps.hket.com/article/4231401/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "康文署曹公潭戶外康樂中心-漫遊冬日夜星空-親子觀星黃昏營-5-歲或以上": {
+    "url": "./official-photos/tso-kung-tam-stargazing-camp-2026.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_tktorc.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德-airside-今個聖誕碳水自由-麵包市集-50-人氣烘焙名店": {
+    "url": "./official-photos/airside-carbs-freedom-christmas-2026.jpg",
+    "source": "https://etnet.com.hk/www/sc/attraction/5885/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德-airside-soho-market-抱緊暖烘烘-2026-聖誕跨年手作市集": {
+    "url": "./official-photos/airside-soho-market-christmas-2026.jpg",
+    "source": "https://timable.com/hk/zh/event/6b054b143ebe58419e656ee3/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德-airside-life-mart-扮工室正字-主題手作市集-2027-年-1-月": {
+    "url": "./official-photos/airside-lifemart-jan2027.jpg",
+    "source": "https://timable.com/hk/zh/event/6b0543daed1c6932ca49351c/",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }

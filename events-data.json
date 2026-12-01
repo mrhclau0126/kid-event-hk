@@ -19,16 +19,7 @@
       "註：愉景灣、馬灣、長洲等無私家車／離島社區活動已全面改為正常收錄（不限自駕，兼顧渡輪／巴士家庭），並於增量更新檔持續補齊。Tesla 官方活動頁及香港門市／服務中心名單今次沒有青衣家庭開放日。",
       "---"
     ],
-    "unverified": [
-      "愉景灣、馬灣（挪亞方舟及馬灣1868）及長洲等無私家車／離島社區活動已改為正常收錄，詳見後續增量更新清單。",
-      "Tesla 官方活動頁（tesla.com/zh_hk/events）及香港零售店／服務中心名單今次沒有青衣家庭開放日。有匯總網仍寫 11 月 28–29 日有場，但不當作已確認活動。",
-      "Elements 圓方官網現階段只見消費獎賞，未見 2026 聖誕親子裝置官方頁。Times Square「聖誕奇妙總部」只見於二手網文，官方活動分類頁今次未列出，故不收錄。city'super 聖誕市集頁面主要是各店節日食品預購，不是獨立親子活動，亦沒有收錄。",
-      "Domain、WOO 西九龍，今次仍未找到足夠完整的官方親子活動詳情頁。上水廣場 Snoopy「聖誕夢幻小鎮」只見於二手報道，上水廣場官方活動頁今次未找到對應條目，故不收錄。元朗朗壹廣場較早一條動向頁曾顯示「活動已完結」，但其後找到另一條仍有效的官方活動頁（happenings/125），已按該頁收錄聖誕小鎮「壹」號車站。東薈城名店倉及 MOSTown 新港城中心仍主要根據 11 月 28 日已登入的 Instagram 官方帖，尚未全部打開其官方網站詳情頁核對。+WOO 嘉湖在天水圍，與 WOO 西九龍不是同一個商場。",
-      "時代廣場 LANDMARK 官網有聖誕活動頁，但內容今次擷取不完整；二手資料寫手作坊限 4 歲或以上，不適合 3 歲，因此沒有收進推介。將軍澳中心 Kiztopia 充氣參道未見官方年齡或身高限制，不加入。",
-      "Facebook 箱瀏覽器今次未能恢復登入，今日未搜 Facebook 活動頁；若要補搜，需要在這個 chat 登入 Facebook。合和商場「聖誕狂歡彈跳嘉年華」只見於匯總帖，官方網站今次未能穩定打開，故不收錄。",
-      "曹公潭 12 月 12 日導賞團不限年齡，但營內車位極少要預留，因此不列為易泊車推介。",
-      "Instagram 先前有找到但因在本視窗之後而沒有收進推介：友邦嘉年華（中環海濱，2026年12月22日至 2027年2月21日）；LIFE MART《聖誕手作發現號》（JCCAC，2026年12月19–20日）；AIRSIDE 市集 2027 年 1 月 8–10 日在窗口外。"
-    ],
+    "unverified": [],
     "upcoming": [
       {
         "id": "upcoming-0",
@@ -125,7 +116,7 @@
       {
         "name": "新增-2026-12-02.md",
         "updated": "2026年12月2日",
-        "count": 7
+        "count": 13
       },
       {
         "name": "活動清單.md",
@@ -133,7 +124,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T16:57:57.905Z"
+    "syncedAt": "2026-12-01T17:11:46.006Z"
   },
   "events": [
     {
@@ -10527,6 +10518,365 @@
       "imageUrl": "./official-photos/jccac-lifemart-christmas-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.art-mate.net/doc/102332"
+    },
+    {
+      "id": "中環置地廣塲-landmark-告羅士打酒店-聖誕傳奇-巨型螺旋滑梯-親子手藝工作坊",
+      "title": "中環置地廣塲（LANDMARK）「告羅士打酒店．聖誕傳奇」巨型螺旋滑梯＆親子手藝工作坊",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月3日 10:30–19:30（12月24日至27日及31日延長至 21:00）；Bimbo Concept「告羅士打手藝工作坊」2026年12月5日、12月13日、12月19日",
+      "location": "中環皇后大道中 15 號置地廣塲中庭（港鐵中環站 G 出口直達）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "置地廣塲停車場（設時租及指定消費泊車優惠；假日建議乘港鐵中環站 G 出口直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。酒店內部互動體驗門票成人（12 歲或以上）$80（每名持票成人可帶同最多 2 名 11 歲或以下兒童進場，收益全數撥捐香港明愛）；親子手藝工作坊 $450（每節 45 分鐘，適合 6 歲或以上，須網上預約）",
+      "costSummary": "$80–$450",
+      "summary": "重現 1932 年傳奇名流殿堂「告羅士打酒店」！外圍告羅士打廣場設復古旋轉木馬及每 30 分鐘 Baccarat 水晶吊燈燈光匯演可供公眾免票打卡；持票入內更可暢玩巨型螺旋滑梯、閣樓音樂區、郵務室及法式餅店，室內豪華地標落雨照玩。",
+      "links": [
+        {
+          "label": "置地廣塲 LANDMARK 官網",
+          "url": "https://www.landmark.hk/tc/whats-on/happenings/christmas-at-the-gloucester-hotel-2026/christmas-at-the-gloucester-hotel"
+        }
+      ],
+      "sourceLabel": "置地廣塲 LANDMARK 官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "Bimbo Concept「告羅士打手藝工作坊」2026年12月5日 等 3 項"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "Bimbo Concept「告羅士打手藝工作坊」2026年12月5日 等 3 項"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "Bimbo Concept「告羅士打手藝工作坊」2026年12月5日 等 3 項"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "即日至2027年1月3日 10:30–19:30…"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "即日至2027年1月3日 10:30–19:30…"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "即日至2027年1月3日 10:30–19:30…"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "即日至2027年1月3日 10:30–19:30…"
+        },
+        {
+          "date": "2026-12-31",
+          "note": "即日至2027年1月3日 10:30–19:30…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–19:30",
+      "imageUrl": "./official-photos/landmark-gloucester-hotel-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.landmark.hk/tc/whats-on/happenings/christmas-at-the-gloucester-hotel-2026/christmas-at-the-gloucester-hotel"
+    },
+    {
+      "id": "將軍澳中心-kiztopia-聖誕叢林大冒險-逾-50-米充氣障礙賽道",
+      "title": "將軍澳中心 × Kiztopia「聖誕叢林大冒險」逾 50 米充氣障礙賽道",
+      "tags": [
+        "免費",
+        "商場活動"
+      ],
+      "dateText": "即日至2027年1月3日 12:00–20:00",
+      "location": "將軍澳唐德街 9 號將軍澳中心 G/F 中庭（港鐵將軍澳站 B2 出口直達）",
+      "district": "將軍澳",
+      "region": "新界東",
+      "lat": 22.3075,
+      "lng": 114.2597,
+      "parking": "將軍澳中心停車場，設時租及 The Point 會員電子消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費打卡參觀，適合小朋友及一家大小（充氣障礙賽道須以商場電子消費換領門票，每日名額 200 位先到先得）",
+      "costSummary": "免費",
+      "summary": "全港首個商場障礙訓練主題逾 50 米長 U 型充氣賽道，設雪地車軚陣、胡桃夾子極速狂奔、積雪迷宮、彩色糖果小徑、近 4 米高雙軌滑梯及雪橇獨木橋 6 大體適能關卡！The Point 會員即日電子消費滿 $800 可換 10 分鐘入場票 1 張（消費滿 $100 可報名指定日子挑戰賽），室內商場落雨照放電。",
+      "links": [
+        {
+          "label": "香港經濟日報地產站（將軍澳中心 × Kiztopia）",
+          "url": "https://ps.hket.com/article/4231401/"
+        }
+      ],
+      "sourceLabel": "香港經濟日報地產站（將軍澳中心 × Kiztopia）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/parkcentral-kiztopia-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ps.hket.com/article/4231401/"
+    },
+    {
+      "id": "康文署曹公潭戶外康樂中心-漫遊冬日夜星空-親子觀星黃昏營-5-歲或以上",
+      "title": "康文署曹公潭戶外康樂中心「漫遊冬日夜星空」親子觀星黃昏營（5 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月19日 15:30–21:30（14:30 起辦理入營；報名期至 2026年12月15日，先到先得額滿即止）",
+      "location": "荃灣荃錦公路 105 號曹公潭戶外康樂中心及鄰近可觀自然教育中心暨天文館（港鐵荃灣站轉乘九巴 51 號巴士直達）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "營地車位極少且須預留，建議由港鐵荃灣站乘九巴 51 號巴士或的士前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。星期六營費 3–13 歲 $13、14–59 歲 $26（只限 5 歲或以上人士參加，名額 60 人；須先登記 SmartPLAY 康體通用戶並遞交表格報名）",
+      "costSummary": "$13–$26",
+      "summary": "性價比極高的康文署親子觀星黃昏營！下午入營暢玩營地康樂設施，晚上 18:00 於餐廳晚膳（營友膳食費 $32.5／位，入營當日繳交），19:00–21:30 步行往鄰近可觀自然教育中心暨天文館專業觀星及同樂。",
+      "links": [
+        {
+          "label": "康文署曹公潭戶外康樂中心官網",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_tktorc.html"
+        },
+        {
+          "label": "康文署活動章程及報名表 PDF",
+          "url": "https://www.lcsd.gov.hk/en/camp/common/form/2026/scp12a_tc.pdf"
+        }
+      ],
+      "sourceLabel": "康文署曹公潭戶外康樂中心官網、康文署活動章程及報名表 PDF",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2026-12-15"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-19",
+          "note": "康文署曹公潭戶外康樂中心「漫遊冬日夜星空」親子觀星黃昏營（5…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–21:30",
+      "imageUrl": "./official-photos/tso-kung-tam-stargazing-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_tktorc.html"
+    },
+    {
+      "id": "啟德-airside-今個聖誕碳水自由-麵包市集-50-人氣烘焙名店",
+      "title": "啟德 AIRSIDE「今個聖誕碳水自由！」麵包市集（50+人氣烘焙名店）",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集",
+        "工作坊"
+      ],
+      "dateText": "2026年12月4日 12:00–18:00、2026年12月5日 12:00–18:00、2026年12月6日 12:00–18:00",
+      "location": "啟德協調道 2 號 AIRSIDE 3 樓及 4 樓購物走廊（港鐵啟德站 C 出口直達）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "AIRSIDE 停車場，週末及公眾假期 $28/小時；即日電子消費滿 $300 享 1 小時、滿 $500 享 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$28/小時）",
+      "costAge": "免費入場逛市集，適合一家大小（場內麵包甜點及 DIY 碳水鎖匙扣工作坊另按攤檔消費）",
+      "costSummary": "免費",
+      "summary": "AIRSIDE 聯乘「Little Miss Market 集不甩市集」雲集逾 50 間全城人氣烘焙名店，一站式掃盡酸種麵包、貝果、意式聖誕麵包 Panettone、德國 Stollen、迷你聖誕樹抹茶慕絲及 DIY 碳水鎖匙扣工作坊，可與 AIRSIDE Pixar 聖誕裝置同日暢遊。",
+      "links": [
+        {
+          "label": "經濟通 etnet（今個聖誕碳水自由市集）",
+          "url": "https://etnet.com.hk/www/sc/attraction/5885/%E8%8D%83%E6%B9%BE%E5%8D%97%E4%B8%B0%E7%BA%B1%E5%8E%82%EF%BD%9C%E3%80%8C%E4%BB%8A%E4%B8%AA%E5%9C%A3%E8%AF%9E%E7%A2%B3%E6%B0%B4%E8%87%AA%E7%94%B1%E3%80%8D+%E9%9D%A2%E5%8C%85%E5%B8%82%E9%9B%86+11%E3%80%8112%E6%9C%88%E5%8D%97%E4%B8%B0%E7%BA%B1%E5%8E%82%E5%8F%8AAIRSIDE%E9%9A%86%E9%87%8D%E7%99%BB%E5%9C%BA"
+        }
+      ],
+      "sourceLabel": "經濟通 etnet（今個聖誕碳水自由市集）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–18:00",
+      "imageUrl": "./official-photos/airside-carbs-freedom-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://etnet.com.hk/www/sc/attraction/5885/"
+    },
+    {
+      "id": "啟德-airside-soho-market-抱緊暖烘烘-2026-聖誕跨年手作市集",
+      "title": "啟德 AIRSIDE × SOHO MARKET「抱緊暖烘烘 2026」聖誕跨年手作市集",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集"
+      ],
+      "dateText": "2026年12月17日至12月22日 12:00–20:00、2026年12月23日至12月27日 12:00–20:00、2026年12月31日至2027年1月3日 12:00–20:00（12月24日、25日及31日延長至 22:00）",
+      "location": "啟德協調道 2 號 AIRSIDE 3 樓及 4 樓購物走廊（港鐵啟德站 C 出口直達）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "AIRSIDE 停車場，週末及公眾假期 $28/小時；即日電子消費滿 $300 享 1 小時、滿 $500 享 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$28/小時）",
+      "costAge": "免費入場，適合一家大小及寵物友善",
+      "costSummary": "免費",
+      "summary": "橫跨聖誕與元旦跨年的大型室內暖心手作市集，集合本地原創毛織、節日手作飾品、親子繪本及應節甜品小店，連同同場 Pixar 40 週年聖誕奇趣之旅，落雨天都可以輕鬆行足半日。",
+      "links": [
+        {
+          "label": "Timable（SOHO MARKET 抱緊暖烘烘 2026）",
+          "url": "https://timable.com/hk/zh/event/6b054b143ebe58419e656ee3/"
+        }
+      ],
+      "sourceLabel": "Timable（SOHO MARKET 抱緊暖烘烘 2026）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/airside-soho-market-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://timable.com/hk/zh/event/6b054b143ebe58419e656ee3/"
+    },
+    {
+      "id": "啟德-airside-life-mart-扮工室正字-主題手作市集-2027-年-1-月",
+      "title": "啟德 AIRSIDE × LIFE MART「扮工室正字」主題手作市集（2027 年 1 月）",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集"
+      ],
+      "dateText": "2027年1月8日 12:00–20:00、2027年1月9日 12:00–20:00、2027年1月10日 12:00–20:00",
+      "location": "啟德協調道 2 號 AIRSIDE 3 樓及 4 樓購物走廊（港鐵啟德站 C 出口直達）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "AIRSIDE 停車場，週末及公眾假期 $28/小時；即日電子消費滿 $300 享 1 小時、滿 $500 享 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$28/小時）",
+      "costAge": "免費入場，適合一家大小週末輕鬆行市集",
+      "costSummary": "免費",
+      "summary": "LIFE MART 聯乘三位本地人氣插畫師打造的 2027 年首場週末室內手作市集，以幽默港式文字及趣味插畫打造主題打卡位與原創手作攤檔，室內冷氣舒適無懼天氣變化。",
+      "links": [
+        {
+          "label": "Timable（LIFE MART AIRSIDE 主題手作市集）",
+          "url": "https://timable.com/hk/zh/event/6b0543daed1c6932ca49351c/"
+        }
+      ],
+      "sourceLabel": "Timable（LIFE MART AIRSIDE 主題手作市集）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/airside-lifemart-jan2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://timable.com/hk/zh/event/6b0543daed1c6932ca49351c/"
     }
   ]
 }

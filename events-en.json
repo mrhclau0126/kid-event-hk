@@ -639,6 +639,30 @@
       "Book on Klook (from Klook)"
     ]
   },
+  "中環置地廣塲-landmark-告羅士打酒店-聖誕傳奇-巨型螺旋滑梯-親子手藝工作坊": {
+    "hash": "dfe12584fa5b",
+    "title": "LANDMARK Central: \"Christmas at The Gloucester Hotel\" Giant Spiral Slide & Workshops",
+    "summary": "Fairy-tale tribute to the legendary 1932 Gloucester Hotel! Free outer plaza features a vintage carousel and Baccarat chandelier light show every 30 min; ticketed hotel interior adds a giant spiral slide, attic music lounge, post room and patisserie, plus Bimbo Concept family craft workshops.",
+    "location": "LANDMARK ATRIUM, 15 Queen's Road Central, Central (direct access via Central MTR Exit G)",
+    "dateText": "Until 3 Jan 2027, 10:30–19:30 (extended to 21:00 on 24–27 & 31 Dec); Bimbo Concept Craft Atelier on 5, 13 & 19 Dec 2026",
+    "costAge": "Paid event. Hotel interior ticket $80/adult (ages 12+; each ticketed adult may bring up to 2 children aged 11 or under free; all proceeds donated to Caritas HK); Craft Atelier $450/session (45 min, ages 6+, online booking required)",
+    "costSummary": "$80–$450",
+    "parking": "LANDMARK car park (hourly parking & spend-for-parking offers; MTR Central Exit G recommended on weekends)",
+    "parkingShort": "LANDMARK car park (MTR Exit G)",
+    "notes": [
+      "Bimbo Concept Craft Atelier 5 Dec 2026",
+      "Bimbo Concept Craft Atelier 13 Dec 2026",
+      "Bimbo Concept Craft Atelier 19 Dec 2026",
+      "Extended hours until 21:00 (24 Dec)",
+      "Extended hours until 21:00 (25 Dec)",
+      "Extended hours until 21:00 (26 Dec)",
+      "Extended hours until 21:00 (27 Dec)",
+      "Extended hours until 21:00 (31 Dec)"
+    ],
+    "linkLabels": [
+      "LANDMARK Official Event Page"
+    ]
+  },
   "中環聖約翰座堂-st-john-s-cathedral-聖誕馬槽崇拜-聖嬰劇及詩班頌歌": {
     "hash": "a2b5de9d6511",
     "title": "St. John's Cathedral (Central): Christmas Crib Service, Nativity Play & Choir Carols",
@@ -1230,6 +1254,21 @@
       "Nina Mall car park"
     ]
   },
+  "將軍澳中心-kiztopia-聖誕叢林大冒險-逾-50-米充氣障礙賽道": {
+    "hash": "db34585060c4",
+    "title": "Park Central × Kiztopia \"Christmas Jungle Adventure\" 50m Inflatable Obstacle Track",
+    "summary": "Hong Kong's first mall obstacle-training 50m+ U-shaped inflatable course with 6 active zones—snow tyre run, nutcracker sprint, snow maze, candy bridge, nearly 4m dual slide and sleigh balance beam! The Point members redeem a 10-min pass with $800 same-day e-spend ($100 spend to join timed challenge days).",
+    "location": "G/F Atrium, Park Central, 9 Tong Tak Street, Tseung Kwan O (direct access via Tseung Kwan O MTR Exit B2)",
+    "dateText": "Until 3 Jan 2027, 12:00–20:00",
+    "costAge": "Free photo spots for all ages (inflatable track passes redeemed via mall e-spend, 200 daily quota, first-come first-served)",
+    "costSummary": "Free",
+    "parking": "Park Central car park with hourly rates and The Point member free-parking redemption",
+    "parkingShort": "Mall car park (The Point offers)",
+    "notes": [],
+    "linkLabels": [
+      "HKET Property Station (Park Central × Kiztopia)"
+    ]
+  },
   "屯門-uni-corner-彩虹心情-playgroup-六色積木-極小班親子工作坊-2-4-歲": {
     "hash": "2fb3c6efa4d8",
     "title": "Uni.corner Tuen Mun \"Rainbow Feelings Playgroup × Six Bricks\" Mini-Class Parent-Child Workshop (Ages 2–4)",
@@ -1294,6 +1333,24 @@
     "notes": [],
     "linkLabels": [
       "LCSD Winter FunFest official website"
+    ]
+  },
+  "康文署曹公潭戶外康樂中心-漫遊冬日夜星空-親子觀星黃昏營-5-歲或以上": {
+    "hash": "8c2eabdb4f5c",
+    "title": "LCSD Tso Kung Tam Outdoor Recreation Centre: Winter Stargazing Evening Camp (Ages 5+)",
+    "summary": "Ultra-value LCSD family stargazing evening camp! Enjoy camp facilities from afternoon, dine at the canteen at 18:00 (camp meal $32.5/person paid on arrival), then walk to nearby Ho Koon Nature Education cum Astronomical Centre for guided stargazing from 19:00–21:30.",
+    "location": "Tso Kung Tam Outdoor Recreation Centre, 105 Route Twisk, Tsuen Wan & nearby Ho Koon Astronomical Centre (take KMB Bus 51 from Tsuen Wan MTR)",
+    "dateText": "19 Dec 2026 (Sat), 15:30–21:30 (check-in from 14:30; registration open until 15 Dec 2026, first-come first-served)",
+    "costAge": "Paid event. Saturday camp fee $13 (ages 3–13) / $26 (ages 14–59); ages 5+ only, quota 60; SmartPLAY registration & application form required",
+    "costSummary": "$13–$26",
+    "parking": "Very limited camp parking (reservation required); KMB Bus 51 from Tsuen Wan MTR or taxi recommended",
+    "parkingShort": "Limited camp parking (Bus 51 best)",
+    "notes": [
+      "Registration deadline 15 Dec 2026 (camp on 19 Dec)"
+    ],
+    "linkLabels": [
+      "LCSD Tso Kung Tam Official Site",
+      "LCSD Programme & Application PDF"
     ]
   },
   "德福廣場-line-friends-冬日郵蹤": {
@@ -1367,6 +1424,51 @@
     "notes": [],
     "linkLabels": [
       "SPCA Hong Kong official website"
+    ]
+  },
+  "啟德-airside-life-mart-扮工室正字-主題手作市集-2027-年-1-月": {
+    "hash": "3a662179feba",
+    "title": "AIRSIDE × LIFE MART Humorous Cantonese Wordplay Craft Market (Jan 2027)",
+    "summary": "LIFE MART's first weekend indoor craft market of 2027, collaborating with three local Hong Kong illustrators for playful Cantonese wordplay photo zones and original handmade stalls inside air-conditioned AIRSIDE.",
+    "location": "3/F & 4/F Shopping Corridors, AIRSIDE, 2 Concorde Road, Kai Tak (direct access via Kai Tak MTR Exit C)",
+    "dateText": "8–10 Jan 2027 (Fri–Sun), 12:00–20:00",
+    "costAge": "Free entry for families and all ages",
+    "costSummary": "Free",
+    "parking": "AIRSIDE car park, $28/hr on weekends & PH; e-spend $300 for 1 hr, $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($28/hr)",
+    "notes": [],
+    "linkLabels": [
+      "Timable (LIFE MART AIRSIDE Market)"
+    ]
+  },
+  "啟德-airside-soho-market-抱緊暖烘烘-2026-聖誕跨年手作市集": {
+    "hash": "21639dfee82e",
+    "title": "AIRSIDE × SOHO MARKET \"Warm Hugs 2026\" Christmas & New Year Craft Market",
+    "summary": "Cosy indoor craft market spanning Christmas through New Year, showcasing local knitwear, festive handmade accessories, kids' picture books and seasonal desserts—pet-friendly and rain-proof alongside AIRSIDE's Pixar Christmas Wonderland.",
+    "location": "3/F & 4/F Shopping Corridors, AIRSIDE, 2 Concorde Road, Kai Tak (direct access via Kai Tak MTR Exit C)",
+    "dateText": "17–22 Dec, 23–27 Dec 2026 & 31 Dec 2026–3 Jan 2027, 12:00–20:00 (extended to 22:00 on 24, 25 & 31 Dec)",
+    "costAge": "Free entry, family-friendly and pet-friendly",
+    "costSummary": "Free",
+    "parking": "AIRSIDE car park, $28/hr on weekends & PH; e-spend $300 for 1 hr, $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($28/hr)",
+    "notes": [],
+    "linkLabels": [
+      "Timable (SOHO MARKET Warm Hugs 2026)"
+    ]
+  },
+  "啟德-airside-今個聖誕碳水自由-麵包市集-50-人氣烘焙名店": {
+    "hash": "aabb077d7d9b",
+    "title": "AIRSIDE Kai Tak \"Christmas Carbs Freedom Fest\" Bakery Market (50+ Local Bakeries)",
+    "summary": "Co-hosted by AIRSIDE and Little Miss Market, gathering 50+ popular Hong Kong bakeries with sourdough, bagels, Italian Panettone, German Stollen, mini Christmas-tree matcha mousse and DIY carb-keychain workshops—pair with AIRSIDE's Pixar Christmas exhibition.",
+    "location": "3/F & 4/F Shopping Corridors, AIRSIDE, 2 Concorde Road, Kai Tak (direct access via Kai Tak MTR Exit C)",
+    "dateText": "4–6 Dec 2026 (Fri–Sun), 12:00–18:00",
+    "costAge": "Free entry for all ages (bakery treats & DIY keychain workshops priced per stall)",
+    "costSummary": "Free",
+    "parking": "AIRSIDE car park, $28/hr on weekends & PH; e-spend $300 for 1 hr, $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($28/hr)",
+    "notes": [],
+    "linkLabels": [
+      "etnet (Christmas Carbs Freedom Fest)"
     ]
   },
   "啟德-啟航1331-彩色跑道園區-東九龍海濱親子單車共融通道": {
