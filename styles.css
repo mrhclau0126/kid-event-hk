@@ -1291,7 +1291,12 @@ a:hover {
 .month-controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.cal-mode-seg {
+  margin-left: var(--space-1);
 }
 
 .calendar-legend {
@@ -5160,12 +5165,15 @@ body.has-lightbox {
 }
 
 @media (max-width: 960px) {
-  .filter-strip .chip.chip-hidden {
+  .filter-strip .chip {
     position: relative;
+  }
+
+  .filter-strip .chip.chip-hidden {
     padding-inline: var(--space-1);
   }
 
-  .filter-strip .chip.chip-hidden .chip-count {
+  .filter-strip .chip .chip-count {
     position: absolute;
     top: calc(-1 * var(--space-2));
     right: calc(-1 * var(--space-1));

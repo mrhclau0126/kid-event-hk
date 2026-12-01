@@ -2829,6 +2829,29 @@
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
     });
+    updateChipCounts();
+  }
+
+  // Each chip shows how many events it would list on its own, inside the current area, tab and search.
+  function updateChipCounts() {
+    const all = getAllEvents();
+    const saved = state.filter;
+    try {
+      document.querySelectorAll('#filterStrip .chip[data-filter]:not(.chip-hidden)').forEach((chip) => {
+        state.filter = chip.dataset.filter;
+        const n = all.filter(matchesFilter).length;
+        let badge = chip.querySelector('.chip-count');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'chip-count';
+          badge.setAttribute('aria-hidden', 'true');
+          chip.appendChild(badge);
+        }
+        badge.textContent = String(n);
+      });
+    } finally {
+      state.filter = saved;
+    }
   }
 
   function pickFeaturedBannerEvents(filteredEvents) {

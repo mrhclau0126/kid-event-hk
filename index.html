@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="18e302bf40">
+  <meta name="gokids-build" content="c94eef5980">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -880,7 +880,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=18e302bf40">
+  <link rel="stylesheet" href="./styles.css?v=c94eef5980">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1242,14 +1242,14 @@
                 <button type="button" class="icon-btn" id="nextPeriodBtn" aria-label="下一時段">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
                 </button>
+                <div class="segmented cal-mode-seg" role="group" aria-label="日曆顯示模式">
+                  <button type="button" class="seg-btn is-active" data-cal-mode="7days" aria-pressed="true">7 日</button>
+                  <button type="button" class="seg-btn" data-cal-mode="month" aria-pressed="false">整月</button>
+                </div>
               </div>
             </div>
 
             <div class="pane-head-right">
-              <div class="segmented" role="group" aria-label="日曆顯示模式">
-                <button type="button" class="seg-btn is-active" data-cal-mode="7days" aria-pressed="true">7 日視圖</button>
-                <button type="button" class="seg-btn" data-cal-mode="month" aria-pressed="false">整月</button>
-              </div>
               <div class="calendar-legend" aria-label="圖例">
                 <span class="legend-item"><span class="legend-bar bar-limited"></span>限定活動（過咗就冇）</span>
                 <span class="legend-item"><span class="legend-bar bar-session"></span>長駐展覽特別場次</span>
@@ -1842,10 +1842,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=18e302bf40"></script>
-  <script src="./events-data.js?v=18e302bf40"></script>
-  <script src="./events-en.js?v=18e302bf40"></script>
-  <script src="./i18n.js?v=18e302bf40"></script>
-  <script src="./app.js?v=18e302bf40"></script>
+  <script src="./parser.js?v=c94eef5980"></script>
+  <script src="./events-data.js?v=c94eef5980"></script>
+  <script src="./events-en.js?v=c94eef5980"></script>
+  <script src="./i18n.js?v=c94eef5980"></script>
+  <script src="./app.js?v=c94eef5980"></script>
 </body>
 </html>
