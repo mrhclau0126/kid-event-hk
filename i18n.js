@@ -273,7 +273,10 @@
     '場地或商場名稱': 'Venue or mall name', '例如：商場停車場 $24/小時': 'e.g. Mall car park $24/hr', '免費入場，適合小朋友': 'Free entry, good for kids',
     '備註事項、要帶物件或預約細節': 'Notes, things to bring or booking details', '自訂活動': 'My event', '自訂地點': 'My location', '自訂': 'Custom',
     '活動連結': 'Event link', '家長手動新增': 'Added by parent', '自訂新增': 'Added manually', '香港親子活動資料庫': 'Hong Kong family events',
-    'GO KIDS HK｜育兒活動集匯': 'GO KIDS HK | Family events, all in one place', 'GO KIDS HK：香港親子週末活動日曆': 'GO KIDS HK: Hong Kong family events calendar'
+    'GO KIDS HK｜育兒活動集匯': 'GO KIDS HK | Family events, all in one place',
+    'GO KIDS HK｜香港親子活動月曆・週末親子好去處・免費小朋友活動地圖': 'GO KIDS HK | Hong Kong Kids & Family Events Calendar, Weekend Picks & Map',
+    '香港親子活動完整目錄': 'Full HK kids events directory',
+    'GO KIDS HK：香港親子週末活動日曆': 'GO KIDS HK: Hong Kong family events calendar'
   };
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.

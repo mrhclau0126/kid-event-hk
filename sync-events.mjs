@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { runSeoBuild } from './build-seo.mjs';
 
 const require = createRequire(import.meta.url);
 const parser = require('./parser.js');
@@ -127,6 +128,12 @@ function run() {
   console.log(
     `Synced ${parsedList.length} markdown file(s) -> ${merged.events.length} unique events (${merged.events.filter((e) => e.scheduleType === 'dated').length} dated, ${merged.events.filter((e) => e.scheduleType === 'ongoing').length} ongoing).`
   );
+
+  try {
+    runSeoBuild();
+  } catch (err) {
+    console.warn(`SEO build warning: ${err.message}`);
+  }
 }
 
 run();

@@ -1,0 +1,268 @@
+#!/usr/bin/env node
+/**
+ * Generates SEO artifacts from events-data.json:
+ * 1. sitemap.xml (root, EN view, /events directory, and all /event/<id> pages)
+ * 2. Updates structured JSON-LD (WebSite, Organization, ItemList) and <noscript>
+ *    crawlable links inside index.html between marker comments.
+ *
+ * Run standalone (`node build-seo.mjs`) or automatically from sync-events.mjs.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE = 'https://gokids-hk.com';
+
+function xmlEsc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function htmlEsc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getTodayHkIso() {
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+function getEventEndIso(ev) {
+  if (ev.ongoingRange && ev.ongoingRange.end) return ev.ongoingRange.end;
+  if (ev.dates && ev.dates.length) return ev.dates[ev.dates.length - 1];
+  return '2099-12-31';
+}
+
+function getEventStartIso(ev, today) {
+  if (ev.scheduleType === 'dated' && ev.dates && ev.dates.length) {
+    return ev.dates.find((d) => d >= today) || ev.dates[0];
+  }
+  if (ev.ongoingRange && ev.ongoingRange.start) return ev.ongoingRange.start;
+  return today;
+}
+
+function resolveImageUrl(url) {
+  if (!url || typeof url !== 'string') return `${SITE}/og-share.jpg?v=3`;
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith('./')) return `${SITE}/${url.slice(2)}`;
+  if (url.startsWith('/')) return `${SITE}${url}`;
+  return `${SITE}/${url}`;
+}
+
+function eventUrl(id) {
+  return `${SITE}/event/${encodeURIComponent(id)}`;
+}
+
+function buildSitemap(events, today) {
+  const urls = [
+    { loc: `${SITE}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE}/events`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE}/?lang=en`, lastmod: today, changefreq: 'daily', priority: '0.8' }
+  ];
+
+  const seen = new Set();
+  for (const ev of events) {
+    if (!ev || !ev.id || seen.has(ev.id)) continue;
+    seen.add(ev.id);
+    const endIso = getEventEndIso(ev);
+    const active = endIso >= today;
+    const priority = !active ? '0.4' : ev.scheduleType === 'dated' ? '0.8' : '0.7';
+    const changefreq = !active ? 'monthly' : 'weekly';
+    urls.push({
+      loc: eventUrl(ev.id),
+      lastmod: today,
+      changefreq,
+      priority
+    });
+  }
+
+  const body = urls
+    .map(
+      (u) =>
+        `  <url>\n` +
+        `    <loc>${xmlEsc(u.loc)}</loc>\n` +
+        `    <lastmod>${xmlEsc(u.lastmod)}</lastmod>\n` +
+        `    <changefreq>${u.changefreq}</changefreq>\n` +
+        `    <priority>${u.priority}</priority>\n` +
+        `  </url>`
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+function buildHomepageJsonLd(events, today) {
+  const active = events
+    .filter((ev) => ev && ev.id && getEventEndIso(ev) >= today)
+    .sort((a, b) => {
+      const aDated = a.scheduleType === 'dated' ? 0 : 1;
+      const bDated = b.scheduleType === 'dated' ? 0 : 1;
+      if (aDated !== bDated) return aDated - bDated;
+      return getEventStartIso(a, today).localeCompare(getEventStartIso(b, today));
+    });
+
+  const topEvents = active.slice(0, 30);
+
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE}/#organization`,
+        name: 'GO KIDS HK',
+        alternateName: ['GO KIDS HONG KONG', 'GO KIDS HK 香港親子活動月曆'],
+        url: `${SITE}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE}/icon-512.png`,
+          width: 512,
+          height: 512
+        }
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        name: 'GO KIDS HK｜香港親子活動月曆',
+        alternateName: 'GO KIDS HK',
+        url: `${SITE}/`,
+        inLanguage: ['zh-HK', 'en-HK'],
+        description:
+          '每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。',
+        publisher: { '@id': `${SITE}/#organization` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${SITE}/?q={search_term_string}`
+          },
+          'query-input': 'required name=search_term_string'
+        }
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE}/#featured-events`,
+        name: '香港最新親子活動及週末好去處',
+        numberOfItems: topEvents.length,
+        itemListElement: topEvents.map((ev, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: eventUrl(ev.id),
+          name: ev.title,
+          item: {
+            '@type': 'Event',
+            name: ev.title,
+            url: eventUrl(ev.id),
+            startDate: `${getEventStartIso(ev, today)}T10:00:00+08:00`,
+            endDate: `${getEventEndIso(ev)}T20:00:00+08:00`,
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            eventStatus: 'https://schema.org/EventScheduled',
+            image: resolveImageUrl(ev.imageUrl),
+            location: {
+              '@type': 'Place',
+              name: ev.location || ev.district || '香港',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: ev.district || 'Hong Kong',
+                addressCountry: 'HK'
+              }
+            }
+          }
+        }))
+      }
+    ]
+  };
+
+  // Prevent </script> injection inside JSON-LD
+  const safeJson = JSON.stringify(graph, null, 2).replace(/<\/script/gi, '<\\/script');
+  return `<script type="application/ld+json">\n${safeJson}\n  </script>`;
+}
+
+function buildNoscriptList(events, today) {
+  const active = events
+    .filter((ev) => ev && ev.id && getEventEndIso(ev) >= today)
+    .slice(0, 80);
+
+  const items = active
+    .map((ev) => {
+      const meta = [ev.district, ev.costSummary].filter(Boolean).join('，');
+      const titleSafe = String(ev.title || '').replace(/[—–]/g, ' ').replace(/[·•]/g, ' ');
+      const metaSafe = meta.replace(/[—–]/g, '至').replace(/[·•]/g, '，');
+      return `      <li><a href="/event/${encodeURIComponent(ev.id)}">${htmlEsc(titleSafe)}</a>${metaSafe ? `（${htmlEsc(metaSafe)}）` : ''}</li>`;
+    })
+    .join('\n');
+
+  return (
+    `<noscript>\n` +
+    `    <section class="noscript-directory" style="max-width:860px;margin:24px auto;padding:16px;font-family:sans-serif;line-height:1.6;">\n` +
+    `      <h2>GO KIDS HK｜香港親子活動目錄（最新 ${active.length} 項）</h2>\n` +
+    `      <p>每日更新香港親子活動、週末好去處、免費商場活動、工作坊、市集及展覽。<a href="/events">瀏覽完整活動目錄頁</a></p>\n` +
+    `      <ul>\n${items}\n      </ul>\n` +
+    `    </section>\n` +
+    `  </noscript>`
+  );
+}
+
+function replaceBlock(html, startMarker, endMarker, replacement) {
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return null;
+  return html.slice(0, startIdx + startMarker.length) + '\n  ' + replacement + '\n  ' + html.slice(endIdx);
+}
+
+export function runSeoBuild() {
+  const dataPath = path.join(__dirname, 'events-data.json');
+  const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  const events = Array.isArray(data.events) ? data.events : [];
+  const today = getTodayHkIso();
+
+  // 1. Write sitemap.xml
+  const sitemapXml = buildSitemap(events, today);
+  fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  // 2. Update index.html markers if present
+  const indexPath = path.join(__dirname, 'index.html');
+  let html = fs.readFileSync(indexPath, 'utf8');
+  let changed = false;
+
+  const updatedJsonLd = replaceBlock(
+    html,
+    '<!-- SEO-JSONLD-START -->',
+    '<!-- SEO-JSONLD-END -->',
+    buildHomepageJsonLd(events, today)
+  );
+  if (updatedJsonLd !== null) {
+    html = updatedJsonLd;
+    changed = true;
+  }
+
+  const updatedNoscript = replaceBlock(
+    html,
+    '<!-- SEO-NOSCRIPT-START -->',
+    '<!-- SEO-NOSCRIPT-END -->',
+    buildNoscriptList(events, today)
+  );
+  if (updatedNoscript !== null) {
+    html = updatedNoscript;
+    changed = true;
+  }
+
+  if (changed) {
+    fs.writeFileSync(indexPath, html, 'utf8');
+  }
+
+  const activeCount = events.filter((ev) => ev && ev.id && getEventEndIso(ev) >= today).length;
+  console.log(`SEO built: sitemap.xml (${events.length + 3} URLs, ${activeCount} active events) + index.html structured data.`);
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  runSeoBuild();
+}
