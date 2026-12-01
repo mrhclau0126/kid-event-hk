@@ -121,7 +121,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-01.md",
         "updated": "2026年12月1日",
-        "count": 17
+        "count": 23
       },
       {
         "name": "活動清單.md",
@@ -129,7 +129,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T06:18:11.148Z"
+    "syncedAt": "2026-12-01T06:40:28.992Z"
   },
   "events": [
     {
@@ -8075,6 +8075,334 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-rainbowtree-nel.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://forms.gle/gRXeXSqXrEAQeBrk7"
+    },
+    {
+      "id": "大埔嘉道理農場暨植物園-小小冬日探險家-2026-11-歲以下兒童免費入場",
+      "title": "大埔嘉道理農場暨植物園「小小冬日探險家 2026」（11 歲以下兒童免費入場）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊"
+      ],
+      "dateText": "2026年12月1日至2027年1月4日 09:30–17:00（逢星期五、六、日加設「森林朋友聖誕會」及天然素材聖誕吊飾工作坊；最後入場 16:00）",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士於嘉道理農場下車）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "嘉道理農場暨植物園設有訪客停車場（車位有限，須預先於官網預約車位或乘搭 64K 巴士前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。活動期內 11 歲或以下兒童免入場費兼獲贈「探索家貼紙地圖」；成人標準入場費 $50（現場捐助 $50 或以上可參與森林朋友聖誕吊飾工作坊；另有「貓頭鷹圖騰鉛筆親子木刻工作坊」$680／親子對）",
+      "costSummary": "$50–$680",
+      "summary": "嘉道理農場 70 週年冬季大型親子活動，小朋友憑「探索家貼紙地圖」穿梭下山區 17 個展區認識獲救動物大使，週末仲可以用松果及樹片親手整聖誕吊飾兼近距離觀察動物。戶外山區，天氣敏感。",
+      "links": [
+        {
+          "label": "嘉道理農場官方活動頁",
+          "url": "https://www.kfbg.org/tc/events/little-winter-explorers-2026"
+        }
+      ],
+      "sourceLabel": "嘉道理農場官方活動頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-01",
+        "end": "2027-01-04"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        5,
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "09:30–17:00",
+      "imageUrl": "./official-photos/20261201-kfbg-winter.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/little-winter-explorers-2026"
+    },
+    {
+      "id": "嘉道理農場暨植物園-童遊自然-週末自然為本親子遊樂小組-2-3-歲",
+      "title": "嘉道理農場暨植物園「童遊自然」週末自然為本親子遊樂小組（2–3 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月12日、12月19日、12月26日、2027年1月2日（B 班 10:00–13:00／C 班 14:30–17:30）；2027年1月9日、1月16日、1月23日、1月30日（D 班 10:00–13:00／E 班 14:30–17:30）",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站／太和站轉乘 64K 號巴士直達）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "嘉道理農場訪客停車場（須預先預約車位，或乘搭 64K 巴士直達正門）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。$2,400／每班共 4 節（每對親子 1 位 2–3 歲幼兒及 1 位家長，已包入場費；每班限 10 對親子，廣東話授課）",
+      "costSummary": "$2,400",
+      "summary": "專為 2 至 3 歲（36 個月或以下）幼兒設計嘅四節森林感官遊樂小組，結合赤腳踏草地、五感森林探索、天然素材感官遊戲、與動物護理員交流及親子共讀，培養幼兒自然好奇心。戶外山林，天氣敏感。",
+      "links": [
+        {
+          "label": "嘉道理農場「童遊自然」報名頁",
+          "url": "https://www.kfbg.org/tc/events/wonders-in-naturenature-based-parent-child-playgroupweekend-2026-27"
+        }
+      ],
+      "sourceLabel": "嘉道理農場「童遊自然」報名頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26",
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–13:00",
+      "imageUrl": "./official-photos/20261201-kfbg-playgroup.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/wonders-in-naturenature-based-parent-child-playgroupweekend-2026-27"
+    },
+    {
+      "id": "馬鞍山大水坑-hk-forest-adventures-聖誕薑餅屋親子慶典-幼兒森林聖誕營-2-6-歲",
+      "title": "馬鞍山大水坑 HK Forest Adventures「聖誕薑餅屋親子慶典」＆ 幼兒森林聖誕營（2–6 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月13日 10:00–12:30（聖誕薑餅屋親子慶典，適合 2–6 歲）；2026年12月30日及12月31日 10:00–12:30（Junior 幼兒兩日森林聖誕營，適合 2–4 歲）",
+      "location": "沙田馬鞍山大水坑 HK Forest Adventures 戶外森林營地（港鐵大水坑站步行前往，成功報名後獲發集合位置指引）",
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
+      "parking": "鄰近馬鞍山錦泰苑或欣安邨一帶時租停車場（建議乘港鐵屯馬綫至大水坑站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。12 月 13 日聖誕薑餅屋親子慶典 $560／家庭（1 大 1 小，適合 2–6 歲）；12 月 30–31 日 Junior 幼兒兩日森林營 $1,200／親子對（適合 2–4 歲，額外家長可付費同行；英粵雙語，每場限 12 組家庭）",
+      "costSummary": "$560–$1,200",
+      "summary": "本地人氣森林學校 HK Forest Adventures 舉辦嘅戶外親子聖誕體驗，喺大自然樹林間一齊焗曲奇、飲熱朱古力、合力砌聖誕薑餅屋，兩日幼兒營仲有泥土彩繪、森林故事同漫步探索，風雨無阻。",
+      "links": [
+        {
+          "label": "HK Forest Adventures 官網",
+          "url": "https://www.hkforestadventures.com/"
+        }
+      ],
+      "sourceLabel": "HK Forest Adventures 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–12:30",
+      "imageUrl": "./official-photos/20261201-hkforest-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkforestadventures.com/"
+    },
+    {
+      "id": "馬鞍山大水坑-hk-forest-adventures-聖誕一日森林歷險營-兩日木工玩具營-4-8-歲",
+      "title": "馬鞍山大水坑 HK Forest Adventures「聖誕一日森林歷險營 ＆ 兩日木工玩具營」（4–8 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月23日、12月30日、12月31日 10:00–15:00（聖誕一日森林歷險營）；2026年12月21日–12月22日及12月28日–12月29日 10:00–15:00（聖誕兩日木工玩具營）",
+      "location": "沙田馬鞍山大水坑 HK Forest Adventures 戶外森林營地（港鐵大水坑站步行前往）",
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
+      "parking": "鄰近馬鞍山錦泰苑或欣安邨時租停車場（乘港鐵大水坑站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。聖誕一日森林歷險營（5 小時）$980／位；聖誕兩日木工玩具營（每日 5 小時）$1,900／位（適合 4–8 歲小朋友獨立參加，英粵雙語導師帶領）",
+      "costSummary": "$980–$1,900",
+      "summary": "零電子螢幕戶外放電假期營！一日森林營包括攀爬、執樹枝砌聖誕樹、自然障礙賽、尋昆蟲及營火燒綿花糖；兩日木工營更讓小朋友用真實工具親手做木車／木船及可動機械小老鼠帶返屋企。戶外場地，天氣敏感。",
+      "links": [
+        {
+          "label": "HK Forest Adventures 官網",
+          "url": "https://www.hkforestadventures.com/"
+        }
+      ],
+      "sourceLabel": "HK Forest Adventures 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–15:00",
+      "imageUrl": "./official-photos/20261201-hkforest-camp.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkforestadventures.com/"
+    },
+    {
+      "id": "大埔鳳園蝴蝶保育區-每月鳳園蝴蝶節-節氣導賞-工作坊及迷你農攤",
+      "title": "大埔鳳園蝴蝶保育區「每月鳳園蝴蝶節：節氣導賞、工作坊及迷你農攤」",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月27日 10:30–11:30 及 12:00–13:00、2027年1月31日 10:30–11:30 及 12:00–13:00（每月最後一個星期日舉行）",
+      "location": "大埔汀角路鳳園村 150 號鳳園蝴蝶保育區（港鐵大埔墟站轉乘 20P 專線小巴至鳳園總站步行約 2 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "鳳園村公眾泊車位極少，強烈建議乘港鐵大埔墟站轉乘 20P 專線小巴或的士前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。導賞、工作坊及迷你農攤活動由鄉郊保育資助計劃贊助免活動費，惟訪客入園須先購買個人參觀即日通行證 $20（適合親子及公眾，名額有限須網上預先登記）",
+      "costSummary": "$20",
+      "summary": "環保協進會於大埔鳳園蝴蝶保育區每月最後一個星期日舉辦嘅「節氣主題」生態日，由導賞員帶大小朋友尋訪冬日越冬蝴蝶、玩自然手作坊兼行本地復育迷你農攤。戶外保育區，天氣敏感。",
+      "links": [
+        {
+          "label": "鳳園蝴蝶保育區每月蝴蝶節官網",
+          "url": "https://www.fungyuen.org/monthlybf"
+        }
+      ],
+      "sourceLabel": "鳳園蝴蝶保育區每月蝴蝶節官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-27",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–11:30",
+      "imageUrl": "./official-photos/20261201-fungyuen-butterfly.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.fungyuen.org/monthlybf"
+    },
+    {
+      "id": "香港觀鳥會-hkbws-魚塘雙年慶-2027-漁民體驗工作坊之體能之巔-元朗聯興圍魚塘親子團",
+      "title": "香港觀鳥會（HKBWS）「魚塘雙年慶 2027：漁民體驗工作坊之體能之巔」（元朗聯興圍魚塘親子團）",
+      "tags": [
+        "免費",
+        "戶外",
+        "大自然",
+        "人文",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2027年1月24日 13:30–17:00（親子團；另設 2027年1月23日 09:00–12:30 及 13:30–17:00 成人團）",
+      "location": "元朗聯興圍魚塘（由香港觀鳥會安排交通／集合詳情，成功報名後通知）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "魚塘區不設公眾停車場，請按主辦機構確認電郵之集合交通安排前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "鄉郊保育資助計劃資助免費報名參加（名額有限，火熱報名中；親子團適合家長陪同小朋友走入元朗魚塘邊玩邊學濕地生態）",
+      "costSummary": "免費",
+      "summary": "香港觀鳥會全新「魚塘雙年慶 2027」頭炮親子體驗！走入平日難得一探嘅元朗聯興圍魚塘，透過遊戲化漁民體驗任務親身學香港淡水魚「養魚七部曲」，同時觀察冬季候鳥及黑臉琵鷺棲息地。戶外魚塘，天氣敏感。",
+      "links": [
+        {
+          "label": "香港觀鳥會魚塘雙年慶 2027 官網",
+          "url": "https://cms.hkbws.org.hk/cms/fishpond-biennial-event-2027"
+        }
+      ],
+      "sourceLabel": "香港觀鳥會魚塘雙年慶 2027 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-23",
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:30–17:00",
+      "imageUrl": "./official-photos/20261201-hkbws-fishpond.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://cms.hkbws.org.hk/cms/fishpond-biennial-event-2027"
     }
   ]
 };

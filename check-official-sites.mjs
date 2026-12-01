@@ -49,6 +49,10 @@ const WATCH_SOURCES = [
   { id: 'hkfyg_organicfarm', tier: 'official', kind: 'html', name: '青協賽馬會有機農莊', url: 'https://www.organicfarm.hk/zh-hant/pages/farm-tour' },
   { id: 'ymca_wkscamp', tier: 'official', kind: 'html', name: 'YMCA 烏溪沙青年新村', url: 'https://wkscamp.ymca.org.hk/' },
   { id: 'plk_fund', tier: 'official', kind: 'html', name: '保良局社區及慈善活動', url: 'https://www.poleungkuk.org.hk/support-us/fund-raising-activities' },
+  { id: 'hkforest', tier: 'official', kind: 'html', name: 'HK Forest Adventures（大水坑森林學校）', url: 'https://www.hkforestadventures.com/' },
+  { id: 'fungyuen', tier: 'official', kind: 'html', name: '大埔鳳園蝴蝶保育區（環保協進會）', url: 'https://www.fungyuen.org/monthlybf' },
+  { id: 'hkbws', tier: 'official', kind: 'html', name: '香港觀鳥會 HKBWS（魚塘／自然教育）', url: 'https://cms.hkbws.org.hk/cms/fishpond-biennial-event-2027' },
+  { id: 'playright', tier: 'official', kind: 'html', name: '智樂兒童遊樂協會 Playright', url: 'https://www.playright.org.hk/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/' },
 
   // --- Major HK Malls ---
   { id: 'onenorth', tier: 'official', kind: 'html', name: '元朗朗壹廣場 One North', url: 'https://www.onenorth.com.hk/tc/whats-on/happenings/' },
