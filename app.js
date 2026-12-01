@@ -1561,6 +1561,8 @@
       renderAll();
     } else if (action.type === 'addEvent') {
       openAddEventModal();
+    } else if (action.type === 'schedule' && action.eventId) {
+      openScheduleModal({ eventId: action.eventId, date: action.date || undefined });
     } else if (action.type === 'hide' && action.eventId) {
       if (!state.hiddenIds.has(action.eventId)) toggleHidden(action.eventId);
     }
@@ -1915,7 +1917,8 @@
   }
 
   function renderCalendarLink(ev, dateIso, extraClass = '') {
-    return `<a class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" href="${esc(calendarUrl(ev, dateIso))}" target="_blank" rel="noopener noreferrer" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入日曆">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span></a>`;
+    // Opens the members' 我的行程 sheet (date and time filled in), not Google Calendar.
+    return `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" data-plan-schedule="${esc(ev.id)}" data-date="${esc(dateIso)}" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入我的行程">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span>${ICONS.memberLock}</button>`;
   }
 
   // --- Share one event with friends ---
@@ -3887,8 +3890,9 @@
     el.hidden = !msg;
   }
 
-  function openScheduleModal({ eventId, planId, date } = {}) {
+  function openScheduleModal({ eventId, planId, date, note } = {}) {
     if (!state.user) {
+      if (eventId) setPendingAuthAction({ type: 'schedule', eventId, date: date || '' });
       openAuthModal('plan');
       return;
     }
@@ -3913,7 +3917,7 @@
     const hours = plan ? null : getEventTimeRange(ev, defaultDate);
     set('scheduleTime', plan ? plan.time : hours.start);
     set('scheduleEndTime', plan ? plan.endTime : hours.end);
-    set('scheduleNote', plan ? plan.note : '');
+    set('scheduleNote', plan ? plan.note : note || '');
     const removeBtn = document.getElementById('scheduleRemoveBtn');
     if (removeBtn) removeBtn.hidden = !plan;
     setScheduleStatus('');
@@ -4127,9 +4131,8 @@
                   </div>
                 </div>
               </div>
-              <div class="dir-actions saved-actions">
-                ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet" data-plan-schedule="${esc(ev.id)}">${ICONS.clock}<span>${planned ? '改時間' : '排時間'}</span></button>`}
-                ${renderCalendarLink(ev, defaultDate, expired ? 'span-2' : '')}
+              <div class="dir-actions${expired ? '' : ' saved-actions'}">
+                ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan span-2" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入我的行程 ${formatShortDate(defaultDate)}`}</span></button>`}
                 ${renderSaveIconButton(ev)}
                 <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
@@ -4346,15 +4349,16 @@
       </div>
 
       <div class="detail-planner-box">
-        <p class="planner-box-title">加入日曆</p>
-        <label for="detailPlanNote" class="sr-only">備忘（會一齊加入日曆）</label>
+        <p class="planner-box-title">加入我的行程</p>
+        <label for="detailPlanNote" class="sr-only">備忘（會一齊加入我的行程）</label>
         <textarea id="detailPlanNote" class="text-input text-area planner-note" rows="2" placeholder="備忘（例如：14:30 到、帶替換衫）"></textarea>
         <div class="planner-controls">
           <label for="detailPlanDate" class="sr-only">選擇日期</label>
           <input type="date" id="detailPlanDate" class="text-input" value="${esc(defaultPlanDate)}">
           <button type="button" class="btn btn-primary" id="detailAddPlanBtn" data-event-id="${esc(ev.id)}">
             ${ICONS.addToPlan}
-            <span>加入日曆</span>
+            <span>加入我的行程</span>
+            ${ICONS.memberLock}
           </button>
         </div>
       </div>
@@ -5382,8 +5386,7 @@
         const evId = detailPlanBtn.dataset.eventId;
         const dateVal = (document.getElementById('detailPlanDate') || {}).value || state.selectedDate;
         const noteVal = (document.getElementById('detailPlanNote') || {}).value || '';
-        const ev = getAllEventsIncludingArchived().find((item) => item.id === evId);
-        if (ev) window.open(calendarUrl(ev, dateVal, noteVal), '_blank', 'noopener');
+        openScheduleModal({ eventId: evId, date: dateVal, note: noteVal });
         return;
       }
 

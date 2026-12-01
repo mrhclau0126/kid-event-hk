@@ -5707,3 +5707,16 @@ body.has-lightbox {
     min-width: 44px;
   }
 }
+
+/* 加入日曆 opens the members' 我的行程: a small corner lock until signed in, so the date never gets cut */
+.btn-add-to-plan {
+  position: relative;
+}
+
+.btn-add-to-plan .member-lock {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  width: 12px;
+  height: 12px;
+}
