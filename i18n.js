@@ -245,6 +245,7 @@
     '劇場': 'Theatre',
     '博物館': 'Museum',
     '歷史': 'History',
+    '已收埋': 'Hidden',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',

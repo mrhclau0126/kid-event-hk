@@ -4201,13 +4201,13 @@
       ${renderEventGallery(ev)}
       <h2 class="detail-title" id="detailTitle">${esc(ev.title)}</h2>
       <div class="detail-share-row">
-        <button type="button" class="btn btn-secondary" data-share-event="${esc(ev.id)}">${ICONS.share}<span>分享畀朋友</span></button>
+        <button type="button" class="btn btn-secondary" data-share-event="${esc(ev.id)}" aria-label="分享畀朋友">${ICONS.share}<span>分享</span></button>
         <button type="button" class="btn btn-secondary" data-toggle-save="${esc(ev.id)}" aria-label="收藏活動" aria-pressed="${saved}">
           ${ICONS.heart}
           <span>${saved ? '已收藏' : window.GK_I18N && window.GK_I18N.lang === 'en' ? 'Save' : '收藏'}</span>
           ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
         </button>
-        <button type="button" class="btn btn-secondary hide-btn" data-toggle-hide="${esc(ev.id)}" aria-pressed="${Boolean(state.user) && state.hiddenIds.has(ev.id)}">${ICONS.eyeOff}<span>${state.user && state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣'}</span>${ICONS.memberLock}</button>
+        <button type="button" class="btn btn-secondary hide-btn" data-toggle-hide="${esc(ev.id)}" aria-pressed="${Boolean(state.user) && state.hiddenIds.has(ev.id)}" aria-label="${state.user ? (state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣') : '我不感興趣（會員功能，登入後可用）'}">${ICONS.eyeOff}<span>${state.user && state.hiddenIds.has(ev.id) ? '已收埋' : '不感興趣'}</span>${ICONS.memberLock}</button>
       </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
