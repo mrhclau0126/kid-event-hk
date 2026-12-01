@@ -3,7 +3,9 @@
 .env.*
 auto-push.log
 official-watch-state.json
+threads-watch-state.json
 待查新變動.md
+待查Threads新線索.md
 supabase/.temp
 *.tmp
 Thumbs.db
