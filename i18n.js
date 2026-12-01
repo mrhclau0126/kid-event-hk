@@ -271,6 +271,10 @@
     'GO KIDS HK 創辦人 - Gilbert Lau': 'Gilbert Lau, founder of GO KIDS HK',
     '收埋已過嘅日子': 'Hide past days',
     '活動詳情': 'Event details',
+    '已去': 'Been there',
+    '改返未去': 'Not been yet',
+    '已改返未去': 'Marked as not been yet',
+    '已標記「已去」，收咗去最底': 'Marked as been there and moved to the bottom',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
@@ -318,7 +322,8 @@
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
   const PATTERNS = [
-    ['已過 {} 日・{} 項行程', '{0} past days · {1} planned'],
+    ['排入 {}', 'Plan {0}'],
+    ['已去／已結束 {} 項', 'Been there / ended: {0}'],
     ['排入我的行程 {}', 'Plan for {0}'],
     ['登入唔到：{}', 'Could not sign in: {0}'],
     ['{} 項行程', '{0} planned'],

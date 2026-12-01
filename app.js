@@ -121,7 +121,6 @@
     customEvents: [],
     plans: [], // [{ id, eventId, date, time, endTime, note, done }]
     planCalAnchor: null, // 我的行程 calendar: a date inside the shown range
-    planPastOpen: false, // 我的行程 calendar: show the days already gone this week
     savedIds: new Set(),
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
@@ -3984,11 +3983,7 @@
     const end = days[6];
     const plans = signedIn ? state.plans.filter((p) => allMap.has(p.eventId)) : [];
 
-    // Days already gone this week fold into one row so today sits near the top.
-    const pastDays = days.filter((d) => d < today);
-    const foldPast = pastDays.length > 0 && pastDays.length < 7 && !state.planPastOpen;
     const rows = days
-      .filter((d) => !(foldPast && d < today))
       .map((d) => {
         const dt = parseIso(d);
         const isToday = d === today;
@@ -4019,14 +4014,6 @@
       })
       .join('');
 
-    const pastPlanCount = plans.filter((p) => p.date >= start && p.date < today).length;
-    const pastToggle =
-      pastDays.length > 0 && pastDays.length < 7
-        ? `<button type="button" class="pc-past-toggle" data-plan-past-toggle aria-expanded="${!foldPast}">
-            <span>${foldPast ? `已過 ${pastDays.length} 日・${pastPlanCount} 項行程` : '收埋已過嘅日子'}</span>
-            <svg class="pc-past-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-          </button>`
-        : '';
     const scheduledCount = plans.filter((p) => p.date >= start && p.date <= end).length;
     host.innerHTML = `
       <div class="pc-card${signedIn ? '' : ' is-locked'}">
@@ -4039,7 +4026,7 @@
           </div>
           ${signedIn ? `<span class="mono-stat pc-count">${scheduledCount} 項行程</span>` : ''}
         </div>
-        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${pastToggle}${rows}</div>
+        <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${rows}</div>
         ${
           signedIn
             ? ''
@@ -4070,6 +4057,40 @@
 
   // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
   let scheduleCtx = null;
+
+  function isVisited(eventId) {
+    return state.plans.some((p) => p.eventId === eventId && p.done);
+  }
+
+  // Mark or unmark 已去. With no plan yet, a plan for today carries the mark (auto, removed again on undo).
+  function toggleVisited(eventId) {
+    const visited = isVisited(eventId);
+    const mine = state.plans.filter((p) => p.eventId === eventId);
+    if (visited) {
+      state.plans = state.plans.filter((p) => !(p.eventId === eventId && p.auto));
+      state.plans.forEach((p) => {
+        if (p.eventId === eventId) p.done = false;
+      });
+    } else if (mine.length) {
+      mine.forEach((p) => {
+        p.done = true;
+      });
+    } else {
+      state.plans.push({
+        id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        eventId,
+        date: getTodayIso(),
+        time: '',
+        endTime: '',
+        note: '',
+        done: true,
+        auto: true
+      });
+    }
+    savePlans();
+    renderAll();
+    showToast(visited ? '已改返未去' : '已標記「已去」，收咗去最底');
+  }
   let openEventHook = null; // set where the detail drawer opener lives
 
   function setScheduleStatus(msg) {
@@ -4104,6 +4125,8 @@
     if (name) name.textContent = ev.title;
     const route = document.getElementById('scheduleRouteLink');
     if (route) route.href = googleMapsUrl(ev);
+    const visitedLabel = document.querySelector('#scheduleVisitedBtn span');
+    if (visitedLabel) visitedLabel.textContent = isVisited(evId) ? '改返未去' : '已去';
     set('scheduleDate', plan ? plan.date : defaultDate);
     const hours = plan ? null : getEventTimeRange(ev, defaultDate);
     set('scheduleTime', plan ? plan.time : hours.start);
@@ -4180,9 +4203,15 @@
         openAuthModal('save');
         return;
       }
-      if (e.target.closest('[data-plan-past-toggle]')) {
-        state.planPastOpen = !state.planPastOpen;
-        renderPlanView();
+      if (e.target.closest('#scheduleVisitedBtn') && scheduleCtx) {
+        const evId = scheduleCtx.eventId;
+        closeScheduleModal();
+        toggleVisited(evId);
+        return;
+      }
+      const visitedBtn = e.target.closest('[data-toggle-visited]');
+      if (visitedBtn) {
+        toggleVisited(visitedBtn.dataset.toggleVisited);
         return;
       }
       if (e.target.closest('#scheduleDetailBtn') && scheduleCtx) {
@@ -4282,6 +4311,7 @@
             today;
           const firstLink = ev.links && ev.links[0];
           const expired = isEventExpired(ev, today);
+          const visited = isVisited(ev.id);
           return `
             <div class="plan-row">
               <div class="plan-left">
@@ -4290,6 +4320,7 @@
                   <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
                   <div class="item-badges">
                     ${expired ? '<span class="tag tag-archived">已結束</span>' : ''}
+                    ${visited ? '<span class="tag tag-visited">已去</span>' : ''}
                     ${planned ? '<span class="tag tag-free">已排入行程</span>' : ''}
                     ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
                     ${ev.dateText ? `<span class="tag">${esc(ev.dateText.slice(0, 32))}${ev.dateText.length > 32 ? '…' : ''}</span>` : ''}
@@ -4301,7 +4332,8 @@
                 </div>
               </div>
               <div class="dir-actions${expired ? '' : ' saved-actions'}">
-                ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan span-2" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入我的行程 ${formatShortDate(defaultDate)}`}</span></button>`}
+                ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入 ${formatShortDate(defaultDate)}`}</span></button>`}
+                ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>`}
                 ${renderSaveIconButton(ev)}
                 <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
@@ -4311,15 +4343,16 @@
           `;
       };
       // Ended events sit in a collapsed group at the bottom so the live ones stay on top.
-      const endedEvents = savedEvents.filter((ev) => isEventExpired(ev, today));
-      const liveEvents = savedEvents.filter((ev) => !isEventExpired(ev, today));
+      const isDoneWith = (ev) => isEventExpired(ev, today) || isVisited(ev.id);
+      const endedEvents = savedEvents.filter(isDoneWith);
+      const liveEvents = savedEvents.filter((ev) => !isDoneWith(ev));
       const savedRows =
         liveEvents.map(renderSavedRow).join('') +
         (endedEvents.length
           ? `
             <details class="plan-ended" data-plan-ended${state.planEndedOpen ? ' open' : ''}>
               <summary class="plan-ended-summary">
-                <span>已結束 ${endedEvents.length} 項</span>
+                <span>已去／已結束 ${endedEvents.length} 項</span>
                 <svg class="plan-ended-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </summary>
               ${endedEvents.map(renderSavedRow).join('')}
