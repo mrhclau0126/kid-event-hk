@@ -946,5 +946,99 @@
     "kind": "official-event",
     "via": "manual-capture",
     "note": "Official HKCCA x Eco Institute Tree Carnival Dec 5 2026 poster downloaded from etnet and verified visually"
+  },
+  "香港芭蕾舞團-胡桃夾子-香港聖誕之旅-香港文化中心大劇院": {
+    "url": "./official-photos/20261201-hkb-nutcracker.jpg",
+    "source": "https://www.popticket.hk/event/hkb-the-nutcracker26",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Hong Kong Ballet The Nutcracker 2026 poster verified visually"
+  },
+  "香港管弦樂團-香港兒童合唱團-節慶華彩-張貝芝的夢幻聖誕樂章-香港文化中心": {
+    "url": "./official-photos/20261201-hkphil-joyce-xmas.jpg",
+    "source": "https://www.hkphil.org/tc/concert/festive-cadenza-once-in-a-christmas-dream-with-joyce-cheung",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK Phil x Hong Kong Children's Choir Christmas concert banner verified visually"
+  },
+  "香港管弦樂團-欽米尼亞尼卓夫的胡桃夾子-管弦樂音樂會-香港文化中心": {
+    "url": "./official-photos/20261201-hkphil-nutcracker.jpg",
+    "source": "https://www.hkphil.org/tc/concert/unicom-proudly-presents-maxim-emelyanychev-conducts-the-nutcracker",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official HK Phil Nutcracker concert banner verified visually"
+  },
+  "香港小交響樂團-聖誕頌歌-a-ceremony-of-carols-香港大會堂音樂廳": {
+    "url": "./official-photos/20261201-hksl-carols.jpg",
+    "source": "https://www.popticket.hk/event/hksl-261205",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Hong Kong Sinfonietta A Ceremony of Harp & Carols Dec 5 2026 poster verified visually"
+  },
+  "香港聖樂團七十周年-聖誕感恩頌-詩班及兒童合唱音樂會-香港文化中心": {
+    "url": "./official-photos/20261201-oratorio-xmas.jpg",
+    "source": "https://www.oratorio.org.hk/web/zh/2026-12-13-concert-2/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Hong Kong Oratorio Society 70th Anniversary Christmas concert poster verified visually"
+  },
+  "康文署-冬日開懷集-厘米概念-小蟻大暴走-跨媒體兒童劇場-香港文化中心": {
+    "url": "./official-photos/20261201-lcsd-ants.jpg",
+    "source": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2004.html",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official LCSD Cheers Winter series Antnetic Lost children's theatre poster verified visually"
+  },
+  "康文署-冬日開懷集-韓國-ssak-創意劇團-幻想空間-偶戲劇場-沙田大會堂": {
+    "url": "./official-photos/20261201-lcsd-55434.jpg",
+    "source": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/f_entertainment/groups_2013.html",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official LCSD Cheers Winter series SSAK Dream Space puppet theatre poster verified visually"
+  },
+  "普劇場-cinderella-聖誕奇緣-合家歡聖誕音樂劇-屯門大會堂": {
+    "url": "./official-photos/20261201-poptheatre-cinderella.jpg",
+    "source": "https://poptheatre.hk/blog/%E6%99%AE-%E5%8A%87%E5%A0%B4-%E8%81%96%E8%AA%95%E5%90%88%E5%AE%B6%E6%AD%A1%E9%9F%B3%E6%A8%82%E5%8A%87%E5%A0%B4%E3%80%8Acinderella-%E8%81%96%E8%AA%95%E5%A5%87%E7%B7%A3%E3%80%8B/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official POP Theatre Cinderella Christmas Musical 2026 poster verified visually"
+  },
+  "中環聖約翰座堂-st-john-s-cathedral-聖誕馬槽崇拜-聖嬰劇及詩班頌歌": {
+    "url": "./official-photos/20261201-stjohns-cathedral.jpg",
+    "source": "https://www.stjohnscathedral.org.hk/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "St. John's Cathedral Hong Kong landmark photo + Cecilian Singers choir concert gallery verified visually",
+    "gallery": [
+      "./official-photos/20261201-stjohns-carols.jpg"
+    ]
+  },
+  "island-ecc-鰂魚涌-kids-club-fx-聖誕親子音樂派對-及平安夜家庭崇拜": {
+    "url": "./official-photos/20261201-islandecc-xmas.jpg",
+    "source": "https://www.islandecc.hk/event/24535750-2026-12-24-christmas-eve-2026-tickets/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Island ECC Christmas Eve Candlelight Services banner verified visually"
+  },
+  "香港佑寧堂-union-church-半山-草地聖誕報佳音-carols-on-the-green-及家庭崇拜": {
+    "url": "./official-photos/20261201-union-carols.jpg",
+    "source": "https://www.unionchurchhk.org/event/24523223-2026-12-20-carols-on-the-green/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Union Church Carols on the Green Dec 20 2026 banner verified visually"
+  },
+  "saddleback-church-hong-kong-長沙灣-平安夜燭光家庭敬拜晚會": {
+    "url": "./official-photos/20261201-saddleback-xmas.jpg",
+    "source": "https://saddleback.com/events?campus=7",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Christmas at Saddleback Hong Kong 2026 banner verified visually"
+  },
+  "中國基督教播道會恩福堂-荔枝角-平安夜佈道會-尋-寶-及兒童聚會": {
+    "url": "./official-photos/20261201-yanfook-xmas.jpg",
+    "source": "https://www.yanfook.org.hk/zh-hk/activity-videos/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "note": "Official Yan Fook Church Dec 24 2026 Christmas Eve poster verified visually"
   }
 }

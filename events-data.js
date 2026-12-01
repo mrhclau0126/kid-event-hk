@@ -119,12 +119,17 @@ window.__KID_EVENTS_DATA__ = {
         "count": 24
       },
       {
+        "name": "新增-2026-12-01.md",
+        "updated": "2026年12月1日",
+        "count": 13
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年11月29日（星期日）早上（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-11-30T11:00:13.114Z"
+    "syncedAt": "2026-12-01T02:44:22.077Z"
   },
   "events": [
     {
@@ -7144,6 +7149,702 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/speakable-winter-farm-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://forms.gle/3N2L2zf9RViVKCrH7"
+    },
+    {
+      "id": "香港芭蕾舞團-胡桃夾子-香港聖誕之旅-香港文化中心大劇院",
+      "title": "香港芭蕾舞團《胡桃夾子：香港聖誕之旅》（香港文化中心大劇院）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月11日至12月27日（指定場次設香港小交響樂團現場伴奏，全長約 2 小時 5 分鐘含中場休息；出發前請查票務頁各日日夜場時間）",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心大劇院（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "香港文化中心不設公眾停車場，駕車可泊鄰近星光行、海港城、K11 MUSEA 或尖沙咀中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。錄音伴奏場次 $180–$1,080；香港小交響樂團現場伴奏場次 $260–$1,280（適合 3 歲或以上人士，一人一票憑票入場）",
+      "costSummary": "$180–$1,280",
+      "summary": "香港芭蕾舞團年度聖誕經典重頭戲，由衛承天編舞把柴可夫斯基《胡桃夾子》融入老香港奇幻色彩，大場面布景與華麗舞衣深受小朋友喜愛，室內劇院全天候落雨照睇。",
+      "links": [
+        {
+          "label": "PopTicket 官方購票頁",
+          "url": "https://www.popticket.hk/event/hkb-the-nutcracker26"
+        },
+        {
+          "label": "政府演藝節目資訊",
+          "url": "https://www.performing-arts.gov.hk/en/02550000000/0255000000008074.html"
+        }
+      ],
+      "sourceLabel": "PopTicket 官方購票頁、政府演藝節目資訊",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-11",
+        "end": "2026-12-27"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/20261201-hkb-nutcracker.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/hkb-the-nutcracker26"
+    },
+    {
+      "id": "香港管弦樂團-香港兒童合唱團-節慶華彩-張貝芝的夢幻聖誕樂章-香港文化中心",
+      "title": "香港管弦樂團 × 香港兒童合唱團《節慶華彩：張貝芝的夢幻聖誕樂章》（香港文化中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月22日 19:30–21:45、2026年12月23日 19:30–21:45",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心音樂廳（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、海港城或 K11 MUSEA 時租停車場（晚間節目建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。標準票 $260–$680（設本地全日制學生優惠及家庭套票 75 折優惠；音樂會招待 6 歲或以上人士）",
+      "costSummary": "$260–$680",
+      "summary": "由指揮廖國敏聯同得獎鋼琴家張貝芝、香港管弦樂團及香港兒童合唱團同台演出，結合原創作品與經典聖誕名曲，童聲合唱加管弦樂現場氣氛滿分，全長約 2 小時 15 分鐘。",
+      "links": [
+        {
+          "label": "香港管弦樂團官網",
+          "url": "https://www.hkphil.org/tc/concert/festive-cadenza-once-in-a-christmas-dream-with-joyce-cheung"
+        }
+      ],
+      "sourceLabel": "香港管弦樂團官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–21:45",
+      "imageUrl": "./official-photos/20261201-hkphil-joyce-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkphil.org/tc/concert/festive-cadenza-once-in-a-christmas-dream-with-joyce-cheung"
+    },
+    {
+      "id": "香港管弦樂團-欽米尼亞尼卓夫的胡桃夾子-管弦樂音樂會-香港文化中心",
+      "title": "香港管弦樂團《欽米尼亞尼卓夫的胡桃夾子》管弦樂音樂會（香港文化中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月18日 19:30–21:45、2026年12月19日 17:00–19:15",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心音樂廳（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、海港城或 K11 MUSEA 時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。標準票 $260–$680（設學生及家庭套票優惠；招待 3 歲或以上小朋友及家長）",
+      "costSummary": "$260–$680",
+      "summary": "港樂聖誕管弦樂專場，演繹柴可夫斯基《睡美人》選段、《胡桃夾子》第一組曲及莫扎特鋼琴協奏曲，星期六 17:00 黃昏場特別方便帶年幼小朋友提早感受交響樂魅力。",
+      "links": [
+        {
+          "label": "香港管弦樂團官網",
+          "url": "https://www.hkphil.org/tc/concert/unicom-proudly-presents-maxim-emelyanychev-conducts-the-nutcracker"
+        }
+      ],
+      "sourceLabel": "香港管弦樂團官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–21:45",
+      "imageUrl": "./official-photos/20261201-hkphil-nutcracker.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkphil.org/tc/concert/unicom-proudly-presents-maxim-emelyanychev-conducts-the-nutcracker"
+    },
+    {
+      "id": "香港小交響樂團-聖誕頌歌-a-ceremony-of-carols-香港大會堂音樂廳",
+      "title": "香港小交響樂團《聖誕頌歌 A Ceremony of Carols》（香港大會堂音樂廳）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "人文",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 20:00–21:45",
+      "location": "中環愛丁堡廣場 5 號香港大會堂音樂廳（港鐵中環站 K 出口／香港站 A 出口步行約 7 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "香港大會堂停車場（愛丁堡廣場地庫時租車位）或鄰近天星碼頭多層停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。學生及特惠票 $120、標準票 $240–$580（城市售票網及 PopTicket 發售）",
+      "costSummary": "$120–$580",
+      "summary": "香港大會堂場地伙伴聖誕音樂會，由香港小交響樂團聯同維也納愛樂豎琴首席蕾娜姿及合唱團 NOĒMA 演繹布列頓《聖誕頌歌儀式》及巴赫《尊主頌》，感受聖樂與豎琴交織的節日氛圍。",
+      "links": [
+        {
+          "label": "PopTicket 官方購票頁",
+          "url": "https://www.popticket.hk/event/hksl-261205"
+        },
+        {
+          "label": "政府演藝節目資訊",
+          "url": "https://www.performing-arts.gov.hk/tc/02550000000/0255000000008056.html"
+        }
+      ],
+      "sourceLabel": "PopTicket 官方購票頁、政府演藝節目資訊",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–21:45",
+      "imageUrl": "./official-photos/20261201-hksl-carols.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/hksl-261205"
+    },
+    {
+      "id": "香港聖樂團七十周年-聖誕感恩頌-詩班及兒童合唱音樂會-香港文化中心",
+      "title": "香港聖樂團七十周年《聖誕感恩頌》詩班及兒童合唱音樂會（香港文化中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "人文",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月13日 14:45–16:45",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心音樂廳（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、海港城或 K11 MUSEA 時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。門票 $180–$380（城市售票網發售；下午場次適合親子家庭欣賞）",
+      "costSummary": "$180–$380",
+      "summary": "由陳永華教授指揮香港聖樂團及香港弦樂團，聯同維多利亞教育機構小豆豆合唱團、朗屏邨真光幼稚園合唱團及中學混聲合唱團客席獻唱韋華第《四季：春》、《榮耀頌》及經典聖誕頌歌，充滿童真與節日聖樂氣氛。",
+      "links": [
+        {
+          "label": "香港聖樂團官網",
+          "url": "https://www.oratorio.org.hk/web/zh/2026-12-13-concert-2/"
+        }
+      ],
+      "sourceLabel": "香港聖樂團官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:45–16:45",
+      "imageUrl": "./official-photos/20261201-oratorio-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.oratorio.org.hk/web/zh/2026-12-13-concert-2/"
+    },
+    {
+      "id": "康文署-冬日開懷集-厘米概念-小蟻大暴走-跨媒體兒童劇場-香港文化中心",
+      "title": "康文署「冬日開懷集」：厘米概念《小蟻大暴走》跨媒體兒童劇場（香港文化中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月11日 19:30–20:30、2026年12月12日 15:00–16:00、2026年12月12日 19:30–20:30、2026年12月13日 11:00–12:00、2026年12月13日 15:00–16:00",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心劇場（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、海港城或 K11 MUSEA 時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。標準票 $300（城市售票網發售，設家庭套票及全日制學生優惠；全長約 60 分鐘不設中場休息）",
+      "costSummary": "$300",
+      "summary": "康文署「冬日開懷集」原創親子跨界劇場，結合中樂、戲偶、形體舞蹈與裝置藝術，帶小朋友從微觀視角展開昆蟲大冒險，設多場週末上午及下午場次。",
+      "links": [
+        {
+          "label": "康文署文化節目組官網",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2004.html"
+        }
+      ],
+      "sourceLabel": "康文署文化節目組官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–20:30",
+      "imageUrl": "./official-photos/20261201-lcsd-ants.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2004.html"
+    },
+    {
+      "id": "康文署-冬日開懷集-韓國-ssak-創意劇團-幻想空間-偶戲劇場-沙田大會堂",
+      "title": "康文署「冬日開懷集」：韓國 SSAK 創意劇團《幻想空間》偶戲劇場（沙田大會堂）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月18日 19:30–20:30、2026年12月19日 19:30–20:30、2026年12月20日 11:00–12:00、2026年12月20日 15:00–16:00",
+      "location": "沙田源禾路 1 號沙田大會堂文娛廳（港鐵沙田站 A3 出口經新城市廣場步行約 5 分鐘）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "沙田大會堂相連新城市廣場停車場及瀝源廣場時租停車場（設商場消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。木偶劇工作坊 $180、演出標準票 $300（城市售票網發售，設家庭套票優惠；無語言門檻，適合親子觀賞）",
+      "costSummary": "$180–$300",
+      "summary": "愛丁堡藝穗節獲獎韓國無對白偶戲與形體劇場，以夢幻光影與戲偶講述女孩遇上深海巨鯨的奇幻旅程，毋須對白亦能深深吸引小朋友，同場另設木偶工作坊。",
+      "links": [
+        {
+          "label": "康文署冬日開懷集官網",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/f_entertainment/groups_2013.html"
+        }
+      ],
+      "sourceLabel": "康文署冬日開懷集官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–20:30",
+      "imageUrl": "./official-photos/20261201-lcsd-55434.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/f_entertainment/groups_2013.html"
+    },
+    {
+      "id": "普劇場-cinderella-聖誕奇緣-合家歡聖誕音樂劇-屯門大會堂",
+      "title": "普劇場《Cinderella 聖誕奇緣》合家歡聖誕音樂劇（屯門大會堂）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月19日 15:30–16:45、2026年12月20日 11:45–13:00、2026年12月20日 15:30–16:45、2026年12月24日 15:30–16:45、2026年12月25日 11:45–13:00、2026年12月25日 15:30–16:45、2026年12月26日 15:30–16:45、2026年12月27日 11:45–13:00、2026年12月27日 15:30–16:45",
+      "location": "屯門屯喜路 3 號屯門大會堂文娛廳（港鐵屯門站 B 出口步行約 5 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "鄰近屯門市廣場、屯門時代廣場或 V city 停車場（設時租及商場消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。全日制學生半價 $145–$160、成人正價 $290–$320（設親子家庭套票；適合 4 歲或以上；12 月 25 日 10:30 及 14:00 另設聖誕舞會面具遊戲工作坊）",
+      "costSummary": "$145–$320",
+      "summary": "普劇場原創合家歡聖誕童話音樂劇，融合歌舞互動與聖誕精靈魔法橋段，邀請全場小朋友一同幫 Cinderella 尋回玻璃鞋，全長約 75 分鐘，橫跨聖誕長假多場日場。",
+      "links": [
+        {
+          "label": "普劇場官網",
+          "url": "https://poptheatre.hk/blog/%E6%99%AE-%E5%8A%87%E5%A0%B4-%E8%81%96%E8%AA%95%E5%90%88%E5%AE%B6%E6%AD%A1%E9%9F%B3%E6%A8%82%E5%8A%87%E5%A0%B4%E3%80%8Acinderella-%E8%81%96%E8%AA%95%E5%A5%87%E7%B7%A3%E3%80%8B/"
+        }
+      ],
+      "sourceLabel": "普劇場官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–16:45",
+      "imageUrl": "./official-photos/20261201-poptheatre-cinderella.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://poptheatre.hk/blog/%E6%99%AE-%E5%8A%87%E5%A0%B4-%E8%81%96%E8%AA%95%E5%90%88%E5%AE%B6%E6%AD%A1%E9%9F%B3%E6%A8%82%E5%8A%87%E5%A0%B4%E3%80%8Acinderella-%E8%81%96%E8%AA%95%E5%A5%87%E7%B7%A3%E3%80%8B/"
+    },
+    {
+      "id": "中環聖約翰座堂-st-john-s-cathedral-聖誕馬槽崇拜-聖嬰劇及詩班頌歌",
+      "title": "中環聖約翰座堂（St. John's Cathedral）「聖誕馬槽崇拜、聖嬰劇及詩班頌歌」",
+      "tags": [
+        "人文",
+        "文藝",
+        "免費"
+      ],
+      "dateText": "2026年12月1日 19:15–20:30（Light Up a Life 聖誕頌歌音樂會）；2026年12月7日 19:30–21:00（Cecilian Singers《The Midnight Star》聖誕詩班音樂會）；2026年12月13日 09:00–10:30（家庭聖誕聖嬰劇崇拜）；2026年12月13日 17:00–18:30（家庭聖誕聖嬰劇崇拜）；2026年12月24日 15:00–16:00（兒童馬槽崇拜 Crib Service）；2026年12月24日 16:30–17:30（兒童燭光橙燈崇拜 Christingle Service）",
+      "location": "中環花園道 4–8 號聖約翰座堂（港鐵中環站 J2 出口步行約 5 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "聖約翰座堂不設公眾泊車位，駕車可泊鄰近長江集團中心、中銀大廈或美利道／山頂纜車周邊時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "崇拜、家庭聖嬰劇（Nativity Play）、兒童馬槽崇拜（Crib Service）及橙燈崇拜（Christingle Service）免費參加，適合各年齡小朋友及家長（個別慈善詩班音樂會及平安夜子夜彌撒須預先取票或購票，請查官網最新安排）",
+      "costSummary": "免費",
+      "summary": "百年哥德式法定古蹟大教堂嘅傳統聖誕體驗，12 月中設有溫馨家庭聖嬰劇及多場頌歌音樂會，平安夜下午 3 時及 4 時半更有專為小朋友設計嘅馬槽故事及 Christingle 燭光儀式，人文歷史感極濃。",
+      "links": [
+        {
+          "label": "聖約翰座堂官網",
+          "url": "https://www.stjohnscathedral.org.hk/"
+        },
+        {
+          "label": "Cecilian Singers 官網",
+          "url": "https://www.ceciliansingers.com/"
+        }
+      ],
+      "sourceLabel": "聖約翰座堂官網、Cecilian Singers 官網",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-01",
+        "2026-12-13",
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-07",
+          "note": "19:30–21:00（Cecilian Singers《The…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:15–20:30",
+      "imageUrl": "./official-photos/20261201-stjohns-cathedral.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.stjohnscathedral.org.hk/",
+      "imageGallery": [
+        "./official-photos/20261201-stjohns-carols.jpg"
+      ]
+    },
+    {
+      "id": "island-ecc-鰂魚涌-kids-club-fx-聖誕親子音樂派對-及平安夜家庭崇拜",
+      "title": "Island ECC（鰂魚涌）「Kids Club FX 聖誕親子音樂派對」及平安夜家庭崇拜",
+      "tags": [
+        "人文",
+        "文藝",
+        "免費",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月12日 10:30–12:30（Kids Club FX 聖誕親子音樂互動體驗＋11:30 聖誕美食派對）；2026年12月24日 15:00–16:15（平安夜崇拜，設 0–3 歲托兒）；2026年12月24日 17:00–18:15（平安夜崇拜，設 0–3 歲托兒）；2026年12月24日 19:00–20:15（平安夜崇拜）",
+      "location": "鰂魚涌英皇道 633 號 1 樓、2 樓及 10 樓 Island ECC（港鐵鰂魚涌站 C 出口步行約 3 分鐘）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "鄰近華蘭中心、太古坊多座大廈或康怡廣場時租停車場（建議乘港鐵鰂魚涌站直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參加（平安夜崇拜須預先於網上領取免費門票；Kids Club FX 適合一家大小及幼童至小學生，平安夜 15:00 及 17:00 場次設 0–3 歲嬰幼兒托兒服務）",
+      "costSummary": "免費",
+      "summary": "深受港島國際及本地親子家庭歡迎嘅英語聖誕親子活動，12 月 12 日設互動聖誕音樂劇體驗加節日小食派對（Christmas Food Fête），平安夜更提供多個家庭友善燭光崇拜時段及托兒支援。",
+      "links": [
+        {
+          "label": "Island ECC Kids Club FX 活動頁",
+          "url": "https://www.islandecc.hk/event/24474915-2026-12-12-kids-club-fx-christmas/"
+        },
+        {
+          "label": "Island ECC 平安夜崇拜登記頁",
+          "url": "https://www.islandecc.hk/event/24535750-2026-12-24-christmas-eve-2026-tickets/"
+        }
+      ],
+      "sourceLabel": "Island ECC Kids Club FX 活動頁、Island ECC 平安夜崇拜登記頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:30",
+      "imageUrl": "./official-photos/20261201-islandecc-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.islandecc.hk/event/24535750-2026-12-24-christmas-eve-2026-tickets/"
+    },
+    {
+      "id": "香港佑寧堂-union-church-半山-草地聖誕報佳音-carols-on-the-green-及家庭崇拜",
+      "title": "香港佑寧堂 Union Church（半山）「草地聖誕報佳音 Carols on the Green」及家庭崇拜",
+      "tags": [
+        "人文",
+        "文藝",
+        "戶外",
+        "免費"
+      ],
+      "dateText": "2026年12月20日 15:00–16:30（花園草地詩班＋銅管四重奏聖誕報佳音）；2026年12月24日 17:00–18:00（平安夜家庭親子崇拜）；2026年12月25日 10:30–11:30（聖誕日合家歡崇拜）",
+      "location": "中環半山堅尼地道 22A 號香港佑寧堂 1 樓 Fellowship Garden 及禮堂（港鐵金鐘站或中環站轉乘專線小巴前往）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "半山堅尼地道街位稀少，建議泊金鐘太古廣場／中環中心轉乘的士或小巴前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費入場，歡迎不同年齡小朋友及一家大小（建議穿著紅或綠色節日服飾，草地報佳音後設免費輕食茶點）",
+      "costSummary": "免費",
+      "summary": "喺綠意盎然嘅半山教堂花園草地一邊欣賞合唱團與銅管四重奏現場奏唱傳統聖誕頌歌，一邊共享溫馨茶點，平安夜傍晚 5 時亦設有專為小朋友而設嘅家庭崇拜。戶外花園草地，天氣敏感。",
+      "links": [
+        {
+          "label": "Union Church 草地報佳音活動頁",
+          "url": "https://www.unionchurchhk.org/event/24523223-2026-12-20-carols-on-the-green/"
+        },
+        {
+          "label": "Union Church 聖誕崇拜日程",
+          "url": "https://www.unionchurchhk.org/event/24220672-2026-12-24-christmas-worship-services/"
+        }
+      ],
+      "sourceLabel": "Union Church 草地報佳音活動頁、Union Church 聖誕崇拜日程",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–16:30",
+      "imageUrl": "./official-photos/20261201-union-carols.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.unionchurchhk.org/event/24523223-2026-12-20-carols-on-the-green/"
+    },
+    {
+      "id": "saddleback-church-hong-kong-長沙灣-平安夜燭光家庭敬拜晚會",
+      "title": "Saddleback Church Hong Kong（長沙灣）「平安夜燭光家庭敬拜晚會」",
+      "tags": [
+        "人文",
+        "免費"
+      ],
+      "dateText": "2026年12月24日 20:00–22:00（平安夜燭光家庭敬拜晚會）；2026年12月25日 11:00–13:00（聖誕日浸禮崇拜）；2026年12月26日 14:00–17:30（青少年聖誕派對，13:30 設茶點）",
+      "location": "長沙灣通州街 500 號星匯居（The Sparkle）5 樓主禮堂及地下（港鐵長沙灣站 B 出口步行約 8 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近麗閣邨、長沙灣廣場或深水埗富昌邨時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，歡迎親子家庭及公眾參加（12 月 26 日聖誕派對對象為初中及青少年學生）",
+      "costSummary": "免費",
+      "summary": "Saddleback 香港堂平安夜特別聚會，設現場聖誕敬拜樂隊、節日信息與傳統燭光儀式，氣氛溫暖現代，適合一家大小於九龍西共度溫馨平安夜。",
+      "links": [
+        {
+          "label": "Saddleback Hong Kong 官方活動頁",
+          "url": "https://saddleback.com/events?campus=7"
+        }
+      ],
+      "sourceLabel": "Saddleback Hong Kong 官方活動頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-26",
+          "note": "14:00–17:30（青少年聖誕派對，13:30 設茶點）"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–22:00",
+      "imageUrl": "./official-photos/20261201-saddleback-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://saddleback.com/events?campus=7"
+    },
+    {
+      "id": "中國基督教播道會恩福堂-荔枝角-平安夜佈道會-尋-寶-及兒童聚會",
+      "title": "中國基督教播道會恩福堂（荔枝角）「平安夜佈道會《尋・寶》及兒童聚會」",
+      "tags": [
+        "人文",
+        "免費"
+      ],
+      "dateText": "2026年12月24日 19:30–21:15",
+      "location": "荔枝角長沙灣道 789 號恩福中心 2 樓主禮堂及 10–11 樓兒童聚會場地（港鐵荔枝角站 A 出口步行約 2 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近荔枝角 D2 Place、長沙灣廣場或億京廣場時租停車場（港鐵荔枝角站 A 出口直達最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，不設門票（2 樓主禮堂設詩歌、短劇及信息，5 樓以上禮堂同步轉播，**10 樓至 11 樓專設兒童聚會**，家長可安心同小朋友一齊過平安夜）",
+      "costSummary": "免費",
+      "summary": "恩福堂 2026 年度大型平安夜佈道會《尋・寶》，節目包括詩歌合唱、舞台短劇及節日信息，並貼心於 10 至 11 樓同步舉行兒童專屬聖誕聚會，免費免票即場入座。",
+      "links": [
+        {
+          "label": "恩福堂官方活動頁",
+          "url": "https://www.yanfook.org.hk/zh-hk/events/"
+        },
+        {
+          "label": "恩福堂活動宣傳專頁",
+          "url": "https://www.yanfook.org.hk/zh-hk/activity-videos/"
+        }
+      ],
+      "sourceLabel": "恩福堂官方活動頁、恩福堂活動宣傳專頁",
+      "sourceFile": "新增-2026-12-01.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–21:15",
+      "imageUrl": "./official-photos/20261201-yanfook-xmas.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.yanfook.org.hk/zh-hk/activity-videos/"
     }
   ]
 };
