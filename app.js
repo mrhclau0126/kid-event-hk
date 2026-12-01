@@ -654,13 +654,28 @@
     if (msg) el.scrollIntoView({ block: 'nearest' });
   }
 
-  function openTipModal() {
+  // One sheet for the story, 報料 and contact; each entry point opens its own tab.
+  function setAboutTab(tab) {
+    document.querySelectorAll('[data-about-pane]').forEach((el) => {
+      el.hidden = el.dataset.aboutPane !== tab;
+    });
+    document.querySelectorAll('.about-tabs [data-about-tab]').forEach((btn) => {
+      const on = btn.dataset.aboutTab === tab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', String(on));
+    });
+    const panel = document.querySelector('#tipBackdrop .modal-panel');
+    if (panel) panel.scrollTop = 0;
+  }
+
+  function openTipModal(tab = 'tip') {
     setTipStatus('');
     const b = document.getElementById('tipBackdrop');
     if (!b) return;
+    setAboutTab(tab);
     b.hidden = false;
-    trackView('tip');
-    setTimeout(() => document.getElementById('tipTitle')?.focus(), 50);
+    trackView(tab === 'tip' ? 'tip' : 'about');
+    if (tab === 'tip') setTimeout(() => document.getElementById('tipTitle')?.focus(), 50);
   }
 
   function closeTipModal() {
@@ -753,7 +768,14 @@
 
   function initEventTips() {
     document.addEventListener('click', (e) => {
-      if (e.target.closest('[data-open-tip]')) openTipModal();
+      if (e.target.closest('[data-open-tip]')) openTipModal('tip');
+      const about = e.target.closest('[data-open-about]');
+      if (about) openTipModal(about.dataset.openAbout || 'story');
+      const aboutTab = e.target.closest('[data-about-tab]');
+      if (aboutTab) {
+        setAboutTab(aboutTab.dataset.aboutTab);
+        if (aboutTab.dataset.aboutTab === 'tip') setTimeout(() => document.getElementById('tipTitle')?.focus(), 50);
+      }
     });
     document.getElementById('closeTipBtn')?.addEventListener('click', closeTipModal);
     document.getElementById('cancelTipBtn')?.addEventListener('click', closeTipModal);

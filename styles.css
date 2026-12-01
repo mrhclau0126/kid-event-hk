@@ -5828,3 +5828,118 @@ body.has-lightbox {
   font-size: 12px;
   text-align: center;
 }
+
+/* Footer tagline (moved from the box under the calendar) */
+.footer-tagline {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.legal-links {
+  margin-top: var(--space-3);
+  align-items: center;
+}
+
+.legal-links .text-btn {
+  min-height: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-links a {
+  font-size: 12px;
+}
+
+/* About sheet: story, 報料, contact */
+.about-tabs-wrap {
+  padding: var(--space-3) var(--space-6) 0;
+}
+
+.about-tabs {
+  display: flex;
+}
+
+.about-tabs .seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.about-pane[hidden] {
+  display: none;
+}
+
+.about-logo {
+  display: block;
+  width: 84px;
+  height: auto;
+  margin-bottom: var(--space-3);
+}
+
+.about-story {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.about-sign {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about-contact-list {
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.about-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.about-contact-label {
+  min-width: 72px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.about-contact-list a,
+.about-legal a {
+  color: var(--accent-ink);
+}
+
+.about-legal {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .about-tabs-wrap {
+    padding-inline: var(--space-4);
+  }
+}
