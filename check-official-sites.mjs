@@ -80,6 +80,12 @@ const WATCH_SOURCES = [
   { id: 'chat_mill6', tier: 'official', kind: 'html', name: '荃灣南豐紗廠 CHAT 六廠（紡織藝術親子工作坊）', url: 'https://www.mill6chat.org/zh-hant/whats-on/' },
   { id: 'handson_hk', tier: 'official', kind: 'html', name: '牽手香港 HandsOn HK（親子社區義工／惜食服務）', url: 'https://handsonhongkong.org/' },
 
+  // --- Car-Free Communities & Outlying Islands (Discovery Bay, Ma Wan 1868, Cheung Chau Saiyuen) ---
+  { id: 'visit_db', tier: 'official', kind: 'html', name: '愉景灣 Visit Discovery Bay（冬日慶典／沙灘／市集）', url: 'https://www.visitdiscoverybay.com/tc/whats-hot/' },
+  { id: 'db_icerink', tier: 'official', kind: 'html', name: '愉景灣溜冰場 DB Ice Rink（冰上匯演／公眾溜冰）', url: 'https://www.dbicerink.com/en/events/' },
+  { id: 'mawan_1868', tier: 'official', kind: 'html', name: '馬灣1868（點亮馬灣／海島文創市集／工作坊）', url: 'https://www.mawan1868.com/happenings/' },
+  { id: 'saiyuen_cc', tier: 'official', kind: 'html', name: '長洲西園 Saiyuen（戶外親子日營／豪華露營）', url: 'https://www.saiyuen.com/zh-hk/Group/Family-Wild-Fun-Day-Camp' },
+
   // --- Major HK Kids / Baby / Toy / Book Expos (HKCEC & AsiaWorld-Expo) ---
   { id: 'hkcec_events', tier: 'official', kind: 'html', name: '香港會議展覽中心 HKCEC（公眾 BB 展／玩具展／美食節）', url: 'https://www.hkcec.com/zh/%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8B%95' },
   { id: 'awe_events', tier: 'official', kind: 'html', name: '亞洲國際博覽館 AWE（兒童書展／親子用品展）', url: 'https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/' },

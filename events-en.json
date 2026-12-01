@@ -960,6 +960,22 @@
       "Kadoorie Farm \"Play in Nature\" registration page"
     ]
   },
+  "嘉道理農場暨植物園-調景嶺公共圖書館-兒童故事時間-共讀自然繪本": {
+    "hash": "d201dd4b5fe7",
+    "title": "KFBG × Tiu Keng Leng Public Library: Storytelling for Children",
+    "summary": "Free Cantonese nature-storybook reading and hands-on crafts co-hosted by Kadoorie Farm & Botanic Garden and Tiu Keng Leng Public Library: 5 Dec Paper Dragonfly, 12 Dec Oil Pastel Art, 19 Dec Wooden Hanging Plaque, 26 Dec Star Ornament. Indoor air-conditioned venue.",
+    "location": "G/F Extension Activities Room, Tiu Keng Leng Public Library, 4 Chui Ling Road, Tseung Kwan O (5 min walk from Tiu Keng Leng MTR Exit A2)",
+    "dateText": "5, 12, 19 & 26 Dec 2026 (Sat), 14:00–15:00",
+    "costAge": "Free (walk-in registration on the day outside the Extension Activities Room, ~12 parent-child pairs per session, first-come first-served; ages 4–10 with 1 parent)",
+    "costSummary": "Free",
+    "parking": "No car park at the library; nearby hourly parking at Metro Town, Choi Ming Shopping Centre or Kin Ming Estate",
+    "parkingShort": "Nearby mall car parks",
+    "notes": [],
+    "linkLabels": [
+      "Kadoorie Farm & Botanic Garden",
+      "HKPL Tiu Keng Leng Public Library"
+    ]
+  },
   "圍方-marvel-studios-復仇者聯盟5-末日降臨-主題展": {
     "hash": "bcfc6060b6d9",
     "title": "The Wai Marvel Studios \"Avengers: Doomsday\" Exhibition",
@@ -1320,6 +1336,24 @@
       "Handmade Hong Kong"
     ]
   },
+  "愉景灣溜冰場-db-ice-rink-聖誕冰上奇妙匯演-冬日-買三送一-公眾溜冰": {
+    "hash": "f9fce566ccc1",
+    "title": "DB Ice Rink: \"Joyous Christmas On Ice\" Show & Buy-3-Get-1 Public Skating",
+    "summary": "International-standard indoor ice rink in Discovery Bay—rain-proof family fun! Special \"Joyous Christmas On Ice\" figure skating showcase on 12 Dec (16:30–17:30) featuring rink students and Team Bauhinia (free rinkside viewing), easily paired with Discovery Bay's Winter Wonderland lights and Tai Pak Beach.",
+    "location": "Shop G53–55, G/F, DB Plaza, Discovery Bay, Lantau (next to DB Pier; take DB01R/DB03R bus from Tung Chung / Sunny Bay MTR or ferry)",
+    "dateText": "Until 3 Jan 2027 (daily public skating sessions—check official timetable); Joyous Christmas On Ice showcase 12 Dec 2026, 16:30–17:30",
+    "costAge": "Paid event. Public skating $75–$100/session incl. skate rental (Buy 3 Get 1 Free with DB App e-coupon); ages 3+ and families",
+    "costSummary": "$75–$100",
+    "parking": "Car-free community with easy transit (25 min ferry from Central Pier 3; free 11:30 one-way weekend ferry promo); drivers can park at Citygate Tung Chung or Sunny Bay and take DB bus",
+    "parkingShort": "Car-free (ferry / DB bus)",
+    "notes": [
+      "Joyous Christmas On Ice showcase 12 Dec 2026, 16:30–17:30"
+    ],
+    "linkLabels": [
+      "DB Ice Rink Official (Christmas Show)",
+      "Visit Discovery Bay (Skating Offer)"
+    ]
+  },
   "愛協-毛孩感恩大派對-市集-青衣賽馬會百周年中心": {
     "hash": "c95870d5737f",
     "title": "SPCA Furry Friends Thanksgiving Party Market (Tsing Yi Jockey Club Centenary Centre)",
@@ -1333,6 +1367,22 @@
     "notes": [],
     "linkLabels": [
       "SPCA Hong Kong official website"
+    ]
+  },
+  "啟德-啟航1331-彩色跑道園區-東九龍海濱親子單車共融通道": {
+    "hash": "1d991acc0e6d",
+    "title": "Kai Tak \"Runway 1331\" Rainbow Track × Kowloon East Waterfront Family Cycling",
+    "summary": "Revitalised former runway hub featuring wide, flat rainbow-painted lanes, a retired aircraft photo landmark, and skate/sports courts seamlessly linked to the Kowloon East waterfront shared cycle path—ideal for young kids on balance bikes, scooters and training wheels. Outdoor venue.",
+    "location": "Runway 1331, Shing Fung Road, Kai Tak & Kowloon East Waterfront Shared Path (10 min free shuttle bus from Kai Tak MTR Exit A / Muk On Street, or cycle in via Kai Tak GreenWay)",
+    "dateText": "Until 28 Feb 2027 (outdoor rainbow lanes & waterfront shared cycle path open daily; free shuttle from Kai Tak MTR 07:00–21:10)",
+    "costAge": "Free entry (great for ages 2–12 with balance bikes, scooters or bikes with training wheels)",
+    "costSummary": "Free",
+    "parking": "No car park inside Runway 1331; drivers can park at nearby Kai Tak Cruise Terminal, Kai Tak Sports Park or AIRSIDE and ride or shuttle over",
+    "parkingShort": "Nearby Cruise Terminal / AIRSIDE",
+    "notes": [],
+    "linkLabels": [
+      "Runway 1331 Official Site",
+      "CityHome Runway 1331 Access Guide"
     ]
   },
   "啟德體育園-merry-balloon-hong-kong-大型-ip-氣球市集及巡遊-from-klook": {
@@ -1703,6 +1753,21 @@
     "notes": [],
     "linkLabels": [
       "POWER-UP Experience Day"
+    ]
+  },
+  "石硤尾-jccac-life-mart-聖誕手作發現號-聖誕市集及開放工作室": {
+    "hash": "4cad795c62e2",
+    "title": "JCCAC × LIFE MART \"Christmas Handmade Discovery\" Market & Open Studios",
+    "summary": "Weekend treasure-hunt Christmas craft market at heritage-revitalised Jockey Club Creative Arts Centre, featuring independent handmade stalls, illustrator gachapon zone, vintage instant camera portraits, stamp-rally gifts, festive art workshops and guided artist open-studio tours.",
+    "location": "JCCAC (Central Courtyard, L0 & L1 Galleries and L2 Terrace), 30 Pak Tin Street, Shek Kip Mei, Cheung Sha Wan (6 min walk from Shek Kip Mei MTR Exit C)",
+    "dateText": "19 & 20 Dec 2026 (Sat–Sun), 13:00–19:00",
+    "costAge": "Free entry to market, open studios and guided tours for all ages (festive workshops & vintage photo booth charge material fees)",
+    "costSummary": "Free",
+    "parking": "No public car park at JCCAC; nearby hourly parking at Shek Kip Mei Estate, Pak Tin Estate or Mei Ho House (MTR recommended)",
+    "parkingShort": "Nearby estate car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "art-mate Event Page (JCCAC × LIFE MART)"
     ]
   },
   "第-24-屆香港冬日美食節-灣仔會展": {
@@ -2129,6 +2194,21 @@
       "GO PARK Sports official booking page"
     ]
   },
+  "西營盤海濱公園-片片雲海-戶外白雲充氣彈床-鄰近中山紀念公園": {
+    "hash": "512d43655e23",
+    "title": "Sai Ying Pun Promenade: \"Cloudy Puff\" Giant Outdoor Cloud Trampoline",
+    "summary": "Brand-new Victoria Harbourfront landmark featuring Hong Kong's first public outdoor cloud-shaped inflatable trampoline (\"Cloudy Puff\"), plus a harbourfront water-and-sand play zone and sunset slide next to Sun Yat Sen Memorial Park. Socks required on trampoline; bring spare clothes for water/sand play.",
+    "location": "Sai Ying Pun Promenade (Eastern Street North / Fung Mat Road waterfront, next to Sun Yat Sen Memorial Park; 10 min walk from Sai Ying Pun MTR Exit A2 or 15 min via Exit B2)",
+    "dateText": "Until 28 Feb 2027 (Cloudy Puff: Mon–Fri 11:00–20:00, Sat/Sun/PH 10:00–21:00; closed 13:00–13:45 & 17:00–17:45 for cleaning; park open 24 hrs)",
+    "costAge": "Free (walk-in queue, no booking; ages 3–14, min height 80cm, adult supervision required; 10 min/session, max 20 kids)",
+    "costSummary": "Free",
+    "parking": "No dedicated car park; nearby hourly parking at Sun Yat Sen Memorial Park Sports Centre / Swimming Pool (18 Eastern Street North) or Western Wholesale Food Market",
+    "parkingShort": "Nearby Sun Yat Sen Park car park",
+    "notes": [],
+    "linkLabels": [
+      "DEVB Blog (Sai Ying Pun Promenade)"
+    ]
+  },
   "西貢-wwf-世界自然基金會-海下灣海岸公園生態導賞團-玻璃底船賞珊瑚": {
     "hash": "c452e6d0caf3",
     "title": "WWF Hoi Ha Wan Marine Park Eco Tour, Sai Kung (Coral Viewing by Glass-bottom Boat)",
@@ -2347,6 +2427,22 @@
     "linkLabels": [
       "The Sparkling Night official registration page",
       "eslite Hong Kong event page"
+    ]
+  },
+  "長洲西園-saiyuen-冬日大自然親子日營及豪華露營體驗-from-klook": {
+    "hash": "4ae509f2f329",
+    "title": "Saiyuen Cheung Chau: Winter Nature Family Day Camp & Glamping [from Klook]",
+    "summary": "11-acre coastal adventure farm on Cheung Chau where families mix and match outdoor orienteering, archery tag, treetop canopy walk, goat feeding and crafts, or book Teepee, Safari Tent and Stargazing Geodesic Dome glamping via Klook for an island winter getaway. (from Klook)",
+    "location": "DD CC Lot 12, Sai Wan, Cheung Chau (island south of Lantau; take kai-to sampan from Cheung Chau Pier to Sai Wan Pier + 5 min walk, or 25 min walk)",
+    "dateText": "Until 31 Jan 2027, 09:30–18:00 (advance booking required for day passes, family day camps and glamping)",
+    "costAge": "Paid event. Day pass $48 (ages 3+); Family Wild Fun Day Camp (2–6 activities, day pass waived) $560–$980 for 2 / $780–$1,380 for 3; glamping tents bookable via Klook (from Klook)",
+    "costSummary": "$48–$1,380",
+    "parking": "Car-free island with easy ferry access from Central Pier 5 to Cheung Chau (~35 min fast ferry / ~55 min ordinary ferry)",
+    "parkingShort": "Car-free island (Central Pier 5 ferry)",
+    "notes": [],
+    "linkLabels": [
+      "Saiyuen Official (Family Day Camp)",
+      "Klook Saiyuen Cheung Chau Glamping (from Klook)"
     ]
   },
   "青協賽馬會有機農莊-元朗八鄉-智慧農業導賞及家庭自由行": {
@@ -2704,6 +2800,24 @@
     "linkLabels": [
       "Klook – Noah's Ark, Ma Wan Park tickets (from Klook)",
       "Noah's Ark official site – 2026 events"
+    ]
+  },
+  "馬灣1868-點亮馬灣-冬日節慶企劃-水燈祈願-海邊天燈打卡-熊貓聖誕村及文創市集": {
+    "hash": "c139380bdd36",
+    "title": "Ma Wan 1868 \"Light Up Ma Wan\" Winter Festival (Water Lanterns, Sky Lanterns & Market)",
+    "summary": "Over 70 creative shops in Ma Wan's colourful heritage art village dress up for Christmas with Santa-hat pandas! Special waterfront water-lantern wishing nights on 5 & 19 Dec (redeem DIY lantern kit with $200 spend at Ma Wan 1868 or $100 at designated Noah's Ark restaurants), plus artisan workshops, open-air market and sunset live music.",
+    "location": "Ma Wan 1868 Island Art Community & O Mei Typhoon Shelter, Ma Wan Old Village, Tsuen Wan (Park Island bus from Tsing Yi / Tsuen Wan / Kwai Fong MTR, or ferry; free event-day shuttle from Metroplaza Kwai Fong)",
+    "dateText": "5 Dec 2026–3 Jan 2027 (outdoor village free daily; lawn lanterns lit 18:00–21:00); Water Lantern Wishing 5 & 19 Dec 2026, 17:30–20:30; sunset music 16:00–19:00",
+    "costAge": "Free entry to photo spots and open-air craft market, suitable for ages 0–12 (DIY water-lantern kit redeemed via spending at designated village/Noah's Ark outlets, limited daily quota)",
+    "costSummary": "Free",
+    "parking": "Car-free zone with easy public transit (ferry from Central Pier 2 / Tsuen Wan Pier, Park Island buses, or free event-day shuttle from Kwai Fong Metroplaza with $100 spend); drivers can park at Maritime Square or Metroplaza",
+    "parkingShort": "Car-free (bus / ferry / shuttle)",
+    "notes": [
+      "Water Lantern Wishing Night 5 Dec 2026, 17:30–20:30",
+      "Water Lantern Wishing Night 19 Dec 2026, 17:30–20:30"
+    ],
+    "linkLabels": [
+      "Ma Wan 1868 Official (Light Up Ma Wan)"
     ]
   },
   "馬鞍山-沙田-rainbow-tree-彩虹樹-第二季星期六-nel-自然體驗學習班-登高野炊-農耕飲食-叢林冒險": {

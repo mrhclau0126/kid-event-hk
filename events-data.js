@@ -17,11 +17,11 @@ window.__KID_EVENTS_DATA__ = {
       "今次（2026年11月29日早上，香港時間）已再核實官方商場及主辦頁，並已登入 Instagram 及 Threads 搜尋。新增已核實活動：新都會廣場「冰藍樂園 Rolling Xmas」、The LOHAS 康城「聖誕奇妙寶藏屋」、MCP x wiggle wiggle Magic Academy、MOKO Stitch 薄荷朱古力慶典、圍方《復仇者聯盟5》主題展、西沙 GO PARK《HAPPY GO RIDE 冬日歷險村》、GO PARK Aqua 深涌 12 月探索活動、淺水灣影灣園聖誕市集、全城傳承交通安全日、第十三屆兒童書展、黃埔天地小王子裝置、大埔超級城 Kakao Friends、朗壹廣場聖誕小鎮「壹」號車站，以及青山醫院開放日（停車場未在官方頁列出）。視窗由即日起計至 12 月 13 日。",
       "Instagram（已登入）及 Threads（已登入）已搜尋本視窗新活動。Facebook 箱瀏覽器今次未能恢復登入（只見到已儲存的 Gilbert Lau 提示，未進入已登入頁面），沒有在 routine 輸入密碼，因此今日未搜 Facebook 活動頁。11 月 28 日已登入 Instagram 的項目只採用帖上已核實的文字，沒有自行補上日期、票價或停車場。海灘方面，康文署 2026 年泳季為 4 至 10 月，現時段不以游水為目標。",
       "今日（11 月 29 日，星期日）仍在舉行的限定活動包括：TINY 微影海濱嘉年華（最後一日，11:00–19:00）、又一城 Pokémon 見面會（Pikachu 雄性與耿鬼）、奧海城 Teddy LuLu 見面會、黃金海岸 Sunday Vibes Market、粉嶺唞一唞嘉年華、親子互動鼓舞同樂日等。the Hive 西營盤及西貢聖誕市集按 Facebook 標題日期為 11 月 28 日，已移出本視窗清單。",
-      "未收錄：愉景灣、南丫島、馬灣（一般訪客私家車不能輕易開進）等活動。Tesla 官方活動頁及香港門市／服務中心名單今次沒有青衣家庭開放日。",
+      "註：愉景灣、馬灣、長洲等無私家車／離島社區活動已全面改為正常收錄（不限自駕，兼顧渡輪／巴士家庭），並於增量更新檔持續補齊。Tesla 官方活動頁及香港門市／服務中心名單今次沒有青衣家庭開放日。",
       "---"
     ],
     "unverified": [
-      "愉景灣、南丫島及馬灣（例如挪亞方舟）的活動，因一般訪客私家車不能輕易開進而沒有收錄。",
+      "愉景灣、馬灣（挪亞方舟及馬灣1868）及長洲等無私家車／離島社區活動已改為正常收錄，詳見後續增量更新清單。",
       "Tesla 官方活動頁（tesla.com/zh_hk/events）及香港零售店／服務中心名單今次沒有青衣家庭開放日。有匯總網仍寫 11 月 28–29 日有場，但不當作已確認活動。",
       "Elements 圓方官網現階段只見消費獎賞，未見 2026 聖誕親子裝置官方頁。Times Square「聖誕奇妙總部」只見於二手網文，官方活動分類頁今次未列出，故不收錄。city'super 聖誕市集頁面主要是各店節日食品預購，不是獨立親子活動，亦沒有收錄。",
       "Domain、WOO 西九龍，今次仍未找到足夠完整的官方親子活動詳情頁。上水廣場 Snoopy「聖誕夢幻小鎮」只見於二手報道，上水廣場官方活動頁今次未找到對應條目，故不收錄。元朗朗壹廣場較早一條動向頁曾顯示「活動已完結」，但其後找到另一條仍有效的官方活動頁（happenings/125），已按該頁收錄聖誕小鎮「壹」號車站。東薈城名店倉及 MOSTown 新港城中心仍主要根據 11 月 28 日已登入的 Instagram 官方帖，尚未全部打開其官方網站詳情頁核對。+WOO 嘉湖在天水圍，與 WOO 西九龍不是同一個商場。",
@@ -124,12 +124,17 @@ window.__KID_EVENTS_DATA__ = {
         "count": 55
       },
       {
+        "name": "新增-2026-12-02.md",
+        "updated": "2026年12月2日",
+        "count": 7
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年11月29日（星期日）早上（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T15:05:07.438Z"
+    "syncedAt": "2026-12-01T16:57:57.905Z"
   },
   "events": [
     {
@@ -10139,6 +10144,390 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261201-eslite-xmastree.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.thesparklingnight.com/workshop"
+    },
+    {
+      "id": "嘉道理農場暨植物園-調景嶺公共圖書館-兒童故事時間-共讀自然繪本",
+      "title": "嘉道理農場暨植物園 × 調景嶺公共圖書館《兒童故事時間｜共讀自然繪本》",
+      "tags": [
+        "免費",
+        "工作坊",
+        "社區",
+        "NGO"
+      ],
+      "dateText": "2026年12月5日 14:00–15:00、2026年12月12日 14:00–15:00、2026年12月19日 14:00–15:00、2026年12月26日 14:00–15:00",
+      "location": "將軍澳調景嶺翠嶺路 4 號調景嶺公共圖書館地下推廣活動室（港鐵調景嶺站 A2 出口步行約 5 分鐘）",
+      "district": "將軍澳",
+      "region": "新界東",
+      "lat": 22.3075,
+      "lng": 114.2597,
+      "parking": "圖書館不設公眾停車場，駕車可泊鄰近都會駅商場、彩明商場或健明邨時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（活動當日於圖書館地下推廣活動室外即場報名，名額約 12 對親子，先到先得；適合 4–10 歲小朋友與 1 位家長一同參加）",
+      "costSummary": "免費",
+      "summary": "嘉道理農場自然導師與調景嶺公共圖書館合辦粵語繪本共讀連創意小手工：12/5《一顆種子的旅行》＋紙竹蜻蜓、12/12《小魚》＋油粉彩刮畫、12/19《我是太陽，我也需要休息一下！》＋太陽小木掛牌、12/26《別擔心，我保護你！》＋毛冷星星掛飾，室內冷氣場地落雨照玩。",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園官網",
+          "url": "https://www.kfbg.org/tc/events/storytelling-for-children-exploring-nature-through-storybooks-2026b"
+        },
+        {
+          "label": "香港公共圖書館（調景嶺）",
+          "url": "https://www.hkpl.gov.hk/tc/locations/sai-kung/library/tiu-keng-leng.html"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園官網、香港公共圖書館（調景嶺）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:00",
+      "imageUrl": "./official-photos/kfbg-tiu-keng-leng-storytelling-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/storytelling-for-children-exploring-nature-through-storybooks-2026b"
+    },
+    {
+      "id": "西營盤海濱公園-片片雲海-戶外白雲充氣彈床-鄰近中山紀念公園",
+      "title": "西營盤海濱公園「片片雲海」戶外白雲充氣彈床（鄰近中山紀念公園）",
+      "tags": [
+        "免費",
+        "戶外"
+      ],
+      "dateText": "即日至2027年2月28日（「片片雲海」彈床：星期一至五 11:00–20:00、星期六、日及公眾假期 10:00–21:00；每日 13:00–13:45 及 17:00–17:45 暫停清潔保養；公園範圍 24 小時開放）",
+      "location": "港島西營盤東邊街北／豐物道海濱長廊西營盤海濱公園（近中山紀念公園；港鐵西營盤站 A2 出口步行約 10 分鐘，或 B2 出口經中山紀念公園步行約 15 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "公園不設專屬停車場，駕車可泊鄰近中山紀念公園體育館／游泳池時租停車場（東邊街北 18 號）或西區副食品批發市場公眾停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（免預約現場排隊，先到先得；「片片雲海」適合 3–14 歲且身高 80 厘米或以上兒童，須由成人全程陪同，每節 10 分鐘最多 20 人）",
+      "costSummary": "免費",
+      "summary": "全新落成維港海濱親子地標，設有全港公共空間首個戶外白雲充氣彈床「片片雲海」、維港首個嬉水嬉沙區及日落滑梯，更可順道串遊旁邊中山紀念公園大草地。溫馨提示：上彈床須脫鞋穿襪，玩沙玩水建議帶備替換衣物。",
+      "links": [
+        {
+          "label": "香港發展局局長網誌（西營盤海濱公園）",
+          "url": "https://www.devb.gov.hk/tc/home/my_blog/index_id_1596.html"
+        }
+      ],
+      "sourceLabel": "香港發展局局長網誌（西營盤海濱公園）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/sai-ying-pun-waterfront-cloud-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.devb.gov.hk/tc/home/my_blog/index_id_1596.html"
+    },
+    {
+      "id": "啟德-啟航1331-彩色跑道園區-東九龍海濱親子單車共融通道",
+      "title": "啟德「啟航1331」彩色跑道園區 × 東九龍海濱親子單車共融通道",
+      "tags": [
+        "免費",
+        "戶外"
+      ],
+      "dateText": "即日至2027年2月28日（戶外彩色跑道園區及海濱行人與單車共融通道全天候開放；免費穿梭巴士每日 07:00–21:10 往返港鐵啟德站）",
+      "location": "九龍啟德承豐道「啟航1331（Runway 1331）」園區及東九龍海濱單車共融通道（港鐵啟德站 A 出口沐安街乘免費穿梭巴士約 10 分鐘，或自備單車／平衡車沿啟德共融通道踩入）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "「啟航1331」園區不設私家車停車場，駕車家庭可泊鄰近啟德郵輪碼頭停車場、啟德體育園或 AIRSIDE 停車場再轉乘巴士或踩單車前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（適合 2–12 歲小朋友踩平衡車、滑板車及有輔助輪單車放電）",
+      "costSummary": "免費",
+      "summary": "由前啟德跑道園區活化而成的文創社區「啟航1331」，園內設有寬闊平坦的彩色跑道走廊、退役飛機打卡地標及戶外滑板球場，並無縫連接東九龍啟德海濱單車共融通道，人車分隔安全易踩，極適合親子單車初學者放電。戶外場地，請留意天氣。",
+      "links": [
+        {
+          "label": "啟航1331 官網",
+          "url": "https://www.runway1331.com.hk/"
+        },
+        {
+          "label": "CityHome 啟航1331 交通指南",
+          "url": "https://cityhome.hk/news/getting-to-runway-1331/"
+        }
+      ],
+      "sourceLabel": "啟航1331 官網、CityHome 啟航1331 交通指南",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "07:00–21:10",
+      "imageUrl": "./official-photos/kaitak-runway1331-cycling-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.runway1331.com.hk/"
+    },
+    {
+      "id": "愉景灣溜冰場-db-ice-rink-聖誕冰上奇妙匯演-冬日-買三送一-公眾溜冰",
+      "title": "愉景灣溜冰場（DB Ice Rink）《聖誕冰上奇妙匯演》＆冬日「買三送一」公眾溜冰",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "商場活動"
+      ],
+      "dateText": "即日至2027年1月3日（每日設多場公眾溜冰時段，出發前請查官網時間表）；《歡欣聖誕冰上雅興》花式溜冰匯演 2026年12月12日 16:30–17:30",
+      "location": "大嶼山愉景灣愉景廣場地下 G53–55 號（愉景灣碼頭旁；港鐵東涌站／欣澳站轉乘 DB01R／DB03R 巴士直達，或於渡輪碼頭乘船前往）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "愉景灣屬無私家車社區，乘公共交通輕鬆到達（中環 3 號碼頭乘渡輪約 25 分鐘直達，指定週末及公眾假期 11:30 設免費單程渡輪優惠）；駕車家庭亦可泊東涌東薈城或欣澳停車場轉乘愉景灣巴士",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。公眾溜冰每節 $75–$100（含租用溜冰鞋，憑愉景灣 App 電子優惠券可享「買三送一」優惠）；適合 3 歲或以上小朋友及一家大小",
+      "costSummary": "$75–$100",
+      "summary": "國際標準室內真雪溜冰場，落雨照常暢玩！12 月 12 日 16:30–17:30 特別舉行《聖誕冰上奇妙匯演》，由溜冰學校學員聯同香港成人花式滑冰隊獻技（公眾可於場邊免票觀賞），同日更可順道暢遊愉景灣「意式冬日慶典」聖誕燈飾及大白灣沙灘。",
+      "links": [
+        {
+          "label": "愉景灣溜冰場官網（聖誕匯演）",
+          "url": "https://www.dbicerink.com/en/event-detail/?id=107"
+        },
+        {
+          "label": "香港愉景灣官網（溜冰買三送一）",
+          "url": "https://www.visitdiscoverybay.com/tc/whats-hot-event/194"
+        }
+      ],
+      "sourceLabel": "愉景灣溜冰場官網（聖誕匯演）、香港愉景灣官網（溜冰買三送一）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-12",
+          "note": "《歡欣聖誕冰上雅興》花式溜冰匯演 2026年12月12日…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "16:30–17:30",
+      "imageUrl": "./official-photos/db-ice-rink-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.dbicerink.com/en/event-detail/?id=107"
+    },
+    {
+      "id": "馬灣1868-點亮馬灣-冬日節慶企劃-水燈祈願-海邊天燈打卡-熊貓聖誕村及文創市集",
+      "title": "馬灣1868「點亮馬灣」冬日節慶企劃（水燈祈願、海邊天燈打卡、熊貓聖誕村及文創市集）",
+      "tags": [
+        "免費",
+        "戶外",
+        "市集",
+        "工作坊"
+      ],
+      "dateText": "2026年12月5日至2027年1月3日（每日戶外園區免費開放；海邊原創天燈 18:00–21:00 亮燈）；水燈祈願限定場 2026年12月5日 17:30–20:30、2026年12月19日 17:30–20:30；日落現場音樂表演 16:00–19:00",
+      "location": "荃灣區馬灣舊村「馬灣1868」海島藝術社區及奧尾避風塘（港鐵青衣／荃灣／葵芳站轉乘珀麗灣巴士直達，或乘渡輪前往；活動日另設免費專車來往葵芳新都會廣場）",
+      "district": "青衣",
+      "region": "青衣／荃灣",
+      "lat": 22.3526,
+      "lng": 114.1066,
+      "parking": "馬灣屬無私家車管制區，乘公共交通極方便（中環 2 號碼頭／荃灣碼頭渡輪或珀麗灣巴士直達；活動日於葵芳新都會廣場消費滿 $100 可乘免費專車）；駕車家庭可泊青衣城或葵芳新都會廣場轉車",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費入場打卡及逛文創露天市集，適合 0–12 歲一家大小（親手繪製水燈體驗須於園區或挪亞方舟指定商戶消費換領，每日名額有限）",
+      "costSummary": "免費",
+      "summary": "馬灣海島彩繪村「馬灣1868」逾 70 間文創小店齊換聖誕新裝，園內熊貓戴上聖誕帽迎賓！12 月 5 日及 19 日限定舉辦浪漫海濱水燈祈願（於馬灣1868 商戶消費滿 $200 或挪亞方舟指定餐廳消費滿 $100 換領水燈材料包，於汲水門大橋夜色下投放），同場設職人工作坊祭、露天市集及草坪原創天燈打卡區，可與鄰近挪亞方舟串成一日遊。",
+      "links": [
+        {
+          "label": "馬灣1868 官網（點亮馬灣）",
+          "url": "https://www.mawan1868.com/happenings-park/light-up-ma-wan/"
+        }
+      ],
+      "sourceLabel": "馬灣1868 官網（點亮馬灣）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-05",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "水燈祈願限定場 2026年12月5日 17:30–20:30 等 2 項"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "水燈祈願限定場 2026年12月5日 17:30–20:30 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "18:00–21:00",
+      "imageUrl": "./official-photos/mawan1868-light-up-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mawan1868.com/happenings-park/light-up-ma-wan/"
+    },
+    {
+      "id": "長洲西園-saiyuen-冬日大自然親子日營及豪華露營體驗-from-klook",
+      "title": "長洲西園（Saiyuen）冬日大自然親子日營及豪華露營體驗〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2027年1月31日 09:30–18:00（日間入場及各類戶外親子日營、豪華露營均須提早預約）",
+      "location": "大嶼山以南離島長洲西灣 DD CC Lot 12 西園（長洲碼頭轉乘街渡至西灣碼頭步行約 5 分鐘，或由碼頭步行約 25 分鐘）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "長洲屬無私家車離島社區，交通簡單免駕車（於中環 5 號碼頭乘渡輪往長洲碼頭，高速船約 35 分鐘、普通渡輪約 55 分鐘）",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "收費活動。日間入場 $48（3 歲或以上）；戶外親子遊戲日營（自由組合 2–6 項歷奇遊戲，免收日間門票）二人家庭 $560–$980、三人家庭 $780–$1,380；另有豪華營帳住宿可經 Klook 預訂（from Klook）",
+      "costSummary": "$48–$1,380",
+      "summary": "佔地 11 英畝的長洲臨海自然歷奇農莊，一家大小可自由配搭親子定向、攻防箭、樹頂走廊、餵羊及手造工藝等戶外活動，或經 Klook 預訂印第安營、南非營及觀星圓拱屋過夜，遠離市區歎海島冬日露營。（from Klook）",
+      "links": [
+        {
+          "label": "長洲西園官網（戶外親子日營）",
+          "url": "https://www.saiyuen.com/zh-hk/Group/Family-Wild-Fun-Day-Camp"
+        },
+        {
+          "label": "Klook 長洲西園豪華營地（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/45164-sai-yuen-overnight-glamping-cheung-chau/"
+        }
+      ],
+      "sourceLabel": "長洲西園官網（戶外親子日營）、Klook 長洲西園豪華營地（from Klook）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–18:00",
+      "imageUrl": "./official-photos/cheung-chau-saiyuen-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.saiyuen.com/zh-hk/Group/Family-Wild-Fun-Day-Camp"
+    },
+    {
+      "id": "石硤尾-jccac-life-mart-聖誕手作發現號-聖誕市集及開放工作室",
+      "title": "石硤尾 JCCAC × LIFE MART「聖誕手作發現號」聖誕市集及開放工作室",
+      "tags": [
+        "免費",
+        "市集",
+        "工作坊",
+        "文藝"
+      ],
+      "dateText": "2026年12月19日 13:00–19:00、2026年12月20日 13:00–19:00",
+      "location": "九龍長沙灣石硤尾白田街 30 號賽馬會創意藝術中心（JCCAC 中央庭園、L0 及 L1 藝廊及二樓平台；港鐵石硤尾站 C 出口步行約 6 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "JCCAC 不設公眾停車場，駕車可泊鄰近石硤尾邨、白田邨或美荷樓附近時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場逛市集、參觀開放工作室及參加導賞團，適合一家大小（場內聖誕藝術工作坊及即影即有體驗另收材料費）",
+      "costSummary": "免費",
+      "summary": "由歷史建築賽馬會創意藝術中心聯乘 LIFE MART 舉辦的週末尋寶主題聖誕市集，除匯聚本地原創手作攤檔、插畫師聯乘扭蛋區、懷舊古董相機即影即有及集點換禮品外，更設藝術工作坊及藝術家開放工作室導賞，可順道串遊附近美荷樓一帶。",
+      "links": [
+        {
+          "label": "art-mate 活動詳情（JCCAC × LIFE MART）",
+          "url": "https://www.art-mate.net/doc/102332"
+        }
+      ],
+      "sourceLabel": "art-mate 活動詳情（JCCAC × LIFE MART）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–19:00",
+      "imageUrl": "./official-photos/jccac-lifemart-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/102332"
     }
   ]
 };
