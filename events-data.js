@@ -61,7 +61,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-02.md",
         "updated": "2026年12月2日",
-        "count": 44
+        "count": 49
       },
       {
         "name": "活動清單.md",
@@ -69,7 +69,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-02T11:00:09.048Z"
+    "syncedAt": "2026-12-02T15:53:04.322Z"
   },
   "events": [
     {
@@ -12476,6 +12476,279 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/lcsd-tuen-mun-park-funday-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.lcsd.gov.hk/tc/parks/tmp/index.html"
+    },
+    {
+      "id": "沙田-田舍-oikos-farmhouse-聖誕童創大派對-聖誕童創大-boss-市集",
+      "title": "沙田「田舍 OIKOS Farmhouse」：《聖誕童創大派對》＆「聖誕童創大 Boss」市集",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "市集",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月12日 10:00–17:00",
+      "location": "沙田大涌橋路 21 號「田舍」OIKOS Farmhouse（小木欄入口，近港鐵車公廟站步行可達）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "附近可泊車公廟路／溱岸8號一帶公共及商場停車場（詳情以現場為準；乘屯馬綫車公廟站步行亦極方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "淨「聖誕市集入場＋小記者體驗套票」大小同價 $50／位；《聖誕童創大派對》現場額外加購大人 $100／小童 $280，早鳥預購 $380／組（1 大 1 小，已免收市集入場費；正價 $420）；適合各年齡親子家庭",
+      "costSummary": "$50–$420",
+      "summary": "沙田鬧市中的城市農莊一日聖誕大派對！設 8 大主題體驗：聖誕玩泥廚房、金光閃閃紙碎池、聖誕大尋寶、塗鴉空間、巨型聖誕打卡位、多感官觸感區、聖誕氣球陣、童創小記者體驗，同場更設「聖誕童創大 Boss」小老闆創意市集，玩足全日。",
+      "links": [
+        {
+          "label": "田舍 OIKOS Farmhouse 聖誕童創大派對報名頁",
+          "url": "https://www.oikosfarm.com/products/%E8%81%96%E8%AA%95%E7%AB%A5%E5%89%B5%E5%A4%A7%E6%B4%BE%E5%B0%8D"
+        },
+        {
+          "label": "聖誕市集入場券詳情",
+          "url": "https://www.oikosfarm.com/products/%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%E5%85%A5%E5%A0%B4%E5%88%B8"
+        }
+      ],
+      "sourceLabel": "田舍 OIKOS Farmhouse 聖誕童創大派對報名頁；聖誕市集入場券詳情",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–17:00",
+      "imageUrl": "./official-photos/oikos-xmas-party-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.oikosfarm.com/products/%E8%81%96%E8%AA%95%E7%AB%A5%E5%89%B5%E5%A4%A7%E6%B4%BE%E5%B0%8D"
+    },
+    {
+      "id": "gokids-田舍-oikos-gokidsgarten-plus-沙田城市農莊觸感遊戲-耕作自由玩",
+      "title": "GoKids × 田舍 OIKOS：《GoKidsgarten Plus+》沙田城市農莊觸感遊戲＋耕作自由玩",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 10:00–11:30；2026年12月7日 10:00–11:30；2026年12月9日 10:00–11:30；2026年12月14日 10:00–11:30；2026年12月16日 10:00–11:30（2027年1月至3月逢星期一、三、六續辦，詳見官網選購）",
+      "location": "沙田大涌橋路 21 號「田舍」OIKOS Farmhouse（小木欄入口，近港鐵車公廟站）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "附近可泊車公廟路／溱岸8號一帶停車場（乘屯馬綫車公廟站步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "購買 6 節免費 1 節（平均每節約 $233）；單節 $280（生日會特別場 $320）；對象為 4 歲或以下幼兒",
+      "costSummary": "$233–$320",
+      "summary": "在沙田城市農莊結合觸感遊戲（Sensory Play）與農務耕作的幼兒戶外玩樂園！涵蓋泥巴廚房、玩水、灌溉、翻土、預備肥料、音樂唱遊、繪本分享、田園煮食、科學實驗及觸感藝術，讓幼兒在大自然中自由探索。",
+      "links": [
+        {
+          "label": "田舍 OIKOS Farmhouse《GoKidsgarten Plus+》官方報名頁",
+          "url": "https://www.oikosfarm.com/products/gokidsgarten-plus-"
+        }
+      ],
+      "sourceLabel": "田舍 OIKOS Farmhouse《GoKidsgarten Plus+》官方報名頁",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-09",
+        "2026-12-14",
+        "2026-12-16"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        1,
+        3,
+        6
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:00–11:30",
+      "imageUrl": "./official-photos/oikos-gokidsgarten-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.oikosfarm.com/products/gokidsgarten-plus-"
+    },
+    {
+      "id": "田舍-oikos-farmhouse-art-crafts-沙田大自然繪本-陶泥創意工作坊-4-11-歲",
+      "title": "田舍 OIKOS Farmhouse：《Art & Crafts》沙田大自然繪本×陶泥創意工作坊（4–11 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "文藝",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 10:30–12:00",
+      "location": "沙田大涌橋路 21 號「田舍」OIKOS Farmhouse（小木欄入口，近港鐵車公廟站）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "附近可泊車公廟路／溱岸8號一帶停車場（乘屯馬綫車公廟站步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "優惠價 $220／堂（原價 $280／堂；4 堂優惠 $800）；分設 4–7 歲及 8–11 歲分齡班",
+      "costSummary": "$220–$800",
+      "summary": "於田舍戶外大自然空間進行的創意藝術手作坊，結合自然啟蒙（繪本分享×繪畫創作）、五感體驗（品嚐食物×創意手作）及大地創作（採收自然素材×療癒陶泥），鍛鍊小朋友觀察力與小手肌。",
+      "links": [
+        {
+          "label": "田舍 OIKOS Farmhouse《OIKOS Art & Crafts》官方報名頁",
+          "url": "https://www.oikosfarm.com/products/creative-art"
+        }
+      ],
+      "sourceLabel": "田舍 OIKOS Farmhouse《OIKOS Art & Crafts》官方報名頁",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:00",
+      "imageUrl": "./official-photos/oikos-art-crafts-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.oikosfarm.com/products/creative-art"
+    },
+    {
+      "id": "香港小童群益會-bgca-童喜點-屯元天-聖誕光影村-messy-play-暨親子遊戲約會-0-36-個月",
+      "title": "香港小童群益會（BGCA）童喜點＠屯元天：《聖誕光影村》Messy Play 暨親子遊戲約會（0–36 個月）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 15:00–16:30；2026年12月12日 10:30–12:00；2026年12月19日 15:00–16:30",
+      "location": "屯門新合里 3 號匯賢一號雋峰 8 樓 805 室（香港小童群益會恩童計劃「童喜點＠屯元天」，近港鐵屯門站）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "匯賢一號或鄰近 V city／屯門站一帶商場停車場（港鐵屯門站步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$350／組（每組包 1 名寶寶及 1–2 位家長）；分齡涵蓋 0–18 個月及 19–36 個月寶寶，每場名額約 8 個家庭",
+      "costSummary": "$350",
+      "summary": "由 BGCA 嬰幼兒專業團隊引導的聖誕限定室內 Messy Play 感官約會！讓寶寶走入「聖誕光影村」觸摸閃閃聖誕裝飾與光影質感，包含圓圈故事時間、20 分鐘安全 Messy Play 及 45 分鐘親子自由探索，促進五感發展。",
+      "links": [
+        {
+          "label": "BGCA 恩童計劃《聖誕光影村》官方報名頁",
+          "url": "https://asa.bgca.org.hk/product/messy-play%E6%9A%A8%E8%A6%AA%E5%AD%90%E9%81%8A%E6%88%B2%E7%B4%84%E6%9C%83%EF%BC%8D%E8%81%96%E8%AA%95%E5%85%89%E5%BD%B1%E6%9D%91%EF%BC%880-18-%E5%80%8B%E6%9C%88%EF%BC%89%EF%BC%A0%E7%AB%A5%E5%96%9C/"
+        },
+        {
+          "label": "童喜點親子服務總覽",
+          "url": "https://asa.bgca.org.hk/parent-child-services/"
+        }
+      ],
+      "sourceLabel": "BGCA 恩童計劃《聖誕光影村》官方報名頁；童喜點親子服務總覽",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–16:30",
+      "imageUrl": "./official-photos/bgca-christmas-light-village-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://asa.bgca.org.hk/product/messy-play%E6%9A%A8%E8%A6%AA%E5%AD%90%E9%81%8A%E6%88%B2%E7%B4%84%E6%9C%83%EF%BC%8D%E8%81%96%E8%AA%95%E5%85%89%E5%BD%B1%E6%9D%91%EF%BC%880-18-%E5%80%8B%E6%9C%88%EF%BC%89%EF%BC%A0%E7%AB%A5%E5%96%9C/"
+    },
+    {
+      "id": "中環-pmq-元創方繪本館-start-from-here-轉個角度看世界-萬花筒工作坊-4-8-歲",
+      "title": "中環 PMQ 元創方繪本館「START FROM HERE」：《轉個角度看世界：萬花筒工作坊》（4–8 歲）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月13日 14:30–16:00",
+      "location": "中環鴨巴甸街 35 號 PMQ 元創方 A 座 7 樓 S710–S711 室（近港鐵上環站 E2 出口／中環站）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "PMQ 元創方設時租停車場（泊車收費以現場為準；亦可由港鐵上環站步行前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$250／對親子（1 位家長＋1 位 4–8 歲小朋友，費用已包 2 張 PMQ 繪本館及味道圖書館入場門票；名額 12 對）",
+      "costSummary": "$250",
+      "summary": "由香港插畫及繪本創作組合 All Things Bright and Beautiful（阿莉及 Joanne）帶領的室內親子設計工作坊，大小朋友親手拼砌專屬萬花筒，透過鏡片與色彩變化啟發創意與藝術觀察力。",
+      "links": [
+        {
+          "label": "POPTICKET《轉個角度看世界：萬花筒工作坊》官方報名頁",
+          "url": "https://www.popticket.hk/event/pmq-start-from-here-12"
+        }
+      ],
+      "sourceLabel": "POPTICKET《轉個角度看世界：萬花筒工作坊》官方報名頁",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:00",
+      "imageUrl": "./official-photos/pmq-kaleidoscope-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/pmq-start-from-here-12"
     }
   ]
 };

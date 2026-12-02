@@ -83,6 +83,8 @@ const WATCH_SOURCES = [
   { id: 'yimtintsai', tier: 'official', kind: 'html', name: '西貢鹽田梓鹽光保育中心（海鹽工作坊／生態導賞）', url: 'https://yimtintsai.com/zh/workshop/' },
 
   // --- HK Family Farms, Woodwork/BBQ Camps & Museum Family Drop-in Workshops ---
+  { id: 'oikosfarm', tier: 'official', kind: 'html', name: '沙田田舍 OIKOS Farmhouse（城市農莊／Sensory Play／童創派對）', url: 'https://www.oikosfarm.com/products' },
+  { id: 'pmq_events', tier: 'official', kind: 'html', name: '中環 PMQ 元創方（繪本館 START FROM HERE／親子設計工作坊）', url: 'https://www.pmq.org.hk/events/' },
   { id: 'paralacabana', tier: 'official', kind: 'html', name: '大埔林村 Para La Cabaña（親子木工／燒雞／農莊體驗）', url: 'https://paralacabana.com/' },
   { id: 'ktcc_farm', tier: 'official', kind: 'html', name: '元朗錦田鄉村俱樂部（免費入場農莊／士多啤梨／花海）', url: 'https://www.yl.hk/ktcc/' },
   { id: 'bunnywonderland', tier: 'official', kind: 'html', name: '元朗八鄉小白兔音樂農莊（小動物／大草地／手作坊）', url: 'https://www.bunnywonderland.com/' },
