@@ -2867,6 +2867,36 @@
       "LEGOLAND Discovery Centre Hong Kong official website"
     ]
   },
+  "香港歷史博物館免費親子工作坊-一筆一瓷-青花瓷匙扣製作-含聖誕節當日場": {
+    "hash": "6cc5eeebca63",
+    "title": "HK Museum of History Free Family Workshop: Blue-and-White Porcelain Keychain (Incl. Christmas Day)",
+    "summary": "Free Cantonese craft workshop alongside the newly revamped \"Hong Kong Story\" permanent exhibition (free entry)—running even on Christmas Day! Kids design and make their own blue-and-white porcelain keychain to take home. Queue at 10:00 sharp for tickets.",
+    "location": "G/F Activity Room, Hong Kong Museum of History, 100 Chatham Road South, Tsim Sha Tsui (10 min walk from East Tsim Sha Tsui MTR Exit P2 / Hung Hom Exit D1)",
+    "dateText": "4, 11, 18 & 25 Dec 2026 (Fri), 15:15–16:00 & 16:00–16:45",
+    "costAge": "Free (Cantonese, quota 20 per session; collect tickets from 10:00 on event day at 1/F Lobby Tour Desk, first-come first-served; suitable for kids & families)",
+    "costSummary": "Free",
+    "parking": "No public car park at museum; nearby hourly parking at Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden (MTR recommended)",
+    "parkingShort": "Nearby TST East car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Museum of History Workshops Official Page"
+    ]
+  },
+  "香港歷史博物館免費親子工作坊-神奇鑄幣作坊-含拆禮物日場": {
+    "hash": "f847debe02d6",
+    "title": "HK Museum of History Free Family Workshop: Coin Press Studio (Incl. Boxing Day)",
+    "summary": "Free Cantonese hands-on workshop running every Wed & Sat in December including Boxing Day! Kids learn about Hong Kong currency history and press their own souvenir coin featuring classic old Hong Kong phone booths, medicine shops and bakeries.",
+    "location": "1/F Lobby, Hong Kong Museum of History, 100 Chatham Road South, Tsim Sha Tsui (10 min walk from East Tsim Sha Tsui MTR Exit P2 / Hung Hom Exit D1)",
+    "dateText": "Sat 5, 12, 19 & 26 Dec (10:45–11:30 & 11:30–12:15); Wed 9, 16, 23 & 30 Dec 2026 (15:15–16:00 & 16:00–16:45)",
+    "costAge": "Free (Cantonese, quota 32 per session; collect tickets from 10:00 on event day at 1/F Lobby Tour Desk, first-come first-served; suitable for kids & families)",
+    "costSummary": "Free",
+    "parking": "No public car park at museum; nearby hourly parking at Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden (MTR recommended)",
+    "parkingShort": "Nearby TST East car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Museum of History Workshops Official Page"
+    ]
+  },
   "香港海洋公園-聖誕全城-ho-ho-ho-冬日慶典-from-klook": {
     "hash": "a7d326eda9fb",
     "title": "Ocean Park Hong Kong \"Christmas HO HO HO\" Winter Celebration (from Klook)",
@@ -2911,6 +2941,21 @@
       "Hong Kong Science Museum (\"I&T Lab\" Science Day Camp)"
     ]
   },
+  "香港科學館-地球科學工作坊-12-月看雲識天氣-diy-空氣發射器-備災多面睇": {
+    "hash": "ba7ec3b0f93b",
+    "title": "HK Science Museum Earth Science Workshops (Dec: Clouds, DIY Air Cannon & Disaster Prep)",
+    "summary": "Interactive December science workshops inside Earth Science Gallery: Cloud & weather watching (6 Dec), Amazing Air Science with DIY air cannon (12 Dec), and Disaster Preparedness with HK Red Cross (13 & 27 Dec). Free permanent gallery admission for ages under 4; indoor rain-proof fun.",
+    "location": "Earth Discovery Corner, Earth Science Gallery (1/F), Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (10 min walk from East TST Exit P2 / Hung Hom Exit D1)",
+    "dateText": "6, 12, 13 & 27 Dec 2026, 14:30–15:00 & 15:30–16:00",
+    "costAge": "Paid museum entry (concession $10, standard $20; walk-in workshop free with exhibition ticket; Cantonese, quota 24 per session, first-come first-served)",
+    "costSummary": "$10–$20",
+    "parking": "Nearby hourly parking at Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden (MTR recommended on weekends)",
+    "parkingShort": "Nearby TST East car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Science Museum Earth Science Workshops"
+    ]
+  },
   "香港科學館-探究實驗班-小小魔術師-7-9-歲-12-月-8-日截止抽籤": {
     "hash": "115df8e8664b",
     "title": "Hong Kong Science Museum \"Inquiry Lab: Little Magician\" (Ages 7–9, ballot closes 8 Dec)",
@@ -2924,6 +2969,21 @@
     "notes": [],
     "linkLabels": [
       "Hong Kong Science Museum (Inquiry Lab: Little Magician)"
+    ]
+  },
+  "香港科學館-生物多樣性工作坊-12-月蝸牛-蝴蝶-海龜-微生物自然實驗室": {
+    "hash": "22378c3b8c3f",
+    "title": "HK Science Museum Biodiversity Workshops (Dec: Snails, Butterflies, Sea Turtles & Microbes)",
+    "summary": "December highlights inside the Natural Laboratory: Microbes art (5 Dec), Birds (6 Dec), Solitary Bees (9 Dec), Butterfly life cycle (12 Dec), Sea Turtle health check with CityU (13 Dec) and Snail observation & craft (30 Dec). Note: permanent exhibitions are FREE every Wednesday and free for ages under 4!",
+    "location": "Natural Laboratory, Biodiversity Gallery (G/F), Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (10 min walk from East TST Exit P2 / Hung Hom Exit D1)",
+    "dateText": "5, 6, 9, 12, 13 & 30 Dec 2026, 14:00–14:30 & 15:00–15:30",
+    "costAge": "Paid museum entry (concession $10, standard $20; walk-in workshop free with exhibition ticket; Cantonese, quota 20 per session, first-come first-served)",
+    "costSummary": "$10–$20",
+    "parking": "Nearby hourly parking at Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden (MTR recommended on weekends)",
+    "parkingShort": "Nearby TST East car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Science Museum Biodiversity Workshops"
     ]
   },
   "香港科學館兒童天地": {

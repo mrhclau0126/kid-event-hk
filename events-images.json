@@ -1494,5 +1494,29 @@
     "source": "https://butterfly-valley.com/",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "香港歷史博物館免費親子工作坊-一筆一瓷-青花瓷匙扣製作-含聖誕節當日場": {
+    "url": "./official-photos/hkmh-porcelain-keychain-2026.jpg",
+    "source": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港歷史博物館免費親子工作坊-神奇鑄幣作坊-含拆禮物日場": {
+    "url": "./official-photos/hkmh-coinpress-workshop-2026.jpg",
+    "source": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港科學館-生物多樣性工作坊-12-月蝸牛-蝴蝶-海龜-微生物自然實驗室": {
+    "url": "./official-photos/hkscm-biodiversity-workshop-2026.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港科學館-地球科學工作坊-12-月看雲識天氣-diy-空氣發射器-備災多面睇": {
+    "url": "./official-photos/hkscm-earth-science-workshop-2026.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }

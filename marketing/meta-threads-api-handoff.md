@@ -1,37 +1,30 @@
 # GO KIDS HK｜Meta Threads API（App Review + Business Portfolio 驗證）交接清單
 
-- 交接日期：2026-12-02
-- 來源：GO KIDS SEARCHER thread 交接至 Marketing thread
+- 更新日期：2026-12-02
+- 狀態：**95% 完成**（商家驗證已提交審核中；App Review 草稿 `submission_id=1013599541798657` 除 3 個小細項外已全部填妥並自動儲存）
 
-## 已完成（無需重做）
-- **Meta Parent App**：`GO KIDS HK Event Discovery`（App ID：`1013042871854324`）
-- **Threads App ID**：`1670776721391120`
-- **已配置權限（可供測試）**：`threads_basic`、`threads_keyword_search`
-- **Callback & 合規網址已儲存**：
-  - OAuth Redirect：`https://gokids-hk.com/api/threads-callback`
-  - Uninstall：`https://gokids-hk.com/api/threads-deauthorize`
-  - Data Deletion Callback：`https://gokids-hk.com/api/threads-data-deletion`
-  - App Domain：`gokids-hk.com`
-  - Privacy Policy：`https://gokids-hk.com/privacy`
-  - Data Deletion Instructions：`https://gokids-hk.com/data-deletion`
-- **測試人員**：`@hkgokids` 已接受邀請
-- **Vercel Production**：`THREADS_APP_ID` / `THREADS_APP_SECRET` 已上線，`/api/threads-config` 回 `ready: true`，`/admin` →「Threads 搜尋」已實測可登入 `@hkgokids` 並搜出自身帖文
-- **本地自動搜帖腳本**：`check-threads-api.mjs` 已就緒（批核後即可每日免費搜公開帖 2,200 次／日）
+## 已完成
+1. **網站公司主體對齊（已上線）**：
+   - 由 `[GO KIDS (CODE)]` 完成（commit `cfa5e56`）：`https://gokids-hk.com/privacy`、`/data-deletion`、主頁及所有 SSR 頁頁尾均已加上 `Hong Kong Misting Limited`（香港霧業有限公司）營運聲明與註冊地址。
+2. **Meta Business Portfolio（`Go Kids HK`，ID：`2360172531487229`）**：
+   - `hkgokids@gmail.com` 已加入並接受 Full access 管理員邀請。
+   - Business details 已按 BR 填妥：`Hong Kong Misting Limited`（商業名稱 `Go Kids HK`）、註冊地址、電話 `+852 96615504`、網站 `https://gokids-hk.com/`。
+   - App `1013042871854324`（`GO KIDS HK Event Discovery`）已綁定落 `Go Kids HK`。
+   - **Business Verification（商家驗證）已提交，目前狀態：`檢閱中`（約 2 個工作天）**。
+3. **Meta Developers App（`1013042871854324`）& App Review 草稿（`1013599541798657`）**：
+   - 已確認 **成為技術供應商（Tech Provider）**，已新增 **Website 平台（`https://gokids-hk.com/`）**。
+   - **Step 1 驗證**：✅ 綠剔（已達 App Review 要求）
+   - **Step 3 允許的使用方式**：`threads_keyword_search` 及 `threads_basic` 均已填好英文合規說明、已上傳審核影片 `video 30s check.mp4`、已勾選同意允許使用方式。
+   - **Step 4 資料處理**：✅ 綠剔（法定實體 `Hong Kong Misting Limited`、香港、無第三方處理者、零政府資料披露、已勾選合規程序）。
+   - **Step 5 審查人員指示**：已填好英文逐步測試指引（`instructions-web-2`）及 `Facebook Login = 否`。
 
-## 待辦步驟（聽日跟用戶一步步處理）
-1. **確認現有 Meta Business Portfolio**
-   - 查 `https://business.facebook.com/settings/security`，確認落廣告用緊嘅 Business Portfolio 係咪已經完成企業驗證（或用香港公司 BR 驗證）。
-   - 如落廣告用另一組 FB 帳號：將兩個帳號互加做 Business Portfolio / App `1013042871854324` 管理員即可連結。
-2. **BR 公司名掛鈎私隱政策**
-   - 如用另一間香港公司 BR 過審，需請 GO KIDS (CODE) 喺 `https://gokids-hk.com/privacy`（建議連主頁 footer）補上：
-     `GO KIDS HK (gokids-hk.com) is owned and operated by [BR 法定英文公司名].`
-3. **開通並提交 App Review（`threads_keyword_search`）**
-   - 確認好 BR／Business Portfolio 後，先喺 `https://developers.facebook.com/apps/1013042871854324/dashboard/` 確認「成為技術供應商」（不可逆）並連結已驗證 Business Portfolio。
-   - **重錄 20–30 秒乾淨版審核片**（切勿用舊片，避免露出會員電郵／桌面）：
-     1. 由 `gokids-hk.com/admin` 嘅「中斷連接」開始
-     2. 撳「用 Threads 登入並授權」→ 清晰影到 Meta OAuth 授權頁
-     3. 跳返 `gokids-hk.com/admin` 顯示 `@hkgokids`
-     4. 搜 `親子` 出結果卡片 → 撳「開原帖」結束
-   - **英文用途說明範本**：
-     > GO KIDS HK (https://gokids-hk.com) is an editorial Hong Kong family and kids events directory. Our internal editorial team uses threads_basic and threads_keyword_search inside our password-protected admin portal (https://gokids-hk.com/admin) to discover public Hong Kong family workshop and kids event announcements on Threads (e.g. "親子工作坊", "兒童手作") and monitor brand mentions for @hkgokids. We only read public posts, do not store user personal data, do not sell data, and users can disconnect or request data deletion at any time via https://gokids-hk.com/data-deletion.
-4. **批核通過後**：通知返 GO KIDS SEARCHER thread 啟用 `check-threads-api.mjs` 每日自動搜帖！
+## 最後 3 個小步驟（即可撳「提交檢閱」）
+1. **補上傳 App Icon（Step 2 `應用程式設定`）**：
+   - 喺 App Review → `前往應用程式設定` → `編輯應用程式圖示` 上傳 `kid event hk\icon-512.png`（512×512）或 `logo-1024.png`（1024×1024）。
+2. **補填 `/admin` 測試密碼（Step 5 `審查人員指示` → `accesscode-web-1`）**：
+   - 因為 `https://gokids-hk.com/admin` 要密碼先入到「Threads 搜尋」掣，填埋 `/admin` 測試密碼（或叫 CODE thread 加一組 reviewer 專用密碼，審核完即刪）並撳 `繼續` 令 Step 5 變綠剔。
+3. **等 Meta 同步 API 測試呼叫計數（Step 3 `請確保你已執行必要 API 測試呼叫`）**：
+   - 今朝錄 `video 30s check.mp4` 時已實測呼叫過 `threads_basic` 同 `threads_keyword_search`；Meta 標明「測試成功後最多可能需要 24 小時才會顯示」，等佢自動變綠剔後即可撳 **`提交檢閱`**！
+
+## 批核通過後
+- 通知 **`GO KIDS HK — SEARCHER`** thread（`mcp:1a5b0cbd-fc43-49b3-be13-321276dcfcbd:fork`）啟用 `check-threads-api.mjs` 每日自動搜帖（2,200 次／日）。

@@ -61,7 +61,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-02.md",
         "updated": "2026年12月2日",
-        "count": 27
+        "count": 31
       },
       {
         "name": "活動清單.md",
@@ -69,7 +69,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-02T02:15:18.529Z"
+    "syncedAt": "2026-12-02T05:10:43.208Z"
   },
   "events": [
     {
@@ -11535,6 +11535,228 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/butterfly-valley-alpaca-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://butterfly-valley.com/"
+    },
+    {
+      "id": "香港歷史博物館免費親子工作坊-一筆一瓷-青花瓷匙扣製作-含聖誕節當日場",
+      "title": "香港歷史博物館免費親子工作坊《一筆一瓷：青花瓷匙扣製作》（含聖誕節當日場）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "文藝",
+        "展覽"
+      ],
+      "dateText": "2026年12月4日 15:15–16:45、2026年12月11日 15:15–16:45、2026年12月18日 15:15–16:45、2026年12月25日 15:15–16:45（逢星期五設兩節：15:15–16:00 及 16:00–16:45）",
+      "location": "尖沙咀漆咸道南 100 號香港歷史博物館地下活動室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "博物館不設公眾停車場，駕車可泊鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（粵語，每節名額 20 人；活動當日上午 10:00 起於一樓大堂「導賞服務處」領取籌號，先到先得額滿即止；適合小朋友及親子家庭）",
+      "costSummary": "免費",
+      "summary": "配合全新翻新重開的「香港故事」常設展覽（免費入場），聖誕節當日亦照常開辦！小朋友可親手繪畫青花瓷紋樣並製作獨一無二的青花瓷匙扣帶回家，名額搶手建議早上 10:00 準時領籌，全室內歎冷氣落雨照玩。",
+      "links": [
+        {
+          "label": "香港歷史博物館「香港故事」工作坊官網",
+          "url": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html"
+        }
+      ],
+      "sourceLabel": "香港歷史博物館「香港故事」工作坊官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-04",
+        "2026-12-11",
+        "2026-12-18",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        5
+      ],
+      "needsConfirm": false,
+      "primaryTime": "15:15–16:45",
+      "imageUrl": "./official-photos/hkmh-porcelain-keychain-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html"
+    },
+    {
+      "id": "香港歷史博物館免費親子工作坊-神奇鑄幣作坊-含拆禮物日場",
+      "title": "香港歷史博物館免費親子工作坊《神奇鑄幣作坊》（含拆禮物日場）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "文藝",
+        "展覽"
+      ],
+      "dateText": "2026年12月5日 10:45–12:15、2026年12月9日 15:15–16:45、2026年12月12日 10:45–12:15、2026年12月16日 15:15–16:45、2026年12月19日 10:45–12:15、2026年12月23日 15:15–16:45、2026年12月26日 10:45–12:15、2026年12月30日 15:15–16:45（逢星期六 10:45–11:30／11:30–12:15；逢星期三 15:15–16:00／16:00–16:45）",
+      "location": "尖沙咀漆咸道南 100 號香港歷史博物館一樓大堂（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "博物館不設公眾停車場，駕車可泊鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（粵語，每節名額 32 人；活動當日上午 10:00 起於一樓大堂「導賞服務處」領取籌號，先到先得額滿即止；適合小朋友及親子家庭）",
+      "costSummary": "免費",
+      "summary": "拆禮物日及整個 12 月逢星期三、六免費舉行！帶小朋友認識香港貨幣演變歷史並親手體驗傳統壓幣工藝，壓出印有經典老香港電話亭、藥材舖、餅家等圖案的專屬紀念幣，室內場地全天候適合放電兼長知識。",
+      "links": [
+        {
+          "label": "香港歷史博物館「香港故事」工作坊官網",
+          "url": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html"
+        }
+      ],
+      "sourceLabel": "香港歷史博物館「香港故事」工作坊官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-09",
+        "2026-12-12",
+        "2026-12-16",
+        "2026-12-19",
+        "2026-12-23",
+        "2026-12-26",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:45–12:15",
+      "imageUrl": "./official-photos/hkmh-coinpress-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html"
+    },
+    {
+      "id": "香港科學館-生物多樣性工作坊-12-月蝸牛-蝴蝶-海龜-微生物自然實驗室",
+      "title": "香港科學館「生物多樣性工作坊」（12 月蝸牛／蝴蝶／海龜／微生物自然實驗室）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "大自然",
+        "展覽"
+      ],
+      "dateText": "2026年12月5日 14:00–15:30、2026年12月6日 14:00–15:30、2026年12月9日 14:00–15:30、2026年12月12日 14:00–15:30、2026年12月13日 14:00–15:30、2026年12月30日 14:00–15:30（每日設兩節：14:00–14:30 及 15:00–15:30）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館地下生物多樣性展廳自然實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。憑常設展覽門票即可即場參與（優惠票 $10、標準票 $20；粵語，每節名額 20 人，先到先得；適合小朋友及一家大小）",
+      "costSummary": "$10–$20",
+      "summary": "科學館自然實驗室 12 月精選主題涵蓋「微觀微生物」（12/5）、「一目『鳥』然」（12/6）、「『蜂』狂建築家」（12/9）、「蝴蝶生命揭祕」（12/12）、「海龜的健康檢查」（12/13，城大合辦）及「萌趣『蝸』居觀察蝸牛＋手工」（12/30）；註：逢星期三常設展覽免費入場，4 歲以下小童亦免入場費！",
+      "links": [
+        {
+          "label": "香港科學館生物多樣性工作坊官網",
+          "url": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
+        }
+      ],
+      "sourceLabel": "香港科學館生物多樣性工作坊官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-09",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:30",
+      "imageUrl": "./official-photos/hkscm-biodiversity-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
+    },
+    {
+      "id": "香港科學館-地球科學工作坊-12-月看雲識天氣-diy-空氣發射器-備災多面睇",
+      "title": "香港科學館「地球科學工作坊」（12 月看雲識天氣／DIY 空氣發射器／備災多面睇）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "大自然",
+        "展覽"
+      ],
+      "dateText": "2026年12月6日 14:30–16:00、2026年12月12日 14:30–16:00、2026年12月13日 14:30–16:00、2026年12月27日 14:30–16:00（每日設兩節：14:30–15:00 及 15:30–16:00）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館一樓地球科學廳地球探知角（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。憑常設展覽門票即可即場參與（優惠票 $10、標準票 $20；粵語，每節名額 24 人，先到先得；適合小朋友及一家大小）",
+      "costSummary": "$10–$20",
+      "summary": "地球科學廳 12 月互動科學實驗工作坊：12/6「雲遊科學館」教小朋友看雲預測天氣、12/12「奇妙空氣科學」玩陰陽壺、蠟燭吸盤兼親手 DIY 空氣發射器、12/13 及 12/27 聯同香港紅十字會舉辦「備災多面睇」；4 歲以下小童免常設展入場費，室內歎冷氣放電必去。",
+      "links": [
+        {
+          "label": "香港科學館地球科學工作坊官網",
+          "url": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
+        }
+      ],
+      "sourceLabel": "香港科學館地球科學工作坊官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:00",
+      "imageUrl": "./official-photos/hkscm-earth-science-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
     }
   ]
 };
