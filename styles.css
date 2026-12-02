@@ -5965,3 +5965,10 @@ body.has-lightbox {
   min-width: 0;
   padding-inline: var(--space-2);
 }
+
+/* Company line under the footer links (matches the Meta business record) */
+.operator-line {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}

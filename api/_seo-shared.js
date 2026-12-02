@@ -698,6 +698,10 @@ h1 {
   justify-content: space-between;
   gap: var(--space-3);
 }
+.footer-operator {
+  flex-basis: 100%;
+  font-size: 12px;
+}
 .footer-links {
   display: inline-flex;
   flex-wrap: wrap;
