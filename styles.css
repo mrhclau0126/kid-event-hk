@@ -5408,7 +5408,13 @@ body.has-lightbox {
 }
 
 .pc-item.is-done {
-  opacity: 0.6;
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--ink-3);
+}
+
+.pc-item.is-done .pc-item-title {
+  font-weight: 500;
 }
 
 .pc-item-time {

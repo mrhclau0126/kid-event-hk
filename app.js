@@ -3983,8 +3983,10 @@
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     const end = days[6];
     const plans = signedIn
-      ? state.plans.filter((p) => allMap.has(p.eventId) && !p.done && !isVisited(p.eventId))
+      ? state.plans.filter((p) => allMap.has(p.eventId))
       : [];
+    // Visited (已去) plans stay on the calendar, drawn faded.
+    const isDonePlan = (p) => p.done || isVisited(p.eventId);
 
     const rows = days
       .map((d) => {
@@ -3996,7 +3998,8 @@
           .sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
           .map((p) => {
             const ev = allMap.get(p.eventId);
-            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
+            const done = isDonePlan(p);
+            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(done ? '已去' : formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
           });
         // Saved one-off events on their own dates, not scheduled yet: tap to give them a time.
         for (const id of signedIn ? state.savedIds : []) {
@@ -4018,7 +4021,7 @@
       })
       .join('');
 
-    const scheduledCount = plans.filter((p) => p.date >= start && p.date <= end).length;
+    const scheduledCount = plans.filter((p) => !isDonePlan(p) && p.date >= start && p.date <= end).length;
     host.innerHTML = `
       <div class="pc-card${signedIn ? '' : ' is-locked'}">
         <div class="pc-toolbar">
