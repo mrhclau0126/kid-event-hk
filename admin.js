@@ -115,6 +115,7 @@
   };
 
   async function loadTraffic() {
+    if (isReviewer()) return;
     const wrap = document.getElementById('trafficWrap');
     if (!sb || !wrap) return;
     const days = Number(document.getElementById('trafficDays')?.value || 30);
@@ -459,7 +460,6 @@
   }
 
   function switchTab(tab) {
-    if (isReviewer()) tab = 'threads';
     state.activeTab = tab;
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       const active = btn.dataset.tab === tab;
@@ -470,7 +470,7 @@
       const panel = document.getElementById(`panel-${id}`);
       if (panel) panel.hidden = id !== tab;
     });
-    if (tab === 'traffic') loadTraffic();
+    if (tab === 'traffic' && !isReviewer()) loadTraffic();
   }
 
   function exportMembersCsv() {
@@ -535,8 +535,16 @@
       kpi.innerHTML = '';
       kpi.hidden = true;
     }
-    document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
-      btn.hidden = btn.dataset.tab !== 'threads';
+    // Tabs stay as in the review video; every tab but Threads only shows a restricted note.
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      if (panel.id === 'panel-threads' || panel.querySelector('.reviewer-note')) return;
+      panel.querySelectorAll(':scope > :not(.panel-head)').forEach((el) => {
+        el.hidden = true;
+      });
+      panel.insertAdjacentHTML(
+        'beforeend',
+        '<div class="empty-box reviewer-note">Member emails and CRM records are restricted in Meta App Review mode. 審核模式不會顯示會員資料。</div>'
+      );
     });
     const badge = document.getElementById('adminEmailBadge');
     if (badge) {
