@@ -543,6 +543,21 @@
       "AFCD Long Valley Nature Park website"
     ]
   },
+  "上水-塱原自然生態公園-免費公眾-生態攝影工作坊-12-月場": {
+    "hash": "cb337b369622",
+    "title": "Sheung Shui Long Valley Nature Park Free Public \"Nature Photography Workshop\" (December Session)",
+    "summary": "Organised by AFCD, this workshop is taught by experienced wildlife photographers. They share nature photography techniques and tips for photographing birds with a phone. It includes a 45-min indoor talk and a 2-hour field shoot in the wetlands, where kids and adults can photograph winter migratory birds and wetland wildlife up close.",
+    "location": "Long Valley Nature Park, Sheung Shui, North District (Long Valley Nature Centre activity room and wetland area). From MTR Sheung Shui Station, take green minibus 51B/51K or a bus to Ho Sheung Heung Road, then walk.",
+    "dateText": "13 Dec 2026 09:15–12:00",
+    "costAge": "Free (suitable for families and beginner photographers; bring your own digital camera or smartphone; online ballot registration 3 Dec–12:00 noon 8 Dec 2026)",
+    "costSummary": "Free",
+    "parking": "Long Valley Nature Park has no public car park. Take a green minibus or taxi from MTR Sheung Shui Station.",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Long Valley Nature Park (event page)"
+    ]
+  },
   "上水-塱原自然生態公園-訪客區精華遊-聖誕特別版稻草環工作坊-免費抽籤": {
     "hash": "e8a070be7146",
     "title": "Long Valley Nature Park, Sheung Shui: Visitor Zone Highlights Tour + Christmas Straw Wreath Workshop (Free, by Ballot)",
@@ -1032,6 +1047,36 @@
       "The Wai free parking offers"
     ]
   },
+  "大埔-蝶豆花園-冬日親子有機農莊-澳洲羊駝-紐西蘭黑鼻羊-天鵝湖觀光船及花海": {
+    "hash": "9317faae7d48",
+    "title": "Butterfly Valley, Tai Po: Winter Family Organic Farm (Australian Alpacas, New Zealand Black-Nosed Sheep, Swan Lake Boat Ride & Flower Fields)",
+    "summary": "A fairytale-style organic farm covering over 500,000 sq ft. Sunny winter days are ideal for bringing kids to feed Australian alpacas and New Zealand black-nosed sheep up close and ride the Swan Lake sightseeing boat. There are photo spots at the Mirror of the Sky and the purple windmill flower fields, plus a bouncy castle, sandpit and a range of DIY workshops.",
+    "location": "Butterfly Valley, 8 Fung Yuen Road, Tai Po (from MTR Tai Po Market Station Exit A, take green minibus 20P, about 7 min; or minibus 20M from Tai Po Centre)",
+    "dateText": "Now until 31 Mar 2027 10:00–18:00",
+    "costAge": "$150–$260 (child packages for ages 3–12 from $150–$210, adult packages from $200–$260; free entry for under-3s; package details subject to on-site or official website info)",
+    "costSummary": "$150–$260",
+    "parking": "Large dedicated car park on site, $60/day (no booking needed)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Butterfly Valley (official website)"
+    ]
+  },
+  "大埔-郊野共學-explore-nature-栗栗送你一棵小小聖誕樹-森林親子工作坊": {
+    "hash": "47c09a5902af",
+    "title": "Explore Nature, Tai Po: \"A Little Christmas Tree from Lutlut\" Forest Parent-Child Workshop",
+    "summary": "A winter forest experience close to nature. Kids follow the story of Lutlut the squirrel into the Tai Po woods, dig up a real mini Christmas tree seedling with a trowel, decorate it with pine cones and other natural materials, and take home their own living Christmas tree in a pot to look after.",
+    "location": "Outdoor forest nature base, Tai Po (near Tai Po Kau; exact meeting point provided after booking confirmation)",
+    "dateText": "6 Dec 2026 14:30–16:00; 13 Dec 2026 14:30–16:00",
+    "costAge": "$120–$630 (accompanying adult $120, child $630; for ages 2+, must be accompanied by at least one parent; book via KKday)",
+    "costSummary": "$120–$630",
+    "parking": "Limited parking at the countryside venue. Taking a bus or taxi from MTR Tai Po Market Station is recommended",
+    "parkingShort": "Subject to venue arrangements",
+    "notes": [],
+    "linkLabels": [
+      "KKday (Explore Nature Christmas tree workshop)"
+    ]
+  },
   "大埔嘉道理農場暨植物園-小小冬日探險家-2026-11-歲以下兒童免費入場": {
     "hash": "6beea18a9123",
     "title": "Kadoorie Farm and Botanic Garden, Tai Po: \"Little Winter Explorers 2026\" (Free Admission for Kids Aged 11 and Under)",
@@ -1267,6 +1312,21 @@
     "notes": [],
     "linkLabels": [
       "HKET Property Station (Park Central × Kiztopia)"
+    ]
+  },
+  "尖沙咀聖安德烈堂-st-andrew-s-church-family-carols-家庭燭光詩歌崇拜-營火報佳音": {
+    "hash": "6d33493fa6fd",
+    "title": "St Andrew's Church, Tsim Sha Tsui: \"Family Carols\" Candlelight Service & \"Campfire Carols\"",
+    "summary": "This heritage church in Tsim Sha Tsui, over 120 years old, hosts several warm Christmas gatherings for families. On 6 Dec there's a Family Carols candlelight service where children act out the Christmas story, followed by refreshments. On 11 Dec there's outdoor campfire carolling on the lawn, with a lively and moving atmosphere.",
+    "location": "Life Centre Hall and the heritage church lawn, St Andrew's Church, 138 Nathan Road, Tsim Sha Tsui (about 5 min walk from MTR Tsim Sha Tsui Station Exit B1 or Jordan Station Exit D)",
+    "dateText": "6 Dec 2026 17:00; 11 Dec 2026 18:30; 24 Dec 2026 20:00, 22:00; 25 Dec 2026 08:30, 09:30, 11:30",
+    "costAge": "Free (children of all ages and families welcome to drop in; mainly in English)",
+    "costSummary": "Free",
+    "parking": "The church has no public parking. Drivers can use nearby hourly car parks at Mira Place or around Park Lane Shopper's Boulevard",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "St Andrew's Church, Tsim Sha Tsui (Christmas 2026)"
     ]
   },
   "屯門-uni-corner-彩虹心情-playgroup-六色積木-極小班親子工作坊-2-4-歲": {
@@ -1698,6 +1758,21 @@
       "People's Place official site"
     ]
   },
+  "沙田馬場-2026-浪琴香港國際賽事賽前嘉年華-親親雪特蘭小馬-充氣彈床及-8-大工作坊": {
+    "hash": "9662d947a7f4",
+    "title": "Sha Tin Racecourse \"2026 LONGINES Hong Kong International Races Pre-race Carnival\" (Shetland Ponies, Bouncy Castles & 8 Workshops)",
+    "summary": "A family-friendly outdoor pre-race carnival for LONGINES Hong Kong International Races Week. Kids can take photos up close with Shetland ponies and play on large champion racehorse-themed bouncy castles (ages 3–12). There are also jockey simulation game booths and 8 horse-themed craft workshops, and each ticket includes 1 workshop voucher. The carnival also has DJ performances and a light refreshments area.",
+    "location": "Sha Tin Racecourse Public Stands (entry via the new Stand 2 plaza hub). Free shuttle buses run from Pai Tau Street at MTR Sha Tin Station Exit A4, or walk about 15 min from Fo Tan Station Exit C.",
+    "dateText": "12 Dec 2026 13:00–17:30",
+    "costAge": "$198 (same price for adults and children aged 3+; children under 3 are free with an adult holding a valid ticket; tickets must be bought online in advance, no on-site sales)",
+    "costSummary": "$198",
+    "parking": "Sha Tin Racecourse P3, near the public pick-up/drop-off area, has hourly parking. Spaces are limited on event day, so taking the free shuttle bus from MTR Sha Tin Station is recommended.",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "The Hong Kong Jockey Club (2026 LONGINES HKIR Pre-race Carnival)"
+    ]
+  },
   "沙頭角梅子林-森活節-2026-森活嘉年華-山中飛索-林間攀樹-森林木工-gym-及摘柑桔": {
     "hash": "b63f634206a1",
     "title": "Forest Festival 2026 Carnival at Mui Tsz Lam, Sha Tau Kok (Zipline, Tree Climbing, Forest Woodwork Gym & Citrus Picking)",
@@ -1840,6 +1915,36 @@
     "notes": [],
     "linkLabels": [
       "ChopChop Baby website & talk registration"
+    ]
+  },
+  "灣仔香港藝術中心-hong-kong-players-pinocchio-the-panto-木偶奇遇記-聖誕合家歡英語音樂劇": {
+    "hash": "fbcd01bb117d",
+    "title": "Hong Kong Players \"Pinocchio The Panto\" Christmas Family Musical in English at Hong Kong Arts Centre, Wan Chai",
+    "summary": "A Hong Kong Christmas tradition: a British-style family musical comedy (panto) based on the classic fairy tale Pinocchio. The show has lively songs and dances, silly jokes and audience interaction, making it a fun festive theatre outing for the whole family.",
+    "location": "Shouson Theatre, Hong Kong Arts Centre, 2 Harbour Road, Wan Chai (about 7 min walk from MTR Wan Chai Station Exit C or Exhibition Centre Station Exit B3)",
+    "dateText": "3 Dec 2026 19:30; 4 Dec 2026 19:30; 5 Dec 2026 14:30, 19:30; 6 Dec 2026 11:00, 15:30",
+    "costAge": "$325–$450 (Balcony concession $325, Stalls concession $350, Balcony adult $395, Stalls adult $450; ages 3+; performed in English)",
+    "costSummary": "$325–$450",
+    "parking": "Hong Kong Arts Centre has no public car park. Drivers can park in the basement car parks at nearby Shui On Centre, Hopewell Centre or HKCEC.",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "POPTICKET (Pinocchio The Panto)"
+    ]
+  },
+  "火炭-timeless-tfc-礦石工坊-彩蛋工房-聖誕特別版-地質敲礦石-頸鏈-礦物畫親子手作坊": {
+    "hash": "4eb95a33c6e6",
+    "title": "TIMELESS-TFC, Fo Tan: \"Mineral Workshop – Egg Studio [Christmas Special]\" (Geode Cracking + Necklace + Mineral Painting Parent-Child Workshop)",
+    "summary": "A 2-hour parent-child workshop that mixes earth science with art. Kids play little mineral hunters, crack open natural mineral rocks to find sparkling crystals, then make their own mineral necklace and mineral art painting with an instructor's help to take home. A second accompanying parent is $50 extra, payable on site.",
+    "location": "TimelessTFC studio, Fo Tan, Sha Tin (walkable from MTR Fo Tan Station; exact unit number given after successful registration)",
+    "dateText": "13 Dec 2026 10:30–12:30; 13 Dec 2026 14:00–16:00",
+    "costAge": "$720 (includes all mineral materials, tools and two finished pieces; recommended for ages 4+; children under 13 can be accompanied by one parent)",
+    "costSummary": "$720",
+    "parking": "Several hourly car parks in the Fo Tan industrial area (e.g. Wah Lok Industrial Centre, Jubilee Square car park)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "art-mate (Mineral Workshop – Egg Studio Christmas Special)"
     ]
   },
   "玩轉-ai-steam-power-up-體驗日": {
@@ -2244,6 +2349,36 @@
       "Petals Genie Instagram"
     ]
   },
+  "西沙-go-park-aqua-直立板跳島之旅-sup-island-hopping-8-歲或以上": {
+    "hash": "04bed4faa214",
+    "title": "GO PARK Aqua Sai Sha \"SUP Island Hopping\" (Ages 8+)",
+    "summary": "A 6-hour family SUP beginner class and island-hopping eco-tour led by professional water sports coaches. Families learn stand-up paddleboarding in the morning, then paddle to Kei Ling Ha Lo Wai in the afternoon to explore the coastal nature. It is a good challenge for families who love water sports.",
+    "location": "GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po (waters around Kei Ling Ha Lo Wai). From MTR University or Wu Kai Sha Station, take a bus/minibus to GO PARK Sai Sha.",
+    "dateText": "9 Dec 2026 10:00–16:00",
+    "costAge": "$680 (ages 8+; participants must be able to swim 50m unaided; includes professional coach, SUP equipment, safety gear, lunch and certificate)",
+    "costSummary": "$680",
+    "parking": "GO PARK Sai Sha car park costs $20/hr on weekdays and $24/hr on weekends and public holidays. The Point members can redeem free parking with eligible spending.",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports (SUP Island Hopping)"
+    ]
+  },
+  "西沙-go-park-aqua-馬屎洲生態地質探險海鮮之旅-6-歲或以上": {
+    "hash": "11361cd8a7ac",
+    "title": "GO PARK Aqua Sai Sha \"Ma Shi Chau Eco-Geology Adventure & Seafood Tour\" (Ages 6+)",
+    "summary": "This 5-hour family eco-tour combines sightseeing by boat, geology and a traditional fishing village. Families take a boat from GO PARK Aqua to Sam Mun Tsai and the Ma Shi Chau Nature Trail to explore sedimentary rock landforms that are rare in Hong Kong. The tour finishes with a fresh seafood lunch on a fish raft.",
+    "location": "Meet and finish at GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po (return boat trip to Sam Mun Tsai, Tai Po Geo-education Centre and Ma Shi Chau)",
+    "dateText": "9 Dec 2026 09:30–14:30",
+    "costAge": "$450 (ages 6+; includes return boat fare, guided tour and seafood lunch at Shui Tin Yat Sik fish raft; 9 places per group; online registration required)",
+    "costSummary": "$450",
+    "parking": "GO PARK Sai Sha car park costs $20/hr on weekdays and $24/hr on weekends and public holidays. The Point members can redeem free parking with eligible spending.",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports (Ma Shi Chau Eco-Geology Adventure & Seafood Tour)"
+    ]
+  },
   "西沙-go-park-happy-go-ride-冬日歷險村": {
     "hash": "44157ce67dcc",
     "title": "GO PARK Sai Sha \"HAPPY GO RIDE Winter Adventure Village\"",
@@ -2434,6 +2569,23 @@
     "linkLabels": [
       "WMOOV showtimes & tickets",
       "Broadway Circuit"
+    ]
+  },
+  "親子電影-魔法師的秘密王國-hexed-迪士尼-i-級原創奇幻動畫-粵語-英語版": {
+    "hash": "f30b34dbb373",
+    "title": "[Family Movie] Hexed (Disney Class I original fantasy animation, Cantonese/English versions)",
+    "summary": "Disney's new original animated fantasy feature follows rebellious teen Billie, who stumbles into a hidden magical world. In the Hong Kong Cantonese dub, the lead is voiced by Candy Wong (Candy@COLLAR) of the popular girl group. It's a good family pick for weekends or rainy days.",
+    "location": "Major cinemas in Tsim Sha Tsui and across Hong Kong (Broadway, MCL, Emperor Cinemas, Cinema City, etc., with Cantonese-dubbed and English screenings)",
+    "dateText": "Now until 3 Jan 2027 (in cinemas across Hong Kong from 28 Nov 2026; check cinema schedules for showtimes)",
+    "costAge": "$60–$130 (depends on cinema, morning shows and child/student fares; Class I, suitable for all ages)",
+    "costSummary": "$60–$130",
+    "parking": "Most cinemas are in major malls. Hourly or spending-based parking offers depend on the mall.",
+    "parkingShort": "Depends on venue",
+    "notes": [
+      "Now until 3 Jan 2027 (in cinemas across Hong Kong from 28 Nov 2026 and 2 more"
+    ],
+    "linkLabels": [
+      "WMOOV (Hexed)"
     ]
   },
   "觀光城巴-隨上隨下開篷巴士-h1-懷舊之旅-h2k-落日飛車-from-klook": {
@@ -2744,6 +2896,36 @@
     "notes": [],
     "linkLabels": []
   },
+  "香港科學館-創科實驗室-科學日營-10-12-歲-12-月-8-日截止抽籤": {
+    "hash": "45155a36c998",
+    "title": "Hong Kong Science Museum \"I&T Lab\" Science Day Camp (Ages 10–12, ballot closes 8 Dec)",
+    "summary": "A full-day Christmas innovation and technology science camp for upper primary pupils. Kids explore modern materials such as shape-memory metals and waterproof coatings. They also operate a robotic arm, learn how hydraulics work, and make a gear fan and a water maze. Lunch break is 12:45–14:00; bring your own lunch or eat out.",
+    "location": "G/F Laboratory, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (about 10 min walk from MTR East Tsim Sha Tsui Station Exit P2 or Hung Hom Station Exit D1)",
+    "dateText": "29 Dec 2026 10:30–17:30; 30 Dec 2026 10:30–17:30",
+    "costAge": "$182 (full-time student concession; for children aged 10–12 in the month of the event; 40 per session; enter the ballot by email now until 10:00am on 8 Dec)",
+    "costSummary": "$182",
+    "parking": "Hourly car parks near Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden in TST East (spaces are limited on holidays; MTR recommended)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Science Museum (\"I&T Lab\" Science Day Camp)"
+    ]
+  },
+  "香港科學館-探究實驗班-小小魔術師-7-9-歲-12-月-8-日截止抽籤": {
+    "hash": "115df8e8664b",
+    "title": "Hong Kong Science Museum \"Inquiry Lab: Little Magician\" (Ages 7–9, ballot closes 8 Dec)",
+    "summary": "A Christmas science workshop for lower primary pupils. Kids become little magicians and try fun experiments: colour-changing liquids, objects that rise by themselves and a handkerchief that won't burn. Along the way they learn the physics and chemistry behind the tricks (conducted in Cantonese).",
+    "location": "G/F Laboratory, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (about 10 min walk from MTR East Tsim Sha Tsui Station Exit P2 or Hung Hom Station Exit D1)",
+    "dateText": "23 Dec 2026 10:30–12:00, 15:00–16:30; 24 Dec 2026 10:30–12:00, 15:00–16:30",
+    "costAge": "$39 (full-time student concession; for children aged 7–9 in the month of the event; 40 per session; enter the ballot by email now until 10:00am on 8 Dec)",
+    "costSummary": "$39",
+    "parking": "Hourly car parks near Chinachem Golden Plaza, New East Ocean Centre or Urban Council Centenary Garden in TST East (spaces are limited on holidays; MTR recommended)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Science Museum (Inquiry Lab: Little Magician)"
+    ]
+  },
   "香港科學館兒童天地": {
     "hash": "1e9d14f02c35",
     "title": "Hong Kong Science Museum Children's Gallery",
@@ -2836,6 +3018,21 @@
       "Government performing arts info"
     ]
   },
+  "香港藝術館-hkmoa-免費大型特展-物色對話-康文署-梵克雅寶": {
+    "hash": "19825ba3860f",
+    "title": "Hong Kong Museum of Art (HKMoA) Free Major Exhibition \"Conversing Colours\" (LCSD × Van Cleef & Arpels)",
+    "summary": "The LCSD, Van Cleef & Arpels and two major French museums present over 600 treasured pieces. The show links ancient porcelain, lacquerware and jade with French high jewellery through the five traditional Chinese colours: red, blue-green, yellow, white and black. It's an inspiring look at colour, and an indoor, air-conditioned outing for the whole family.",
+    "location": "Thematic Gallery, 2/F, Hong Kong Museum of Art, 10 Salisbury Road, Tsim Sha Tsui (about 5 min walk from MTR East Tsim Sha Tsui Station Exit J / Tsim Sha Tsui Station Exit E)",
+    "dateText": "Now until 5 Apr 2027 (Mon–Wed & Fri 10:00–18:00; weekends & public holidays 10:00–21:00; closed Thu)",
+    "costAge": "Free (no pre-registration needed; collect same-day timed tickets at the G/F lobby; suitable for all ages)",
+    "costSummary": "Free",
+    "parking": "The museum has no public car park. Drivers can use nearby hourly car parks at Star House, K11 MUSEA or Tsim Sha Tsui Centre",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Museum of Art (Conversing Colours exhibition)"
+    ]
+  },
   "香港觀鳥會-hkbws-魚塘雙年慶-2027-漁民體驗工作坊之體能之巔-元朗聯興圍魚塘親子團": {
     "hash": "42a1dda1d7e4",
     "title": "Hong Kong Bird Watching Society (HKBWS) \"Fishpond Biennial Celebration 2027: Fisherman Experience Workshop – Peak Fitness\" (Luen Hing Wai Fishponds, Yuen Long, Family Session)",
@@ -2920,6 +3117,21 @@
     ],
     "linkLabels": [
       "Ma Wan 1868 Official (Light Up Ma Wan)"
+    ]
+  },
+  "馬灣宣道會宣麗堂-聖誕嘉年華會-2026-攤位遊戲-趣味小手工及禮物換領": {
+    "hash": "a6c8bd443b24",
+    "title": "C&MA Ma Wan Church \"Christmas Carnival 2026\" (Game Booths, Fun Crafts & Gift Redemption)",
+    "summary": "A friendly community church Christmas carnival in Ma Wan on Boxing Day, with game booths for kids, simple craft-making and small gifts to redeem. You can combine it with a half-day family trip around Ma Wan island.",
+    "location": "The Zone (church annex hall), G/F, 337 Ma Wan Main Street North, Ma Wan, Tsuen Wan",
+    "dateText": "26 Dec 2026 14:00–17:00",
+    "costAge": "Free (Ma Wan residents and families welcome to join the festive fun)",
+    "costSummary": "Free",
+    "parking": "Ma Wan is closed to private cars. Take the Park Island bus from MTR Tsing Yi, Tsuen Wan or Kwai Fong Station, or the ferry from Central Pier 2 or Tsuen Wan Pier. Families who drive can park at Maritime Square or a Tsuen Wan West mall and change to public transport",
+    "parkingShort": "Subject to venue arrangements",
+    "notes": [],
+    "linkLabels": [
+      "C&MA Ma Wan Church (Christmas Carnival 2026)"
     ]
   },
   "馬鞍山-沙田-rainbow-tree-彩虹樹-第二季星期六-nel-自然體驗學習班-登高野炊-農耕飲食-叢林冒險": {

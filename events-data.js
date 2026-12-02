@@ -61,7 +61,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-02.md",
         "updated": "2026年12月2日",
-        "count": 13
+        "count": 27
       },
       {
         "name": "活動清單.md",
@@ -69,7 +69,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-01T17:19:26.138Z"
+    "syncedAt": "2026-12-02T02:15:18.529Z"
   },
   "events": [
     {
@@ -10822,6 +10822,719 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/airside-lifemart-jan2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://timable.com/hk/zh/event/6b0543daed1c6932ca49351c/"
+    },
+    {
+      "id": "沙田馬場-2026-浪琴香港國際賽事賽前嘉年華-親親雪特蘭小馬-充氣彈床及-8-大工作坊",
+      "title": "沙田馬場「2026 浪琴香港國際賽事賽前嘉年華」（親親雪特蘭小馬、充氣彈床及 8 大工作坊）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名"
+      ],
+      "dateText": "2026年12月12日 13:00–17:30",
+      "location": "沙田馬場公眾席（全新第二座看台廣場進場樞紐；港鐵沙田站 A4 出口排頭街設免費接駁巴士，或火炭站 C 出口步行約 15 分鐘）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "沙田馬場 P3 鄰近公眾上落客區及時租車位（活動日車位緊張，建議乘港鐵沙田站免費接駁巴士前往）",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$198（成人及 3 歲或以上兒童同價；3 歲以下幼童由持有效門票成人陪同豁免收費；須預先網上購票，不設現場售票）",
+      "costSummary": "$198",
+      "summary": "專為親子家庭打造的「浪琴香港國際賽事週」賽前戶外嘉年華，可近距離與雪特蘭小馬合照、暢玩冠軍賽駒主題大型充氣彈床（3–12 歲）、模擬騎師遊戲攤位及 8 大馬匹主題手作工作坊（每張門票包 1 張工作坊券），現場另設 DJ 表演及輕食區。",
+      "links": [
+        {
+          "label": "香港賽馬會（2026 浪琴香港國際賽事賽前嘉年華）",
+          "url": "https://campaigns.hkjc.com/pre-hkir-carnival/ch/"
+        }
+      ],
+      "sourceLabel": "香港賽馬會（2026 浪琴香港國際賽事賽前嘉年華）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–17:30",
+      "imageUrl": "./official-photos/hkjc-pre-hkir-carnival-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://campaigns.hkjc.com/pre-hkir-carnival/ch/"
+    },
+    {
+      "id": "上水-塱原自然生態公園-免費公眾-生態攝影工作坊-12-月場",
+      "title": "上水「塱原自然生態公園」免費公眾「生態攝影工作坊」（12 月場）",
+      "tags": [
+        "免費",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名"
+      ],
+      "dateText": "2026年12月13日 09:15–12:00",
+      "location": "北區上水塱原自然生態公園（塱原自然生態中心活動室及濕地園區；港鐵上水站轉乘專線小巴 51B／51K 或巴士至河上鄉路步行前往）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "塱原自然生態公園不設公眾停車場，建議乘港鐵上水站轉乘專線小巴或的士前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（適合親子及攝影新手，須自備數碼相機或智能電話；2026 年 12 月 3 日至 12 月 8 日中午 12:00 網上登記抽籤）",
+      "costSummary": "免費",
+      "summary": "由漁護署主辦、經驗豐富的野生動物攝影導師親授生態攝影技巧及手機拍鳥心得，包含 45 分鐘室內講解及 2 小時濕地實地拍攝體驗，帶領大小朋友近距離捕捉冬季候鳥與濕地生態之美。",
+      "links": [
+        {
+          "label": "漁護署 塱原自然生態公園（活動專頁）",
+          "url": "https://www.lvnp.gov.hk/tc/current_event.html"
+        }
+      ],
+      "sourceLabel": "漁護署 塱原自然生態公園（活動專頁）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:15–12:00",
+      "imageUrl": "./official-photos/lvnp-nature-photography-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lvnp.gov.hk/tc/current_event.html"
+    },
+    {
+      "id": "西沙-go-park-aqua-馬屎洲生態地質探險海鮮之旅-6-歲或以上",
+      "title": "西沙 GO PARK Aqua「馬屎洲生態地質探險海鮮之旅」（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名"
+      ],
+      "dateText": "2026年12月9日 09:30–14:30",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua 集合及解散（乘船往返三門仔、大埔地質教育中心及馬屎洲）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費滿額可換免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$450（6 歲或以上；費用包來回船費、導賞及水天一色漁排海鮮午餐，每團名額 9 人，須網上報名）",
+      "costSummary": "$450",
+      "summary": "結合海上觀光、地質探索與地道漁村風味的 5 小時親子生態之旅，由 GO PARK Aqua 乘船出發前往三門仔及馬屎洲自然教育徑探索香港罕見沉積岩地貌，壓軸於漁排享用新鮮海鮮午餐。",
+      "links": [
+        {
+          "label": "GO PARK Sports（馬屎洲生態地質探險海鮮之旅）",
+          "url": "https://goparksports.hk/event-booking/EVT-01M74YVTH4E5AW7N2ZF1N49CWA61A5"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports（馬屎洲生態地質探險海鮮之旅）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-09"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–14:30",
+      "imageUrl": "./official-photos/gopark-mashichau-geosafari-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M74YVTH4E5AW7N2ZF1N49CWA61A5"
+    },
+    {
+      "id": "西沙-go-park-aqua-直立板跳島之旅-sup-island-hopping-8-歲或以上",
+      "title": "西沙 GO PARK Aqua「直立板跳島之旅 SUP Island Hopping」（8 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名"
+      ],
+      "dateText": "2026年12月9日 10:00–16:00",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua（企嶺下老圍一帶水域；由港鐵大學站或烏溪沙站轉乘巴士／小巴至西沙 GO PARK）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費滿額可換免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$680（8 歲或以上並須能獨立游泳 50 米；費用包專業教練、直立板裝備、救生裝備、午餐及證書）",
+      "costSummary": "$680",
+      "summary": "由專業水上活動教練帶領的 6 小時親子直立板初階課連跳島生態遊，上午先掌握直立板划行技巧，下午划往企嶺下老圍探索海岸自然生態，適合熱愛水上運動的家庭挑戰。",
+      "links": [
+        {
+          "label": "GO PARK Sports（直立板跳島之旅）",
+          "url": "https://goparksports.hk/event-booking/EVT-01M74Z3HWG260H65P37A9NPGJEBF64"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports（直立板跳島之旅）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-09"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–16:00",
+      "imageUrl": "./official-photos/gopark-sup-island-hopping-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M74Z3HWG260H65P37A9NPGJEBF64"
+    },
+    {
+      "id": "灣仔香港藝術中心-hong-kong-players-pinocchio-the-panto-木偶奇遇記-聖誕合家歡英語音樂劇",
+      "title": "灣仔香港藝術中心 Hong Kong Players《Pinocchio The Panto 木偶奇遇記》聖誕合家歡英語音樂劇",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名"
+      ],
+      "dateText": "2026年12月3日 19:30；2026年12月4日 19:30；2026年12月5日 14:30、19:30；2026年12月6日 11:00、15:30",
+      "location": "灣仔港灣道 2 號香港藝術中心壽臣劇院（港鐵灣仔站 C 出口或會展站 B3 出口步行約 7 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "香港藝術中心不設公眾停車場，駕車可泊鄰近灣仔瑞安中心、合和中心或會展中心地庫停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$325–$450（高座優惠票 $325、堂座優惠票 $350、高座成人 $395、堂座成人 $450；適合 3 歲或以上，英語演出）",
+      "costSummary": "$325–$450",
+      "summary": "香港經典聖誕傳統英式合家歡音樂喜劇（Panto），改編自經典童話《木偶奇遇記》，結合熱鬧歌舞、趣怪笑料與全場互動環節，讓大小朋友在歡笑聲中投入節日劇院體驗。",
+      "links": [
+        {
+          "label": "POPTICKET 撲飛（Pinocchio The Panto）",
+          "url": "https://www.popticket.hk/event/pinocchio-the-panto"
+        }
+      ],
+      "sourceLabel": "POPTICKET 撲飛（Pinocchio The Panto）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/pinocchio-the-panto-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/pinocchio-the-panto"
+    },
+    {
+      "id": "親子電影-魔法師的秘密王國-hexed-迪士尼-i-級原創奇幻動畫-粵語-英語版",
+      "title": "【親子電影】《魔法師的秘密王國》（Hexed，迪士尼 I 級原創奇幻動畫・粵語／英語版）",
+      "tags": [
+        "收費活動",
+        "文藝"
+      ],
+      "dateText": "即日至2027年1月3日（2026年11月28日起全港各大戲院上映，實際場次請查閱院線時間表）",
+      "location": "尖沙咀及全港各大戲院（百老匯、MCL、英皇戲院、影藝等，設有粵語配音及英語場次）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "各戲院均位於主要商場內，可按所選商場享時租或消費泊車優惠",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$60–$130（視乎戲院、早場及小童／學生票價；I 級老少咸宜）",
+      "costSummary": "$60–$130",
+      "summary": "迪士尼全新原創奇幻動畫長片，講述反叛少女比莉意外闖入隱藏魔法國度的冒險旅程，香港粵語配音版邀得人氣女團成員王家晴（Candy@COLLAR）聲演主角，適合一家大小週末或雨天入場欣賞。",
+      "links": [
+        {
+          "label": "WMOOV 電影（魔法師的秘密王國）",
+          "url": "https://wmoov.com/movie/details/72370"
+        }
+      ],
+      "sourceLabel": "WMOOV 電影（魔法師的秘密王國）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-11-28",
+          "note": "即日至2027年1月3日（2026年11月28日起全港各大戲院上映 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/movie-hexed-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/72370"
+    },
+    {
+      "id": "香港科學館-探究實驗班-小小魔術師-7-9-歲-12-月-8-日截止抽籤",
+      "title": "香港科學館「探究實驗班：小小魔術師」（7–9 歲・12 月 8 日截止抽籤）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "要報名"
+      ],
+      "dateText": "2026年12月23日 10:30–12:00、15:00–16:30；2026年12月24日 10:30–12:00、15:00–16:30",
+      "location": "尖沙咀東部科學館道 2 號香港科學館地下實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$39（全日制學生優惠收費；對象為活動當月年滿 7–9 歲兒童，每節 40 人；即日至 12 月 8 日上午 10:00 電郵報名抽籤）",
+      "costSummary": "$39",
+      "summary": "專為初小學生而設的聖誕科學探究工作坊，小朋友將化身小小魔術師親手操作變色液體、物體自動上升及無法燒毀的手帕等趣味實驗，輕鬆拆解魔術背後的物理與化學奧秘（粵語進行）。",
+      "links": [
+        {
+          "label": "香港科學館（探究實驗班：小小魔術師）",
+          "url": "https://hk.science.museum/tc/web/scm/event/cp/SEA.html"
+        }
+      ],
+      "sourceLabel": "香港科學館（探究實驗班：小小魔術師）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:00",
+      "imageUrl": "./official-photos/hkscm-little-magician-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/cp/SEA.html"
+    },
+    {
+      "id": "香港科學館-創科實驗室-科學日營-10-12-歲-12-月-8-日截止抽籤",
+      "title": "香港科學館「創科實驗室」科學日營（10–12 歲・12 月 8 日截止抽籤）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "要報名"
+      ],
+      "dateText": "2026年12月29日 10:30–17:30；2026年12月30日 10:30–17:30",
+      "location": "尖沙咀東部科學館道 2 號香港科學館地下實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$182（全日制學生優惠收費；對象為活動當月年滿 10–12 歲兒童，每節 40 人；即日至 12 月 8 日上午 10:00 電郵報名抽籤）",
+      "costSummary": "$182",
+      "summary": "全日制聖誕創科科學日營，帶領高小學生探索形狀記憶金屬與防水塗層等現代應用材料科學，並親身操作機械臂、認識液壓原理及動手製作齒輪風扇與水迷宮（午膳時段 12:45–14:00 須自備或外出用膳）。",
+      "links": [
+        {
+          "label": "香港科學館（「創科實驗室」科學日營）",
+          "url": "https://hk.science.museum/tc/web/scm/event/cp/sdck.html"
+        }
+      ],
+      "sourceLabel": "香港科學館（「創科實驗室」科學日營）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–17:30",
+      "imageUrl": "./official-photos/hkscm-innolab-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/cp/sdck.html"
+    },
+    {
+      "id": "香港藝術館-hkmoa-免費大型特展-物色對話-康文署-梵克雅寶",
+      "title": "香港藝術館（HKMoA）免費大型特展《物色對話》（康文署 × 梵克雅寶）",
+      "tags": [
+        "免費",
+        "展覽",
+        "文藝"
+      ],
+      "dateText": "即日至2027年4月5日（星期一至三、五 10:00–18:00；週末及公眾假期 10:00–21:00；星期四休館）",
+      "location": "尖沙咀梳士巴利道 10 號香港藝術館 2 樓專題廳（港鐵尖東站 J 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "香港藝術館不設公眾停車場，駕車可泊鄰近星光行、K11 MUSEA 或尖沙咀中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（毋須預先登記，須於地下大堂現場領取即日指定時段門票；老少咸宜）",
+      "costSummary": "免費",
+      "summary": "康文署聯同梵克雅寶及法國兩大博物館呈獻逾 600 件珍貴藏品，以中國傳統「赤、青、黃、白、黑」五正色串連古代瓷器、漆器、玉器與法式高級珠寶工藝，極具色彩美學啟發，適合一家大小室內歎冷氣賞展。",
+      "links": [
+        {
+          "label": "香港藝術館（物色對話專題展覽）",
+          "url": "https://hk.art.museum/tc/web/ma/exhibitions-and-events/conversing_colours.html"
+        }
+      ],
+      "sourceLabel": "香港藝術館（物色對話專題展覽）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-04-05"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        4
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/hkmoa-conversing-colours-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.art.museum/tc/web/ma/exhibitions-and-events/conversing_colours.html"
+    },
+    {
+      "id": "尖沙咀聖安德烈堂-st-andrew-s-church-family-carols-家庭燭光詩歌崇拜-營火報佳音",
+      "title": "尖沙咀聖安德烈堂（St Andrew's Church）「Family Carols 家庭燭光詩歌崇拜」＆「營火報佳音」",
+      "tags": [
+        "免費",
+        "人文",
+        "文藝"
+      ],
+      "dateText": "2026年12月6日 17:00；2026年12月11日 18:30；2026年12月24日 20:00、22:00；2026年12月25日 08:30、09:30、11:30",
+      "location": "尖沙咀彌敦道 138 號聖安德烈堂 Life Centre 禮堂及百年古蹟教堂草坪（港鐵尖沙咀站 B1 出口或佐敦站 D 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "教堂不設公眾泊車位，駕車可泊鄰近美麗華廣場 Mira Place 或柏麗購物大道附近時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（歡迎所有年齡小朋友及家庭自由參與，英語為主）",
+      "costSummary": "免費",
+      "summary": "擁有逾 120 年歷史的尖沙咀古蹟教堂呈獻多場溫馨聖誕親子聚會，包括 12 月 6 日由兒童演繹聖誕故事的家庭燭光詩歌崇拜連茶點，以及 12 月 11 日草坪戶外營火報佳音，氣氛熱鬧感人。",
+      "links": [
+        {
+          "label": "尖沙咀聖安德烈堂 St Andrew's Church（Christmas 2026）",
+          "url": "https://www.standrews.org.hk/christmas/"
+        }
+      ],
+      "sourceLabel": "尖沙咀聖安德烈堂 St Andrew's Church（Christmas 2026）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-11",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/standrews-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.standrews.org.hk/christmas/"
+    },
+    {
+      "id": "馬灣宣道會宣麗堂-聖誕嘉年華會-2026-攤位遊戲-趣味小手工及禮物換領",
+      "title": "馬灣宣道會宣麗堂「聖誕嘉年華會 2026」（攤位遊戲、趣味小手工及禮物換領）",
+      "tags": [
+        "免費",
+        "人文",
+        "社區"
+      ],
+      "dateText": "2026年12月26日 14:00–17:00",
+      "location": "荃灣馬灣大街村北 337 號地下 The Zone（宣麗堂副堂）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "馬灣屬無私家車管制區，可於港鐵青衣／荃灣／葵芳站轉乘珀麗灣巴士，或由中環 2 號碼頭／荃灣碼頭乘渡輪前往；駕車家庭可泊青衣城或荃灣西商場車場再轉車",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費（歡迎馬灣街坊及一家大小節日同樂）",
+      "costSummary": "免費",
+      "summary": "拆禮物日於馬灣舉辦的溫馨社區教會聖誕嘉年華，現場設有適合小朋友暢玩的攤位遊戲、趣味小手工製作及小禮物換領，可順道安排馬灣半日海島親子遊。",
+      "links": [
+        {
+          "label": "基督教宣道會宣麗堂（2026 聖誕嘉年華）",
+          "url": "https://www.sunlaichurch.org.hk/"
+        }
+      ],
+      "sourceLabel": "基督教宣道會宣麗堂（2026 聖誕嘉年華）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-26"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–17:00",
+      "imageUrl": "./official-photos/sunlai-mawan-xmas-carnival-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.sunlaichurch.org.hk/"
+    },
+    {
+      "id": "火炭-timeless-tfc-礦石工坊-彩蛋工房-聖誕特別版-地質敲礦石-頸鏈-礦物畫親子手作坊",
+      "title": "火炭 TIMELESS-TFC「礦石工坊－彩蛋工房【聖誕特別版】」（地質敲礦石＋頸鏈＋礦物畫親子手作坊）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "文藝",
+        "要報名"
+      ],
+      "dateText": "2026年12月13日 10:30–12:30；2026年12月13日 14:00–16:00",
+      "location": "沙田火炭 TimelessTFC 工作室（港鐵火炭站步行前往，確實室號將於成功報名後通知）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "火炭工廈區設有多個時租停車場（如華樂工業中心、銀禧薈停車場）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$720（已包全部礦石材料、工具及兩件成品；建議 4 歲或以上，13 歲以下兒童可由一位家長同行協助）",
+      "costSummary": "$720",
+      "summary": "結合地球科學與藝術創作的 2 小時特色親子手作坊，小朋友化身小小礦石獵人親手敲開天然礦物原石發掘閃亮晶體，再於導師指導下製成專屬礦物頸鏈及礦物藝術畫帶回家（如需另加第二位陪同家長，現場附加費 $50）。",
+      "links": [
+        {
+          "label": "art-mate（礦石工坊－彩蛋工房聖誕特別版）",
+          "url": "https://www.art-mate.net/doc/102283"
+        }
+      ],
+      "sourceLabel": "art-mate（礦石工坊－彩蛋工房聖誕特別版）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:30",
+      "imageUrl": "./official-photos/timelesstfc-mineral-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/102283"
+    },
+    {
+      "id": "大埔-郊野共學-explore-nature-栗栗送你一棵小小聖誕樹-森林親子工作坊",
+      "title": "大埔「郊野共學 Explore Nature」【栗栗送你一棵小小聖誕樹】森林親子工作坊",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名"
+      ],
+      "dateText": "2026年12月6日 14:30–16:00；2026年12月13日 14:30–16:00",
+      "location": "大埔戶外森林自然基地（鄰近大埔滘一帶，確實集合點於預訂確認後提供）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "郊野場地車位有限，建議於港鐵大埔墟站轉乘巴士或的士前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$120–$630（同行成人 $120、小童 $630；適合 2 歲或以上兒童並須由至少一位家長陪同；經 KKday 預訂）",
+      "costSummary": "$120–$630",
+      "summary": "貼近大自然的冬日森林體驗，跟隨松鼠「栗栗」的故事走入大埔林間，讓小朋友親手用泥鏟掘出真正的迷你聖誕樹苗、收集松果等自然素材裝飾，把會成長的專屬真聖誕樹盆栽帶回家細心照顧。",
+      "links": [
+        {
+          "label": "KKday（郊野共學 Explore Nature 聖誕樹工作坊）",
+          "url": "https://www.kkday.com/zh-hk/product/930758"
+        }
+      ],
+      "sourceLabel": "KKday（郊野共學 Explore Nature 聖誕樹工作坊）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:00",
+      "imageUrl": "./official-photos/explorenature-xmas-tree-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kkday.com/zh-hk/product/930758"
+    },
+    {
+      "id": "大埔-蝶豆花園-冬日親子有機農莊-澳洲羊駝-紐西蘭黑鼻羊-天鵝湖觀光船及花海",
+      "title": "大埔「蝶豆花園」冬日親子有機農莊（澳洲羊駝、紐西蘭黑鼻羊、天鵝湖觀光船及花海）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊"
+      ],
+      "dateText": "即日至2027年3月31日 10:00–18:00",
+      "location": "大埔鳳園路 8 號蝶豆花園（港鐵大埔墟站 A 出口轉乘 20P 專線小巴約 7 分鐘直達，或大埔中心乘 20M 小巴）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "農莊設有專用大型停車場，$60/全日（毋須預約）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$150–$260（3–12 歲小童套票 $150–$210 起、成人套票 $200–$260 起，3 歲以下幼童豁免入場費；實際套票內容以現場或官網為準）",
+      "costSummary": "$150–$260",
+      "summary": "佔地逾 50 萬平方呎的童話風有機農莊，冬日晴天最適合帶小朋友近距離餵飼澳洲羊駝（草泥馬）與紐西蘭黑鼻羊、乘坐天鵝湖觀光船、打卡天空之鏡與紫風車花海，並暢玩充氣彈床、沙池及多款 DIY 手作坊。",
+      "links": [
+        {
+          "label": "蝶豆花園 Butterfly Valley（官方網站）",
+          "url": "https://butterfly-valley.com/"
+        }
+      ],
+      "sourceLabel": "蝶豆花園 Butterfly Valley（官方網站）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/butterfly-valley-alpaca-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://butterfly-valley.com/"
     }
   ]
 };
