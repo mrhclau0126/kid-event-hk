@@ -438,36 +438,6 @@
       "Saddleback Hong Kong official event page"
     ]
   },
-  "the-hive-poho-聖誕市集": {
-    "hash": "7b5c19b3154f",
-    "title": "the Hive Poho Christmas Market",
-    "summary": "Christmas market. Date to be confirmed.",
-    "location": "the Hive Poho, 5–13 New Street, Sai Ying Pun (Sai Ying Pun MTR Exit A1)",
-    "dateText": "Facebook event title says 28 Nov 2026 13:00–18:00, but the description still says 29 Nov 2025; please reconfirm the date before going",
-    "costAge": "Free admission, family & pet friendly",
-    "costSummary": "Free",
-    "parking": "No parking info on event page",
-    "parkingShort": "No parking info",
-    "notes": [],
-    "linkLabels": [
-      "the Hive Poho Christmas Market"
-    ]
-  },
-  "the-hive-sai-kung-聖誕市集": {
-    "hash": "f32e2c7c4f27",
-    "title": "the Hive Sai Kung Christmas Market",
-    "summary": "Christmas market. Date to be confirmed.",
-    "location": "the Hive Sai Kung, 5 Tai Mong Tsai Road, Sai Kung (about 5 min walk to Sai Kung Town)",
-    "dateText": "Facebook event title says 28 Nov 2026 13:00–18:00, but the description still says 29 Nov 2025; please double-check before going",
-    "costAge": "Free entry, Family & Pet Friendly",
-    "costSummary": "Free",
-    "parking": "Event page does not mention parking",
-    "parkingShort": "No parking info listed",
-    "notes": [],
-    "linkLabels": [
-      "the Hive Sai Kung Christmas Market"
-    ]
-  },
   "the-lohas-康城-聖誕奇妙寶藏屋": {
     "hash": "39aafa8aa5e5",
     "title": "The LOHAS \"Christmas Wonder Treasure House\"",
@@ -662,6 +632,21 @@
     "parkingShort": "PMQ hourly car park",
     "linkLabels": [
       "POPTICKET Kaleidoscope Workshop Booking"
+    ],
+    "notes": []
+  },
+  "中環-ywca-女青活學中心-clle-聖誕奇樂體操及小跳豆彈網日營-3-10-歲": {
+    "hash": "4e419475e8f5",
+    "title": "HKYWCA CLLE (Central): Christmas Fun Gymnastics & Trampoline Day Camp (Ages 3–10)",
+    "summary": "Indoor gymnastics and trampoline camp led by Smarteam Sports Group at HKYWCA HQ, building tumbling, jumping, balance, and coordination skills on New Year’s Eve morning.",
+    "location": "3/F, HKYWCA HQ, 1 MacDonnell Road, Central (Bus 12A or walk from Central / Admiralty MTR)",
+    "dateText": "31 Dec 2026, 09:15–12:00",
+    "costAge": "Member $540 / Standard $580; ages 3–10 (part of HKYWCA CLLE Christmas Holiday Camps).",
+    "costSummary": "$540–$580",
+    "parking": "Nearby MacDonnell Road / Hong Kong Park car parks; served by bus & minibus routes.",
+    "parkingShort": "MacDonnell Rd / HK Park nearby",
+    "linkLabels": [
+      "HKYWCA CLLE Official Registration"
     ],
     "notes": []
   },
@@ -1108,6 +1093,21 @@
       "The Wai visit / car park",
       "The Wai free parking offers"
     ]
+  },
+  "大圍-bgca-青少年中心-2026-聖誕篇-親子朱古力拉花體驗-10-歲或以上": {
+    "hash": "98b229ccaaa3",
+    "title": "BGCA Tai Wai Youth Centre: Christmas Parent-Child Chocolate Latte Art Workshop (Ages 10+)",
+    "summary": "Christmas special barista workshop at BGCA Tai Wai Children & Youth Integrated Services Centre featuring both hand-poured and machine-steamed chocolate latte art.",
+    "location": "1/F, Tai Wai Social Services Building, 1 Mei Tin Road, Tai Wai, Sha Tin (near Tai Wai MTR)",
+    "dateText": "18 Dec 2026, 16:00–21:00",
+    "costAge": "Low-income member $126; Member $180 / Non-member $209; ages 10+ with parent.",
+    "costSummary": "$126–$209",
+    "parking": "Same-floor car park at Tai Wai Social Services Building or nearby The Wai / Mei Lam car parks.",
+    "parkingShort": "Building / The Wai car park",
+    "linkLabels": [
+      "BGCA Fans Official Registration"
+    ],
+    "notes": []
   },
   "大埔-蝶豆花園-冬日親子有機農莊-澳洲羊駝-紐西蘭黑鼻羊-天鵝湖觀光船及花海": {
     "hash": "9317faae7d48",
@@ -2160,6 +2160,21 @@
       "art-mate Event Page (JCCAC × LIFE MART)"
     ]
   },
+  "秀茂坪-bgca-青少年中心-2026-聖誕小派對-6-13-歲": {
+    "hash": "58cf001952c0",
+    "title": "BGCA Sau Mau Ping Youth Centre: 2026 Kids Christmas Mini Party (Ages 6–13)",
+    "summary": "Affordable community youth centre Christmas party packed with team missions, group games, and festive challenges for school-age kids.",
+    "location": "G/F, Sau Lok House, Sau Mau Ping Estate Phase 3, Kwun Tong",
+    "dateText": "14 Dec 2026, 16:00–17:30",
+    "costAge": "Member $20 / Non-member $49 (15 spots; register via BGCA Fans); ages 6–13.",
+    "costSummary": "$20–$49",
+    "parking": "Nearby Sau Mau Ping Shopping Centre hourly car park; accessible by bus/minibus.",
+    "parkingShort": "Sau Mau Ping Shopping Centre",
+    "linkLabels": [
+      "BGCA Fans Official Registration"
+    ],
+    "notes": []
+  },
   "第-24-屆香港冬日美食節-灣仔會展": {
     "hash": "b776d3fc9513",
     "title": "24th Hong Kong Winter Food Festival (HKCEC, Wan Chai)",
@@ -2881,6 +2896,36 @@
       "HKPL Event Page (HK Central Library)"
     ]
   },
+  "鑽石山-bgca-龍蟠苑中心-寶寶親子學堂-聖誕篇-18-29-個月": {
+    "hash": "00c268ae3565",
+    "title": "BGCA Lung Poon Court (Diamond Hill): Christmas Baby Playgroup (18–29 Months)",
+    "summary": "Christmas-themed infant playgroup by BGCA Family Life Education Unit using festive sensory play and interactive games to boost gross/fine motor, language and social skills.",
+    "location": "Unit 203, 2/F, Lung Poon Court Commercial Centre, Diamond Hill (near Diamond Hill MTR)",
+    "dateText": "10 Dec & 17 Dec 2026, 10:30–11:30",
+    "costAge": "Parent $100 + Child $100 ($200/pair, max 6 pairs); for toddlers aged 18–29 months with parent.",
+    "costSummary": "$100–$200",
+    "parking": "Lung Poon Court Commercial Centre or nearby Plaza Hollywood car park (~4-min walk from Diamond Hill MTR).",
+    "parkingShort": "Lung Poon / Plaza Hollywood",
+    "linkLabels": [
+      "BGCA Fans Official Registration"
+    ],
+    "notes": []
+  },
+  "長沙灣-bgca-青少年中心-冬日聖誕-親子節慶裝飾工作坊-6-歲或以上": {
+    "hash": "4174c2d4e770",
+    "title": "BGCA Cheung Sha Wan Youth Centre: Winter Christmas Parent-Child Decor Workshop (Ages 6+)",
+    "summary": "Community parent-child craft workshop hosted by BGCA Jockey Club Cheung Sha Wan Children & Youth Integrated Services Centre, making bespoke festive decorations together.",
+    "location": "Rm 101–120, G/F, Lai Ho House, Lai Kok Estate, Cheung Sha Wan (near Cheung Sha Wan MTR Exit A1)",
+    "dateText": "19 Dec 2026, 11:00–12:30",
+    "costAge": "Low-income member $91; Member $130 / Non-member $159 (1 parent + 1 child per family, register separately); ages 6–24 with parent.",
+    "costSummary": "$91–$159",
+    "parking": "Nearby Lai Kok Shopping Centre / Dragon Centre car parks; ~3-min walk from Cheung Sha Wan MTR.",
+    "parkingShort": "Lai Kok / Dragon Centre nearby",
+    "linkLabels": [
+      "BGCA Fans Official Registration"
+    ],
+    "notes": []
+  },
   "長洲西園-saiyuen-冬日大自然親子日營及豪華露營體驗-from-klook": {
     "hash": "4ae509f2f329",
     "title": "Saiyuen Cheung Chau: Winter Nature Family Day Camp & Glamping [from Klook]",
@@ -3469,6 +3514,21 @@
     "linkLabels": [
       "C&MA Ma Wan Church (Christmas Carnival 2026)"
     ]
+  },
+  "馬鞍山-bgca-中心-精靈-bb-聖誕樂-a-17-35-個月": {
+    "hash": "c595f2d4dcf9",
+    "title": "BGCA Ma On Shan Centre: Little Baby Christmas Fun Playgroup A (17–35 Months)",
+    "summary": "Festive toddler playgroup in Ma On Shan tailored for 17–35 month-olds, featuring sensory exploration and parent-child games for motor and cognitive development.",
+    "location": "1/F, Kam Tai Shopping Centre, Ma On Shan, Sha Tin (near Tai Shui Hang MTR)",
+    "dateText": "8 Dec & 15 Dec 2026, 10:30–11:30",
+    "costAge": "Parent $100 + Child $100 ($200/pair, max 8 pairs); for toddlers aged 17–35 months with parent.",
+    "costSummary": "$100–$200",
+    "parking": "Kam Tai Shopping Centre hourly car park (~5-min walk from Tai Shui Hang MTR).",
+    "parkingShort": "Kam Tai hourly car park",
+    "linkLabels": [
+      "BGCA Fans Official Registration"
+    ],
+    "notes": []
   },
   "馬鞍山-沙田-rainbow-tree-彩虹樹-第二季星期六-nel-自然體驗學習班-登高野炊-農耕飲食-叢林冒險": {
     "hash": "8651d407ed61",
