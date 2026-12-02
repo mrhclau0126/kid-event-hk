@@ -39,9 +39,9 @@
     const stateOk = !expected || hash.get('threads_state') === expected;
     if (hash.get('threads_token') && stateOk) {
       store.set(TOKEN_KEY, hash.get('threads_token'));
-      notice = '已連接 Threads。';
+      notice = 'Connected to Threads. 已連接 Threads。';
     } else {
-      notice = `Threads 連接失敗：${hash.get('threads_error') || 'state mismatch'}`;
+      notice = `Threads connection failed 連接失敗: ${hash.get('threads_error') || 'state mismatch'}`;
     }
     store.set(STATE_KEY, '');
     history.replaceState(null, '', location.pathname + location.search);
@@ -88,25 +88,25 @@
     if (!token) {
       const ready = config && config.ready;
       box.innerHTML = `
-        <p class="threads-status-text">未連接 Threads。${ready ? '' : '（Vercel 未設定 THREADS_APP_ID／THREADS_APP_SECRET）'}</p>
+        <p class="threads-status-text">Not connected to Threads. 未連接 Threads。${ready ? '' : '（Vercel 未設定 THREADS_APP_ID／THREADS_APP_SECRET）'}</p>
         <div class="panel-actions">
-          <button type="button" class="btn btn-primary" id="threadsConnectBtn"${ready ? '' : ' disabled'}>用 Threads 登入並授權</button>
+          <button type="button" class="btn btn-primary" id="threadsConnectBtn"${ready ? '' : ' disabled'}>Connect with Threads 用 Threads 登入</button>
         </div>
         ${notice ? `<p class="threads-notice">${esc(notice)}</p>` : ''}`;
       return;
     }
-    box.innerHTML = '<p class="threads-status-text">檢查 Threads 帳號中…</p>';
+    box.innerHTML = '<p class="threads-status-text">Checking Threads account… 檢查中…</p>';
     try {
       const me = await api({ me: '1' });
       box.innerHTML = `
-        <p class="threads-status-text">已連接 Threads 帳號 <strong>@${esc(me.username || me.id)}</strong></p>
+        <p class="threads-status-text">Connected as 已連接 <strong>@${esc(me.username || me.id)}</strong></p>
         <div class="panel-actions">
-          <button type="button" class="btn btn-secondary" id="threadsDisconnectBtn">中斷連接</button>
+          <button type="button" class="btn btn-secondary" id="threadsDisconnectBtn">Disconnect 中斷連接</button>
         </div>
         ${notice ? `<p class="threads-notice">${esc(notice)}</p>` : ''}`;
     } catch (err) {
       store.set(TOKEN_KEY, '');
-      notice = `Threads 權杖無效：${err.message}`;
+      notice = `Threads token invalid 權杖無效: ${err.message}`;
       renderStatus();
     }
   }
@@ -115,11 +115,11 @@
     const wrap = $('threadsResults');
     if (!wrap) return;
     if (!items.length) {
-      wrap.innerHTML = `<div class="empty-box">搵唔到「${esc(keyword)}」嘅公開帖文。</div>`;
+      wrap.innerHTML = `<div class="empty-box">No public posts for “${esc(keyword)}”. 搵唔到公開帖文。</div>`;
       return;
     }
     wrap.innerHTML = `
-      <p class="threads-count">「${esc(keyword)}」共 ${items.length} 個公開帖文</p>
+      <p class="threads-count">${items.length} public posts for “${esc(keyword)}”</p>
       <div class="threads-grid">
         ${items
           .map((p) => {
@@ -130,8 +130,8 @@
                   <span class="threads-author">@${esc(p.username || '')}</span>
                   <span class="threads-time">${esc(when)}</span>
                 </div>
-                <p class="threads-text">${esc(p.text || '（冇文字）')}</p>
-                ${p.permalink ? `<a class="btn btn-sm btn-quiet" href="${esc(p.permalink)}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-ext"></use></svg><span>開原帖</span></a>` : ''}
+                <p class="threads-text">${esc(p.text || '(no text)')}</p>
+                ${p.permalink ? `<a class="btn btn-sm btn-quiet" href="${esc(p.permalink)}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-ext"></use></svg><span>Open post 開原帖</span></a>` : ''}
               </article>`;
           })
           .join('')}
@@ -144,12 +144,12 @@
     const type = $('threadsType')?.value || 'TOP';
     if (!keyword) return;
     const wrap = $('threadsResults');
-    if (wrap) wrap.innerHTML = '<div class="empty-box">搜尋中…</div>';
+    if (wrap) wrap.innerHTML = '<div class="empty-box">Searching… 搜尋中…</div>';
     try {
       const body = await api({ q: keyword, type });
       renderResults(body.data || [], keyword);
     } catch (err) {
-      if (wrap) wrap.innerHTML = `<div class="empty-box">搜尋失敗：${esc(err.message)}</div>`;
+      if (wrap) wrap.innerHTML = `<div class="empty-box">Search failed 搜尋失敗: ${esc(err.message)}</div>`;
     }
   }
 
@@ -158,7 +158,7 @@
       location.href = connectUrl();
     } else if (e.target.closest('#threadsDisconnectBtn')) {
       store.set(TOKEN_KEY, '');
-      notice = '已中斷連接，權杖已由呢個瀏覽器刪除。';
+      notice = 'Disconnected. The token was removed from this browser. 已中斷連接。';
       const wrap = $('threadsResults');
       if (wrap) wrap.innerHTML = '';
       renderStatus();

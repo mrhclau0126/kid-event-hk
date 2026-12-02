@@ -459,6 +459,7 @@
   }
 
   function switchTab(tab) {
+    if (isReviewer()) tab = 'threads';
     state.activeTab = tab;
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       const active = btn.dataset.tab === tab;
@@ -517,8 +518,42 @@
     return snapshotLoading;
   }
 
+  // Meta App Review account: sees only the Threads search tab. It is not on the admin whitelist,
+  // so the database refuses it every CRM/traffic call anyway; this just never makes them.
+  const REVIEWER_EMAIL = 'meta-review@gokids-hk.com';
+  const isReviewer = () => Boolean(state.user && (state.user.email || '').toLowerCase() === REVIEWER_EMAIL);
+
+  function enterReviewerMode() {
+    state.snapshot = null;
+    document.body.classList.add('is-reviewer');
+    document.getElementById('authGate').hidden = true;
+    document.getElementById('adminDashboard').hidden = false;
+    document.getElementById('refreshBtn').hidden = true;
+    document.getElementById('signOutBtn').hidden = false;
+    const kpi = document.getElementById('kpiStrip');
+    if (kpi) {
+      kpi.innerHTML = '';
+      kpi.hidden = true;
+    }
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => {
+      btn.hidden = btn.dataset.tab !== 'threads';
+    });
+    const badge = document.getElementById('adminEmailBadge');
+    if (badge) {
+      badge.textContent = 'Meta App Review';
+      badge.hidden = false;
+    }
+    switchTab('threads');
+  }
+
   async function loadAdminSnapshotOnce() {
     if (!sb) return;
+    if (isReviewer()) {
+      setAuthError('');
+      setAuthInfo('');
+      enterReviewerMode();
+      return;
+    }
     setAuthError('');
     setAuthInfo('登入成功，載入後台資料中…');
     let result;
@@ -676,8 +711,11 @@
 
     document.getElementById('signOutBtn')?.addEventListener('click', async () => {
       if (!sb) return;
+      const wasReviewer = isReviewer();
       await sb.auth.signOut({ scope: 'local' });
       showToast('已登出後台');
+      // Start clean so no reviewer-mode hiding carries over to the next login.
+      if (wasReviewer) location.reload();
     });
 
     document.getElementById('refreshBtn')?.addEventListener('click', async () => {

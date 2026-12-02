@@ -107,7 +107,7 @@
         <form id="loginForm" class="form-stack">
           <div class="field-row">
             <label class="field-label" for="adminEmail">管理員電郵</label>
-            <input type="email" id="adminEmail" class="text-input" required autocomplete="email" placeholder="ecshop0204@gmail.com">
+            <input type="email" id="adminEmail" class="text-input" required autocomplete="email" placeholder="name@example.com">
           </div>
           <button type="button" class="btn btn-primary btn-full" id="magicLinkBtn">寄登入連結到電郵（免密碼）</button>
           <p class="status-msg" id="authInfo" hidden></p>
@@ -236,20 +236,21 @@
       <section class="tab-panel" id="panel-threads" hidden>
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Threads 公開帖文搜尋</h2>
-            <p class="panel-desc">用 Threads 官方 API（threads_basic、threads_keyword_search）搜尋香港親子活動嘅公開帖文，再去主辦單位官方頁核實先刊登。權杖只保存喺呢個瀏覽器分頁。</p>
+            <h2 class="panel-title">Threads keyword search｜Threads 公開帖文搜尋</h2>
+            <p class="panel-desc">Search public Threads posts about Hong Kong family events with the official Threads API (threads_basic, threads_keyword_search). Our editors check each event on the organiser’s own page before listing it. The access token stays in this browser tab only.</p>
+            <p class="panel-desc">用 Threads 官方 API 搜尋香港親子活動嘅公開帖文，再去主辦單位官方頁核實先刊登。權杖只保存喺呢個瀏覽器分頁。</p>
           </div>
         </div>
         <div class="sub-block threads-status" id="threadsStatus"><p class="threads-status-text">載入中…</p></div>
         <form class="threads-form" id="threadsSearchForm" hidden>
           <label for="threadsKeyword" class="sr-only">關鍵字</label>
-          <input type="search" id="threadsKeyword" class="text-input" placeholder="例如：親子工作坊" value="親子工作坊" required maxlength="100">
+          <input type="search" id="threadsKeyword" class="text-input" placeholder="e.g. 親子工作坊" value="親子工作坊" required maxlength="100">
           <label for="threadsType" class="sr-only">排序</label>
           <select id="threadsType" class="text-input search-compact">
-            <option value="TOP">熱門 TOP</option>
-            <option value="RECENT">最新 RECENT</option>
+            <option value="TOP">Top 熱門</option>
+            <option value="RECENT">Recent 最新</option>
           </select>
-          <button type="submit" class="btn btn-primary">搜尋</button>
+          <button type="submit" class="btn btn-primary">Search 搜尋</button>
         </form>
         <div id="threadsResults"></div>
       </section>

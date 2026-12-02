@@ -772,3 +772,12 @@ a {
   color: var(--ink-2);
   font-size: 14px;
 }
+
+/* Meta App Review account: only the Threads tab */
+.tab-btn[hidden] {
+  display: none;
+}
+
+.kpi-strip[hidden] {
+  display: none;
+}
