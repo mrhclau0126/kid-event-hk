@@ -250,7 +250,7 @@ ${safeJsonLd(jsonLd)}
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Updated daily with Hong Kong family & kids events' : '每日更新香港親子活動、週末好去處、免費展覽及泊車資訊'}</span>
     <span class="footer-links"><a href="/">主頁月曆</a><a href="/weekend">今個週末</a><a href="/free">免費活動</a><a href="/events">全部活動目錄</a></span>
-    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/privacy">Privacy</a></span>
+    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
   </footer>
 </body>
 </html>`;

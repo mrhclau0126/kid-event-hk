@@ -85,7 +85,8 @@ function buildSitemap(events, today) {
       changefreq: 'daily',
       priority: '0.9'
     })),
-    { loc: `${SITE}/?lang=en`, lastmod: today, changefreq: 'daily', priority: '0.8' }
+    { loc: `${SITE}/?lang=en`, lastmod: today, changefreq: 'daily', priority: '0.8' },
+    { loc: `${SITE}/about`, lastmod: today, changefreq: 'monthly', priority: '0.6' }
   ];
 
   const seen = new Set();
@@ -138,8 +139,25 @@ function buildHomepageJsonLd(events, today) {
         '@type': 'Organization',
         '@id': `${SITE}/#organization`,
         name: 'GO KIDS HK',
-        alternateName: ['Go Kids', 'GoKids', 'Go Kids HK', 'GoKids HK', 'GO KIDS HONG KONG', 'GO KIDS HK 香港親子活動月曆'],
+        alternateName: [
+          'GO KIDS Hong Kong',
+          'GoKids Hong Kong',
+          'GoKids HK',
+          'GO KIDS HK 育兒活動集匯',
+          'Go Kids',
+          'GoKids',
+          'Go Kids HK',
+          'GO KIDS HK 香港親子活動月曆'
+        ],
         url: `${SITE}/`,
+        description:
+          'GO KIDS HK (GO KIDS Hong Kong, gokids-hk.com) is a free, daily-updated Hong Kong family and kids events directory and weekend guide, operated by Hong Kong Misting Limited. GO KIDS HK 係每日更新嘅香港親子活動目錄及週末好去處，由香港霧業有限公司營運。',
+        email: 'hkgokids@gmail.com',
+        parentOrganization: {
+          '@type': 'Organization',
+          name: 'Hong Kong Misting Limited',
+          alternateName: '香港霧業有限公司'
+        },
         sameAs: [
           'https://www.instagram.com/hkgokids/',
           'https://www.threads.com/@hkgokids'
@@ -155,11 +173,11 @@ function buildHomepageJsonLd(events, today) {
         '@type': 'WebSite',
         '@id': `${SITE}/#website`,
         name: 'GO KIDS HK｜香港親子活動月曆',
-        alternateName: 'GO KIDS HK',
+        alternateName: ['GO KIDS HK', 'GO KIDS Hong Kong', 'GoKids Hong Kong', 'GoKids HK'],
         url: `${SITE}/`,
         inLanguage: ['zh-HK', 'en-HK'],
         description:
-          '每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。',
+          'GO KIDS HK (GO KIDS Hong Kong) at gokids-hk.com: a free Hong Kong family and kids events directory and weekend guide, updated daily. 每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。',
         publisher: { '@id': `${SITE}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',

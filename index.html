@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="60fe9a32f4">
+  <meta name="gokids-build" content="47c5a5dae5">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -74,14 +74,23 @@
       "@id": "https://gokids-hk.com/#organization",
       "name": "GO KIDS HK",
       "alternateName": [
+        "GO KIDS Hong Kong",
+        "GoKids Hong Kong",
+        "GoKids HK",
+        "GO KIDS HK 育兒活動集匯",
         "Go Kids",
         "GoKids",
         "Go Kids HK",
-        "GoKids HK",
-        "GO KIDS HONG KONG",
         "GO KIDS HK 香港親子活動月曆"
       ],
       "url": "https://gokids-hk.com/",
+      "description": "GO KIDS HK (GO KIDS Hong Kong, gokids-hk.com) is a free, daily-updated Hong Kong family and kids events directory and weekend guide, operated by Hong Kong Misting Limited. GO KIDS HK 係每日更新嘅香港親子活動目錄及週末好去處，由香港霧業有限公司營運。",
+      "email": "hkgokids@gmail.com",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Hong Kong Misting Limited",
+        "alternateName": "香港霧業有限公司"
+      },
       "sameAs": [
         "https://www.instagram.com/hkgokids/",
         "https://www.threads.com/@hkgokids"
@@ -97,13 +106,18 @@
       "@type": "WebSite",
       "@id": "https://gokids-hk.com/#website",
       "name": "GO KIDS HK｜香港親子活動月曆",
-      "alternateName": "GO KIDS HK",
+      "alternateName": [
+        "GO KIDS HK",
+        "GO KIDS Hong Kong",
+        "GoKids Hong Kong",
+        "GoKids HK"
+      ],
       "url": "https://gokids-hk.com/",
       "inLanguage": [
         "zh-HK",
         "en-HK"
       ],
-      "description": "每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。",
+      "description": "GO KIDS HK (GO KIDS Hong Kong) at gokids-hk.com: a free Hong Kong family and kids events directory and weekend guide, updated daily. 每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。",
       "publisher": {
         "@id": "https://gokids-hk.com/#organization"
       },
@@ -888,7 +902,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=60fe9a32f4">
+  <link rel="stylesheet" href="./styles.css?v=47c5a5dae5">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1329,6 +1343,7 @@
           <nav class="legal-links" aria-label="關於同政策">
             <button type="button" class="text-btn" data-open-about="story">關於我們</button>
             <button type="button" class="text-btn" data-open-about="contact">聯絡我們</button>
+            <a href="/about" target="_blank" rel="noopener" lang="en">About</a>
             <a href="/privacy" target="_blank" rel="noopener">私隱政策</a>
             <a href="/data-deletion" target="_blank" rel="noopener">資料刪除</a>
           </nav>
@@ -1897,10 +1912,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=60fe9a32f4"></script>
-  <script src="./events-data.js?v=60fe9a32f4"></script>
-  <script src="./events-en.js?v=60fe9a32f4"></script>
-  <script src="./i18n.js?v=60fe9a32f4"></script>
-  <script src="./app.js?v=60fe9a32f4"></script>
+  <script src="./parser.js?v=47c5a5dae5"></script>
+  <script src="./events-data.js?v=47c5a5dae5"></script>
+  <script src="./events-en.js?v=47c5a5dae5"></script>
+  <script src="./i18n.js?v=47c5a5dae5"></script>
+  <script src="./app.js?v=47c5a5dae5"></script>
 </body>
 </html>
