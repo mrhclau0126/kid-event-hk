@@ -84,7 +84,7 @@ const WATCH_SOURCES = [
 
   // --- HK Family Farms, Woodwork/BBQ Camps & Museum Family Drop-in Workshops ---
   { id: 'oikosfarm', tier: 'official', kind: 'html', name: '沙田田舍 OIKOS Farmhouse（城市農莊／Sensory Play／童創派對）', url: 'https://www.oikosfarm.com/products' },
-  { id: 'pmq_events', tier: 'official', kind: 'html', name: '中環 PMQ 元創方（繪本館 START FROM HERE／親子設計工作坊）', url: 'https://www.pmq.org.hk/events/' },
+  { id: 'pmq_events', tier: 'official', kind: 'html', name: '中環 PMQ 元創方（繪本館 START FROM HERE／親子設計工作坊）', url: 'https://www.pmq.org.hk/happenings/' },
   { id: 'paralacabana', tier: 'official', kind: 'html', name: '大埔林村 Para La Cabaña（親子木工／燒雞／農莊體驗）', url: 'https://paralacabana.com/' },
   { id: 'ktcc_farm', tier: 'official', kind: 'html', name: '元朗錦田鄉村俱樂部（免費入場農莊／士多啤梨／花海）', url: 'https://www.yl.hk/ktcc/' },
   { id: 'bunnywonderland', tier: 'official', kind: 'html', name: '元朗八鄉小白兔音樂農莊（小動物／大草地／手作坊）', url: 'https://www.bunnywonderland.com/' },
@@ -140,6 +140,7 @@ const WATCH_SOURCES = [
   { id: 'hk01_space', tier: 'radar', kind: 'html', name: '01 空間（收費手作坊／親子體驗雷達）', url: 'https://space.hk01.com/' },
   { id: 'eventbrite_hk', tier: 'radar', kind: 'html', name: 'Eventbrite HK 親子教育活動雷達（只收單次特色／節日場）', url: 'https://www.eventbrite.hk/b/hong-kong-sar/family-and-education/' },
   { id: 'artmate_hk', tier: 'radar', kind: 'html', name: 'art-mate 香港演出／兒童劇場雷達', url: 'https://www.art-mate.net/' },
+  { id: 'popticket_hk', tier: 'radar', kind: 'html', name: 'POPTICKET 撲飛香港親子工作坊／節慶雷達', url: 'https://www.popticket.hk/zh' },
   { id: 'wmoov_upcoming', tier: 'radar', kind: 'html', name: 'WMOOV 香港即將上映親子動畫電影雷達', url: 'https://wmoov.com/movie/upcoming' }
 ];
 
