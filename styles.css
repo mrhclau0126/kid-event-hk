@@ -6094,3 +6094,48 @@ body.is-plan-dragging {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* Child age stage: one choice, shown as a chip in the filter row */
+.age-chip {
+  position: relative;
+  padding-right: var(--space-2);
+  cursor: pointer;
+}
+
+.age-select {
+  appearance: auto;
+  height: 32px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.age-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.age-chip.is-active {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+  font-weight: 700;
+}
+
+.age-select {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+@media (max-width: 960px) {
+  .filter-strip .age-chip {
+    grid-column: span 2;
+    justify-content: flex-start;
+    padding-inline: var(--space-2);
+  }
+}

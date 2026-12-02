@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="a37267a75d">
+  <meta name="gokids-build" content="2f0eacbbf0">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -903,7 +903,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=a37267a75d">
+  <link rel="stylesheet" href="./styles.css?v=2f0eacbbf0">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1147,6 +1147,16 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-landmark"></use></svg>
           <span>人文</span>
         </button>
+        <label class="chip age-chip" id="ageChip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-user"></use></svg>
+          <span class="sr-only">小朋友年齡</span>
+          <select id="ageSelect" class="age-select" aria-label="按小朋友年齡篩選活動">
+            <option value="all">全部年齡</option>
+            <option value="學前">學前（0 至 2 歲）</option>
+            <option value="幼稚園">幼稚園（3 至 5 歲）</option>
+            <option value="小學">小學（6 至 12 歲）</option>
+          </select>
+        </label>
         <button type="button" class="chip chip-hidden" id="chipHiddenBtn" data-filter="hidden" aria-label="我不感興趣" hidden>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye-off"></use></svg>
           <span>不感興趣</span>
@@ -1720,6 +1730,15 @@
           <label class="field-label" for="tipDetails">簡介／地點／收費</label>
           <textarea id="tipDetails" class="text-input text-area" rows="3" maxlength="1000" placeholder="例如：上水農莊，$120／家庭，適合 3–10 歲，要預約"></textarea>
         </div>
+        <div class="form-row">
+          <label class="field-label" for="tipAge">適合年齡（揀一個）</label>
+          <select id="tipAge" class="text-input">
+            <option value="不限">不限年齡</option>
+            <option value="學前">學前（0 至 2 歲）</option>
+            <option value="幼稚園">幼稚園（3 至 5 歲）</option>
+            <option value="小學">小學（6 至 12 歲）</option>
+          </select>
+        </div>
         <div class="form-grid-2">
           <div class="form-row">
             <label class="field-label" for="tipOrg">機構名（可選）</label>
@@ -1805,6 +1824,15 @@
             <label class="field-label" for="customLink">官方或報名連結</label>
             <input type="url" id="customLink" class="text-input" placeholder="https://...">
           </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="customAge">適合年齡（揀一個）</label>
+          <select id="customAge" class="text-input">
+            <option value="不限">不限年齡</option>
+            <option value="學前">學前（0 至 2 歲）</option>
+            <option value="幼稚園">幼稚園（3 至 5 歲）</option>
+            <option value="小學">小學（6 至 12 歲）</option>
+          </select>
         </div>
         <div class="form-row">
           <label class="field-label" for="customNotes">活動內容與備忘</label>
@@ -1915,10 +1943,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=a37267a75d"></script>
-  <script src="./events-data.js?v=a37267a75d"></script>
-  <script src="./events-en.js?v=a37267a75d"></script>
-  <script src="./i18n.js?v=a37267a75d"></script>
-  <script src="./app.js?v=a37267a75d"></script>
+  <script src="./parser.js?v=2f0eacbbf0"></script>
+  <script src="./events-data.js?v=2f0eacbbf0"></script>
+  <script src="./events-en.js?v=2f0eacbbf0"></script>
+  <script src="./i18n.js?v=2f0eacbbf0"></script>
+  <script src="./app.js?v=2f0eacbbf0"></script>
 </body>
 </html>

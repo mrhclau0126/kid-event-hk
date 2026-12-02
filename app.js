@@ -131,6 +131,8 @@
     fortnightStart: '2026-11-28',
     filter: 'all',
     district: 'all',
+    ageStage: 'all', // 'all' | '學前' | '幼稚園' | '小學'; members keep theirs in user_metadata.age_stage
+    ageAppliedFor: '',
     search: '',
     dirType: 'all',
     dirSort: 'default',
@@ -741,7 +743,11 @@
           title: title.slice(0, 150),
           date_text: dateText.slice(0, 200),
           url: url ? url.slice(0, 500) : null,
-          details: val('tipDetails').slice(0, 1000) || null,
+          details:
+            [val('tipAge') && val('tipAge') !== '不限' ? `適合年齡：${val('tipAge')}` : '', val('tipDetails')]
+              .filter(Boolean)
+              .join('\n')
+              .slice(0, 1000) || null,
           org_name: val('tipOrg').slice(0, 100) || null,
           contact: val('tipContact').slice(0, 150) || null,
           image_path: imagePath,
@@ -2106,6 +2112,90 @@
     return (ev.district || '').trim() === state.district;
   }
 
+  // Age stage: every listing carries exactly one of 學前／幼稚園／小學／不限 in its tags.
+  const AGE_STAGES = ['學前', '幼稚園', '小學'];
+  const AGE_STAGE_LABEL = { 學前: '學前', 幼稚園: '幼稚園', 小學: '小學' };
+
+  function getAgeStage(ev) {
+    const tags = ev.tags || [];
+    return AGE_STAGES.find((t) => tags.includes(t)) || '不限';
+  }
+
+  // The child age range written in 費用／年齡, in years, when it can be read: "3–10 歲", "17–35 個月",
+  // "K1–K3", "4 歲或以下", "6 歲或以上". Adult limits (18+) are skipped.
+  const ageRangeCache = new Map();
+  function getAgeRange(ev) {
+    const text = String(ev.costAge || '');
+    if (ageRangeCache.has(text)) return ageRangeCache.get(text);
+    let range = null;
+    const months = /(\d+)\s*(?:–|-|—|至)\s*(\d+)\s*個月/.exec(text);
+    const years = /(\d+(?:\.\d+)?)\s*(?:–|-|—|至)\s*(\d+)\s*歲/.exec(text);
+    const kinder = /K1\s*(?:–|-|至)\s*K3/i.exec(text);
+    const upTo = /(\d+)\s*歲或以下/.exec(text);
+    const from = /(\d+(?:\.\d+)?)\s*歲或以上/.exec(text);
+    if (years && Number(years[2]) <= 18) range = [Number(years[1]), Number(years[2])];
+    else if (months) range = [Number(months[1]) / 12, Number(months[2]) / 12];
+    else if (kinder) range = [3, 5];
+    else if (upTo) range = [0, Number(upTo[1])];
+    else if (from && Number(from[1]) <= 12) range = [Number(from[1]), 99];
+    ageRangeCache.set(text, range);
+    return range;
+  }
+
+  // 學前 sees 學前 + 不限; 幼稚園 sees 幼稚園 + 不限 (+ others whose age range reaches 3–5);
+  // 小學 sees 小學 + 不限 + 幼稚園 listings open to 6+ (+ 學前 ones whose range reaches 6).
+  function matchesAge(ev) {
+    const want = state.ageStage;
+    if (!want || want === 'all') return true;
+    if ((ev.tags || []).includes('自訂活動')) return true;
+    const stage = getAgeStage(ev);
+    if (stage === '不限' || stage === want) return true;
+    const r = getAgeRange(ev);
+    if (want === '學前') return Boolean(r) && r[0] < 3;
+    if (want === '幼稚園') return Boolean(r) && r[0] <= 5 && r[1] >= 3;
+    if (want === '小學') return r ? r[1] >= 6 : stage === '幼稚園';
+    return true;
+  }
+
+  function renderAgeSelect() {
+    const sel = document.getElementById('ageSelect');
+    if (sel && sel.value !== state.ageStage) sel.value = state.ageStage;
+    document.getElementById('ageChip')?.classList.toggle('is-active', state.ageStage !== 'all');
+  }
+
+  // A member's saved age stage is applied once per sign-in.
+  function applyMemberAgeStage() {
+    if (!state.user) {
+      if (state.ageAppliedFor) {
+        state.ageAppliedFor = '';
+        state.ageStage = 'all';
+        setTimeout(renderAll, 0);
+      }
+      return;
+    }
+    if (state.ageAppliedFor === state.user.id) return;
+    state.ageAppliedFor = state.user.id;
+    const pref = (state.user.user_metadata || {}).age_stage;
+    if (!AGE_STAGES.includes(pref) || state.ageStage === pref) return;
+    state.ageStage = pref;
+    setTimeout(() => {
+      renderAll();
+      showToast(`已按你嘅設定，只顯示啱${AGE_STAGE_LABEL[pref]}小朋友嘅活動`);
+    }, 0);
+  }
+
+  async function saveMemberAgeStage(stage) {
+    if (!state.user || !sbClient) return;
+    try {
+      const { data, error } = await sbClient.auth.updateUser({ data: { age_stage: stage === 'all' ? null : stage } });
+      if (error) throw error;
+      if (data && data.user) state.user = data.user;
+      showToast(stage === 'all' ? '已取消年齡篩選' : `已記住：下次登入會自動只顯示啱${AGE_STAGE_LABEL[stage]}嘅活動`);
+    } catch (_) {
+      showToast('未能儲存年齡設定，請稍後再試');
+    }
+  }
+
   function getDistrictOptionLabel(value) {
     if (!value || value === 'all') return '全部地區';
     const macro = MACRO_REGIONS.find((m) => m.key === value);
@@ -2225,6 +2315,7 @@
   function matchesFilter(ev) {
     if (!matchesKind(ev)) return false;
     if (!matchesDistrict(ev)) return false;
+    if (!matchesAge(ev)) return false;
 
     // 我不感興趣: only in its own filter, or when the parent searches for it.
     if (state.filter === 'hidden') {
@@ -2509,6 +2600,7 @@
   // --- Rendering ---
   function renderSyncUi() {
     document.body.classList.toggle('is-signed-in', Boolean(state.user));
+    applyMemberAgeStage();
     const authBtn = document.getElementById('openAuthBtn');
     const authLabel = document.getElementById('authBtnLabel');
     if (authLabel) {
@@ -2768,6 +2860,7 @@
     }
 
     populateDistrictSelect();
+    renderAgeSelect();
 
     const activeTotal = getAllEvents().length;
     const archivedCount = getArchivedEvents().length;
@@ -2781,6 +2874,7 @@
     const hasFilterActive =
       state.filter !== 'all' ||
       state.district !== 'all' ||
+      state.ageStage !== 'all' ||
       Boolean(state.search.trim()) ||
       (state.view === 'directory' && state.dirType !== 'all') ||
       (state.view === 'map' && state.mapLimitedOnly);
@@ -2811,6 +2905,7 @@
         };
         const parts = [];
         if (state.district !== 'all') parts.push(`地區「${getDistrictOptionLabel(state.district)}」`);
+        if (state.ageStage !== 'all') parts.push(`年齡「${AGE_STAGE_LABEL[state.ageStage]}」`);
         if (state.filter !== 'all') parts.push(`分類「${getFilterList().map((f) => filterNames[f] || f).join('＋')}」`);
         if (state.search.trim()) parts.push(`搜尋「${state.search.trim()}」`);
         if (state.view === 'directory' && state.dirType !== 'all') {
@@ -2855,7 +2950,7 @@
       if (el) el.hidden = state.view !== k;
     });
 
-    document.querySelectorAll('#filterStrip .chip:not(.chip-reset)').forEach((chip) => {
+    document.querySelectorAll('#filterStrip .chip:not(.chip-reset):not(.age-chip)').forEach((chip) => {
       const active = chip.dataset.filter === 'all' ? state.filter === 'all' : hasFilterValue(chip.dataset.filter);
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
@@ -6007,6 +6102,15 @@
         return;
       }
 
+      if (e.target && e.target.id === 'ageSelect') {
+        const value = e.target.value;
+        state.ageStage = AGE_STAGES.includes(value) ? value : 'all';
+        state.showOngoingInAgenda = null;
+        renderAll();
+        if (state.user) saveMemberAgeStage(state.ageStage);
+        return;
+      }
+
       if (e.target && e.target.id === 'dirSortSelect') {
         state.dirSort = e.target.value;
         renderDirectoryView(getFilteredEvents());
@@ -6017,6 +6121,7 @@
       state.filter = 'all';
       state.kindFilter = 'all';
       state.district = 'all';
+      state.ageStage = 'all';
       state.search = '';
       state.dirType = 'all';
       state.mapLimitedOnly = false;
@@ -6308,6 +6413,7 @@
       const costAge = document.getElementById('customCost').value.trim();
       const linkUrl = document.getElementById('customLink').value.trim();
       const summary = document.getElementById('customNotes').value.trim();
+      const ageTag = document.getElementById('customAge')?.value || '不限';
       const addToPlan = document.getElementById('customAddToPlan').checked;
       const inferred = inferOriginCoords(location);
 
@@ -6315,7 +6421,7 @@
       const newEv = {
         id,
         title,
-        tags: ['自訂活動'],
+        tags: ['自訂活動', ageTag],
         dateText: timeText ? `${date} ${timeText}` : date,
         location: location || '自訂地點',
         district: inferred ? inferred.label : location || '香港',
