@@ -4007,7 +4007,7 @@
           items.push(`<button type="button" class="pc-item is-saved" data-plan-schedule="${esc(id)}" data-date="${esc(d)}"><span class="pc-item-time">收藏</span><span class="pc-item-title">${esc(ev.title)}</span></button>`);
         }
         return `
-          <div class="pc-day${isToday ? ' is-today' : ''}${items.length ? '' : ' is-empty'}">
+          <div class="pc-day${isToday ? ' is-today' : ''}${items.length ? '' : ' is-empty'}" data-pc-date="${d}">
             <div class="pc-day-label${isWeekend ? ' is-weekend' : ''}">
               <span class="pc-date">${dt.getDate()}</span>
               <span class="pc-dow">${PLAN_CAL_WEEKDAYS[dt.getDay()]}</span>
@@ -4193,7 +4193,138 @@
     showToast(`已排入 ${formatShortDate(date)}${time ? ` ${time}` : ''} 我的行程`);
   }
 
+  // Drag a 我的行程 item onto another day. Mouse: press and move. Touch: hold for a moment, then move
+  // (a quick swipe still scrolls the page). A planned item moves to that day; a saved one opens the
+  // schedule sheet for that day.
+  function initPlanDrag() {
+    const HOLD_MS = 300;
+    let drag = null;
+    let suppressClick = false;
+
+    const dayAt = (x, y) => {
+      const el = document.elementFromPoint(x, y);
+      return el && el.closest('#planCalendar .pc-day[data-pc-date]');
+    };
+    const setOver = (day) => {
+      if (drag.over === day) return;
+      drag.over?.classList.remove('is-drop-target');
+      drag.over = day;
+      day?.classList.add('is-drop-target');
+    };
+    const begin = () => {
+      drag.active = true;
+      const r = drag.item.getBoundingClientRect();
+      const ghost = drag.item.cloneNode(true);
+      ghost.classList.add('pc-drag-ghost');
+      ghost.style.width = `${r.width}px`;
+      ghost.style.left = `${r.left}px`;
+      ghost.style.top = `${r.top}px`;
+      document.body.appendChild(ghost);
+      drag.ghost = ghost;
+      drag.dx = drag.x - r.left;
+      drag.dy = drag.y - r.top;
+      drag.item.classList.add('is-dragging');
+      document.body.classList.add('is-plan-dragging');
+      if (navigator.vibrate && drag.touch) navigator.vibrate(10);
+    };
+    const end = (drop) => {
+      if (!drag) return;
+      clearTimeout(drag.timer);
+      const d = drag;
+      drag = null;
+      document.body.classList.remove('is-plan-dragging');
+      if (!d.active) return;
+      suppressClick = true;
+      setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+      d.ghost?.remove();
+      d.item.classList.remove('is-dragging');
+      d.over?.classList.remove('is-drop-target');
+      const date = drop && d.over ? d.over.dataset.pcDate : '';
+      if (!date) return;
+      if (d.planId) {
+        const plan = state.plans.find((p) => p.id === d.planId);
+        if (!plan || plan.date === date) return;
+        const clash = state.plans.find((p) => p !== plan && p.eventId === plan.eventId && p.date === date);
+        if (clash) {
+          showToast('嗰日已經排咗呢個活動');
+          return;
+        }
+        plan.date = date;
+        state.plans.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+        savePlans();
+        renderAll();
+        showToast(`已搬去 ${formatShortDate(date)}`);
+      } else if (d.eventId) {
+        openScheduleModal({ eventId: d.eventId, date });
+      }
+    };
+
+    document.addEventListener('pointerdown', (e) => {
+      const item = e.target.closest('#planCalendar .pc-item');
+      if (!item || !state.user || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      drag = {
+        item,
+        planId: item.dataset.planOpen || '',
+        eventId: item.dataset.planSchedule || '',
+        x: e.clientX,
+        y: e.clientY,
+        touch: e.pointerType !== 'mouse',
+        active: false,
+        over: null,
+        timer: 0
+      };
+      if (drag.touch) drag.timer = setTimeout(() => drag && begin(), HOLD_MS);
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (!drag.active) {
+        const moved = Math.hypot(e.clientX - drag.x, e.clientY - drag.y);
+        if (drag.touch) {
+          if (moved > 8) end(false); // a swipe before the hold: let the page scroll
+          return;
+        }
+        if (moved < 6) return;
+        begin();
+      }
+      drag.ghost.style.left = `${e.clientX - drag.dx}px`;
+      drag.ghost.style.top = `${e.clientY - drag.dy}px`;
+      setOver(dayAt(e.clientX, e.clientY));
+    });
+
+    // While a touch drag is on, stop the page from scrolling under the finger.
+    document.addEventListener(
+      'touchmove',
+      (e) => {
+        if (drag && drag.active) e.preventDefault();
+      },
+      { passive: false }
+    );
+    document.addEventListener('pointerup', () => end(true));
+    document.addEventListener('pointercancel', () => end(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') end(false);
+    });
+    // The click that ends a drag must not also open the item.
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (suppressClick && e.target.closest('#planCalendar')) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      },
+      true
+    );
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('#planCalendar .pc-item')) e.preventDefault();
+    });
+  }
+
   function initPlanCalendar() {
+    initPlanDrag();
     document.addEventListener('click', (e) => {
       if (e.target.closest('[data-open-add-event]')) {
         openAddEventModal();

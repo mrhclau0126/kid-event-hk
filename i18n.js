@@ -277,6 +277,7 @@
     '已標記「已去」，收咗去最底': 'Marked as been there and moved to the bottom',
     '兒女是耶和華所賜的產業，所懷的胎是他所給的賞賜。': 'Children are a heritage from the Lord, offspring a reward from him.',
     '詩篇 127:3': 'Psalm 127:3',
+    '嗰日已經排咗呢個活動': 'This event is already planned that day',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',
@@ -324,6 +325,7 @@
 
   // Phrases with numbers or names inside. {} = a value; {0}, {1}… = where it goes in English.
   const PATTERNS = [
+    ['已搬去 {}', 'Moved to {0}'],
     ['排入 {}', 'Plan {0}'],
     ['已去／已結束 {} 項', 'Been there / ended: {0}'],
     ['排入我的行程 {}', 'Plan for {0}'],
