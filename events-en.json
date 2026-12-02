@@ -696,6 +696,38 @@
       "Cecilian Singers website"
     ]
   },
+  "中環香港海事博物館-週末模擬駕駛船橋體驗-維港海洋科學互動展廳": {
+    "hash": "3ef85624f27e",
+    "title": "HK Maritime Museum (Central Pier 8): Saturday Ship Bridge Simulator & Marine Science",
+    "summary": "3-storey modern interactive museum with panoramic Victoria Harbour views! Kids love steering virtual vessels on the Saturday Ship Bridge Simulator, plus marine science galleries and the Ma Wan dragon-boat showcase. Indoor air-conditioned fun.",
+    "location": "Hong Kong Maritime Museum, Central Pier No. 8, Central (10 min walk via footbridge from Hong Kong MTR Exit A2 / Central Exit A)",
+    "dateText": "Until 28 Feb 2027 (Mon–Fri 09:30–17:30; Sat, Sun & PH 10:00–19:00; Saturday Ship Bridge Simulator sessions)",
+    "costAge": "Paid event. Concession $15 (under 18 / students / seniors), standard adult $30; great for transport-loving kids & families",
+    "costSummary": "$15–$30",
+    "parking": "Nearby ifc mall or Star Ferry Multi-Storey Car Park (MTR or Star Ferry recommended on weekends)",
+    "parkingShort": "Nearby ifc / Star Ferry (transit best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Maritime Museum What's On"
+    ]
+  },
+  "九龍公共圖書館-何文田-12-月免費-畫中有話-寫給孫中山先生的明信片-乾花親子工作坊-故事時間": {
+    "hash": "69b928832ad8",
+    "title": "Kowloon Public Library (Ho Man Tin): Free Dec Pressed-Flower Postcard Workshop & Storytelling",
+    "summary": "Free December family sessions at Kowloon Public Library: Saturday morning Cantonese storytelling with crafts (5 & 12 Dec), plus an afternoon pressed-flower handmade postcard workshop on 12 Dec.",
+    "location": "Kowloon Public Library, 80 Pui Ching Road, Ho Man Tin (10 min walk from Mong Kok East MTR / 12 min from Ho Man Tin MTR)",
+    "dateText": "5 & 12 Dec 2026, 10:30–11:30 (Storytelling + crafts); 12 Dec 2026, 14:00–15:30 (Pressed-Flower Postcard Workshop)",
+    "costAge": "Free (Postcard Workshop for ages 6–12 with 1 parent, Cantonese, advance library registration required)",
+    "costSummary": "Free",
+    "parking": "No visitor car park; nearby Pui Ching Road or MOKO Mong Kok car parks",
+    "parkingShort": "Nearby Pui Ching Rd / MOKO",
+    "notes": [
+      "Pressed-Flower Postcard Family Workshop 12 Dec, 14:00–15:30"
+    ],
+    "linkLabels": [
+      "etnet (Kowloon Public Library Workshop)"
+    ]
+  },
   "元朗-wwf-世界自然基金會-米埔自然保護區-冬季觀鳥公眾導賞團-黑臉琵鷺季": {
     "hash": "f9c5a1390040",
     "title": "WWF Mai Po Nature Reserve Winter Birdwatching Public Tour, Yuen Long (Black-faced Spoonbill Season)",
@@ -1077,6 +1109,21 @@
       "KKday (Explore Nature Christmas tree workshop)"
     ]
   },
+  "大埔-香港鐵路博物館-免費百年蒸汽火車頭-歷史車卡及古蹟車站探索": {
+    "hash": "df5653c8c123",
+    "title": "HK Railway Museum (Tai Po): Free 1913 Heritage Station, Steam Locomotive & Historic Coaches",
+    "summary": "Open-air museum converted from the 1913 declared-monument Old Tai Po Market Station, showcasing a narrow-gauge steam locomotive, Diesel Engine No. 51 and 6 walk-through historic train coaches—a free dream outing for young train fans.",
+    "location": "13 Shung Tak Street, Tai Po Market, Tai Po (8 min walk from Tai Wo MTR Exit B / 10 min walk from Tai Po Market Exit A2)",
+    "dateText": "Until 28 Feb 2027 (Mon, Wed–Sun & PH 10:00–18:00; closed Tue; closes 17:00 on Christmas Eve)",
+    "costAge": "Free admission for ages 0–12 and all train lovers",
+    "costSummary": "Free",
+    "parking": "No on-site car park; nearby hourly parking at Tai Wo Plaza, Tai Po Complex or On Fu Road",
+    "parkingShort": "Nearby Tai Wo Plaza car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Railway Museum Official Page"
+    ]
+  },
   "大埔嘉道理農場暨植物園-小小冬日探險家-2026-11-歲以下兒童免費入場": {
     "hash": "6beea18a9123",
     "title": "Kadoorie Farm and Botanic Garden, Tai Po: \"Little Winter Explorers 2026\" (Free Admission for Kids Aged 11 and Under)",
@@ -1198,6 +1245,21 @@
     "parkingShort": "Car parks nearby (check yourself)",
     "notes": [],
     "linkLabels": []
+  },
+  "天水圍水務署-水知園-h2ope-centre-12-大互動水資源展區-免費親子填色工作坊": {
+    "hash": "1a363a889507",
+    "title": "WSD H2OPE Centre (Tin Shui Wai): 12 Interactive Water Galleries & Free Colouring Workshop",
+    "summary": "2-storey, 720 sqm free government interactive water-science museum with 54 multimedia games, water-curtain theatre and 3D shows—plus free family colouring workshops through 31 Dec. Air-conditioned indoor gem.",
+    "location": "1/F & 2/F, WSD Tin Shui Wai Building, 20 Tin Pak Road, Tin Shui Wai (Light Rail 705/706 from Tin Shui Wai MTR to Tin Wu stop + 5 min walk)",
+    "dateText": "Until 31 Dec 2026 (Mon, Tue, Thu–Sun & PH 10:00–18:00; closed Wed; colouring workshops run through 31 Dec)",
+    "costAge": "Free admission & workshops (advance online booking required on H2OPE Centre website; ages 3–12 & families)",
+    "costSummary": "Free",
+    "parking": "No public car park on site; nearby hourly parking at +WOO or Tin Yiu Plaza",
+    "parkingShort": "Nearby +WOO / Tin Yiu car parks",
+    "notes": [],
+    "linkLabels": [
+      "WSD H2OPE Centre Official Site"
+    ]
   },
   "天璽-天mall-聖誕星光市集-christmas-sparkling-bazaar": {
     "hash": "389d6299d523",
@@ -1329,6 +1391,36 @@
       "St Andrew's Church, Tsim Sha Tsui (Christmas 2026)"
     ]
   },
+  "尖沙咀香港藝術館-當下-香港藝術展-開放式工作室-晚間同賞免費冬日海濱光影匯演": {
+    "hash": "d923c7329c97",
+    "title": "HK Museum of Art: \"Live Hong Kong\" Art Exhibition & Open Studio (Free Waterfront Light Show)",
+    "summary": "Free harbourfront art landmark presenting 19 Hong Kong artists and an open working studio where kids can watch artists create live—stay past dusk to catch the free WinterFest light projection show on the museum facade.",
+    "location": "Hong Kong Museum of Art, 10 Salisbury Road, Tsim Sha Tsui (5 min walk from East TST Exit J / TST Exit E)",
+    "dateText": "Until 31 Dec 2026 (Mon–Wed & Fri 10:00–18:00; Sat, Sun & PH 10:00–21:00; closed Thu)",
+    "costAge": "Free admission for families and all ages",
+    "costSummary": "Free",
+    "parking": "Nearby hourly parking at Star House, K11 MUSEA or Harbour City (MTR recommended)",
+    "parkingShort": "Nearby TST car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HKMoA \"Live Hong Kong\" Exhibition"
+    ]
+  },
+  "屏山天水圍公共圖書館-12-月免費-兒童故事時間-粵語-英語-松鼠-雪人小手工": {
+    "hash": "36a12680ad2f",
+    "title": "Ping Shan Tin Shui Wai Public Library: Free Dec Bilingual Storytelling & Squirrel/Snowman Crafts",
+    "summary": "One of Hong Kong's most scenic libraries hosts free December Sunday storytelling in both Cantonese (morning with squirrel & snowman crafts) and English (afternoon with drawing)—plus serene rooftop reading courtyards.",
+    "location": "Ping Shan Tin Shui Wai Public Library, 1 Tsui Sing Road, Tin Shui Wai (3 min walk from Tin Shui Wai MTR Exit E3)",
+    "dateText": "6 Dec (11:00), 20 Dec (11:00 & 14:30) & 27 Dec 2026 (11:00 & 14:30) — morning Cantonese + crafts, afternoon English + drawing",
+    "costAge": "Free (ages 5–11; advance seat reservation required, tel: 2126 7520)",
+    "costSummary": "Free",
+    "parking": "Nearby Tin Shing Shopping Centre or +WOO car parks (right next to Tin Shui Wai MTR)",
+    "parkingShort": "Nearby Tin Shing / +WOO (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HKPL Ping Shan Tin Shui Wai Storytelling"
+    ]
+  },
   "屯門-uni-corner-彩虹心情-playgroup-六色積木-極小班親子工作坊-2-4-歲": {
     "hash": "2fb3c6efa4d8",
     "title": "Uni.corner Tuen Mun \"Rainbow Feelings Playgroup × Six Bricks\" Mini-Class Parent-Child Workshop (Ages 2–4)",
@@ -1393,6 +1485,21 @@
     "notes": [],
     "linkLabels": [
       "LCSD Winter FunFest official website"
+    ]
+  },
+  "康文署屯門公園-匹克球同樂日-定向親子樂-免費戶外康體日": {
+    "hash": "49fb984fadac",
+    "title": "LCSD Tuen Mun Park: Free Pickleball Fun Days & Family Orienteering",
+    "summary": "Free outdoor LCSD weekend sports days in Tuen Mun Park featuring trending family-friendly Pickleball Fun Days (5, 6 & 20 Dec) and Family Orienteering (19 Dec)—easily paired with Tuen Mun Park's inclusive playground and Reptile House.",
+    "location": "Multi-purpose Courts & Park Grounds, Tuen Mun Park, Tuen Mun Heung Sze Wui Road, Tuen Mun (3 min walk from Tuen Mun MTR Exit B)",
+    "dateText": "5, 6 & 20 Dec 2026, 15:00–17:30 (Pickleball Fun Day); 19 Dec 2026, 13:30–17:30 (Family Orienteering)",
+    "costAge": "Free for kids and families (check on-site LCSD notices for walk-in arrangements)",
+    "costSummary": "Free",
+    "parking": "Nearby tmtplaza or V city car parks (3 min walk from Tuen Mun MTR)",
+    "parkingShort": "Nearby tmtplaza / V city (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Tuen Mun Park Official Page"
     ]
   },
   "康文署曹公潭戶外康樂中心-漫遊冬日夜星空-親子觀星黃昏營-5-歲或以上": {
@@ -1756,6 +1863,21 @@
     "notes": [],
     "linkLabels": [
       "People's Place official site"
+    ]
+  },
+  "沙田香港文化博物館-兒童探知館-免費放電-週末-農村入廚樂-假期-小玩意-大搞作-工作坊": {
+    "hash": "1b637744239b",
+    "title": "HK Heritage Museum Children's Discovery Gallery (Free Weekend & Holiday Craft Workshops)",
+    "summary": "Spacious free indoor discovery zone featuring Mai Po wetland play, mock archaeology and Hong Kong Toy Story! Runs weekend \"Rural Kitchen Fun\" workshops and public-holiday (e.g. Christmas) \"Little Toys, Big Ideas\" craft sessions.",
+    "location": "Children's Discovery Gallery (G/F), Hong Kong Heritage Museum, 1 Man Lam Road, Sha Tin (5 min walk from Che Kung Temple MTR Exit A)",
+    "dateText": "Until 28 Feb 2027 (Mon, Wed–Fri 10:00–18:00; Sat, Sun & PH 10:00–19:00, closed Tue; weekend & public-holiday workshops)",
+    "costAge": "Free admission and workshops (ages 4–10 & parents; walk-in quotas apply on a first-come first-served basis)",
+    "costSummary": "Free",
+    "parking": "On-site museum public hourly car park (fills quickly on weekends; alternative at New Town Plaza Sha Tin)",
+    "parkingShort": "Museum car park",
+    "notes": [],
+    "linkLabels": [
+      "HK Heritage Museum Children's Discovery Gallery"
     ]
   },
   "沙田馬場-2026-浪琴香港國際賽事賽前嘉年華-親親雪特蘭小馬-充氣彈床及-8-大工作坊": {
@@ -2683,6 +2805,21 @@
       "eslite Hong Kong event page"
     ]
   },
+  "銅鑼灣香港中央圖書館-親子故事工作坊-我做得到-摺紙聖誕老人填色-熱身遊戲": {
+    "hash": "2c8ab41c0308",
+    "title": "HK Central Library Parent-Child Storytelling Workshop: \"I Can Do It\" (Origami Santa Craft)",
+    "summary": "Free Christmas-themed parent-child workshop in Causeway Bay featuring warm-up games, storytelling and an origami Santa colouring craft—pair it with a booking at the library's popular Toy Library on the same floor!",
+    "location": "2/F Children's Activity Room, Hong Kong Central Library, 66 Causeway Road, Causeway Bay (5 min walk from Tin Hau MTR Exit B / 8 min from Causeway Bay Exit F1)",
+    "dateText": "20 Dec 2026 (Sun), 11:00–12:00 (free registration opens 1 week prior, first-come first-served)",
+    "costAge": "Free (Putonghua; ages 3–7 with 1 parent, quota 30 families; register via 2921 0385 or 2/F Children's Library counter)",
+    "costSummary": "Free",
+    "parking": "No public car park at library; nearby Victoria Park, Park Towers or Windsor House car parks",
+    "parkingShort": "Nearby Tin Hau / CWB car parks",
+    "notes": [],
+    "linkLabels": [
+      "HKPL Event Page (HK Central Library)"
+    ]
+  },
   "長洲西園-saiyuen-冬日大自然親子日營及豪華露營體驗-from-klook": {
     "hash": "4ae509f2f329",
     "title": "Saiyuen Cheung Chau: Winter Nature Family Day Camp & Glamping [from Klook]",
@@ -2818,6 +2955,68 @@
     "linkLabels": [
       "Union Church Carols on the Green event page",
       "Union Church Christmas service schedule"
+    ]
+  },
+  "香港公共圖書館-大會堂-新蒲崗-粉嶺-電氣道-12-月免費-聖誕故事大派對-聖誕手工": {
+    "hash": "595b4431f106",
+    "title": "HK Public Libraries (City Hall / San Po Kong / Fanling / Electric Rd): Free Christmas Story Parties",
+    "summary": "Four HKPL branches across HK Island, Kowloon & NT host free festive Christmas story parties in December, including \"Joyful Reading\" sessions and Electric Road Library's 20 Dec Christmas paper-craft storytelling.",
+    "location": "City Hall Public Library (Central), San Po Kong, Fanling & Electric Road Public Libraries (all near MTR stations)",
+    "dateText": "6 Dec 14:30 (City Hall); 13 Dec 11:00 (San Po Kong); 19 Dec 12:00 (Fanling); 20 Dec 15:30 (Electric Road craft)",
+    "costAge": "Free (Cantonese, ages 4–12 & families; reserve seats in advance except Electric Rd which distributes tickets 45 min prior)",
+    "costSummary": "Free",
+    "parking": "Nearby public/mall car parks at each branch (City Hall, Mikiki, Fanling Centre, AIA Tower; MTR recommended)",
+    "parkingShort": "Nearby branch car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HKPL City Hall Christmas Story Celebration"
+    ]
+  },
+  "香港公園-茶具文物館-茶之味-週末茶藝示範-12-5-漫遊旗杆屋古蹟導賞": {
+    "hash": "d61220d3d4cf",
+    "title": "Flagstaff House Museum of Tea Ware (HK Park): \"Taste of Tea\" Demo (5 Dec) & Heritage Tour",
+    "summary": "Step inside Hong Kong's oldest surviving Western-style building! Free tea-master demonstrations and guided Flagstaff House heritage tour on 5 Dec, paired with Hong Kong Park's aviary, conservatory and huge playground right outside.",
+    "location": "Flagstaff House Museum of Tea Ware, Hong Kong Park, 10 Cotton Tree Drive, Central (10 min walk from Admiralty MTR Exit C1)",
+    "dateText": "5 Dec 2026 (Sat), 10:30–11:30 & 12:00–13:00 (tea exhibitions run until 31 Dec 2026, closed Tue)",
+    "costAge": "Free admission & demos (5 Dec \"Taste of Tea\" requires advance phone booking; ages 6+ & families)",
+    "costSummary": "Free",
+    "parking": "Nearby Pacific Place or Bank of China Tower car parks (Admiralty MTR through Hong Kong Park recommended)",
+    "parkingShort": "Nearby Pacific Place (MTR best)",
+    "notes": [
+      "5 Dec 2026: Taste of Tea demos (10:30 & 12:00) + Flagstaff House tour"
+    ],
+    "linkLabels": [
+      "Flagstaff House Museum of Tea Ware"
+    ]
+  },
+  "香港太空館-冬日星空派對-免費天台觀星-八大行星挑戰站及科學示範": {
+    "hash": "217d1a453761",
+    "title": "HK Space Museum \"Winter Starry Night Party\" (Free Rooftop Stargazing & Science Fun)",
+    "summary": "Popular pre-Christmas free family astronomy night! Explore eight-planet challenge booths, live science demos and rooftop telescope stargazing—then step outside to enjoy the Space Museum dome transformed into a giant snow-globe light show.",
+    "location": "Exhibition Halls & Rooftop, Hong Kong Space Museum, 10 Salisbury Road, Tsim Sha Tsui (5 min walk from East TST Exit J / TST Exit E)",
+    "dateText": "23 Dec 2026 (Wed), 19:00–21:00 (4 rooftop stargazing sessions; free passes distributed at main entrance from 18:45, first-come first-served)",
+    "costAge": "Free for ages 3–12 and families",
+    "costSummary": "Free",
+    "parking": "No public car park at museum; nearby hourly parking at Star House, K11 MUSEA or Harbour City (MTR recommended)",
+    "parkingShort": "Nearby TST car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Space Museum Special Programmes"
+    ]
+  },
+  "香港太空館天象廳立體球幕電影-尋星探宇-3d-極境亞洲之生命奇跡": {
+    "hash": "4f6a2b8db287",
+    "title": "HK Space Museum Omnimax / 3D Dome Shows: \"Explore 3D\" & \"Wild Asia\"",
+    "summary": "Lie back under Hong Kong's iconic dome screen for immersive 3D space journeys (\"Explore 3D\") and breathtaking wildlife (\"Wild Asia\"). Bonus: two free astronomy film screenings in the Lecture Hall on 6 Dec afternoon (walk-in seating).",
+    "location": "Stanley Ho Space Theatre, Hong Kong Space Museum, 10 Salisbury Road, Tsim Sha Tsui (5 min walk from East TST Exit J / TST Exit E)",
+    "dateText": "Until 14 Jul 2027 (multiple daily shows, closed Tue); free Lecture Hall astronomy films 6 Dec 2026, 15:00–17:30",
+    "costAge": "Paid event. Dome show concession $15 (front) / $20 (rear), standard $30 (front) / $40 (rear) via URBTIX; ages 3+",
+    "costSummary": "$15–$40",
+    "parking": "Nearby hourly parking at Star House, K11 MUSEA or Harbour City (MTR recommended)",
+    "parkingShort": "Nearby TST car parks (MTR best)",
+    "notes": [],
+    "linkLabels": [
+      "HK Space Museum Dome Shows"
     ]
   },
   "香港小交響樂團-聖誕頌歌-a-ceremony-of-carols-香港大會堂音樂廳": {

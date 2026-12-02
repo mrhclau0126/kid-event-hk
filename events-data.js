@@ -11,8 +11,8 @@ window.__KID_EVENTS_DATA__ = {
     "previewLink": null,
     "sourceFile": "活動清單.md",
     "notes": [
-      "截至 2026 年 12 月 2 日，GO KIDS HK 全站已收錄 179 項經多源核實的香港親子活動（中英雙語 100% 同步、全數配官方高清海報／原圖）。收錄範圍全面覆蓋 0–12 歲+ 一家大小，已永久移除舊有「只限 3 歲」及「必須易泊車／自駕到達」限制，愉景灣、馬灣、長洲等無私家車／離島社區及車位有限之營地均已正常收錄。",
-      "資料來源涵蓋 86 個 0-Token 官網與媒體雷達（全港各大商場、康文署博物館／公共圖書館／營地、西九文化區／M+／香港故宮、活化歷史建築古蹟開放日、鄉郊保育及自然生態 NGO、親子農莊與森林學校、大型 BB 展／書展／玩具博覽會、演藝音樂劇院、教會聖誕聚會、合家歡院線動畫電影及 Klook 精選親子體驗），並配合每週一、三、五自動覆核及主辦方免費報料審核。",
+      "截至 2026 年 12 月 2 日，GO KIDS HK 全站已收錄 210 項經多源核實的香港親子活動（中英雙語 100% 同步、全數配官方高清海報／原圖）。收錄範圍全面覆蓋 0–12 歲+ 一家大小，已永久移除舊有「只限 3 歲」及「必須易泊車／自駕到達」限制，愉景灣、馬灣、長洲等無私家車／離島社區及車位有限之營地均已正常收錄。",
+      "資料來源涵蓋 96 個 0-Token 官網與媒體雷達（全港各大商場、康文署全線博物館〔太空館／歷史館／科學館／文化館／鐵路館／藝術館／茶具文物館〕、香港海事博物館、水務署水知園、全港公共圖書館、康文署公園與營地、西九文化區／M+／香港故宮、活化歷史建築古蹟開放日、鄉郊保育及自然生態 NGO、親子農莊與森林學校、大型 BB 展／書展／玩具博覽會、演藝音樂劇院、教會聖誕聚會、合家歡院線動畫電影及 Klook 精選親子體驗），並配合每週一、三、五自動覆核及主辦方免費報料審核。",
       "所有活動均以主辦方官方網頁及官方海報為最終事實，嚴格排除純學術補習班以及政黨、關愛隊、同鄉社團及國教背景活動。時間、收費及場地安排可能更改，出發前請以各活動官方來源為準。"
     ],
     "unverified": [],
@@ -61,7 +61,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-02.md",
         "updated": "2026年12月2日",
-        "count": 31
+        "count": 44
       },
       {
         "name": "活動清單.md",
@@ -69,7 +69,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-02T05:10:43.208Z"
+    "syncedAt": "2026-12-02T05:24:30.444Z"
   },
   "events": [
     {
@@ -11757,6 +11757,688 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/hkscm-earth-science-workshop-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
+    },
+    {
+      "id": "香港太空館-冬日星空派對-免費天台觀星-八大行星挑戰站及科學示範",
+      "title": "香港太空館「冬日星空派對」（免費天台觀星、八大行星挑戰站及科學示範）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "大自然",
+        "展覽"
+      ],
+      "dateText": "2026年12月23日 19:00–21:00（天台觀星設 4 節，當日 18:45 起於正門派發免費參加證，先到先得）",
+      "location": "尖沙咀梳士巴利道 10 號香港太空館展覽廳及天台（港鐵尖東站 J 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "太空館不設公眾停車場，駕車可泊鄰近星光行、K11 MUSEA 或海港城時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參加，適合 3–12 歲小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "聖誕前夕超人氣免費親子天文夜！館內特設太陽系八大行星趣味挑戰站與科學示範，仲可以上太空館天台用專業望遠鏡觀星；離場後順道喺海旁欣賞太空館外牆化身「巨型雪花水晶球」冬日免費光影匯演！",
+      "links": [
+        {
+          "label": "香港太空館特備節目官網",
+          "url": "https://hk.space.museum/tc/web/spm/activities/SpecialProgramme.html"
+        }
+      ],
+      "sourceLabel": "香港太空館特備節目官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:00–21:00",
+      "imageUrl": "./official-photos/hkspm-winter-star-party-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.space.museum/tc/web/spm/activities/SpecialProgramme.html"
+    },
+    {
+      "id": "香港太空館天象廳立體球幕電影-尋星探宇-3d-極境亞洲之生命奇跡",
+      "title": "香港太空館天象廳立體球幕電影《尋星探宇 3D》＆《極境亞洲之生命奇跡》",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "展覽"
+      ],
+      "dateText": "即日至2027年7月14日（每日設多場放映，逢星期二休館；出發前請查官網場次）；演講廳免費天文電影場次 2026年12月6日 15:00–17:30",
+      "location": "尖沙咀梳士巴利道 10 號香港太空館何鴻燊天象廳（港鐵尖東站 J 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、K11 MUSEA 或海港城時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。天象廳球幕電影前座優惠票 $15、後座優惠票 $20、前座標準票 $30、後座標準票 $40（城市售票網發售；招待 3 歲或以上人士）",
+      "costSummary": "$15–$40",
+      "summary": "坐喺全港唯一大型半球體球幕影院仰望浩瀚星空與野生動物奇觀！12 月熱映《尋星探宇 3D》立體球幕電影及《極境亞洲之生命奇跡》，12 月 6 日下午演講廳更特設《太空農民》及《太陽系探索》兩場免票天文放映（即場入座先到先得），室內歎冷氣全天候必去。",
+      "links": [
+        {
+          "label": "香港太空館天象廳節目官網",
+          "url": "https://hk.space.museum/en/web/spm/shows.html"
+        }
+      ],
+      "sourceLabel": "香港太空館天象廳節目官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–17:30",
+      "imageUrl": "./official-photos/hkspm-explore-3d-dome-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.space.museum/en/web/spm/shows.html"
+    },
+    {
+      "id": "中環香港海事博物館-週末模擬駕駛船橋體驗-維港海洋科學互動展廳",
+      "title": "中環香港海事博物館「週末模擬駕駛船橋體驗」＆維港海洋科學互動展廳",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "工作坊"
+      ],
+      "dateText": "即日至2027年2月28日（星期一至五 09:30–17:30；星期六、日及公眾假期 10:00–19:00；逢星期六設模擬駕駛船橋體驗）",
+      "location": "中環 8 號碼頭香港海事博物館（港鐵香港站 A2 出口／中環站 A 出口經天橋步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "鄰近 ifc mall 或天星碼頭多層停車場（假日建議乘港鐵或天星小輪直達中環碼頭）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。18 歲以下兒童／全日制學生／長者優惠票 $15、成人標準票 $30（適合一家大小及交通迷小朋友）",
+      "costSummary": "$15–$30",
+      "summary": "坐擁 270 度維港海景的 3 層高現代化互動博物館！必玩逢星期六開放的「模擬駕駛船橋體驗」，讓小朋友化身小船長操控巨輪進出維港，同場暢遊海洋科學技術展區及馬灣龍舟特展，室內冷氣舒適落雨照玩。",
+      "links": [
+        {
+          "label": "香港海事博物館活動官網",
+          "url": "https://www.hkmaritimemuseum.org/whats-on"
+        }
+      ],
+      "sourceLabel": "香港海事博物館活動官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6
+      ],
+      "needsConfirm": false,
+      "primaryTime": "09:30–17:30",
+      "imageUrl": "./official-photos/hkmm-weekend-ship-simulator-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkmaritimemuseum.org/whats-on"
+    },
+    {
+      "id": "沙田香港文化博物館-兒童探知館-免費放電-週末-農村入廚樂-假期-小玩意-大搞作-工作坊",
+      "title": "沙田香港文化博物館「兒童探知館」免費放電＋週末《農村入廚樂》＆假期《小玩意‧大搞作》工作坊",
+      "tags": [
+        "免費",
+        "工作坊",
+        "展覽"
+      ],
+      "dateText": "即日至2027年2月28日（星期一、三至五 10:00–18:00；星期六、日及公眾假期 10:00–19:00，逢星期二休館；《農村入廚樂》逢星期六、日舉行；《小玩意‧大搞作》逢公眾假期〔星期六除外〕舉行）",
+      "location": "沙田文林路 1 號香港文化博物館地下兒童探知館（港鐵車公廟站 A 出口步行約 5 分鐘／沙田站 A 出口步行約 15 分鐘）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "香港文化博物館附設公眾時租停車場（假日車位較易爆滿，亦可泊鄰近沙田新城市廣場）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場及參與工作坊（適合 4–10 歲小朋友及家長；部分工作坊設現場名額先到先得）",
+      "costSummary": "免費",
+      "summary": "專為小朋友設計的大型免費室內互動學習天地，設米埔沼澤自然探索、模擬考古發掘及「香江童玩」懷舊玩具展區！逢週末舉辦《農村入廚樂》工作坊，公眾假期（如聖誕節）更有《小玩意‧大搞作》創意手作，落雨天免費放電首選。",
+      "links": [
+        {
+          "label": "香港文化博物館兒童探知館官網",
+          "url": "https://hk.heritage.museum/tc/exhibitions/childrens_discovery.html"
+        }
+      ],
+      "sourceLabel": "香港文化博物館兒童探知館官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/hkhm-childrens-discovery-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.heritage.museum/tc/exhibitions/childrens_discovery.html"
+    },
+    {
+      "id": "大埔-香港鐵路博物館-免費百年蒸汽火車頭-歷史車卡及古蹟車站探索",
+      "title": "大埔「香港鐵路博物館」免費百年蒸汽火車頭、歷史車卡及古蹟車站探索",
+      "tags": [
+        "免費",
+        "戶外",
+        "展覽"
+      ],
+      "dateText": "即日至2027年2月28日（星期一、三至日及公眾假期 10:00–18:00；逢星期二休館，聖誕前夕提早於 17:00 閉館）",
+      "location": "大埔墟崇德街 13 號香港鐵路博物館（港鐵太和站 B 出口步行約 8 分鐘／大埔墟站 A2 出口步行約 10 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "博物館不設停車場，駕車可泊鄰近太和廣場、大埔綜合大樓或安富道附近時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合 0–12 歲小朋友及所有小小鐵路迷",
+      "costSummary": "免費",
+      "summary": "由 1913 年建成的法定古蹟舊大埔墟火車站改建而成的戶外鐵路博物館，展出珍貴窄軌蒸汽火車頭、51 號柴油電動機車及 6 輛可走入車廂內部參觀的歷史客車車卡，影相打卡兼認識香港百年鐵路史。",
+      "links": [
+        {
+          "label": "香港鐵路博物館官網",
+          "url": "https://hk.heritage.museum/tc/branch_museum/railway.html"
+        }
+      ],
+      "sourceLabel": "香港鐵路博物館官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/hk-railway-museum-taipo-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.heritage.museum/tc/branch_museum/railway.html"
+    },
+    {
+      "id": "尖沙咀香港藝術館-當下-香港藝術展-開放式工作室-晚間同賞免費冬日海濱光影匯演",
+      "title": "尖沙咀香港藝術館《當下——香港藝術展》＆開放式工作室（晚間同賞免費冬日海濱光影匯演）",
+      "tags": [
+        "免費",
+        "文藝",
+        "展覽"
+      ],
+      "dateText": "即日至2026年12月31日（星期一至三、五 10:00–18:00；星期六、日及公眾假期 10:00–21:00，逢星期四休館）",
+      "location": "尖沙咀梳士巴利道 10 號香港藝術館（港鐵尖東站 J 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近星光行、K11 MUSEA 或海港城時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀多項常設及專題展覽，適合一家大小",
+      "costSummary": "免費",
+      "summary": "維港海旁巨型落地玻璃藝術地標！至年底展出《當下——香港藝術展》匯聚 19 位香港藝術家作品，地下別館更設開放式工作室《創作現場》讓小朋友近距離觀察藝術創作；黃昏離場後仲可順道喺海旁免費觀賞大型冬日外牆光影匯演。",
+      "links": [
+        {
+          "label": "香港藝術館官網（當下香港藝術展）",
+          "url": "https://hk.art.museum/tc/web/ma/exhibitions-and-events/live-hong-kong-art-exhibition.html"
+        }
+      ],
+      "sourceLabel": "香港藝術館官網（當下香港藝術展）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2026-12-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        4
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/hkmoa-live-hk-art-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.art.museum/tc/web/ma/exhibitions-and-events/live-hong-kong-art-exhibition.html"
+    },
+    {
+      "id": "天水圍水務署-水知園-h2ope-centre-12-大互動水資源展區-免費親子填色工作坊",
+      "title": "天水圍水務署「水知園（H2OPE Centre）」12 大互動水資源展區＆免費親子填色工作坊",
+      "tags": [
+        "免費",
+        "工作坊",
+        "展覽",
+        "要報名／預約"
+      ],
+      "dateText": "即日至2026年12月31日（星期一、二、四至日及公眾假期 10:00–18:00，逢星期三休館；免費填色工作坊展期至 12 月 31 日）",
+      "location": "天水圍天柏路 20 號水務署天水圍大樓 1 樓及 2 樓水知園（港鐵天水圍站轉乘輕鐵 705／706 至天湖站步行約 5 分鐘）",
+      "district": "天水圍",
+      "region": "新界西",
+      "lat": 22.4601,
+      "lng": 114.0038,
+      "parking": "水知園不設公眾停車場，駕車可泊鄰近 +WOO 嘉湖或天耀廣場時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場及參加填色工作坊（**必須提前於水知園官網預約入場時段**，適合 3–12 歲小朋友及一家大小）",
+      "costSummary": "免費",
+      "summary": "樓高兩層、佔地 720 平方米的免費政府室內互動科學館！場內設 12 個主題展區及 54 件多媒體互動遊戲、水幕劇場及 3D 影片，由淺入深認識水循環、海水化淡及節水小知識，12 月底前同場設親子填色工作坊，全室內冷氣放電首選。",
+      "links": [
+        {
+          "label": "水務署水知園 H2OPE Centre 官網",
+          "url": "https://www.h2opecentre.gov.hk/tc/home/index.html"
+        }
+      ],
+      "sourceLabel": "水務署水知園 H2OPE Centre 官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2026-12-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        3
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/h2ope-centre-tsw-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.h2opecentre.gov.hk/tc/home/index.html"
+    },
+    {
+      "id": "香港公園-茶具文物館-茶之味-週末茶藝示範-12-5-漫遊旗杆屋古蹟導賞",
+      "title": "香港公園「茶具文物館」《茶之味》週末茶藝示範（12/5）＆漫遊旗杆屋古蹟導賞",
+      "tags": [
+        "免費",
+        "文藝",
+        "展覽"
+      ],
+      "dateText": "2026年12月5日 10:30–11:30、2026年12月5日 12:00–13:00（《茶之形》及《輕談淺說古今茶事》展覽展期至 2026年12月31日，逢星期二休館）",
+      "location": "中環紅棉路 10 號香港公園內茶具文物館（港鐵金鐘站 C1 出口步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "鄰近太古廣場或中銀大廈時租停車場（假日建議乘港鐵金鐘站步行穿過香港公園前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場及參加示範（12 月 5 日《茶之味》示範設名額限制，須提前致電預約；適合 6 歲或以上小朋友及親子家庭）",
+      "costSummary": "免費",
+      "summary": "走入全港現存最古老西式建築「旗杆屋」感受茶藝美學！12 月 5 日設兩場免費茶藝師《茶之味》示範及中午「漫遊旗杆屋」古蹟導賞，參觀完更可順道暢遊香港公園觀鳥園、溫室及大型兒童遊樂場。",
+      "links": [
+        {
+          "label": "茶具文物館官網（茶之味及展覽）",
+          "url": "https://hk.art.museum/tc/web/ma/tea-for-all.html"
+        }
+      ],
+      "sourceLabel": "茶具文物館官網（茶之味及展覽）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-02",
+        "end": "2026-12-31"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "10:30–11:30 等 3 項"
+        }
+      ],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–11:30",
+      "imageUrl": "./official-photos/flagstaff-teaware-museum-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.art.museum/tc/web/ma/tea-for-all.html"
+    },
+    {
+      "id": "銅鑼灣香港中央圖書館-親子故事工作坊-我做得到-摺紙聖誕老人填色-熱身遊戲",
+      "title": "銅鑼灣香港中央圖書館「親子故事工作坊：我做得到」（摺紙聖誕老人填色＋熱身遊戲）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "社區",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月20日 11:00–12:00（活動舉行前一星期起接受免費報名，額滿即止）",
+      "location": "銅鑼灣高士威道 66 號香港中央圖書館二樓兒童活動室（港鐵天后站 B 出口步行約 5 分鐘／銅鑼灣站 F1 出口步行約 8 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "中央圖書館不設公眾停車場，駕車可泊鄰近維多利亞公園、天后柏景臺或皇室堡停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（普通話進行；適合 3–7 歲小朋友及其 1 位家長，名額 30 組家庭；須致電 2921 0385 或親臨 2 樓兒童圖書館櫃檯報名）",
+      "costSummary": "免費",
+      "summary": "香港中央圖書館兒童活動室舉辦的聖誕主題免費親子工作坊，結合熱身互動遊戲、繪本共讀及摺紙聖誕老人填色勞作，同日更可順道預約館內超人氣「玩具圖書館」暢玩！",
+      "links": [
+        {
+          "label": "香港公共圖書館活動詳情（中央圖書館）",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/305064/parent-child-storytelling-workshops-i-can-do-it"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館活動詳情（中央圖書館）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–12:00",
+      "imageUrl": "./official-photos/hkpl-central-storytelling-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/305064/parent-child-storytelling-workshops-i-can-do-it"
+    },
+    {
+      "id": "屏山天水圍公共圖書館-12-月免費-兒童故事時間-粵語-英語-松鼠-雪人小手工",
+      "title": "屏山天水圍公共圖書館 12 月免費「兒童故事時間（粵語／英語）＆松鼠／雪人小手工」",
+      "tags": [
+        "免費",
+        "工作坊",
+        "社區",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月6日 11:00–12:00、2026年12月20日 11:00–12:00、2026年12月20日 14:30–15:30、2026年12月27日 11:00–12:00、2026年12月27日 14:30–15:30（上午為粵語場＋小手工；下午為英語場＋繪畫）",
+      "location": "天水圍聚星路 1 號屏山天水圍文化康樂大樓屏山天水圍公共圖書館（港鐵天水圍站 E3 出口步行約 3 分鐘）",
+      "district": "天水圍",
+      "region": "新界西",
+      "lat": 22.4601,
+      "lng": 114.0038,
+      "parking": "鄰近天盛商場或 +WOO 嘉湖時租停車場（港鐵天水圍站直達極方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（適合 5–11 歲小朋友，須預先報名留座，查詢電話 2126 7520）",
+      "costSummary": "免費",
+      "summary": "全港最美文青公共圖書館之一！12 月逢指定星期日舉辦粵語及英語雙語兒童故事時間，包含 12/6 松鼠圖工、12/27 雪人圖工及英語故事繪畫，讀書做手工後仲可以去天台庭園吹風睇書。",
+      "links": [
+        {
+          "label": "香港公共圖書館（屏山天水圍兒童故事時間）",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event/307873/storytelling-for-children-cantonese"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館（屏山天水圍兒童故事時間）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-20",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–12:00",
+      "imageUrl": "./official-photos/hkpl-pingshan-storytelling-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event/307873/storytelling-for-children-cantonese"
+    },
+    {
+      "id": "九龍公共圖書館-何文田-12-月免費-畫中有話-寫給孫中山先生的明信片-乾花親子工作坊-故事時間",
+      "title": "九龍公共圖書館（何文田）12 月免費《畫中有話：寫給孫中山先生的明信片》乾花親子工作坊＆故事時間",
+      "tags": [
+        "免費",
+        "工作坊",
+        "社區",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月5日 10:30–11:30、2026年12月12日 10:30–11:30（兒童故事時間＋小手工）；2026年12月12日 14:00–15:30（乾花明信片親子工作坊）",
+      "location": "九龍何文田培正道 80 號九龍公共圖書館（近港鐵旺角東站步行約 10 分鐘／何文田站步行約 12 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "圖書館不設訪客停車場，駕車可泊鄰近培正道或旺角 MOKO 停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（乾花明信片工作坊適合 6–12 歲小朋友由 1 位家長陪同，粵語進行，先到先得須向圖書館報名）",
+      "costSummary": "免費",
+      "summary": "九龍公共圖書館 12 月精選免費親子活動，12 月 12 日下午由導師帶領以乾花、色紙及彩筆親手設計獨一無二的手作明信片，上午時段另設粵語兒童故事時間及小手工。",
+      "links": [
+        {
+          "label": "經濟通 etnet（九龍公共圖書館明信片工作坊）",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/6090/%E4%BD%95%E6%96%87%E7%94%B0%E4%B9%9D%E9%BE%8D%E5%85%AC%E5%85%B1%E5%9C%96%E6%9B%B8%E9%A4%A8%EF%BD%9C%E3%80%8C%E7%95%AB%E4%B8%AD%E6%9C%89%E8%A9%B1%EF%BC%9A%E5%AF%AB%E7%B5%A6%E5%AD%AB%E4%B8%AD%E5%B1%B1%E5%85%88%E7%94%9F%E7%9A%84%E6%98%8E%E4%BF%A1%E7%89%87%E3%80%8D%E8%A6%AA%E5%AD%90%E5%B7%A5%E4%BD%9C%E5%9D%8A"
+        }
+      ],
+      "sourceLabel": "經濟通 etnet（九龍公共圖書館明信片工作坊）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-12",
+          "note": "14:00–15:30（乾花明信片親子工作坊）"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–11:30",
+      "imageUrl": "./official-photos/hkpl-kowloon-postcard-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/6090/"
+    },
+    {
+      "id": "香港公共圖書館-大會堂-新蒲崗-粉嶺-電氣道-12-月免費-聖誕故事大派對-聖誕手工",
+      "title": "香港公共圖書館（大會堂／新蒲崗／粉嶺／電氣道）12 月免費《聖誕故事大派對》＆聖誕手工",
+      "tags": [
+        "免費",
+        "工作坊",
+        "社區",
+        "要報名／預約"
+      ],
+      "dateText": "2026年12月6日 14:30–15:30（香港大會堂公共圖書館）；2026年12月13日 11:00–12:00（新蒲崗公共圖書館）；2026年12月19日 12:00–13:00（粉嶺公共圖書館）；2026年12月20日 15:30–16:30（電氣道公共圖書館聖誕手工）",
+      "location": "中環愛丁堡廣場 5 號香港大會堂公共圖書館，以及新蒲崗、粉嶺及北角電氣道公共圖書館（各區分館均鄰近港鐵站）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "各區分館附近設公眾或商場時租停車場（如大會堂停車場、Mikiki、粉嶺中心及友邦廣場，乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（粵語；4–12 歲家庭組及小學生；大會堂／新蒲崗／粉嶺須提前留座，電氣道場次於活動前 45 分鐘即場派券先到先得）",
+      "costSummary": "免費",
+      "summary": "港九新界四間公共圖書館輪流舉辦免費聖誕故事大派對！既有「月月讀書樂」聖誕故事共讀，12 月 20 日電氣道公共圖書館更設《善良，聖誕節最好的禮物》繪本連手工紙聖誕勞作，全室內免費感受閱讀聖誕氣氛。",
+      "links": [
+        {
+          "label": "香港公共圖書館（大會堂聖誕故事大派對）",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307353/monthly-meeting-of-joyful-reading-of-reading-programme-for-children-and-youth-christmas-story-celebration-family-senior-primary"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館（大會堂聖誕故事大派對）",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-06",
+        "2026-12-13",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–15:30",
+      "imageUrl": "./official-photos/hkpl-christmas-reading-party-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307353/monthly-meeting-of-joyful-reading-of-reading-programme-for-children-and-youth-christmas-story-celebration-family-senior-primary"
+    },
+    {
+      "id": "康文署屯門公園-匹克球同樂日-定向親子樂-免費戶外康體日",
+      "title": "康文署屯門公園「匹克球同樂日」＆「定向親子樂」免費戶外康體日",
+      "tags": [
+        "免費",
+        "戶外",
+        "社區"
+      ],
+      "dateText": "2026年12月5日 15:00–17:30、2026年12月6日 15:00–17:30、2026年12月20日 15:00–17:30（匹克球同樂日）；2026年12月19日 13:30–17:30（定向親子樂）",
+      "location": "屯門鄉事會路屯門公園多用途球場及康樂設施（港鐵屯門站 B 出口步行約 3 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "鄰近屯門市廣場或 V city 商場停車場（港鐵屯門站直達極方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參與，適合小朋友及親子家庭（康文署康樂活動現場安排以當日告示為準）",
+      "costSummary": "免費",
+      "summary": "康文署於屯門公園舉辦多場免費週末戶外康體同樂日，包括近年大熱、老少咸宜的「匹克球同樂日」及考驗默契與方向感的「定向親子樂」，玩完仲可以順道暢遊屯門公園共融兒童遊樂場及爬蟲館！",
+      "links": [
+        {
+          "label": "康文署屯門公園官網",
+          "url": "https://www.lcsd.gov.hk/tc/parks/tmp/index.html"
+        }
+      ],
+      "sourceLabel": "康文署屯門公園官網",
+      "sourceFile": "新增-2026-12-02.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–17:30",
+      "imageUrl": "./official-photos/lcsd-tuen-mun-park-funday-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/parks/tmp/index.html"
     }
   ]
 };

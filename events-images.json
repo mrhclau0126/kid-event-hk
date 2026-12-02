@@ -1518,5 +1518,83 @@
     "source": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "香港太空館-冬日星空派對-免費天台觀星-八大行星挑戰站及科學示範": {
+    "url": "./official-photos/hkspm-winter-star-party-2026.jpg",
+    "source": "https://hk.space.museum/tc/web/spm/activities/SpecialProgramme.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港太空館天象廳立體球幕電影-尋星探宇-3d-極境亞洲之生命奇跡": {
+    "url": "./official-photos/hkspm-explore-3d-dome-2026.jpg",
+    "source": "https://hk.space.museum/en/web/spm/shows.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "中環香港海事博物館-週末模擬駕駛船橋體驗-維港海洋科學互動展廳": {
+    "url": "./official-photos/hkmm-weekend-ship-simulator-2026.jpg",
+    "source": "https://www.hkmaritimemuseum.org/whats-on",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "沙田香港文化博物館-兒童探知館-免費放電-週末-農村入廚樂-假期-小玩意-大搞作-工作坊": {
+    "url": "./official-photos/hkhm-childrens-discovery-2026.jpg",
+    "source": "https://hk.heritage.museum/tc/exhibitions/childrens_discovery.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大埔-香港鐵路博物館-免費百年蒸汽火車頭-歷史車卡及古蹟車站探索": {
+    "url": "./official-photos/hk-railway-museum-taipo-2026.jpg",
+    "source": "https://hk.heritage.museum/tc/branch_museum/railway.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "尖沙咀香港藝術館-當下-香港藝術展-開放式工作室-晚間同賞免費冬日海濱光影匯演": {
+    "url": "./official-photos/hkmoa-live-hk-art-2026.jpg",
+    "source": "https://hk.art.museum/tc/web/ma/exhibitions-and-events/live-hong-kong-art-exhibition.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "天水圍水務署-水知園-h2ope-centre-12-大互動水資源展區-免費親子填色工作坊": {
+    "url": "./official-photos/h2ope-centre-tsw-2026.jpg",
+    "source": "https://www.h2opecentre.gov.hk/tc/home/index.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港公園-茶具文物館-茶之味-週末茶藝示範-12-5-漫遊旗杆屋古蹟導賞": {
+    "url": "./official-photos/flagstaff-teaware-museum-2026.jpg",
+    "source": "https://hk.art.museum/tc/web/ma/tea-for-all.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "銅鑼灣香港中央圖書館-親子故事工作坊-我做得到-摺紙聖誕老人填色-熱身遊戲": {
+    "url": "./official-photos/hkpl-central-storytelling-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/305064/parent-child-storytelling-workshops-i-can-do-it",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "屏山天水圍公共圖書館-12-月免費-兒童故事時間-粵語-英語-松鼠-雪人小手工": {
+    "url": "./official-photos/hkpl-pingshan-storytelling-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event/307873/storytelling-for-children-cantonese",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "九龍公共圖書館-何文田-12-月免費-畫中有話-寫給孫中山先生的明信片-乾花親子工作坊-故事時間": {
+    "url": "./official-photos/hkpl-kowloon-postcard-workshop-2026.jpg",
+    "source": "https://www.etnet.com.hk/www/tc/attraction/6090/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "香港公共圖書館-大會堂-新蒲崗-粉嶺-電氣道-12-月免費-聖誕故事大派對-聖誕手工": {
+    "url": "./official-photos/hkpl-christmas-reading-party-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307353/monthly-meeting-of-joyful-reading-of-reading-programme-for-children-and-youth-christmas-story-celebration-family-senior-primary",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "康文署屯門公園-匹克球同樂日-定向親子樂-免費戶外康體日": {
+    "url": "./official-photos/lcsd-tuen-mun-park-funday-2026.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/parks/tmp/index.html",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }
