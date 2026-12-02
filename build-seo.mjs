@@ -159,6 +159,7 @@ function buildHomepageJsonLd(events, today) {
           alternateName: '香港霧業有限公司'
         },
         sameAs: [
+          'https://www.facebook.com/hkgokids',
           'https://www.instagram.com/hkgokids/',
           'https://www.threads.com/@hkgokids'
         ],
