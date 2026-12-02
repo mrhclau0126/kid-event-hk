@@ -275,6 +275,8 @@
     '改返未去': 'Not been yet',
     '已改返未去': 'Marked as not been yet',
     '已標記「已去」，收咗去最底': 'Marked as been there and moved to the bottom',
+    '兒女是耶和華所賜的產業，所懷的胎是他所給的賞賜。': 'Children are a heritage from the Lord, offspring a reward from him.',
+    '詩篇 127:3': 'Psalm 127:3',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',

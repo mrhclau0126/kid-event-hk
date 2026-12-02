@@ -5975,3 +5975,26 @@ body.has-lightbox {
   color: var(--ink-3);
   font-size: 12px;
 }
+
+/* A verse at the foot of the app: children are a gift, time with them is well spent */
+.footer-verse {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink-2);
+}
+
+.footer-verse blockquote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.footer-verse figcaption {
+  margin-top: var(--space-1);
+  font-size: 12px;
+  color: var(--ink-3);
+}
