@@ -5012,13 +5012,16 @@ body.has-lightbox {
   text-overflow: ellipsis;
 }
 
-@media (max-width: 400px) {
-  .topbar-actions .install-btn span {
+/* Phones: 「加到主畫面」 stays spelled out; the logo already reads GO KIDS HONG KONG, so the name text steps aside */
+@media (max-width: 460px) {
+  .brand-text {
     display: none;
   }
+}
 
-  .topbar-actions .install-btn {
-    padding-inline: 0;
+@media (max-width: 400px) {
+  .topbar-actions .install-btn svg {
+    display: none;
   }
 }
 

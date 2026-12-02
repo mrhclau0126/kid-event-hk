@@ -888,17 +888,17 @@
     if (installPromptEvent) {
       html = `
         <p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>
-        <button type="button" class="btn btn-primary" data-install-now>安裝 App</button>`;
+        <button type="button" class="btn btn-primary" data-install-now>加到主畫面</button>`;
     } else if (IN_APP_NAME && IS_ANDROID) {
       const fallback = encodeURIComponent(`${site}?install=1`);
       html = `
-        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器裝唔到 App。撳下面個掣用 Chrome 打開，再撳一次「App」就裝到。</p>
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面。撳下面個掣用 Chrome 打開，再撳一次「加到主畫面」就得。</p>
         <a class="btn btn-primary" href="intent://gokids-hk.com/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end">用 Chrome 打開</a>
         ${copyBtn}`;
     } else if (IN_APP_NAME && IS_IOS) {
       html = `
-        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器裝唔到 App，要先轉去 Safari：</p>
-        ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '去到 Safari 再撳一次「App」，跟住圖解裝'])}
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面，要先轉去 Safari：</p>
+        ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '去到 Safari 再撳一次「加到主畫面」，跟住圖解做'])}
         ${copyBtn}`;
     } else if (IS_IOS) {
       // iOS 26 Safari tucks 分享 inside the ⋯ button; older Safari shows it in the bottom bar; Chrome, Edge
@@ -912,7 +912,7 @@
         ? `
         <p class="modal-desc">iPhone 三步裝好：</p>
         ${installSteps([`撳網址列右邊嘅 ${shareKey} 掣（喺頂部或者底部）`, `向上碌，揀 ${addKey}（見唔到就撳「查看更多」或「編輯動作」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
-        <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「App」。</p>
+        <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「加到主畫面」。</p>
         ${copyBtn}`
         : `
         <p class="modal-desc">iPhone Safari 四步裝好，跟住圖撳：</p>
@@ -925,7 +925,7 @@
         ${copyBtn}`;
     } else {
       html = `
-        <p class="modal-desc">電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「App」都得。</p>
+        <p class="modal-desc">電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「加到主畫面」都得。</p>
         ${copyBtn}`;
     }
     body.innerHTML = html;
