@@ -14,8 +14,16 @@
       "destination": "/api/hub-page?slug=weekend"
     },
     {
+      "source": "/christmas",
+      "destination": "/api/hub-page?slug=christmas"
+    },
+    {
       "source": "/free",
       "destination": "/api/hub-page?slug=free"
+    },
+    {
+      "source": "/indoor",
+      "destination": "/api/hub-page?slug=indoor"
     },
     {
       "source": "/outdoor",

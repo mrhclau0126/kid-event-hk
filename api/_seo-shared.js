@@ -161,6 +161,20 @@ function getAreaSlugForEvent(ev) {
   return null;
 }
 
+// Christmas and winter-festival events, by title or summary.
+const XMAS_RE = /聖誕|Christmas|Xmas|冬日|Winter|報佳音|Carol|胡桃夾子|Nutcracker|聖誕老人|Santa|飄雪|聖誕樹|聖誕市集/i;
+// Indoor (rain-proof) events: tagged indoor or held in a mall, museum, theatre, cinema or similar;
+// purely outdoor outings (hiking, farms, beaches, camping, cycling, open-air venues) are left out.
+const INDOOR_VENUE_RE = /商場|博物館|科學館|太空館|藝術館|M\+|故宮|圖書館|Playhouse|室內|戲院|電影|劇院|劇場|文化中心|大會堂|展覽館|會展|博覽館/;
+const OUTDOOR_ONLY_RE = /行山|農莊|農場|沙灘|露營|單車|郊野|遠足|露天/;
+function isIndoorEvent(ev) {
+  const tags = Array.isArray(ev.tags) ? ev.tags : [];
+  const taggedIndoor = tags.includes('室內');
+  if (ev.isOutdoor && !taggedIndoor) return false;
+  if (OUTDOOR_ONLY_RE.test(`${ev.title || ''} ${ev.location || ''}`)) return false;
+  return taggedIndoor || tags.includes('商場活動') || INDOOR_VENUE_RE.test(`${ev.title || ''} ${ev.location || ''}`);
+}
+
 const TOPIC_HUBS = [
   {
     slug: 'weekend',
@@ -190,6 +204,34 @@ const TOPIC_HUBS = [
     ]
   },
   {
+    slug: 'christmas',
+    path: '/christmas',
+    navZh: '聖誕好去處',
+    navEn: 'Christmas',
+    titleZh: '2026 香港聖誕親子好去處｜免費商場打卡・聖誕市集・親子工作坊與報佳音｜GO KIDS HK',
+    titleEn: 'Christmas 2026 in Hong Kong for Families | Mall Displays, Markets, Workshops & Carols | GO KIDS HK',
+    h1Zh: '2026 香港聖誕親子好去處',
+    h1En: 'Christmas 2026 Family Events in Hong Kong',
+    introZh: '整理全港 2026 年聖誕及冬日親子活動：免費商場聖誕佈置同飄雪、聖誕市集、親子工作坊、聖誕音樂會、報佳音同胡桃夾子演出，附日期、地點、交通及泊車資料。',
+    introEn: 'Hong Kong Christmas and winter family events for 2026: free mall displays and snow shows, Christmas markets, workshops, carol concerts and Nutcracker performances, with dates, transport and parking.',
+    appHref: '/?q=%E8%81%96%E8%AA%95',
+    match: (ev) => XMAS_RE.test(`${ev.title || ''} ${ev.summary || ''}`),
+    faqsZh: [
+      {
+        q: '2026 香港有邊啲免費聖誕親子好去處？',
+        a: '各大商場嘅聖誕佈置、飄雪表演、打卡位同部分聖誕市集都係免費入場。呢頁每項活動都有「免費」標記，亦可以開免費親子活動專頁一次睇晒。'
+      },
+      {
+        q: '聖誕活動有冇交通同泊車資料？',
+        a: '每個活動詳情頁都列出地點、就近港鐵站出口同附近停車場資料，聖誕期間商場泊車位較緊張，建議預早出發或搭港鐵。'
+      },
+      {
+        q: '聖誕工作坊同表演使唔使預約？',
+        a: '工作坊、音樂會同劇場多數要預先報名或買飛，商場佈置同市集一般即場入場。詳情頁會標明「要報名／預約」，並附主辦單位官方連結。'
+      }
+    ]
+  },
+  {
     slug: 'free',
     path: '/free',
     navZh: '免費親子活動',
@@ -210,6 +252,34 @@ const TOPIC_HUBS = [
       {
         q: '有冇附設停車場資料？',
         a: '每個活動詳情頁都盡量列出商場或附近停車場收費及免費泊車優惠，方便揸車家庭部署。'
+      }
+    ]
+  },
+  {
+    slug: 'indoor',
+    path: '/indoor',
+    navZh: '室內及落雨好去處',
+    navEn: 'Indoor & Rainy Day',
+    titleZh: '香港室內親子好去處｜落雨放電・免費商場活動・博物館及工作坊｜GO KIDS HK',
+    titleEn: 'Indoor Kids Activities in Hong Kong | Rainy Day Ideas, Malls, Museums & Workshops | GO KIDS HK',
+    h1Zh: '香港室內及落雨親子好去處',
+    h1En: 'Indoor & Rainy Day Family Activities in Hong Kong',
+    introZh: '落雨、太熱或者天氣唔穩定都唔怕：精選全港室內親子活動，包括商場主題展同見面會、博物館及科學館、室內遊樂場、劇場、親子電影同工作坊，附交通及泊車資料。',
+    introEn: 'Rain-proof Hong Kong family activities: mall exhibitions and meet-and-greets, museums and the Science Museum, indoor playgrounds, theatre, family films and workshops, with transport and parking.',
+    appHref: '/?view=directory',
+    match: (ev) => isIndoorEvent(ev),
+    faqsZh: [
+      {
+        q: '香港落雨帶小朋友去邊度放電好？',
+        a: '可以揀商場主題展同見面會、室內遊樂場、科學館同博物館，或者睇兒童劇同親子電影。呢頁只列室內進行嘅活動，唔會包括行山、農莊、沙灘等戶外行程。'
+      },
+      {
+        q: '有邊啲免費室內親子活動？',
+        a: '商場聖誕及節日佈置、卡通見面會同部分博物館展覽都係免費。呢頁每項活動都有「免費」標記，亦可以開免費親子活動專頁篩選。'
+      },
+      {
+        q: '室內活動使唔使預約？',
+        a: '商場展覽一般即場參觀；室內遊樂場、工作坊同劇場多數要預約或買飛。詳情頁會標明「要報名／預約」，並附官方連結。'
       }
     ]
   },

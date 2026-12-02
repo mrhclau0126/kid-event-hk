@@ -1,5 +1,5 @@
 // Server-rendered Topic & Regional SEO landing pages:
-// /weekend, /free, /outdoor, /workshops, /markets, /meetups, /culture,
+// /weekend, /christmas, /free, /indoor, /outdoor, /workshops, /markets, /meetups, /culture,
 // /area/hk-island, /area/kowloon, /area/nt-west, /area/nt-east
 const {
   SITE,
