@@ -65,7 +65,7 @@
       {
         "name": "新增-2026-12-03.md",
         "updated": "2026年12月3日",
-        "count": 12
+        "count": 13
       },
       {
         "name": "活動清單.md",
@@ -73,7 +73,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-03T11:00:11.616Z"
+    "syncedAt": "2026-12-03T13:48:34.644Z"
   },
   "events": [
     {
@@ -13513,6 +13513,61 @@
       "imageUrl": "./official-photos/heart2heart-christmas-carol-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://heart2heart.com.hk/concert-12th-anniversary/"
+    },
+    {
+      "id": "尖沙咀-香港基督教服務處-pario-芬蘭之旅-聖誕感官-美食-木棋工作坊-4-10-歲",
+      "title": "尖沙咀 香港基督教服務處 Pario：《芬蘭之旅》聖誕感官×美食×木棋工作坊（4–10 歲）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月23日 14:30–16:30",
+      "location": "九龍尖沙咀加連威老道 33 號 4 樓蒙特梭利教室（香港基督教服務處 Pario 兒童・親職教育中心，近港鐵尖沙咀站 B2 出口）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "附近可泊 The ONE／K11 購物藝術館時租停車場（港鐵尖沙咀站步行約 5 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$350／位（查詢及報名可經官網、致電 2731 6374 或 WhatsApp 9558 4743）；適合 4–10 歲兒童",
+      "costSummary": "$350",
+      "summary": "由香港基督教服務處 Pario 兒童・親職教育中心於蒙特梭利教室主辦的 2 小時聖誕主題體驗工作坊！一次過玩齊芬蘭美食製作、芬蘭木棋（Mölkky）、白雪感官遊戲及芬蘭聖誕飾物手作，寓玩於學感受北歐聖誕文化。",
+      "links": [
+        {
+          "label": "香港基督教服務處 Pario 兒童・親職教育中心官網",
+          "url": "https://www.parioed.com/course-child/"
+        },
+        {
+          "label": "Pario 官方 Instagram (@pario.ed)",
+          "url": "https://www.instagram.com/pario.ed/"
+        }
+      ],
+      "sourceLabel": "香港基督教服務處 Pario 兒童・親職教育中心官網；Pario 官方 Instagram (@pario.ed)",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:30",
+      "imageUrl": "./official-photos/hkcs-pario-finland-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.parioed.com/course-child/"
     }
   ]
 }

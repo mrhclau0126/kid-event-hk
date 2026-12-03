@@ -60,6 +60,7 @@ const WATCH_SOURCES = [
   { id: 'hkfyg_organicfarm', tier: 'official', kind: 'html', name: '青協賽馬會有機農莊', url: 'https://www.organicfarm.hk/zh-hant/pages/farm-tour' },
   { id: 'ymca_wkscamp', tier: 'official', kind: 'html', name: 'YMCA 烏溪沙青年新村', url: 'https://wkscamp.ymca.org.hk/' },
   { id: 'bgca_fans', tier: 'official', kind: 'html', name: '香港小童群益會 BGCA Fans（全港青少年綜合服務中心親子活動）', url: 'https://fans.bgca.org.hk/search?tab=activity&tag=%E8%81%96%E8%AA%95%E7%AF%80' },
+  { id: 'hkcs_pario', tier: 'official', kind: 'html', name: '香港基督教服務處 Pario 兒童・親職教育中心（蒙特梭利／親子工作坊）', url: 'https://www.parioed.com/' },
   { id: 'ywca_clle', tier: 'official', kind: 'html', name: '香港基督教女青年會 YWCA CLLE（女青活學中心兒童日營／工作坊）', url: 'https://clle.ywca.org.hk/' },
   { id: 'saddleback_kids', tier: 'official', kind: 'html', name: '馬鞍峰香港教會 Saddleback Kids（每週日 0–12 歲免費兒童主日學）', url: 'https://www.saddlebackhk.info/our-communities/saddleback-kids-(sk)' },
   { id: 'cmda_music', tier: 'official', kind: 'html', name: 'CMDA 基督教音樂發展聯盟（全港基督教音樂會／敬拜活動目錄）', url: 'https://cmda.asia/activities' },
