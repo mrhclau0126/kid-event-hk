@@ -60,6 +60,7 @@ const WATCH_SOURCES = [
   { id: 'ymca_wkscamp', tier: 'official', kind: 'html', name: 'YMCA 烏溪沙青年新村', url: 'https://wkscamp.ymca.org.hk/' },
   { id: 'bgca_fans', tier: 'official', kind: 'html', name: '香港小童群益會 BGCA Fans（全港青少年綜合服務中心親子活動）', url: 'https://fans.bgca.org.hk/search?tab=activity&tag=%E8%81%96%E8%AA%95%E7%AF%80' },
   { id: 'ywca_clle', tier: 'official', kind: 'html', name: '香港基督教女青年會 YWCA CLLE（女青活學中心兒童日營／工作坊）', url: 'https://clle.ywca.org.hk/' },
+  { id: 'saddleback_kids', tier: 'official', kind: 'html', name: '馬鞍峰香港教會 Saddleback Kids（每週日 0–10 歲免費兒童主日學）', url: 'https://www.saddlebackhk.info/our-communities/saddleback-kids-(sk)' },
   { id: 'plk_fund', tier: 'official', kind: 'html', name: '保良局社區及慈善活動', url: 'https://www.poleungkuk.org.hk/support-us/fund-raising-activities' },
   { id: 'hkforest', tier: 'official', kind: 'html', name: 'HK Forest Adventures（大水坑森林學校）', url: 'https://www.hkforestadventures.com/' },
   { id: 'fungyuen', tier: 'official', kind: 'html', name: '大埔鳳園蝴蝶保育區（環保協進會）', url: 'https://www.fungyuen.org/monthlybf' },
