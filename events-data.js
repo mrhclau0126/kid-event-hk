@@ -66,7 +66,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-03.md",
         "updated": "2026年12月3日",
-        "count": 6
+        "count": 7
       },
       {
         "name": "活動清單.md",
@@ -74,7 +74,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-02T16:27:47.890Z"
+    "syncedAt": "2026-12-03T03:46:54.320Z"
   },
   "events": [
     {
@@ -13176,6 +13176,64 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/ywca-clle-gym-trampoline-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=287"
+    },
+    {
+      "id": "薄扶林-owlhk-十周年-冬日自然藝遊-光影聖誕之約-8-歲或以上",
+      "title": "薄扶林 OWLHK 十周年：《冬日自然藝遊・光影聖誕之約》（8 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "文藝",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月20日 09:30–12:00；2026年12月20日 13:30–16:00（分設上午場及下午場）",
+      "location": "港島薄扶林村後山及薄鳧林牧場（薄扶林道 141A 號，乘巴士至薄扶林村站步行可達）",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
+      "parking": "薄鳧林牧場不設公眾泊車位，建議乘巴士／小巴前往或泊數碼港／香港仔一帶停車場轉乘",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "大小同價 $488–$688（設三個慈善支持方案：$488／$588／$688，當中包含基本費用及慈善捐款，屬第 88 條慈善團體可獲退稅收據）；適合 8 歲或以上親子家庭及公眾（8–12 歲須由成人陪同，每場限 18 人）",
+      "costSummary": "$488–$688",
+      "summary": "香港戶外生態教育協會（OWLHK）十周年聖誕限定活動！由生態導師帶隊深入薄扶林村後山認識香港冬季動植物，並親手創作一張專屬光雕聖誕卡、即場品嚐本地天然鴨腳木冬蜜，更送聖誕驚喜小禮物（12月13日 23:59 截止報名；請自備約 100–200ml 飲用杯及穿包趾鞋）。",
+      "links": [
+        {
+          "label": "OWLHK《冬日自然藝遊・光影聖誕之約》官方報名表格",
+          "url": "https://forms.gle/VL1K6AegPrsf47Ad6"
+        },
+        {
+          "label": "OWLHK 十周年官方專頁",
+          "url": "https://www.owlhk.org/zh/10th-anniversary"
+        }
+      ],
+      "sourceLabel": "OWLHK《冬日自然藝遊・光影聖誕之約》官方報名表格；OWLHK 十周年官方專頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–12:00",
+      "imageUrl": "./official-photos/owlhk-winter-light-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.owlhk.org/zh/10th-anniversary"
     }
   ]
 };

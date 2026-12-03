@@ -80,7 +80,8 @@ const WATCH_SOURCES = [
   { id: 'wwf_centres', tier: 'official', kind: 'html', name: 'WWF 世界自然基金會香港分會（米埔／海下灣生態導賞）', url: 'https://www.wwf.org.hk/join-events/visitor_centres/' },
   { id: 'greenpower', tier: 'official', kind: 'html', name: '綠色力量 Green Power（環島行／沙羅洞／生態導賞）', url: 'https://www.greenpower.org.hk/' },
   { id: 'cahk_events', tier: 'official', kind: 'html', name: '長春社 CAHK（塱原／城鄉共生／生態保育活動）', url: 'https://www.cahk.org.hk/zh-hant/events/' },
-  { id: 'owlhk', tier: 'official', kind: 'html', name: '香港戶外生態教育協會 OWLHK（公眾自然教育活動）', url: 'https://www.owlhk.org/tc/activities/public' },
+  { id: 'owlhk', tier: 'official', kind: 'html', name: '香港戶外生態教育協會 OWLHK（Linktree 公眾生態／親子活動）', url: 'https://linktr.ee/owlhk' },
+  { id: 'yioeco', tier: 'official', kind: 'html', name: '大嶼山二澳野 YIOECO（二澳生態慢活節／稻田親子活動）', url: 'https://www.yioeco.com/' },
   { id: 'hkcountryside', tier: 'official', kind: 'html', name: '香港鄉郊基金（荔枝窩／鄉郊保育體驗）', url: 'https://www.hkcountryside.org/' },
   { id: 'yimtintsai', tier: 'official', kind: 'html', name: '西貢鹽田梓鹽光保育中心（海鹽工作坊／生態導賞）', url: 'https://yimtintsai.com/zh/workshop/' },
 
