@@ -1669,9 +1669,33 @@
     "kind": "official-event",
     "via": "manual-capture"
   },
-  "長沙灣-九龍塘-馬鞍峰香港教會-saddleback-kids-逢星期日免費兒童主日學-0-10-歲": {
+  "長沙灣-九龍塘-馬鞍峰香港教會-saddleback-kids-逢星期日免費兒童主日學-0-12-歲-至小六": {
     "url": "./official-photos/saddleback-kids-hk-sunday.jpg",
     "source": "https://saddleback.com/connect/ministry/saddleback-kids",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西九竹翠公園-藝人之家呈獻-普世平安星光夜-聖誕音樂會-市集-讚美之泉-約書亞-玻璃海等": {
+    "url": "./official-photos/hoa-starry-night-concert-2026.jpg",
+    "source": "https://cmda.asia/activities/HOA2026",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "灣仔愛群道浸信會-同心圓敬拜福音平台-鄧萃雯-生命的冠冕-聖誕音樂佈道會": {
+    "url": "./official-photos/onecircle-crown-of-life-2026.jpg",
+    "source": "https://www.onecircle.org.hk/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "上環文娛中心-真証傳播-cmda-2026-聖誕歌聲-原創音樂分享會暨頒獎禮": {
+    "url": "./official-photos/gnci-christmas-songs-2026.jpg",
+    "source": "https://cmda.asia/activities/gnci_song2026ceremony",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "觀塘-cfsc-心繫心生命教育基金-love-christmas-carol-12-周年慈善音樂會暨展覽": {
+    "url": "./official-photos/heart2heart-christmas-carol-2026.jpg",
+    "source": "https://heart2heart.com.hk/concert-12th-anniversary/",
     "kind": "official-event",
     "via": "manual-capture"
   }

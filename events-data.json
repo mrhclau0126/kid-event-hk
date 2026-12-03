@@ -65,7 +65,7 @@
       {
         "name": "新增-2026-12-03.md",
         "updated": "2026年12月3日",
-        "count": 8
+        "count": 12
       },
       {
         "name": "活動清單.md",
@@ -73,7 +73,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-03T03:52:15.929Z"
+    "syncedAt": "2026-12-03T10:32:54.951Z"
   },
   "events": [
     {
@@ -13235,8 +13235,8 @@
       "imageSourceUrl": "https://www.owlhk.org/zh/10th-anniversary"
     },
     {
-      "id": "長沙灣-九龍塘-馬鞍峰香港教會-saddleback-kids-逢星期日免費兒童主日學-0-10-歲",
-      "title": "長沙灣／九龍塘「馬鞍峰香港教會 Saddleback Kids」逢星期日免費兒童主日學（0–10 歲）",
+      "id": "長沙灣-九龍塘-馬鞍峰香港教會-saddleback-kids-逢星期日免費兒童主日學-0-12-歲-至小六",
+      "title": "長沙灣／九龍塘「馬鞍峰香港教會 Saddleback Kids」逢星期日免費兒童主日學（0–12 歲／至小六）",
       "tags": [
         "免費",
         "NGO／社區",
@@ -13251,9 +13251,9 @@
       "parking": "星匯居商場及鄰近西九龍中心／南昌 V Walk 設時租停車場（乘港鐵長沙灣站或南昌站步行可達）",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
-      "costAge": "免費參加（歡迎家庭逢星期日到場參與）；適合 0–10 歲嬰幼兒及兒童（按年齡分組進行兒童敬拜、故事、手作與遊戲）",
+      "costAge": "免費參加（歡迎家庭逢星期日到場參與）；適合 0–12 歲嬰幼兒至小六（P6）兒童（按年齡分組進行兒童敬拜、故事、手作與遊戲）",
       "costSummary": "免費",
-      "summary": "馬鞍峰香港教會（Saddleback Church Hong Kong）每週日長駐免費兒童主日學！於充滿活力與喜樂的雙語（英語／粵語，九龍塘設普通話組）環境中，讓 0–10 歲小朋友透過唱遊敬拜、互動遊戲及品格故事快樂成長，家長亦可同步安心參與主日崇拜。",
+      "summary": "馬鞍峰香港教會（Saddleback Church Hong Kong）每週日長駐免費兒童主日學！於充滿活力與喜樂的雙語（英語／粵語，九龍塘設普通話組）環境中，讓 0–12 歲（至小六 P6）小朋友透過唱遊敬拜、互動遊戲及品格故事快樂成長，家長亦可同步安心參與主日崇拜。",
       "links": [
         {
           "label": "Saddleback Kids 香港官方專頁",
@@ -13289,6 +13289,234 @@
       "imageUrl": "./official-photos/saddleback-kids-hk-sunday.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://saddleback.com/connect/ministry/saddleback-kids"
+    },
+    {
+      "id": "西九竹翠公園-藝人之家呈獻-普世平安星光夜-聖誕音樂會-市集-讚美之泉-約書亞-玻璃海等",
+      "title": "西九竹翠公園 藝人之家呈獻：《普世平安星光夜》聖誕音樂會＆市集（讚美之泉／約書亞／玻璃海等）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "市集",
+        "文藝",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月19日 14:00–22:30；2026年12月20日 14:00–22:30（持票人士可於 14:00 起進場逛聖誕市集，音樂會 19:30 開場）",
+      "location": "西九文化區竹翠公園 AXA × WONDERLAND（九龍博物館道 18 號，近港鐵九龍站／柯士甸站）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園／M+／圓方時租停車場（泊車收費以現場為準）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "全場座位門票 $580／$780／$980（經 Trip.com 公開發售，票務查詢 5304 0545）；適合各年齡基督徒家庭及市民一同參與",
+      "costSummary": "$580–$980",
+      "summary": "藝人之家（Home of Artists HK）呈獻大型戶外聖誕音樂會兼聖誕市集！雲集讚美之泉、約書亞樂團、玻璃海樂團、Eternity Music Ministry 永恆音樂事工、GA125、杜麗莎、黃國倫、寇乃馨、關心妍、王祖藍、李亞男、岑麗香（12月20日加碼周慧敏、黃劍文），日間先逛聖誕市集打卡，晚上共度星光平安夜。",
+      "links": [
+        {
+          "label": "CMDA《普世平安星光夜音樂會》官方介紹",
+          "url": "https://cmda.asia/activities/HOA2026"
+        },
+        {
+          "label": "官方購票連結",
+          "url": "https://tr.ee/5HvTJ6"
+        }
+      ],
+      "sourceLabel": "CMDA《普世平安星光夜音樂會》官方介紹；官方購票連結",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-20",
+          "note": "14:00–22:30（持票人士可於 14:00 起進場逛聖誕市集 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–22:30",
+      "imageUrl": "./official-photos/hoa-starry-night-concert-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://cmda.asia/activities/HOA2026"
+    },
+    {
+      "id": "灣仔愛群道浸信會-同心圓敬拜福音平台-鄧萃雯-生命的冠冕-聖誕音樂佈道會",
+      "title": "灣仔愛群道浸信會 × 同心圓敬拜福音平台：鄧萃雯《生命的冠冕》聖誕音樂佈道會",
+      "tags": [
+        "免費",
+        "文藝",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月13日 19:30–21:30",
+      "location": "香港灣仔愛群道 36 號愛群道浸信會 1 樓禮堂（近港鐵灣仔站／銅鑼灣站）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "附近可泊伊利沙伯體育館／銅鑼灣時代廣場一帶時租停車場（乘港鐵步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（須預先網上登記憑實體票進場，額滿即止，查詢 2572 6259）；適合小學生及親子家庭一同參與",
+      "costSummary": "免費",
+      "summary": "同心圓敬拜福音平台「12 月全港分區音樂佈道會」港島場次，由同心圓敬拜團隊現場獻唱詩歌，並由霍志鵬總幹事主講及藝人鄧萃雯姊妹分享見證，在聖誕前夕細味溫馨福音音樂。",
+      "links": [
+        {
+          "label": "愛群道浸信會《生命的冠冕》官方活動頁",
+          "url": "https://oikwan.org.hk/%E7%94%9F%E5%91%BD%E7%9A%84%E5%86%A0%E5%86%95%E9%9F%B3%E6%A8%82%E4%BD%88%E9%81%93%E6%9C%832026/"
+        },
+        {
+          "label": "同心圓敬拜福音平台官網",
+          "url": "https://www.onecircle.org.hk/"
+        }
+      ],
+      "sourceLabel": "愛群道浸信會《生命的冠冕》官方活動頁；同心圓敬拜福音平台官網",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–21:30",
+      "imageUrl": "./official-photos/onecircle-crown-of-life-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.onecircle.org.hk/"
+    },
+    {
+      "id": "上環文娛中心-真証傳播-cmda-2026-聖誕歌聲-原創音樂分享會暨頒獎禮",
+      "title": "上環文娛中心 真証傳播 × CMDA：2026《聖誕歌聲》原創音樂分享會暨頒獎禮",
+      "tags": [
+        "免費",
+        "文藝",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日 19:15–21:15",
+      "location": "香港上環皇后大道中 345 號上環市政大廈 5 樓上環文娛中心劇院（近港鐵上環站 A2 出口）",
+      "district": "香港",
+      "region": "其他地區",
+      "lat": 22.3193,
+      "lng": 114.1694,
+      "parking": "附近可泊中環中心／信德中心一帶停車場（港鐵上環站步行約 3 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費索票（設自由奉獻，須於網上登記，每人最多索取 2 張，額滿即止）；適合 3 歲或以上親子家庭及音樂愛好者",
+      "costSummary": "免費",
+      "summary": "真証傳播主辦、CMDA 基督教音樂發展聯盟全力支持的年度原創基督教聖誕音樂盛會！由音樂總監 Helmen Chong 聯同特別嘉賓亞水（Jan Curious）及歐陽德輝現場演繹 8 首獲選原創聖誕詩歌，延續聖誕喜樂。",
+      "links": [
+        {
+          "label": "CMDA《2026 聖誕歌聲》官方詳情",
+          "url": "https://cmda.asia/activities/gnci_song2026ceremony"
+        },
+        {
+          "label": "真証傳播免費索票表格",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSfGtnGu0Of_8wFcIeWGumL8lVhqf0I0DHNlZ1r4X5O8SWMQFg/viewform"
+        }
+      ],
+      "sourceLabel": "CMDA《2026 聖誕歌聲》官方詳情；真証傳播免費索票表格",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:15–21:15",
+      "imageUrl": "./official-photos/gnci-christmas-songs-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://cmda.asia/activities/gnci_song2026ceremony"
+    },
+    {
+      "id": "觀塘-cfsc-心繫心生命教育基金-love-christmas-carol-12-周年慈善音樂會暨展覽",
+      "title": "觀塘 CFSC 心繫心生命教育基金：《Love・Christmas・Carol》12 周年慈善音樂會暨展覽",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "文藝",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月20日 15:30–17:30（同日 14:30–15:30 禮堂大堂免費開放聖誕愛心填色比賽得獎作品及生命教育展覽）",
+      "location": "九龍觀塘翠屏道 3 號基督教家庭服務中心（CFSC）音樂廳（近港鐵觀塘站 D1 出口步行約 5 分鐘）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "附近可泊裕民坊 YM²／apm 商場停車場（港鐵觀塘站步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "慈善門票 B 票 $150／A 票 $200（禮堂大堂展覽免費參觀）；下午場適合 3 歲或以上親子家庭一同欣賞",
+      "costSummary": "$150–$200",
+      "summary": "結合學生、樂團與義工合唱團的溫馨聖誕慈善音樂會，以悅耳聖誕樂韻向照顧者致敬，同場免費展出全港「聖誕愛心填色比賽」得獎畫作，讓小朋友透過音樂與藝術學習關愛同行。",
+      "links": [
+        {
+          "label": "心繫心生命教育基金《Love・Christmas・Carol》官方專頁",
+          "url": "https://heart2heart.com.hk/concert-12th-anniversary/"
+        }
+      ],
+      "sourceLabel": "心繫心生命教育基金《Love・Christmas・Carol》官方專頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–17:30",
+      "imageUrl": "./official-photos/heart2heart-christmas-carol-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://heart2heart.com.hk/concert-12th-anniversary/"
     }
   ]
 }
