@@ -66,7 +66,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-03.md",
         "updated": "2026年12月3日",
-        "count": 13
+        "count": 25
       },
       {
         "name": "活動清單.md",
@@ -74,7 +74,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-03T13:48:34.644Z"
+    "syncedAt": "2026-12-03T14:44:45.770Z"
   },
   "events": [
     {
@@ -13569,6 +13569,656 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/hkcs-pario-finland-xmas-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.parioed.com/course-child/"
+    },
+    {
+      "id": "長沙灣-ymca-港青耀信-the-beacon-聖誕烤嘉美雞與青醬意粉示範課-6-歲或以上親子",
+      "title": "長沙灣 YMCA 港青耀信 The Beacon：《聖誕烤嘉美雞與青醬意粉示範課》（6 歲或以上親子）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月19日 11:00–13:00",
+      "location": "九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon LG05 滋味角落（港鐵長沙灣站 C2 出口步行約 7 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$180／位（未滿 12 歲兒童須有最少一名年滿 18 歲家長或監護人同時報名陪同）；適合 6 歲或以上親子家庭",
+      "costSummary": "$180",
+      "summary": "由法國藍帶美食勛章兼高級公共營養師營廚盧思偉（Chef Marco Lo）即席示範以本地嘉美雞炮製聖誕烤雞、香濃肉汁及經典青醬煙肉意粉，現場互動提問並設菜式試食（12月4日截止報名，編號 26EBCLPA120001）。",
+      "links": [
+        {
+          "label": "YMCA 港青耀信《聖誕烤嘉美雞與青醬意粉示範課》官方報名頁",
+          "url": "https://thebeacon.ymcahk.org.hk/activity/christmas-roast-chicken-and-pesto-pasta-demonstration-class/"
+        }
+      ],
+      "sourceLabel": "YMCA 港青耀信《聖誕烤嘉美雞與青醬意粉示範課》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–13:00",
+      "imageUrl": "./official-photos/ymca-beacon-roast-chicken-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thebeacon.ymcahk.org.hk/activity/christmas-roast-chicken-and-pesto-pasta-demonstration-class/"
+    },
+    {
+      "id": "長沙灣-ymca-港青耀信-the-beacon-親子共讀工作坊-用故事擁抱孩子-小一至小三",
+      "title": "長沙灣 YMCA 港青耀信 The Beacon：《親子共讀工作坊－用故事擁抱孩子》（小一至小三）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月22日 14:00–15:30",
+      "location": "九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon（港鐵長沙灣站 C2 出口步行約 7 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$280／每對親子（1 名家長＋1 名孩子）；適合小一至小三（6–9 歲）親子家庭",
+      "costSummary": "$280",
+      "summary": "由資深閱讀導師林藝娜（Ella）帶領，透過繪本共讀與五感互動體驗閱讀趣味，教授配合孩子個性選書心法，並可帶走建議書單及「共讀小錦囊」（12月9日截止報名，編號 26EBLLAA120001）。",
+      "links": [
+        {
+          "label": "YMCA 港青耀信《親子共讀工作坊－用故事擁抱孩子》官方報名頁",
+          "url": "https://thebeacon.ymcahk.org.hk/activity/growing-together-through-stories/"
+        }
+      ],
+      "sourceLabel": "YMCA 港青耀信《親子共讀工作坊－用故事擁抱孩子》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-22"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:30",
+      "imageUrl": "./official-photos/ymca-beacon-stories-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thebeacon.ymcahk.org.hk/activity/growing-together-through-stories/"
+    },
+    {
+      "id": "長沙灣-ymca-港青耀信-the-beacon-親子閱讀茶會-把心情變美味的情緒餐廳-小一至小六",
+      "title": "長沙灣 YMCA 港青耀信 The Beacon：《親子閱讀茶會－把心情變美味的情緒餐廳》（小一至小六）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月23日 14:00–16:00",
+      "location": "九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon（港鐵長沙灣站 C2 出口步行約 7 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$300／每對親子（1 名家長＋1 名孩子）；適合小一至小六（6–12 歲）親子家庭",
+      "costSummary": "$300",
+      "summary": "結合食物繪本《美滋滋情緒餐廳》與五感茶會，由茶藝閱讀導師帶領親子一同覺察與接納喜怒哀樂，親手調製「心情小點心」兼享受溫馨茶點時光（編號 26EBLLBA120001）。",
+      "links": [
+        {
+          "label": "YMCA 港青耀信《親子閱讀茶會－把心情變美味的情緒餐廳》官方報名頁",
+          "url": "https://thebeacon.ymcahk.org.hk/activity/a-taste-of-emotions/"
+        }
+      ],
+      "sourceLabel": "YMCA 港青耀信《親子閱讀茶會－把心情變美味的情緒餐廳》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:00",
+      "imageUrl": "./official-photos/ymca-beacon-emotions-tea-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thebeacon.ymcahk.org.hk/activity/a-taste-of-emotions/"
+    },
+    {
+      "id": "長沙灣-ymca-港青耀信-the-beacon-christmas-the-season-of-fruitful-hearts-全英語兒童聖誕營-小一至小六",
+      "title": "長沙灣 YMCA 港青耀信 The Beacon：《Christmas: The Season of Fruitful Hearts》全英語兒童聖誕營（小一至小六）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月28日、2026年12月29日、2026年12月30日（初小組 09:30–12:00；高小組 14:00–16:30，每節 2.5 小時共 7.5 小時）",
+      "location": "九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon（港鐵長沙灣站 C2 出口步行約 7 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "會員 $1,710／早鳥 $1,800／標準 $1,920；適合小一至小六（6–12 歲）兒童（分初小及高小組）",
+      "costSummary": "$1,710–$1,920",
+      "summary": "100% 全英語沉浸式聖誕品格日營！小朋友化身「學徒小精靈」參與英語故事劇場、角色扮演、烘焙與手作，每日親手帶走發光聖誕燈籠、皇室糖霜薑餅及手作聖誕花環（12月6日前早鳥碼 26EBWITT9P，12月14日截止報名）。",
+      "links": [
+        {
+          "label": "YMCA 港青耀信《Christmas: The Season of Fruitful Hearts》官方報名頁",
+          "url": "https://thebeacon.ymcahk.org.hk/activity/christmas-the-season-of-fruitful-hearts/"
+        }
+      ],
+      "sourceLabel": "YMCA 港青耀信《Christmas: The Season of Fruitful Hearts》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–12:00",
+      "imageUrl": "./official-photos/ymca-beacon-fruitful-hearts-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thebeacon.ymcahk.org.hk/activity/christmas-the-season-of-fruitful-hearts/"
+    },
+    {
+      "id": "長沙灣-ymca-港青耀信-the-beacon-航空-x-模擬飛行訓練半日營-7-14-歲",
+      "title": "長沙灣 YMCA 港青耀信 The Beacon：《航空 X 模擬飛行訓練半日營》（7–14 歲）",
+      "tags": [
+        "收費活動",
+        "科學",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月16日 09:30–12:30",
+      "location": "九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon LG01 展藝空間（港鐵長沙灣站 C2 出口步行約 7 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$480／位（含參與證書及個人頭像機師閃卡乙張）；適合 7–14 歲兒童及青少年",
+      "costSummary": "$480",
+      "summary": "由香港航天數字合辦的沉浸式模擬飛行半日營！於特大螢幕飛行模擬器下親身練習滑行、起飛、巡航與降落，配合航空 STEM 實作及未來機師小測試（12月31日截止報名，編號 27EBNAMA010001）。",
+      "links": [
+        {
+          "label": "YMCA 港青耀信《航空 X 模擬飛行訓練半日營》官方報名頁",
+          "url": "https://thebeacon.ymcahk.org.hk/activity/aviation-flight-sim-training-half-day-camp/"
+        }
+      ],
+      "sourceLabel": "YMCA 港青耀信《航空 X 模擬飛行訓練半日營》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-16"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–12:30",
+      "imageUrl": "./official-photos/ymca-beacon-aviation-sim-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thebeacon.ymcahk.org.hk/activity/aviation-flight-sim-training-half-day-camp/"
+    },
+    {
+      "id": "中環-ywca-女青活學中心-clle-聖誕芭蕾舞-frozen-兒童舞蹈及手作營-3-6-歲",
+      "title": "中環 YWCA 女青活學中心 CLLE：《聖誕芭蕾舞 － Frozen》兒童舞蹈及手作營（3–6 歲）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月21日 12:15–13:45、2026年12月22日 12:15–13:45",
+      "location": "中環麥當勞道 1 號 3 樓（香港基督教女青年會總部女青活學中心 CLLE，近中環／金鐘站轉乘 12A 巴士或步行）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "附近可泊麥當勞道／香港公園一帶停車場（亦設多條巴士及小巴直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "會員 $1,000／標準 $1,040；適合 3–6 歲兒童",
+      "costSummary": "$1,000–$1,040",
+      "summary": "以《冰雪奇緣 Frozen》經典樂曲為主題的 2 日聖誕芭蕾舞及手作營，小朋友一邊跟隨導師學習優美舞步、節奏與平衡感，一邊親手製作 Elsa 主題頸鏈及手鏈，發揮小手指創意。",
+      "links": [
+        {
+          "label": "YWCA 女青活學中心《聖誕芭蕾舞 － Frozen》官方報名頁",
+          "url": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=180"
+        }
+      ],
+      "sourceLabel": "YWCA 女青活學中心《聖誕芭蕾舞 － Frozen》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:15–13:45",
+      "imageUrl": "./official-photos/ywca-clle-frozen-ballet-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=180"
+    },
+    {
+      "id": "中環-ywca-女青活學中心-clle-聖誕-nerf-gun-攻防戰-6-10-歲",
+      "title": "中環 YWCA 女青活學中心 CLLE：《聖誕 Nerf Gun 攻防戰》（6–10 歲）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月23日 10:45–12:15",
+      "location": "中環麥當勞道 1 號 3 樓（香港基督教女青年會總部女青活學中心 CLLE，近中環／金鐘站轉乘 12A 巴士或步行）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "附近可泊麥當勞道／香港公園一帶停車場（亦設多條巴士及小巴直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "會員 $220／標準 $260（現場免費提供護目鏡及泡棉發射器）；適合 6–10 歲兒童",
+      "costSummary": "$220–$260",
+      "summary": "超受小學生歡迎的室內安全 Nerf 泡棉槍攻防對戰！在專業導師帶領下結合戰略思維、團隊協作與敏捷閃避，聖誕假前盡情放電。",
+      "links": [
+        {
+          "label": "YWCA 女青活學中心《聖誕 Nerf Gun 攻防戰》官方報名頁",
+          "url": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=210"
+        }
+      ],
+      "sourceLabel": "YWCA 女青活學中心《聖誕 Nerf Gun 攻防戰》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:45–12:15",
+      "imageUrl": "./official-photos/ywca-clle-nerf-gun-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=210"
+    },
+    {
+      "id": "中環-ywca-女青活學中心-clle-聖誕花式跳繩體驗-4-5-歲",
+      "title": "中環 YWCA 女青活學中心 CLLE：《聖誕花式跳繩體驗》（4–5 歲）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日 13:00–14:00、2026年12月30日 13:00–14:00",
+      "location": "中環麥當勞道 1 號 3 樓（香港基督教女青年會總部女青活學中心 CLLE，近中環／金鐘站轉乘 12A 巴士或步行）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "附近可泊麥當勞道／香港公園一帶停車場（亦設多條巴士及小巴直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "會員 $340／標準 $380（課堂由教練提供拍子繩）；適合 4–5 歲幼兒",
+      "costSummary": "$340–$380",
+      "summary": "由「跳繩精英訓練社」專業教練執教的 2 堂聖誕花式跳繩體驗班，透過手足腦並用的節奏訓練，增強 K2–K3 幼兒靈敏度、手腳協調與心肺體能。",
+      "links": [
+        {
+          "label": "YWCA 女青活學中心《聖誕花式跳繩體驗》官方報名頁",
+          "url": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=250"
+        }
+      ],
+      "sourceLabel": "YWCA 女青活學中心《聖誕花式跳繩體驗》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–14:00",
+      "imageUrl": "./official-photos/ywca-clle-rope-skipping-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=250"
+    },
+    {
+      "id": "中環-ywca-女青活學中心-clle-聖誕小小太空人航天證書之旅-4-6-歲",
+      "title": "中環 YWCA 女青活學中心 CLLE：《聖誕小小太空人航天證書之旅》（4–6 歲）",
+      "tags": [
+        "收費活動",
+        "科學",
+        "工作坊",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日 15:30–18:00、2026年12月29日 15:30–18:00、2026年12月30日 15:30–18:00、2026年12月31日 15:30–18:00",
+      "location": "中環麥當勞道 1 號 3 樓（香港基督教女青年會總部女青活學中心 CLLE，近中環／金鐘站轉乘 12A 巴士或步行）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "附近可泊麥當勞道／香港公園一帶停車場（亦設多條巴士及小巴直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "會員 $1,900／標準 $1,980（完成 80% 或以上課程獲香港航天學會頒發基礎證書）；適合 4–6 歲兒童",
+      "costSummary": "$1,900–$1,980",
+      "summary": "由香港航天學會執教的 4 天小小太空人 STEM 探險營！涵蓋大氣科學、升力與推力原理、動手組裝簡易滑翔機、火箭發射及國際太空站探索，小朋友仲可以穿上太空服打卡兼拎證書。",
+      "links": [
+        {
+          "label": "YWCA 女青活學中心《聖誕小小太空人航天證書之旅》官方報名頁",
+          "url": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=260"
+        }
+      ],
+      "sourceLabel": "YWCA 女青活學中心《聖誕小小太空人航天證書之旅》官方報名頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–18:00",
+      "imageUrl": "./official-photos/ywca-clle-astronaut-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=260"
+    },
+    {
+      "id": "guidepost-montessori-hk-世紀蒙特梭利-arctic-explorers-幼兒蒙特梭利冬日聖誕營-18-個月-6-歲-多區校舍",
+      "title": "Guidepost Montessori HK 世紀蒙特梭利：《Arctic Explorers》幼兒蒙特梭利冬日聖誕營（18 個月–6 歲・多區校舍）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "要報名／預約",
+        "學前"
+      ],
+      "dateText": "2026年12月21日–2026年12月24日、2026年12月28日–2026年12月31日（18–24 個月組 09:30–11:30／14:00–16:00；2–6 歲組 09:00–12:00／13:00–16:00 或全日 09:00–16:00）",
+      "location": "中環半山、跑馬地、薄扶林、淺水灣、柴灣及清水灣 Guidepost Montessori 世紀蒙特梭利校舍",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "各校舍鄰近設時租停車場，亦設多條巴士及小巴直達（詳見各分校指引）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$700–$1,300（18–24 個月每節 $700 按週報名；2–6 歲半日 $850／節、全日 $1,300／日，可按單日彈性報名，報 3 日或以上享額外 95 折）；適合 18 個月–6 歲幼兒",
+      "costSummary": "$700–$1,300",
+      "summary": "正統雙語蒙特梭利冬日極地主題營！每日設不同動手探索主題，包括迷你苔原花園、北極動物遷徙、親子廚房自製莓果奶昔及動物造型酥皮、冰屋建構與自製雪條，寓感官探索於節日體驗（查詢／WhatsApp 9126 6211）。",
+      "links": [
+        {
+          "label": "Guidepost Montessori HK《Winter Camp 2026》官方專頁",
+          "url": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/"
+        },
+        {
+          "label": "Guidepost 2026 冬日營官方小冊子 (PDF)",
+          "url": "https://guidepostmontessori.hk/wp-content/uploads/2026/11/2026-Guidepost-Winter-Camps_1120.pdf"
+        }
+      ],
+      "sourceLabel": "Guidepost Montessori HK《Winter Camp 2026》官方專頁；Guidepost 2026 冬日營官方小冊子 (PDF)",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–11:30",
+      "imageUrl": "./official-photos/guidepost-winter-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/"
+    },
+    {
+      "id": "銅鑼灣-禮仁小學-aip-guidepost-arctic-explorers-小學-steam-冬日探索營-6-12-歲",
+      "title": "銅鑼灣 禮仁小學 AIP × Guidepost：《Arctic Explorers》小學 STEAM 冬日探索營（6–12 歲）",
+      "tags": [
+        "收費活動",
+        "科學",
+        "工作坊",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月21日–2026年12月24日 08:30–15:15、2026年12月28日–2026年12月31日 08:30–15:15",
+      "location": "香港銅鑼灣加路連山道 77 號禮仁小學（Academy of Innovation Primary School，近港鐵銅鑼灣站 F 出口步行可達）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "附近可泊利園／加路連山道一帶時租停車場（乘港鐵步行可達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$1,100／日（全日營可按單日彈性報名，報 3 日或以上享額外 95 折）；適合 6–12 歲小學生",
+      "costSummary": "$1,100",
+      "summary": "專為 6–12 歲小學生而設的極地 STEAM 專題實作冬日營！每日挑戰不同科學與工程任務，包括光學稜鏡解構極光、因紐特雪橇承重測試、隔熱圓頂冰屋建築、無 GPS 磁針指南針導航及冰川岩芯模擬實驗（查詢／WhatsApp 9126 6211）。",
+      "links": [
+        {
+          "label": "Guidepost Montessori HK × AIP《Winter Camp 2026》官方專頁",
+          "url": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/"
+        },
+        {
+          "label": "Guidepost 2026 冬日營官方小冊子 (PDF)",
+          "url": "https://guidepostmontessori.hk/wp-content/uploads/2026/11/2026-Guidepost-Winter-Camps_1120.pdf"
+        }
+      ],
+      "sourceLabel": "Guidepost Montessori HK × AIP《Winter Camp 2026》官方專頁；Guidepost 2026 冬日營官方小冊子 (PDF)",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "08:30–15:15",
+      "imageUrl": "./official-photos/guidepost-aip-steam-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/"
+    },
+    {
+      "id": "guidepost-montessori-hk-世紀蒙特梭利-12-月及-1-月免費蒙特梭利幼兒互動體驗班-1-2-5-歲-堅尼地城-跑馬地-西貢",
+      "title": "Guidepost Montessori HK 世紀蒙特梭利：12 月及 1 月免費蒙特梭利幼兒互動體驗班（1–2.5 歲・堅尼地城／跑馬地／西貢）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "要報名／預約",
+        "學前"
+      ],
+      "dateText": "2026年12月8日 14:00–15:30、2026年12月11日 18:00–19:00、2026年12月14日 15:00–16:00、2027年1月5日 14:00–15:30、2027年1月11日 15:00–16:00、2027年1月19日 14:00–15:30",
+      "location": "香港堅尼地城（鄰近中環／西營盤）、跑馬地成和道及西貢 Guidepost Montessori 校舍（各場次對應指定校舍）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "各校舍鄰近均設時租停車場，堅尼地城及跑馬地乘港鐵或電車／巴士直達",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（須預先網上登記，須由成人家長陪同）；堅尼地城場適合 22–32 個月幼兒，跑馬地及西貢場適合 1–2 歲幼兒",
+      "costSummary": "免費",
+      "summary": "免費走入正統雙語蒙特梭利教室親身體驗！由專業蒙特梭利導師帶領英普雙語 Circle Time、日常生活／感官教具操作，堅尼地城場次更設有 Montessori Kitchen 幼兒互動小廚房體驗。",
+      "links": [
+        {
+          "label": "Guidepost Montessori HK 官方校園活動及免費體驗班專頁",
+          "url": "https://guidepostmontessori.hk/events/"
+        }
+      ],
+      "sourceLabel": "Guidepost Montessori HK 官方校園活動及免費體驗班專頁",
+      "sourceFile": "新增-2026-12-03.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-08",
+        "2026-12-11",
+        "2026-12-14",
+        "2027-01-05",
+        "2027-01-11",
+        "2027-01-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:30",
+      "imageUrl": "./official-photos/guidepost-toddler-experience-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://guidepostmontessori.hk/events/"
     }
   ]
 };

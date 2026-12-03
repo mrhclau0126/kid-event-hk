@@ -1704,5 +1704,65 @@
     "source": "https://www.parioed.com/course-child/",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "長沙灣-ymca-港青耀信-the-beacon-聖誕烤嘉美雞與青醬意粉示範課-6-歲或以上親子": {
+    "url": "./official-photos/ymca-beacon-roast-chicken-2026.jpg",
+    "source": "https://thebeacon.ymcahk.org.hk/activity/christmas-roast-chicken-and-pesto-pasta-demonstration-class/",
+    "kind": "official-event"
+  },
+  "長沙灣-ymca-港青耀信-the-beacon-親子共讀工作坊-用故事擁抱孩子-小一至小三": {
+    "url": "./official-photos/ymca-beacon-stories-2026.jpg",
+    "source": "https://thebeacon.ymcahk.org.hk/activity/growing-together-through-stories/",
+    "kind": "official-event"
+  },
+  "長沙灣-ymca-港青耀信-the-beacon-親子閱讀茶會-把心情變美味的情緒餐廳-小一至小六": {
+    "url": "./official-photos/ymca-beacon-emotions-tea-2026.jpg",
+    "source": "https://thebeacon.ymcahk.org.hk/activity/a-taste-of-emotions/",
+    "kind": "official-event"
+  },
+  "長沙灣-ymca-港青耀信-the-beacon-christmas-the-season-of-fruitful-hearts-全英語兒童聖誕營-小一至小六": {
+    "url": "./official-photos/ymca-beacon-fruitful-hearts-2026.jpg",
+    "source": "https://thebeacon.ymcahk.org.hk/activity/christmas-the-season-of-fruitful-hearts/",
+    "kind": "official-event"
+  },
+  "長沙灣-ymca-港青耀信-the-beacon-航空-x-模擬飛行訓練半日營-7-14-歲": {
+    "url": "./official-photos/ymca-beacon-aviation-sim-2027.jpg",
+    "source": "https://thebeacon.ymcahk.org.hk/activity/aviation-flight-sim-training-half-day-camp/",
+    "kind": "official-event"
+  },
+  "中環-ywca-女青活學中心-clle-聖誕芭蕾舞-frozen-兒童舞蹈及手作營-3-6-歲": {
+    "url": "./official-photos/ywca-clle-frozen-ballet-2026.jpg",
+    "source": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=180",
+    "kind": "official-event"
+  },
+  "中環-ywca-女青活學中心-clle-聖誕-nerf-gun-攻防戰-6-10-歲": {
+    "url": "./official-photos/ywca-clle-nerf-gun-2026.jpg",
+    "source": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=210",
+    "kind": "official-event"
+  },
+  "中環-ywca-女青活學中心-clle-聖誕花式跳繩體驗-4-5-歲": {
+    "url": "./official-photos/ywca-clle-rope-skipping-2026.jpg",
+    "source": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=250",
+    "kind": "official-event"
+  },
+  "中環-ywca-女青活學中心-clle-聖誕小小太空人航天證書之旅-4-6-歲": {
+    "url": "./official-photos/ywca-clle-astronaut-2026.jpg",
+    "source": "https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=260",
+    "kind": "official-event"
+  },
+  "guidepost-montessori-hk-世紀蒙特梭利-arctic-explorers-幼兒蒙特梭利冬日聖誕營-18-個月-6-歲-多區校舍": {
+    "url": "./official-photos/guidepost-winter-camp-2026.jpg",
+    "source": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/",
+    "kind": "official-event"
+  },
+  "銅鑼灣-禮仁小學-aip-guidepost-arctic-explorers-小學-steam-冬日探索營-6-12-歲": {
+    "url": "./official-photos/guidepost-aip-steam-2026.jpg",
+    "source": "https://guidepostmontessori.hk/seasonal-camps/winter-camp/",
+    "kind": "official-event"
+  },
+  "guidepost-montessori-hk-世紀蒙特梭利-12-月及-1-月免費蒙特梭利幼兒互動體驗班-1-2-5-歲-堅尼地城-跑馬地-西貢": {
+    "url": "./official-photos/guidepost-toddler-experience-2026.jpg",
+    "source": "https://guidepostmontessori.hk/events/",
+    "kind": "official-event"
   }
 }
