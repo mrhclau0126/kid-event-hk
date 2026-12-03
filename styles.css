@@ -6139,3 +6139,13 @@ body.is-plan-dragging {
     padding-inline: var(--space-2);
   }
 }
+
+/* The brand tagline wraps to a second line rather than being cut off on narrow screens */
+@media (max-width: 960px) {
+  .brand-sub {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}

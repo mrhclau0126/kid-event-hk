@@ -293,6 +293,7 @@
     '已記住：下次登入會自動只顯示啱幼稚園嘅活動': 'Saved: next time you sign in, only events for kindergarten children will show',
     '已按你嘅設定，只顯示啱小學小朋友嘅活動': 'Showing events for your primary school child, as set in your account',
     '已記住：下次登入會自動只顯示啱小學嘅活動': 'Saved: next time you sign in, only events for primary school children will show',
+    '輕鬆計劃，把時間留給孩子。': 'Plan less, be there more.',
     '會員登入／註冊': 'Sign in / Sign up', '已登入': 'Signed in', '已登入並收藏活動': 'Signed in and saved',
     '請輸入最少 6 位密碼。': 'Please enter a password of at least 6 characters.', '註冊成功，已自動登入！': 'Signed up — you are now signed in!',
     '登入失敗：請檢查電郵、密碼，或確認電郵已完成驗證。': 'Sign-in failed: check your email and password, or confirm your email first.',

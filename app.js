@@ -2829,7 +2829,7 @@
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
     if (brandMeta) {
-      brandMeta.textContent = '育兒活動集匯';
+      brandMeta.textContent = '輕鬆計劃，把時間留給孩子。';
     }
     renderKindFilter();
 

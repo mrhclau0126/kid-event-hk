@@ -154,6 +154,7 @@ function buildHomepageJsonLd(events, today) {
         url: `${SITE}/`,
         description:
           'GO KIDS HK (GO KIDS Hong Kong, gokids-hk.com) is a free, daily-updated Hong Kong family and kids events directory and weekend guide, operated by Hong Kong Misting Limited. GO KIDS HK 係每日更新嘅香港親子活動目錄及週末好去處，由香港霧業有限公司營運。',
+        slogan: 'Plan less, be there more. 輕鬆計劃，把時間留給孩子。',
         email: 'hkgokids@gmail.com',
         parentOrganization: {
           '@type': 'Organization',
@@ -180,7 +181,7 @@ function buildHomepageJsonLd(events, today) {
         url: `${SITE}/`,
         inLanguage: ['zh-HK', 'en-HK'],
         description:
-          'GO KIDS HK (GO KIDS Hong Kong) at gokids-hk.com: a free Hong Kong family and kids events directory and weekend guide, updated daily. 每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。',
+          'Plan less, be there more. 輕鬆計劃，把時間留給孩子。GO KIDS HK (GO KIDS Hong Kong) at gokids-hk.com: a free Hong Kong family and kids events directory and weekend guide, updated daily. 每日更新全港最新香港親子活動及週末好去處，集合免費商場活動、市集、工作坊、見面會、長駐展覽及香港18區活動地圖，附泊車及交通資料。',
         publisher: { '@id': `${SITE}/#organization` },
         potentialAction: {
           '@type': 'SearchAction',
