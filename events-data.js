@@ -74,7 +74,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-03T10:32:54.951Z"
+    "syncedAt": "2026-12-03T10:34:33.256Z"
   },
   "events": [
     {
@@ -13304,7 +13304,7 @@ window.__KID_EVENTS_DATA__ = {
         "要報名／預約",
         "不限"
       ],
-      "dateText": "2026年12月19日 14:00–22:30；2026年12月20日 14:00–22:30（持票人士可於 14:00 起進場逛聖誕市集，音樂會 19:30 開場）",
+      "dateText": "2026年12月19日 14:00–22:30、2026年12月20日 14:00–22:30",
       "location": "西九文化區竹翠公園 AXA × WONDERLAND（九龍博物館道 18 號，近港鐵九龍站／柯士甸站）",
       "district": "西九龍／九龍站",
       "region": "九龍西",
@@ -13337,15 +13337,11 @@ window.__KID_EVENTS_DATA__ = {
       "weatherSensitive": false,
       "scheduleType": "dated",
       "dates": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-20"
       ],
       "ongoingRange": null,
-      "specialDates": [
-        {
-          "date": "2026-12-20",
-          "note": "14:00–22:30（持票人士可於 14:00 起進場逛聖誕市集 等 2 項"
-        }
-      ],
+      "specialDates": [],
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
@@ -13422,11 +13418,11 @@ window.__KID_EVENTS_DATA__ = {
         "幼稚園"
       ],
       "dateText": "2026年12月28日 19:15–21:15",
-      "location": "香港上環皇后大道中 345 號上環市政大廈 5 樓上環文娛中心劇院（近港鐵上環站 A2 出口）",
-      "district": "香港",
-      "region": "其他地區",
-      "lat": 22.3193,
-      "lng": 114.1694,
+      "location": "香港上環皇后大道中 345 號上環市政大廈 5 樓上環文娛中心劇院（鄰近中環／港鐵上環站 A2 出口）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
       "parking": "附近可泊中環中心／信德中心一帶停車場（港鐵上環站步行約 3 分鐘）",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
