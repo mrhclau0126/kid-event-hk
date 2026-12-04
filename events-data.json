@@ -68,12 +68,17 @@
         "count": 25
       },
       {
+        "name": "新增-2026-12-04.md",
+        "updated": "2026年12月4日",
+        "count": 11
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-03T14:44:45.770Z"
+    "syncedAt": "2026-12-04T02:10:21.836Z"
   },
   "events": [
     {
@@ -14218,6 +14223,622 @@
       "imageUrl": "./official-photos/guidepost-toddler-experience-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://guidepostmontessori.hk/events/"
+    },
+    {
+      "id": "青衣-恩澤浩臨顯青衣-聖公會青衣區聯合佈道會-嘉年華",
+      "title": "青衣「恩澤浩臨顯青衣」聖公會青衣區聯合佈道會・嘉年華",
+      "tags": [
+        "免費",
+        "戶外",
+        "人文",
+        "NGO／社區",
+        "不限"
+      ],
+      "dateText": "2026年12月12日 12:30–16:00（佈道會 12:30–14:00；嘉年華 14:00–16:00）",
+      "location": "青衣青綠街 38 號青衣體育會運動場（青衣街市／圖書館側足球場，港鐵青衣站 B 出口步行約 6 分鐘）",
+      "district": "青衣",
+      "region": "青衣／荃灣",
+      "lat": 22.3526,
+      "lng": 114.1066,
+      "parking": "鄰近青衣運動場／青衣街市一帶車位或青衣城停車場（時租 $19/小時）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$19/小時）",
+      "costAge": "免費入場，適合 0–12 歲親子及一家大小",
+      "costSummary": "免費",
+      "summary": "由香港聖公會基督顯現堂主辦，聯同青衣區多間聖公會中、小學、幼稚園及麥理浩夫人中心協辦，免費開放予青衣及各區家庭參與聖誕詩歌佈道及攤位遊戲嘉年華。戶外球場舉行，建議留意當日天氣",
+      "links": [
+        {
+          "label": "聖公會青衣主恩小學官方 Facebook 帖文",
+          "url": "https://www.facebook.com/61581465557079/posts/122152670607048851/?mibextid=rS40aB7S9Ucbxw6v"
+        }
+      ],
+      "sourceLabel": "聖公會青衣主恩小學官方 Facebook 帖文",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:30–16:00",
+      "imageUrl": "./official-photos/tsingyi-skh-carnival-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.facebook.com/61581465557079/posts/122152670607048851/?mibextid=rS40aB7S9Ucbxw6v"
+    },
+    {
+      "id": "觀塘-ym-裕民坊-kiztopia-聖誕築夢小鎮-室內遊樂城堡-from-klook",
+      "title": "觀塘 YM² 裕民坊 × Kiztopia「聖誕築夢小鎮」室內遊樂城堡〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月3日（星期一至五 12:00–20:00；週末及公眾假期 11:00–21:00；每節 25 分鐘）",
+      "location": "觀塘協和街 33 號 YM² 裕民坊 L1 中庭（打卡位設於 UG 大堂及 L3 花園平台，港鐵觀塘站 A 出口步行約 3 分鐘）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "YM² 裕民坊停車場，電子消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車（電動車充電可升級至 3 小時）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "門票 $52（星期一至五）、$60（週末及公眾假期），可經 Klook 網上預訂（from Klook）；適合 2–12 歲兒童（身高不足 120cm 須由成人陪同）",
+      "costSummary": "$52–$60",
+      "summary": "聯乘新加坡人氣親子遊樂品牌 Kiztopia 打造 5 大互動室內遊樂區及聖誕打卡小鎮（經 Klook 預訂，from Klook；亦可於商場即日電子消費滿額換領即日入場證）。全室內有冷氣，落雨放電一流",
+      "links": [
+        {
+          "label": "YM² 裕民坊官方活動頁",
+          "url": "https://www.ym2.hk/tc/Promotion/579"
+        }
+      ],
+      "sourceLabel": "YM² 裕民坊官方活動頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-04",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/ym2-kiztopia-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.ym2.hk/tc/Promotion/579"
+    },
+    {
+      "id": "銅鑼灣皇室堡-bucket-man-a-bucketful-of-xmas-聖誕裝置及櫻桃小丸子聯乘選物所",
+      "title": "銅鑼灣皇室堡 × BUCKET MAN「A BUCKETFUL OF XMAS」聖誕裝置及櫻桃小丸子聯乘選物所",
+      "tags": [
+        "免費",
+        "商場活動",
+        "不限"
+      ],
+      "dateText": "即日至2026年12月29日 10:00–22:00（選物所 11:00–20:00；爆谷補給站 13:00–19:00；巨型夾扭蛋機 2026年12月5日、12月6日、12月12日、12月13日、12月19日、12月20日、12月25日、12月26日、12月27日 14:00–18:00）",
+      "location": "銅鑼灣告士打道 311 號皇室堡地下中庭（港鐵銅鑼灣站 E 出口步行約 2 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "皇室堡停車場，星期一至四 $42/小時、星期五至日及公眾假期 $50/小時；平日消費滿 $200 換 1 小時／$400 換 2 小時／$500 換 3 小時，週末滿 $300 換 1 小時／$600 換 2 小時／$800 換 3 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$42/小時）",
+      "costAge": "免費入場，適合 0–12 歲親子及一家大小",
+      "costSummary": "免費",
+      "summary": "由馮德倫創作本地原創動漫 BUCKET MAN 打造 7 大街頭霓虹互動打卡位及 BUCKET MAN × 櫻桃小丸子聯乘期間限定店，週末及假期場內消費滿額更可挑戰巨型夾扭蛋機贏取爆谷及爆炸糖。全室內商場活動",
+      "links": [
+        {
+          "label": "皇室堡官方活動頁",
+          "url": "https://www.windsorhouse.hk/index.php?sec=event&id=268&lang=tc"
+        }
+      ],
+      "sourceLabel": "皇室堡官方活動頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-04",
+        "end": "2026-12-29"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-05",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-06",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-12",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "巨型夾扭蛋機 2026年12月5日、12月6日、12月12日 等 9 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/windsor-bucketman-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.windsorhouse.hk/index.php?sec=event&id=268&lang=tc"
+    },
+    {
+      "id": "中環大館-玩轉大館馬戲季-2026-小馬戲大挑戰-親子雜耍嘉年華-5-12-歲",
+      "title": "中環大館「玩轉大館馬戲季 2026：《小馬戲大挑戰》」親子雜耍嘉年華（5–12 歲）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "文藝",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月19日 12:00–18:00；2026年12月20日 12:00–18:00（每節體驗約 60 分鐘）",
+      "location": "中環荷李活道 10 號大館賽馬會立方（JC Cube，港鐵中環站 D1 出口步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "大館不設公眾停車場，駕車可泊鄰近中環中心或荷李活道周邊時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "小童 $40、成人 $60、親子套票（1 位成人及 1 位小童）$80；適合 5–12 歲兒童與家長二人組隊參與",
+      "costSummary": "$40–$80",
+      "summary": "「玩轉大館馬戲季 2026」全新親子雜耍競技場，由本地年輕馬戲表演者現場指導零基礎轉碟、拋接、平衡與反應力四大互動闖關遊戲，集齊挑戰可獲神秘小禮物，同場可免費順道欣賞檢閱廣場 12 米聖誕樹及戶外馬戲匯演",
+      "links": [
+        {
+          "label": "art-mate 官方購票及活動頁",
+          "url": "https://www.art-mate.net/doc/101994"
+        }
+      ],
+      "sourceLabel": "art-mate 官方購票及活動頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–18:00",
+      "imageUrl": "./official-photos/taikwun-little-circus-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/101994"
+    },
+    {
+      "id": "馬灣挪亞方舟-挪亞學堂冬日體驗營-2026-智fun五感探索營-4-7-歲-4-日日營",
+      "title": "馬灣挪亞方舟「挪亞學堂冬日體驗營 2026：智Fun五感探索營」（4–7 歲・4 日日營）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日、12月29日、12月30日、12月31日 09:30–15:30（須於 2026 年 12 月 13 日 23:59 前網上報名）",
+      "location": "荃灣區馬灣珀欣路 33 號香港馬灣公園挪亞方舟",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "馬灣屬管制區，一般私家車不可駛入；營會已包免費專車往返青衣、荃灣及九龍塘港鐵站，或可泊青衣城／荃灣西商場轉乘珀麗灣巴士",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$2,600（4 日日營，包每日午餐、免費專車接送及證書）；適合 4–7 歲兒童獨立參加",
+      "costSummary": "$2,600",
+      "summary": "一連四日無螢幕五感探索體驗營，結合匹克球運動、趣味科學實驗、童話故事、樂器手作及「翻轉馬灣」戶外定向，廣東話授課並附專車接送，適合幼稚園及初小兒童聖誕假期放電學習",
+      "links": [
+        {
+          "label": "香港挪亞方舟「挪亞學堂體驗營」官方頁",
+          "url": "https://www.noahsark.com.hk/tra/academy-camps.jsp"
+        }
+      ],
+      "sourceLabel": "香港挪亞方舟「挪亞學堂體驗營」官方頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–15:30",
+      "imageUrl": "./official-photos/noahsark-winter-senses-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.noahsark.com.hk/tra/academy-camps.jsp"
+    },
+    {
+      "id": "馬灣挪亞方舟-挪亞學堂冬日體驗營-2026-全能領袖挑戰營-8-12-歲-4-日日營",
+      "title": "馬灣挪亞方舟「挪亞學堂冬日體驗營 2026：全能領袖挑戰營」（8–12 歲・4 日日營）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月21日、12月22日、12月23日、12月24日 09:30–15:30（須於 2026 年 12 月 13 日 23:59 前網上報名）",
+      "location": "荃灣區馬灣珀欣路 33 號香港馬灣公園挪亞方舟",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "馬灣屬管制區，一般私家車不可駛入；營會已包免費專車往返青衣、荃灣及九龍塘港鐵站，或可泊青衣城／荃灣西商場轉乘珀麗灣巴士",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$2,600（4 日日營，包每日午餐、免費專車接送及證書）；適合 8–12 歲兒童獨立參加",
+      "costSummary": "$2,600",
+      "summary": "專為高小兒童設計的四日團隊歷奇營，涵蓋板網球與匹克球、陀螺科學挑戰、3D 筆立體創作、消防體驗、自然觀鳥、工程建塔及戶外定向，全面訓練協作與解難能力",
+      "links": [
+        {
+          "label": "香港挪亞方舟「挪亞學堂體驗營」官方頁",
+          "url": "https://www.noahsark.com.hk/tra/academy-camps.jsp"
+        }
+      ],
+      "sourceLabel": "香港挪亞方舟「挪亞學堂體驗營」官方頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–15:30",
+      "imageUrl": "./official-photos/noahsark-winter-leadership-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.noahsark.com.hk/tra/academy-camps.jsp"
+    },
+    {
+      "id": "上水北區大會堂-香港戲劇工程-聖誕老人學堂-合家歡粵語音樂劇",
+      "title": "上水北區大會堂 香港戲劇工程《聖誕老人學堂》合家歡粵語音樂劇",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日 11:30、15:30；2026年12月13日 15:30；2026年12月19日 11:30、15:30；2026年12月20日 15:30（全長約 90 分鐘）",
+      "location": "北區上水龍運街 2 號北區大會堂演奏廳（港鐵上水站 A3 出口步行約 3 分鐘）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "大會堂不設公眾停車場，駕車可泊鄰近上水廣場、上水中心或龍豐花園時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "優惠票 $120（全日制學生／長者等半價）、標準票 $240；適合 3 歲或以上觀眾",
+      "costSummary": "$120–$240",
+      "summary": "北區大會堂場地伙伴計劃合家歡粵語音樂劇，以隱藏於北極光背後的「聖誕老人學堂」為背景，講述大人與小朋友一同學習派禮物的暖心成長故事，適合一家大小室內輕鬆觀賞",
+      "links": [
+        {
+          "label": "康文署演藝節目官方頁",
+          "url": "https://www.performing-arts.gov.hk/tc/02550000000/0255000000008060.html"
+        }
+      ],
+      "sourceLabel": "康文署演藝節目官方頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/ndth-santa-school-musical-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.performing-arts.gov.hk/tc/02550000000/0255000000008060.html"
+    },
+    {
+      "id": "香港小交響樂團-我的音樂日記-麥萊叔叔的超級玩具王國-合家歡音樂會-香港大會堂",
+      "title": "香港小交響樂團《我的音樂日記：麥萊叔叔的超級玩具王國》合家歡音樂會（香港大會堂）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月8日 19:30；2027年1月9日 19:30；2027年1月10日 15:00（約 2 小時，含 15 分鐘中場休息）",
+      "location": "中環愛丁堡廣場 5 號香港大會堂音樂廳（港鐵中環站 K 出口／香港站 A 出口步行約 7 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "香港大會堂停車場（愛丁堡廣場地庫時租車位）或鄰近天星碼頭多層停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$200–$480（設 $200、$300、$480 票區）；適合 6 歲或以上觀眾",
+      "costSummary": "$200–$480",
+      "summary": "香港小交響樂團王牌合家歡管弦樂節目，由人氣主持麥萊叔叔（Alasdair Malloy）英語互動領航，以玩具王國冒險故事配搭精選古典名曲，啟發小朋友對交響樂的想像力",
+      "links": [
+        {
+          "label": "POPTICKET 官方購票頁",
+          "url": "https://www.popticket.hk/event/hksl-270108"
+        },
+        {
+          "label": "康文署演藝節目官方頁",
+          "url": "https://www.performing-arts.gov.hk/tc/02550000000/0255000000008483.html"
+        }
+      ],
+      "sourceLabel": "POPTICKET 官方購票頁、康文署演藝節目官方頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/hksl-super-kingdom-toys-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/hksl-270108"
+    },
+    {
+      "id": "東九文化中心-東涌天主教學校-星音-免費聖誕合唱及手鈴音樂會",
+      "title": "東九文化中心 東涌天主教學校《星音》免費聖誕合唱及手鈴音樂會",
+      "tags": [
+        "免費",
+        "文藝",
+        "人文",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月23日 19:30–21:00（約 1 小時 30 分鐘，設 15 分鐘中場休息）",
+      "location": "觀塘牛頭角道 60 號東九文化中心樂館（港鐵九龍灣站 B 出口經行人天橋步行約 5 分鐘）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "東九文化中心不設公眾停車場，駕車可泊鄰近德福廣場、淘大商場或牛頭角下邨時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費（須預先於 art-mate 網上登記免費門票）；適合 3 歲或以上人士",
+      "costSummary": "免費",
+      "summary": "由東涌天主教學校室樂合唱團、手鈴隊及手鐘隊於全新東九文化中心樂館獻藝，帶來充滿聖誕氣息的合家歡合唱及手鈴演奏會，免費入場且交通便利",
+      "links": [
+        {
+          "label": "art-mate 官方登記頁",
+          "url": "https://www.art-mate.net/doc/101340"
+        }
+      ],
+      "sourceLabel": "art-mate 官方登記頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:30–21:00",
+      "imageUrl": "./official-photos/ekcc-starry-notes-concert-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/101340"
+    },
+    {
+      "id": "大埔嘉道理農場暨植物園-森林繪本-親子自然律動-2027-1-月場-3-8-歲",
+      "title": "大埔嘉道理農場暨植物園《森林繪本｜親子自然律動 2027》（1 月場・3–8 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月2日 10:00–12:00（另設 2027 年 2 月 20 日及 3 月 29 日場次；須於活動前最少兩星期網上報名）",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "設有訪客停車場（車位有限，須預先於官網預約車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$480（1 位小童及 1 位家長）、$600（1 位小童及 2 位家長），已包入場費及導師費；適合 3–8 歲小童及家長",
+      "costSummary": "$480–$600",
+      "summary": "以繪本《當一天昆蟲》引入大自然微觀冒險，由專業律動導師帶領親子透過肢體舞動、感官遊戲與自然靜心化身森林昆蟲，每場限 10–12 個家庭，廣東話進行",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園官方活動頁",
+          "url": "https://www.kfbg.org/tc/events/forest-tales-parent-child-body-movement-workshop-2027"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園官方活動頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-02",
+        "2027-02-20",
+        "2027-03-29"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–12:00",
+      "imageUrl": "./official-photos/kfbg-forest-tales-movement-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/forest-tales-parent-child-body-movement-workshop-2027"
+    },
+    {
+      "id": "馬鞍山大水坑-hk-forest-adventures-start-the-year-in-the-forest-2027-新年一日森林營-4-8-歲",
+      "title": "馬鞍山大水坑 HK Forest Adventures「Start the Year in the Forest」2027 新年一日森林營（4–8 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月1日 10:00–15:00；2027年1月3日 10:00–15:00（全日 5 小時）",
+      "location": "馬鞍山大水坑 HK Forest Adventures 戶外森林營地（港鐵屯馬綫大水坑站步行前往）",
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
+      "parking": "鄰近馬鞍山錦泰苑或欣安邨一帶時租停車場（乘港鐵大水坑站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$980／位（單日獨立參加，家長無須陪同）；適合 4–8 歲兒童",
+      "costSummary": "$980",
+      "summary": "元旦新年限定戶外森林一日營，讓孩子在自然山林間自由攀爬、泥巴與溪澗探索及結識新朋友，風雨不改（英語及廣東話導師帶領），開啟充滿活力的 2027 年",
+      "links": [
+        {
+          "label": "HK Forest Adventures 官方網站",
+          "url": "https://www.hkforestadventures.com/"
+        }
+      ],
+      "sourceLabel": "HK Forest Adventures 官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-01",
+        "2027-01-03"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–15:00",
+      "imageUrl": "./official-photos/hkfa-start-the-year-camp-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkforestadventures.com/"
     }
   ]
 }
