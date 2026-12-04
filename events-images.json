@@ -1820,5 +1820,55 @@
     "url": "./official-photos/hkfa-start-the-year-camp-2027.jpg",
     "source": "https://www.hkforestadventures.com/",
     "kind": "official-event"
+  },
+  "觀塘海濱活動空間-香港傷健協會-第五屆共融節-大型免費親子社區嘉年華": {
+    "url": "./official-photos/hkphab-5th-inclusion-festival-2027.jpg",
+    "source": "https://hkphab.org.hk/archives/15778",
+    "kind": "official-event"
+  },
+  "茶果嶺海濱公園-觀塘海濱長廊-香港傷健協會-傷健慈善行-2027": {
+    "url": "./official-photos/hkphab-phab-walk-2027.jpg",
+    "source": "https://phabwalk27.hkphab.org.hk/",
+    "kind": "official-event"
+  },
+  "沙田香港科學園-國際獅子會-香港傷健共融網絡-獅子會愛心慈善跑-2027-暨傷健共融嘉年華": {
+    "url": "./official-photos/lionsrun-2027-inclusion-carnival.jpg",
+    "source": "https://lionsrun.org/tc/",
+    "kind": "official-event"
+  },
+  "柴灣-康文署鯉魚門公園-園藝教育黃昏營-聖誕裝飾": {
+    "url": "./official-photos/lcsd-lymp-horticulture-xmas-evening-camp-2026.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html",
+    "kind": "official-event"
+  },
+  "柴灣-康文署鯉魚門公園-香港抗戰及海防博物館-鯉魚門軍營古蹟遊-特別主題營-6-歲或以上": {
+    "url": "./official-photos/lcsd-lymp-heritage-barracks-tour-camp-2027.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html",
+    "kind": "official-event"
+  },
+  "柴灣-康文署鯉魚門公園-匹克球同樂日-特別主題日營-9-18-歲": {
+    "url": "./official-photos/lcsd-lymp-pickleball-fun-day-camp-2026.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html",
+    "kind": "official-event"
+  },
+  "柴灣-康文署鯉魚門公園-單輪車同樂日-特別主題日營-9-18-歲": {
+    "url": "./official-photos/lcsd-lymp-unicycle-fun-day-camp-2027.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html",
+    "kind": "official-event"
+  },
+  "西貢-康文署麥理浩夫人度假村-地質公園萬宜遊-五-特別主題營-6-歲或以上": {
+    "url": "./official-photos/lcsd-lmhv-geopark-high-island-tour-2027.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_lmhv.html",
+    "kind": "official-event"
+  },
+  "西貢-康文署西貢戶外康樂中心-綠-在園圃-特別主題日營-香草-水培種植": {
+    "url": "./official-photos/lcsd-skorc-green-in-the-garden-day-camp-2026.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html",
+    "kind": "official-event"
+  },
+  "西貢-康文署西貢戶外康樂中心-大自然探索行-特別主題宿營-6-歲或以上": {
+    "url": "./official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
+    "source": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html",
+    "kind": "official-event"
   }
 }

@@ -2047,6 +2047,66 @@
       "Citygate Outlets Instagram Reel 2"
     ]
   },
+  "柴灣-康文署鯉魚門公園-匹克球同樂日-特別主題日營-9-18-歲": {
+    "hash": "1eb8f1cbe8ee",
+    "title": "Chai Wan LCSD Lei Yue Mun Park: Pickleball Fun Day Special Theme Day Camp (Ages 9–18)",
+    "summary": "LCSD emerging-sport special day camp letting kids and teens try trending indoor Pickleball on a walk-in, first-come, first-served basis, with free access to other camp recreation facilities afterwards. Enquiries: 2568 7455 / 2568 7858.",
+    "location": "Badminton Court No. 1 (next to Block 10), LCSD Lei Yue Mun Park, 75 Chai Wan Road",
+    "dateText": "5 Dec 2026, 10:00–16:00; 24 Jan 2027, 10:00–16:00 (5 sessions: 10:00–12:30 & 13:45–16:00)",
+    "costAge": "Day camp fee: Child / full-time student $13, Adult $26 (walk-in first-come, first-served, 5 sessions/day, 22 per session); ages 9–18",
+    "costSummary": "$13–$26",
+    "parking": "No public hourly parking at camp; take public transport or taxi from MTR Shau Kei Wan Station",
+    "parkingShort": "No public car park (Shau Kei Wan transit)",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Lei Yue Mun Park Official Website"
+    ]
+  },
+  "柴灣-康文署鯉魚門公園-單輪車同樂日-特別主題日營-9-18-歲": {
+    "hash": "b8d4c7fb3814",
+    "title": "Chai Wan LCSD Lei Yue Mun Park: Unicycle Fun Day Special Theme Day Camp (Ages 9–18)",
+    "summary": "Co-organised with the Civil Aid Service Unicycle Demonstration Team, offering walk-in balance unicycle trial sessions, exciting stunt performances, and open use of the cycling track and camp facilities. Enquiries: 2568 7455 / 2568 7858.",
+    "location": "Cycling Ground No. 1, LCSD Lei Yue Mun Park, 75 Chai Wan Road",
+    "dateText": "10 Jan 2027, 10:30–16:00; 7 Mar 2027, 10:30–16:00 (AM 10:30–12:30 & PM 13:45–16:00)",
+    "costAge": "Day camp fee: Child / full-time student $13, Adult $26 (walk-in first-come, first-served); ages 9–18",
+    "costSummary": "$13–$26",
+    "parking": "No public hourly parking at camp; take public transport or taxi from MTR Shau Kei Wan Station",
+    "parkingShort": "No public car park (Shau Kei Wan transit)",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Lei Yue Mun Park Official Website"
+    ]
+  },
+  "柴灣-康文署鯉魚門公園-園藝教育黃昏營-聖誕裝飾": {
+    "hash": "b3a1acfdecd1",
+    "title": "Chai Wan LCSD Lei Yue Mun Park: Horticultural Education Evening Camp (Christmas Decoration)",
+    "summary": "Great-value LCSD heritage holiday camp Christmas evening programme: learn horticulture skills and craft festive Christmas potted decorations with instructors, then enjoy the historic barracks grounds and camp facilities until 22:00. First-come, first-served phone registration (2568 7455 / 2568 7858) open until 12 Dec.",
+    "location": "Activity Room, 3/F, Block 10, LCSD Lei Yue Mun Park, 75 Chai Wan Road (minibus or bus from MTR Shau Kei Wan Station)",
+    "dateText": "12 Dec 2026, 16:30–22:00 (Christmas horticulture workshop 16:30–18:30, followed by free camp facilities until 22:00)",
+    "costAge": "Child (ages 3–13) / full-time student / aged 60+: $13; Adult (ages 14–59): $26 (quota 30, first-come, first-served); suitable for families aged 3+",
+    "costSummary": "$13–$26",
+    "parking": "No public hourly parking inside Lei Yue Mun Park; public transport or taxi from Shau Kei Wan recommended",
+    "parkingShort": "No public car park (public transport recommended)",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Lei Yue Mun Park Official Website"
+    ]
+  },
+  "柴灣-康文署鯉魚門公園-香港抗戰及海防博物館-鯉魚門軍營古蹟遊-特別主題營-6-歲或以上": {
+    "hash": "9fd8469b26c9",
+    "title": "Chai Wan LCSD Lei Yue Mun Park × HK Museum of the War of Resistance & Coastal Defence: Heritage Barracks Tour Camp (Ages 6+)",
+    "summary": "Joint heritage special-theme day camp with guided tours of the Grade 1 historic former Lei Yue Mun Barracks and coastal defence fort relics, plus camp recreation facilities. Phone registration (2568 7455 / 2568 7858) opens 7 Dec 2026 for 16 Jan session and 1 Feb 2027 for 13 Mar session.",
+    "location": "LCSD Lei Yue Mun Park, 75 Chai Wan Road (with field visit to Hong Kong Museum of the War of Resistance and Coastal Defence)",
+    "dateText": "16 Jan 2027, 10:00–16:30; 13 Mar 2027, 10:00–16:30",
+    "costAge": "Child (ages 6–13) / full-time student / aged 60+: $13; Adult (ages 14–59): $26 (quota 40, first-come, first-served); ages 6+",
+    "costSummary": "$13–$26",
+    "parking": "No public car park inside Lei Yue Mun Park; take bus or minibus from MTR Shau Kei Wan Station",
+    "parkingShort": "No public car park (Shau Kei Wan transit)",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Lei Yue Mun Park Official Website"
+    ]
+  },
   "森森不息-成果分享暨嘉年華-牛頭角公園": {
     "hash": "910ca2ac8d96",
     "title": "\"Forest Forever: Results Sharing & Carnival\" (Ngau Tau Kok Park)",
@@ -2107,6 +2167,21 @@
     "notes": [],
     "linkLabels": [
       "HK Heritage Museum Children's Discovery Gallery"
+    ]
+  },
+  "沙田香港科學園-國際獅子會-香港傷健共融網絡-獅子會愛心慈善跑-2027-暨傷健共融嘉年華": {
+    "hash": "74c46617571f",
+    "title": "Hong Kong Science Park — Lions Clubs International D303 × HK PHAB Inclusion Network: Lions Run 2027 & Inclusion Carnival",
+    "summary": "Large New Year weekend inclusive waterfront carnival and charity run organised by Lions Clubs International District 303, featuring family game booths, inclusive experiences, and celebrity ambassadors along the Tolo Harbour promenade.",
+    "location": "Hong Kong Science Park & Tolo Harbour Promenade, Pak Shek Kok, Sha Tin (Bus 272K from MTR University Station)",
+    "dateText": "3 Jan 2027, 07:00–14:30",
+    "costAge": "Inclusion Carnival: free public admission. Charity Run: 1K / 3K / 10K & 3K Parent-Child (Group I ages 6–11 + adult, Group II ages 12–15 + adult, $760/team; Individual $380). Carnival all ages; run ages 6+.",
+    "costSummary": "Free carnival / Run $380–$760",
+    "parking": "Large public hourly car parks at Hong Kong Science Park Phases 1–3",
+    "parkingShort": "Hong Kong Science Park hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "Lions Run 2027 Official Website"
     ]
   },
   "沙田馬場-2026-浪琴香港國際賽事賽前嘉年華-親親雪特蘭小馬-充氣彈床及-8-大工作坊": {
@@ -2493,6 +2568,22 @@
     "notes": [],
     "linkLabels": [
       "Christmas Cupcake Parent-Child Baking Class"
+    ]
+  },
+  "茶果嶺海濱公園-觀塘海濱長廊-香港傷健協會-傷健慈善行-2027": {
+    "hash": "039fc2d448ea",
+    "title": "Cha Kwo Ling Promenade to Kwun Tong Promenade — HK PHAB Association: PHAB Walk 2027",
+    "summary": "Themed \"Toy Story of Inclusion\", families are encouraged to dress up as toys or cartoon characters and bring a beloved toy along the Victoria Harbour waterfront to complete inclusive missions. Registration closes 18 Jan 2027; stay on after the walk for the free 5th PHABestival Carnival from 11:00.",
+    "location": "From Cha Kwo Ling Promenade to Kwun Tong Promenade (walkable from MTR Lam Tin, Kwun Tong, or Ngau Tau Kok stations)",
+    "dateText": "24 Jan 2027, 09:30–12:00",
+    "costAge": "Minimum fundraising target: Individual $200, PHAB Buddy (2 persons: inclusive or intergenerational pair) $300, Family team (flexible size) $500 — each member gets a certificate, souvenir pack, and 5th PHABestival game coupon; all ages",
+    "costSummary": "Min. fundraising $200–$500",
+    "parking": "Hourly public parking nearby at The Quayside, Manulife Place, and Laguna Plaza",
+    "parkingShort": "The Quayside / Laguna Plaza hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "PHAB Walk 2027 Official Page",
+      "HK PHAB Association Official Announcement"
     ]
   },
   "荃新天地-art-zoo-星願聖誕": {
@@ -2891,6 +2982,51 @@
       "WWF public events"
     ]
   },
+  "西貢-康文署西貢戶外康樂中心-大自然探索行-特別主題宿營-6-歲或以上": {
+    "hash": "470f4a59874f",
+    "title": "Sai Kung LCSD Sai Kung Outdoor Recreation Centre: Nature Discovery Special Residential Camp (Ages 6+)",
+    "summary": "Unbeatable-value 2D1N family camp: Day 1 packs in archery, sport climbing, rope course, and ball games; Day 2 features a guided hike along Tsiu Hang Nature Trail and Lions Nature Education Centre. First-come, first-served registration open until 10 days before each camp. Enquiries: 2792 3828 / 2792 0046.",
+    "location": "LCSD Sai Kung Outdoor Recreation Centre, 21 Hong Kin Road, Tui Min Hoi, Sai Kung (Day 2 hike at Tsiu Hang Nature Trail & Lions Nature Education Centre)",
+    "dateText": "16–17 Jan 2027; 13–14 Feb 2027 (check-in 14:30, check-out next day 12:30)",
+    "costAge": "Residential camp fee: Child (ages 6–13) / full-time student / aged 60+: $30, Adult (ages 14–59): $59 (quota 48, booked in multiples of 8 — great for 2–3 families together); ages 6+ (under-12s accompanied by adult)",
+    "costSummary": "$30–$59",
+    "parking": "Public parking in Sai Kung Town Centre, or take Bus 92 / 792M and green minibus",
+    "parkingShort": "Sai Kung Town Centre public parking",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Sai Kung Outdoor Recreation Centre Official Website"
+    ]
+  },
+  "西貢-康文署西貢戶外康樂中心-綠-在園圃-特別主題日營-香草-水培種植": {
+    "hash": "6eb66118b559",
+    "title": "Sai Kung LCSD Sai Kung Outdoor Recreation Centre: \"Green in the Garden\" Special Day Camp (Herbs / Hydroponics)",
+    "summary": "Family-favourite LCSD organic garden day camp exploring herbs (26 Dec Boxing Day & 20 Feb) or hydroponic planting (23 Jan), with a free mini potted plant and seed bookmark for every participant plus camp playground facilities. Boxing Day registration open until 17 Dec; Jan session opens 28 Dec. Enquiries: 2792 3828 / 2792 0046.",
+    "location": "LCSD Sai Kung Outdoor Recreation Centre, 21 Hong Kin Road, Tui Min Hoi, Sai Kung",
+    "dateText": "26 Dec 2026, 10:00–16:00; 23 Jan 2027, 10:00–16:00; 20 Feb 2027, 10:00–16:00",
+    "costAge": "Sat / Public Holiday day camp fee: Child (ages 3–13) / full-time student / aged 60+: $13, Adult (ages 14–59): $26, under age 3 free (quota 100, first-come, first-served); all ages",
+    "costSummary": "$13–$26 (under 3 free)",
+    "parking": "Public hourly car parks nearby at Man Nin Street, Sai Kung Government Offices, or Tui Min Hoi",
+    "parkingShort": "Sai Kung Town / Tui Min Hoi public parking",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Sai Kung Outdoor Recreation Centre Official Website"
+    ]
+  },
+  "西貢-康文署麥理浩夫人度假村-地質公園萬宜遊-五-特別主題營-6-歲或以上": {
+    "hash": "8cc0c1cae78d",
+    "title": "Sai Kung LCSD Lady MacLehose Holiday Village: Geopark High Island Reservoir Tour V Special Camp (Ages 6+)",
+    "summary": "Popular LCSD Geopark special theme camp with round-trip shuttle bus to High Island Reservoir East Dam to explore 140-million-year-old hexagonal volcanic rock columns and sea caves, plus holiday village facilities. Ballot open until 20 Dec 2026 (draw 21 Dec; standby 7 Jan 2027). Enquiries: 2792 3084 / 2792 6430.",
+    "location": "Lady MacLehose Holiday Village, Pak Tam Chung, Sai Kung (includes round-trip shuttle to High Island Reservoir East Dam)",
+    "dateText": "17 Jan 2027, 09:00–11:30 (choose 16–17 Jan 2027 residential camp or 17 Jan 2027 day camp)",
+    "costAge": "Day camp: $13 concession (ages 6–13 / full-time student), $26 full fee; Residential camp: $30 concession, $59 full fee (quota 50, ballot); ages 6+ (under-18s must be accompanied by an adult)",
+    "costSummary": "$13–$59",
+    "parking": "Public parking at Pak Tam Chung (mind restricted road permit rules; Bus 94 or Minibus 7/9 from Sai Kung Town Centre)",
+    "parkingShort": "Pak Tam Chung public car park",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Lady MacLehose Holiday Village Official Website"
+    ]
+  },
   "西貢鹽田梓-鹽光保育中心-海鹽製作體驗工作坊-客家古村-ar-生態遊": {
     "hash": "055062c5d5e2",
     "title": "Yim Tin Tsai, Sai Kung: Salt & Light Preservation Centre Sea Salt Making Workshop + Hakka Village AR Eco Tour",
@@ -3060,6 +3196,21 @@
     "notes": [],
     "linkLabels": [
       "YM² Yue Man Square official event page"
+    ]
+  },
+  "觀塘海濱活動空間-香港傷健協會-第五屆共融節-大型免費親子社區嘉年華": {
+    "hash": "64bca0b2a6f4",
+    "title": "Kwun Tong Promenade — HK PHAB Association: 5th PHABestival Free Family Inclusion Carnival",
+    "summary": "Annual large-scale inclusive community carnival by Hong Kong PHAB Association featuring five themed zones: storytelling, inclusive games, wheelchair empathy experience (\"Roll · Look\"), \"Toy Story of Inclusion\" stage performances, and sustainable toy sharing. Enquiries: 2551 4193.",
+    "location": "Kwun Tong Promenade Event Space, 126 Hoi Bun Road, Kwun Tong (approx. 10-min walk from MTR Ngau Tau Kok Station Exit B6)",
+    "dateText": "24 Jan 2027, 11:00–18:00",
+    "costAge": "Free admission (open to all families, no booking required); all ages",
+    "costSummary": "Free admission",
+    "parking": "Hourly public parking nearby at The Quayside, Manulife Place, and One Bay East",
+    "parkingShort": "The Quayside / Manulife Place hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HK PHAB Association Official Event Page"
     ]
   },
   "赤柱廣場-海濱節拍聖誕市集": {

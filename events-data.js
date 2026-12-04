@@ -71,7 +71,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-04.md",
         "updated": "2026年12月4日",
-        "count": 11
+        "count": 21
       },
       {
         "name": "活動清單.md",
@@ -79,7 +79,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-04T11:00:14.212Z"
+    "syncedAt": "2026-12-04T11:57:23.140Z"
   },
   "events": [
     {
@@ -14840,6 +14840,536 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/hkfa-start-the-year-camp-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.hkforestadventures.com/"
+    },
+    {
+      "id": "觀塘海濱活動空間-香港傷健協會-第五屆共融節-大型免費親子社區嘉年華",
+      "title": "觀塘海濱活動空間 香港傷健協會：《第五屆共融節》大型免費親子社區嘉年華",
+      "tags": [
+        "免費",
+        "戶外",
+        "嘉年華",
+        "人文",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2027年1月24日 11:00–18:00",
+      "location": "觀塘海濱道 126 號觀塘海濱活動空間（港鐵牛頭角站 B6 出口步行約 10 分鐘）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "鄰近海濱匯、宏利廣場及 One Bay East 設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（歡迎公眾一家大小免預約參與）；年齡不限",
+      "costSummary": "免費",
+      "summary": "香港傷健協會年度大型傷健共融親子社區嘉年華，設五大主題區——「同你講故事」、「同你『玩』遊戲」、「轆．碌．Look」輪椅共融體驗、玩具「友」共情舞台匯演及「玩具永續分享」，讓小朋友透過遊戲認識傷健共融；查詢 2551 4193",
+      "links": [
+        {
+          "label": "香港傷健協會官方活動頁",
+          "url": "https://hkphab.org.hk/archives/15778"
+        }
+      ],
+      "sourceLabel": "香港傷健協會官方活動頁",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–18:00",
+      "imageUrl": "./official-photos/hkphab-5th-inclusion-festival-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hkphab.org.hk/archives/15778"
+    },
+    {
+      "id": "茶果嶺海濱公園-觀塘海濱長廊-香港傷健協會-傷健慈善行-2027",
+      "title": "茶果嶺海濱公園 → 觀塘海濱長廊 香港傷健協會：《傷健慈善行 2027》",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "運動",
+        "人文",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2027年1月24日 09:30–12:00",
+      "location": "茶果嶺海濱公園出發步行至觀塘海濱長廊（港鐵藍田站／觀塘站或牛頭角站步行前往）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "鄰近海濱匯、宏利廣場及麗港城商場時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "最低籌款額——個人 $200、共融友伴（2 人，「傷與健」或「長與幼」組合）$300、家庭隊伍（人數自訂）$500，每位隊員可獲活動證書、禮品包及《第五屆共融節》遊戲券乙張；年齡不限",
+      "costSummary": "$200–$500",
+      "summary": "以「玩具『友』共情」為主題，鼓勵大小朋友裝扮成玩具或卡通造型並帶同一件心愛玩具，沿維港海濱長廊完成趣味共融任務；報名至 2027 年 1 月 18 日截止，行完可順道暢玩同日 11:00 起舉行的免費《第五屆共融節》嘉年華",
+      "links": [
+        {
+          "label": "傷健慈善行 2027 官方專頁",
+          "url": "https://phabwalk27.hkphab.org.hk/"
+        },
+        {
+          "label": "香港傷健協會官方公告",
+          "url": "https://hkphab.org.hk/archives/15778"
+        }
+      ],
+      "sourceLabel": "傷健慈善行 2027 官方專頁、香港傷健協會官方公告",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–12:00",
+      "imageUrl": "./official-photos/hkphab-phab-walk-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://phabwalk27.hkphab.org.hk/"
+    },
+    {
+      "id": "沙田香港科學園-國際獅子會-香港傷健共融網絡-獅子會愛心慈善跑-2027-暨傷健共融嘉年華",
+      "title": "沙田香港科學園 國際獅子會 × 香港傷健共融網絡：《獅子會愛心慈善跑 2027 暨傷健共融嘉年華》",
+      "tags": [
+        "免費",
+        "戶外",
+        "嘉年華",
+        "運動",
+        "人文",
+        "不限"
+      ],
+      "dateText": "2027年1月3日 07:00–14:30",
+      "location": "沙田白石角香港科學園及吐露港海濱長廊（港鐵大學站轉乘 272K 巴士直達）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "香港科學園一期至三期設大型公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "傷健共融嘉年華免費開放公眾入場；慈善跑個人賽 $380／位、3 公里二人親子賽 $760／組（親子 I 組 6–11 歲＋成人、親子 II 組 12–15 歲＋成人，另設 1 公里／10 公里組）；嘉年華年齡不限，跑步賽 6 歲或以上",
+      "costSummary": "$380–$760",
+      "summary": "國際獅子會中國港澳 303 區主辦大型元旦週末傷健共融嘉年華暨海濱慈善跑，雲集親子攤位遊戲、共融體驗及星級活動大使互動，帶小朋友感受吐露港海濱跑步及共融氣氛",
+      "links": [
+        {
+          "label": "獅子會愛心慈善跑 2027 官方網站",
+          "url": "https://lionsrun.org/tc/"
+        }
+      ],
+      "sourceLabel": "獅子會愛心慈善跑 2027 官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-03"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "07:00–14:30",
+      "imageUrl": "./official-photos/lionsrun-2027-inclusion-carnival.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://lionsrun.org/tc/"
+    },
+    {
+      "id": "柴灣-康文署鯉魚門公園-園藝教育黃昏營-聖誕裝飾",
+      "title": "柴灣 康文署鯉魚門公園：《園藝教育黃昏營（聖誕裝飾）》",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日 16:30–22:00（聖誕園藝工作坊 16:30–18:30，其後自由享用營地設施至 22:00）",
+      "location": "港島東柴灣道 75 號康文署鯉魚門公園第十座三樓活動室（港鐵太古城／筲箕灣站乘小巴或巴士前往）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "鯉魚門公園營地不設公眾時租停車場，建議乘公共交通工具或的士上山直達營地",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "小童（3–13 歲）／全日制學生／60 歲或以上 $13／位；成人（14–59 歲）$26／位（名額 30 人，先到先得）；適合 3 歲或以上親子家庭",
+      "costSummary": "$13–$26",
+      "summary": "康文署超抵價古蹟度假營限定聖誕黃昏營，由專業園藝導師教授園藝知識並親手製作聖誕節日盆栽裝飾，完成後可留在歐陸風情軍營古蹟草地及康樂設施玩到夜晚 10 時；即日至 12 月 12 日致電 2568 7455／2568 7858 先到先得報名",
+      "links": [
+        {
+          "label": "康文署鯉魚門公園官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+        }
+      ],
+      "sourceLabel": "康文署鯉魚門公園官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "16:30–22:00",
+      "imageUrl": "./official-photos/lcsd-lymp-horticulture-xmas-evening-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+    },
+    {
+      "id": "柴灣-康文署鯉魚門公園-香港抗戰及海防博物館-鯉魚門軍營古蹟遊-特別主題營-6-歲或以上",
+      "title": "柴灣 康文署鯉魚門公園 × 香港抗戰及海防博物館：《鯉魚門軍營古蹟遊》特別主題營（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "人文",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月16日 10:00–16:30；2027年3月13日 10:00–16:30",
+      "location": "港島東柴灣道 75 號康文署鯉魚門公園（連同香港抗戰及海防博物館實地考察；港鐵太古城／筲箕灣站乘巴士或小巴前往）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "鯉魚門公園不設公眾停車場，建議於港鐵筲箕灣站乘巴士或小巴前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "小童（6–13 歲）／全日制學生／60 歲或以上 $13／位；成人（14–59 歲）$26／位（名額 40 人，先到先得）；適合 6 歲或以上人士",
+      "costSummary": "$13–$26",
+      "summary": "康文署鯉魚門公園與香港抗戰及海防博物館合辦的「歷史古蹟一日遊」特別主題營，由導賞員帶領走訪鯉魚門舊軍營一級歷史建築及海防博物館砲台古蹟，同日兼享營地康樂設施；1 月 16 日場次將於 2026 年 12 月 7 日起開放致電 2568 7455／2568 7858 報名，3 月 13 日場次則於 2027 年 2 月 1 日起報名",
+      "links": [
+        {
+          "label": "康文署鯉魚門公園官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+        }
+      ],
+      "sourceLabel": "康文署鯉魚門公園官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-16",
+        "2027-03-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–16:30",
+      "imageUrl": "./official-photos/lcsd-lymp-heritage-barracks-tour-camp-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+    },
+    {
+      "id": "柴灣-康文署鯉魚門公園-匹克球同樂日-特別主題日營-9-18-歲",
+      "title": "柴灣 康文署鯉魚門公園：《匹克球同樂日》特別主題日營（9–18 歲）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "運動",
+        "免預約",
+        "小學"
+      ],
+      "dateText": "2026年12月5日 10:00–16:00；2027年1月24日 10:00–16:00（分上下午共 5 節：10:00–12:30 及 13:45–16:00）",
+      "location": "港島東柴灣道 75 號康文署鯉魚門公園一號羽毛球場（第十座旁；港鐵太古城／筲箕灣站乘巴士或小巴前往）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "營地不設公眾時租停車場，建議由港鐵筲箕灣站轉乘公共交通或的士前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "日營營費——小童／全日制學生 $13／位、成人 $26／位（毋須預先抽籤，即場先到先得報名參加，全日共 5 節、每節名額 22 人）；適合 9–18 歲兒童及青少年",
+      "costSummary": "$13–$26",
+      "summary": "康文署新興運動特別主題日營，讓大小朋友在專業室內球場即場體驗近期最夯的新興拍類運動「匹克球（Pickleball）」，玩完仲可免費使用營地其他康體設施；查詢 2568 7455／2568 7858",
+      "links": [
+        {
+          "label": "康文署鯉魚門公園官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+        }
+      ],
+      "sourceLabel": "康文署鯉魚門公園官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-05",
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–16:00",
+      "imageUrl": "./official-photos/lcsd-lymp-pickleball-fun-day-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+    },
+    {
+      "id": "柴灣-康文署鯉魚門公園-單輪車同樂日-特別主題日營-9-18-歲",
+      "title": "柴灣 康文署鯉魚門公園：《單輪車同樂日》特別主題日營（9–18 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "運動",
+        "免預約",
+        "小學"
+      ],
+      "dateText": "2027年1月10日 10:30–16:00；2027年3月7日 10:30–16:00（分上下午時段：10:30–12:30 及 13:45–16:00）",
+      "location": "港島東柴灣道 75 號康文署鯉魚門公園第一單車場（港鐵太古城／筲箕灣站乘巴士或小巴前往）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "營地不設公眾時租停車場，建議由港鐵筲箕灣站轉乘公共交通或的士前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "日營營費——小童／全日制學生 $13／位、成人 $26／位（即場先到先得報名參加）；適合 9–18 歲兒童及青少年",
+      "costSummary": "$13–$26",
+      "summary": "由康文署鯉魚門公園聯同民眾安全服務隊單輪車表演隊合辦的新興運動主題日營，即場體驗高難度平衡單輪車訓練並欣賞精彩單輪車特技表演，同日可自由使用營地單車場及其他康樂設施；查詢 2568 7455／2568 7858",
+      "links": [
+        {
+          "label": "康文署鯉魚門公園官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+        }
+      ],
+      "sourceLabel": "康文署鯉魚門公園官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-10",
+        "2027-03-07"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–16:00",
+      "imageUrl": "./official-photos/lcsd-lymp-unicycle-fun-day-camp-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_lymp.html"
+    },
+    {
+      "id": "西貢-康文署麥理浩夫人度假村-地質公園萬宜遊-五-特別主題營-6-歲或以上",
+      "title": "西貢 康文署麥理浩夫人度假村：《地質公園萬宜遊（五）》特別主題營（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "科學",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月17日 09:00–11:30（可選 2027年1月16日–1月17日宿營，或 2027年1月17日日營）",
+      "location": "西貢北潭涌麥理浩夫人度假村（包來回穿梭巴士前往萬宜水庫東壩）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "北潭涌設有公眾停車場（須留意禁區許可證安排，或於西貢市中心乘 94 號巴士／7、9 號小巴直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "日營優惠收費（6–13 歲小童／全日制學生）$13／位、全費 $26／位；宿營優惠收費 $30／位、全費 $59／位（名額 50 人，需投表抽籤）；適合 6 歲或以上人士（18 歲以下須成人陪同）",
+      "costSummary": "$13–$59",
+      "summary": "康文署超搶手地質公園主題營，由營地安排專車接載前往萬宜水庫東壩，跟隨專業導賞員近距離觀賞 1.4 億年前形成的世界級六角火山岩柱群、破邊洲海蝕洞及扭曲石柱，順道暢玩麥理浩夫人度假村設施；現正接受投表至 2026 年 12 月 20 日（12 月 21 日抽籤，2027 年 1 月 7 日公開後補），查詢 2792 3084／2792 6430",
+      "links": [
+        {
+          "label": "康文署麥理浩夫人度假村官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_lmhv.html"
+        }
+      ],
+      "sourceLabel": "康文署麥理浩夫人度假村官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:00–11:30",
+      "imageUrl": "./official-photos/lcsd-lmhv-geopark-high-island-tour-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_lmhv.html"
+    },
+    {
+      "id": "西貢-康文署西貢戶外康樂中心-綠-在園圃-特別主題日營-香草-水培種植",
+      "title": "西貢 康文署西貢戶外康樂中心：《「綠」在園圃》特別主題日營（香草／水培種植）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月26日 10:00–16:00；2027年1月23日 10:00–16:00；2027年2月20日 10:00–16:00",
+      "location": "西貢對面海區康健路 21 號康文署西貢戶外康樂中心（西貢市中心步行或乘專線小巴前往）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "鄰近西貢市中心萬年街、西貢政府合署或對面海區公眾時租車位",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "星期六／公眾假期日營營費——小童（3–13 歲）／全日制學生／60 歲或以上 $13／位、成人（14–59 歲）$26／位、3 歲以下免費（名額 100 人，先到先得）；年齡不限",
+      "costSummary": "$13–$26",
+      "summary": "康文署西貢戶外康樂中心超受歡迎的親子園藝日營，認識有機農圃、香草氣味及味道（12/26 拆禮物日及 2/20 場）或水培種植工作坊（1/23 場），每位參加者可獲贈小盆栽及種子書籤各乙份，並自由享用營地兒童遊樂及康體設施；12 月 26 日拆禮物日場次現正報名至 12 月 17 日，1 月場於 12 月 28 日起報名，查詢 2792 3828／2792 0046",
+      "links": [
+        {
+          "label": "康文署西貢戶外康樂中心官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
+        }
+      ],
+      "sourceLabel": "康文署西貢戶外康樂中心官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-26",
+        "2027-01-23",
+        "2027-02-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–16:00",
+      "imageUrl": "./official-photos/lcsd-skorc-green-in-the-garden-day-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
+    },
+    {
+      "id": "西貢-康文署西貢戶外康樂中心-大自然探索行-特別主題宿營-6-歲或以上",
+      "title": "西貢 康文署西貢戶外康樂中心：《大自然探索行》特別主題宿營（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "運動",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月16日–2027年1月17日；2027年2月13日–2027年2月14日（入營 14:30，翌日離營 12:30）",
+      "location": "西貢對面海區康健路 21 號康文署西貢戶外康樂中心（Day 2 暢遊蕉坑自然教育徑及獅子會自然教育中心）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "鄰近西貢市中心公眾停車場或乘 92／792M 號巴士及專線小巴前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "宿營營費——小童（6–13 歲）／全日制學生／60 歲或以上 $30／位、成人（14–59 歲）$59／位（名額 48 位，以 8 人倍數為報名單位，適合相約兩至三個家庭組團）；適合 6 歲或以上人士（12 歲以下須家長或成人陪同）",
+      "costSummary": "$30–$59",
+      "summary": "性價比爆棚的兩日一夜親子宿營！首日於營地大玩射箭、運動攀登、繩網陣及球類活動，翌日朝早由導師帶領漫遊蕉坑自然教育徑及獅子會自然教育中心認識珍奇植物與地質生態；即起接受先到先得報名至各營期前 10 天截止，查詢 2792 3828／2792 0046",
+      "links": [
+        {
+          "label": "康文署西貢戶外康樂中心官方網站",
+          "url": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
+        }
+      ],
+      "sourceLabel": "康文署西貢戶外康樂中心官方網站",
+      "sourceFile": "新增-2026-12-04.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-16",
+        "2027-01-17",
+        "2027-02-13",
+        "2027-02-14"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
     }
   ]
 };
