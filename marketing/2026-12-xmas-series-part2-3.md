@@ -22,7 +22,7 @@
 https://GoKids-hk.com
 輕鬆計劃，把時間留給孩子。
 
-（多謝各主辦單位搞咁多親子好去處：@westk.hk @mplusmuseum @harbourcity @airsidehk @festivalwalkhk @lifemarthk @megabox_hk）
+多謝各主辦單位搞咁多親子好去處：@harbourcity @airsidehk @festivalwalkhk @lifemarthk @megabox_hk 🙌
 
 ### Instagram Caption（5 Hashtags）
 12 月帶小朋友去邊玩？一張圖睇晒 **九龍區 8 大免費親子聖誕好去處（PART 2 / 3）** 🎄
@@ -61,7 +61,7 @@ GoKids-hk.com｜輕鬆計劃，把時間留給孩子。
 https://GoKids-hk.com
 輕鬆計劃，把時間留給孩子。
 
-（感謝各主辦單位及小店用心籌備：@greenhub_hongkong @themills.hk @goparksaisha @visitdiscoverybay @goldcoastpiazza @tmtplazahk）
+感謝各主辦單位用心籌備：@greenhub_hongkong @themillshk @goparksaisha @goldcoastpiazza 🙌
 
 ### Instagram Caption（5 Hashtags）
 壓軸登場！一張圖睇晒 **新界及離島 8 大免費親子聖誕好去處（PART 3 / 3）** 🎄
@@ -71,10 +71,10 @@ https://GoKids-hk.com
 2. 愉景灣 Winter Wonderland 意式冬日＆露天市集（愉景灣｜即日至 1/3，12/12–13 市集）@visitdiscoverybay
 3. 大埔綠匯學苑（舊大埔警署）《幸福 A-Z》開放日（大埔｜12 月逢週日及 12/25–27）@greenhub_hongkong
 4. 西沙 GO PARK HAPPY GO RIDE 歷險村（大埔｜即日至 1/3，週末遊戲攤位）@goparksaisha
-5. 南豐紗廠 SOU・SOU 暖意聖誕＆5 米聖誕樹（荃灣｜12/4–1/3）@themills.hk
+5. 南豐紗廠 SOU・SOU 暖意聖誕＆5 米聖誕樹（荃灣｜12/4–1/3）@themillshk
 6. 錦田鄉村俱樂部冬日士多啤梨園＆花海（元朗｜免費入場）
 7. 黃金海岸商場聖誕快樂研究所＆海濱市集（屯門｜週末市集＋現場音樂）@goldcoastpiazza
-8. 屯門市廣場《芝麻街》寶貝聖誕探索派對（屯門｜即日至 1/3）@tmtplazahk
+8. 屯門市廣場《芝麻街》寶貝聖誕探索派對（屯門｜即日至 1/3）@tmtplaza
 
 想一次過睇晒全港 210+ 個活動、18 區地圖同泊車資訊：
 GoKids-hk.com｜輕鬆計劃，把時間留給孩子。

@@ -27,3 +27,8 @@ gokids-hk.com
 ### Short One-Liner (PR / Email Signature / Banner)
 - **ZH:** GO KIDS HK — 輕鬆計劃，把時間留給孩子。
 - **Bilingual:** GO KIDS HK｜輕鬆計劃，把時間留給孩子 · Plan less, be there more.
+
+---
+
+## Standing Autonomous Social Memory
+- Every social drafting, visual tuning, handle verification, and Buffer scheduling run MUST read and continuously update [`SOCIAL-PLAYBOOK-MEMORY.md`](./SOCIAL-PLAYBOOK-MEMORY.md) (autonomous weekend night-before scheduling + data-driven viral copy/visual self-tuning loop).

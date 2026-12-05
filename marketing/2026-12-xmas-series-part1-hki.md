@@ -23,7 +23,7 @@
 https://GoKids-hk.com
 輕鬆計劃，把時間留給孩子。
 
-（感謝各主辦單位搞咁多正活動：@taikwun.hk @leetungavenue @taikooplace_hk @oistreetartspace）
+（感謝各主辦單位搞咁多正活動：@taikwun.hk 利東街 太古坊 油街實現 🙌）
 
 ---
 
@@ -38,7 +38,7 @@ https://GoKids-hk.com
 4. 大館 Simple Gifts of Joy 聖誕樹＆馬戲（中環｜即日至 1/3，12/11 起有馬戲）@taikwun.hk
 5. 利東街北歐聖誕市集（灣仔｜12/4–6 最後週末，有聖誕老人＋音樂）@leetungavenue
 6. 太古坊白色聖誕市集（太古｜12/3–6，星期六日設兒童遊樂區）@taikooplace_hk
-7. 油街實現 × 嘉頓《園來無限》秘密花園（北角｜12/2–27，合唱團＋親子工作坊）@oistreetartspace
+7. 油街實現 × 嘉頓《園來無限》秘密花園（北角｜12/2–27，合唱團＋親子工作坊）@oilstreetartspace
 8. 西營盤海濱「片片雲海」巨型充氣彈床（西營盤｜即日至 2/28，免費放電）
 
 下集 PART 2 / 3 想睇 **九龍區** 定 **新界及離島** 先？留言話我知 👇
