@@ -589,6 +589,22 @@
       "AFCD Long Valley Nature Park website"
     ]
   },
+  "上水-香港仔公共圖書館-規劃署-做個小小規劃師-樂高積木模擬城市親子工作坊": {
+    "hash": "3e9591253074",
+    "title": "Sheung Shui / Aberdeen Public Library × Planning Dept: \"Be a Little Town Planner\" LEGO City Workshop",
+    "summary": "Free city-planning parent-child workshop co-organised with the Planning Department: kids use LEGO bricks, cardboards, and laminated maps to design their own model city! Sheung Shui session opens for registration on 9 Jan 2027 (2679 2804); Aberdeen session opens on 31 Jan 2027 (2921 1056).",
+    "location": "Sheung Shui Public Library, 3/F, Shek Wu Hui Municipal Services Building, 13 Chi Cheong Road, Sheung Shui (also Aberdeen Public Library session)",
+    "dateText": "23 Jan 2027, 15:30–17:00 (Sheung Shui); 14 Feb 2027, 10:30–12:00 (Aberdeen)",
+    "costAge": "Free admission (limited quota, first-come, first-served by phone or in person); ages 8–12 with one parent",
+    "costSummary": "Free admission",
+    "parking": "Public hourly parking at Shek Wu Hui Municipal Services Building, Landmark North, or Aberdeen Centre",
+    "parkingShort": "Municipal Building / mall hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "Sheung Shui Public Library Official Page",
+      "Aberdeen Public Library Official Page"
+    ]
+  },
   "上水北區大會堂-香港戲劇工程-聖誕老人學堂-合家歡粵語音樂劇": {
     "hash": "68ba2de5b776",
     "title": "Sheung Shui North District Town Hall: Hong Kong Theatre Works \"Santa Claus School\" Family Cantonese Musical",
@@ -1635,6 +1651,38 @@
       "Uni.corner Instagram"
     ]
   },
+  "屯門公共圖書館-stem-ai-體驗營-未來的生活-ar-vr-ai-互動體驗區-stem-攤位遊戲": {
+    "hash": "0f61ae02ad74",
+    "title": "Tuen Mun Public Library: STEM+AI Day Camp \"Future Living\" (AR / VR / AI Interactive Zones & STEM Booths)",
+    "summary": "Free walk-in weekend finale of Tuen Mun Public Library's \"STEM + AI: Generations and Future\" series! Explore four interactive zones (AI, AR, VR, and STEM game booths), plus visit the free \"Gear Up! Nano World\" comic exhibition (to 20 Dec) by HK Science Museum Science Promotion Unit and Generative AI Art Exhibition (12–31 Dec). Enquiries: 2450 0671.",
+    "location": "Tuen Mun Public Library, 1 Tuen Hi Road, Tuen Mun (approx. 7-min walk from MTR Tuen Mun Station)",
+    "dateText": "19 Dec 2026, 12:00–16:30 (AI Zone & STEM booths 12:00–16:00; AR & VR zones 13:30–16:30)",
+    "costAge": "Free admission (no advance registration required, walk-in first-come, first-served); all ages (children accompanied by parents)",
+    "costSummary": "Free admission",
+    "parking": "Hourly parking nearby at tmtplaza, Tuen Mun Town Hall, and Tuen Mun Government Offices",
+    "parkingShort": "tmtplaza / Town Hall hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HKPL Official Series Page",
+      "AI Interactive Zone Details"
+    ]
+  },
+  "屯門公共圖書館-stem-sir-鄧文瀚-親子聲控機械狗工作坊-stem-ai-世代與未來系列": {
+    "hash": "2126a58c0450",
+    "title": "Tuen Mun Public Library × STEM Sir: Sound-Sensing Robot Dog Parent-Child Workshop (STEM + AI Series)",
+    "summary": "Free parent-child STEM workshop led by popular educator STEM Sir (Mr. Tang Man-hon), letting kids assemble and operate a sound-sensing robot dog while learning sensor and AI concepts. Materials provided by the library; call 2450 0671 for quota/standby enquiries.",
+    "location": "Extension Activities Room, Tuen Mun Public Library, 1 Tuen Hi Road, Tuen Mun (approx. 7-min walk from MTR Tuen Mun Station)",
+    "dateText": "12 Dec 2026, 14:30–16:00",
+    "costAge": "Free admission (advance seat reservation required, limited quota; unclaimed seats released to walk-in standby); ages 4–10 with one parent",
+    "costSummary": "Free admission",
+    "parking": "Hourly public parking nearby at tmtplaza, Tuen Mun Town Hall, and Tuen Mun Government Offices",
+    "parkingShort": "tmtplaza / Town Hall hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HKPL Official Event Page",
+      "STEM + AI Series Page"
+    ]
+  },
   "屯門市廣場-芝麻街-寶貝聖誕派對": {
     "hash": "f101cff8a733",
     "title": "Tuen Mun Town Plaza Sesame Street Baby Christmas Party",
@@ -2153,6 +2201,22 @@
       "Christmas Market Admission Details"
     ],
     "notes": []
+  },
+  "沙田-粉嶺-柴灣-新蒲崗公共圖書館-古蹟辦-歷史建築填色親子工作坊-穿越北都": {
+    "hash": "a9e5e49a9781",
+    "title": "Sha Tin / Fanling / Chai Wan / San Po Kong Public Libraries × CHO: Historic Building Colouring Parent-Child Workshop",
+    "summary": "Free Heritage Fiesta 2026 parent-child art workshop co-organised with the Commissioner for Heritage's Office: colour Hong Kong historic buildings with art instructors and learn heritage stories (materials provided). San Po Kong 20 Dec session opened registration on 6 Dec (2927 6107); check Sha Tin (2694 3788), Fanling (2669 4444), and Chai Wan (2921 5055) for remaining seats.",
+    "location": "Sha Tin Public Library, 1 Yuen Wo Road, Sha Tin (roving sessions also at Fanling, Chai Wan, and San Po Kong Public Libraries)",
+    "dateText": "12 Dec 2026, 15:00–16:00 (Sha Tin); 13 Dec 2026, 14:00–15:00 (Fanling) & 15:30–16:30 (Chai Wan); 20 Dec 2026, 15:30–16:30 (San Po Kong)",
+    "costAge": "Free admission (first-come, first-served by phone or in person at respective libraries); ages 4+ with parents",
+    "costSummary": "Free admission",
+    "parking": "Hourly parking at Sha Tin Town Hall / New Town Plaza or nearby municipal buildings and malls",
+    "parkingShort": "Nearby municipal / mall hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "San Po Kong Library Official Page",
+      "Roving Series Official Page"
+    ]
   },
   "沙田香港文化博物館-兒童探知館-免費放電-週末-農村入廚樂-假期-小玩意-大搞作-工作坊": {
     "hash": "1b637744239b",
@@ -3669,6 +3733,21 @@
       "HK Space Museum Special Programmes"
     ]
   },
+  "香港太空館大堂特備免費展覽-逐夢太空-航天員的天宮日誌-天宮機械臂-火箭發射互動展品": {
+    "hash": "d8644b0060e0",
+    "title": "Hong Kong Space Museum Free Special Exhibition: \"Reaching for the Cosmos: Astronauts' Log Aboard Tiangong\" (Robotic Arm & Rocket Interactive)",
+    "summary": "Free aerospace STEM special exhibition at Hong Kong Space Museum foyer following Hong Kong's first payload specialist Dr. Lai Ka-ying! Kids can operate \"Rocket Launch!\" and \"Tiangong Robotic Arm\" interactive exhibits, explore space station models and space food, and snap photos in a 1:1 zero-gravity spacesuit spot.",
+    "location": "Foyer, Hong Kong Space Museum, 10 Salisbury Road, Tsim Sha Tsui (approx. 5-min walk from MTR East Tsim Sha Tsui Station Exit J)",
+    "dateText": "Now – 19 Jul 2027 (Mon, Wed–Fri 13:00–21:00; Sat, Sun & Public Holidays 10:00–21:00; closed Tue)",
+    "costAge": "Free admission (no booking required); all ages",
+    "costSummary": "Free admission",
+    "parking": "Hourly public parking nearby at K11 MUSEA, Star House, or TST waterfront car parks",
+    "parkingShort": "K11 MUSEA / Star House hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HK Space Museum Official Exhibition Page"
+    ]
+  },
   "香港太空館天象廳立體球幕電影-尋星探宇-3d-極境亞洲之生命奇跡": {
     "hash": "4f6a2b8db287",
     "title": "HK Space Museum Omnimax / 3D Dome Shows: \"Explore 3D\" & \"Wild Asia\"",
@@ -3837,6 +3916,21 @@
       "Hong Kong Science Museum (\"I&T Lab\" Science Day Camp)"
     ]
   },
+  "香港科學館-古生物工作坊-12-月至-1-月週末-怪誕寒武紀-溯古尋龍-遠古植物園": {
+    "hash": "599e9cf0fe20",
+    "title": "Hong Kong Science Museum: Palaeontology Workshops (Dec–Jan Weekend \"Weird Cambrian\", \"Fossil Hunt\" & \"Ancient Botanical Garden\")",
+    "summary": "Popular free weekend drop-in family science workshops at Hong Kong Science Museum! Meet 500-million-year-old trilobites and Anomalocaris (\"Weird Cambrian\"), identify real dinosaur and ancient fossils (\"Fossil Hunt\"), and join hands-on crafts in \"Ancient Botanical Garden\", plus visit animatronic T-Rex Paul downstairs.",
+    "location": "Earth Science Gallery (Earth Exploration Corner), 1/F, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East",
+    "dateText": "19 Dec 2026 (Weird Cambrian); 20 Dec 2026 (Fossil Hunt); 9 Jan 2027 (Weird Cambrian); 17 Jan 2027 (Ancient Botanical Garden); 31 Jan 2027 (Weird Cambrian) — two sessions daily: 15:30–16:00 & 16:30–17:00",
+    "costAge": "Workshop free on the spot (18 per session, requires permanent exhibition admission: full-time student $10, adult $20, under age 4 free; free on Wednesdays); ages 4–12 with parents",
+    "costSummary": "Free workshop ($10–$20 museum admission)",
+    "parking": "Hourly public parking nearby at Chinachem Golden Plaza and New Mandarin Plaza in Tsim Sha Tsui East",
+    "parkingShort": "TST East plaza hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HK Science Museum Palaeontology Workshops Page"
+    ]
+  },
   "香港科學館-地球科學工作坊-12-月看雲識天氣-diy-空氣發射器-備災多面睇": {
     "hash": "ba7ec3b0f93b",
     "title": "HK Science Museum Earth Science Workshops (Dec: Clouds, DIY Air Cannon & Disaster Prep)",
@@ -3882,6 +3976,23 @@
       "HK Science Museum Biodiversity Workshops"
     ]
   },
+  "香港科學館-香港科技大學-35-周年-全民科學-2027-ai-小鎮星原-海洋微生物-vr-解剖免費探索": {
+    "hash": "73d6bab66ede",
+    "title": "Hong Kong Science Museum × HKUST 35th Anniversary: \"Science for Everyone 2027\" (AI Town / Marine Microbes / VR Anatomy)",
+    "summary": "Three free cutting-edge STEM sessions for upper primary and secondary students co-presented by HKUST and HK Science Museum: explore autonomous AI agents in virtual \"AI Town: Starfield\" (16 Jan), discover climate-shaping marine microbes at HKUST (30 Jan), and try interactive 3D VR anatomy exploration (13 Feb). Enquiries: 2358 6083.",
+    "location": "Hong Kong Science Museum, 2 Science Museum Road, TST East (16 Jan & 13 Feb sessions; 30 Jan marine workshop at HKUST Clear Water Bay campus)",
+    "dateText": "16 Jan 2027, 15:00–17:00 (AI Town); 30 Jan 2027, 10:00–12:30 (Marine Microbes at HKUST); 13 Feb 2027, 11:00–12:30 & 14:00–15:30 (VR Anatomy)",
+    "costAge": "Free admission (online registration open now; quota 40–100 per session; successful applicants notified by email in late Dec 2026); P5 or above (approx. ages 10+)",
+    "costSummary": "Free admission",
+    "parking": "Hourly parking near Science Museum (Chinachem Golden Plaza / New Mandarin Plaza) and visitor parking at HKUST",
+    "parkingShort": "TST East / HKUST visitor parking",
+    "notes": [
+      ""
+    ],
+    "linkLabels": [
+      "HK Science Museum \"Science for Everyone 2027\" Official Page"
+    ]
+  },
   "香港科學館兒童天地": {
     "hash": "1e9d14f02c35",
     "title": "Hong Kong Science Museum Children's Gallery",
@@ -3895,6 +4006,22 @@
     "notes": [],
     "linkLabels": [
       "Hong Kong Science Museum Children's Gallery"
+    ]
+  },
+  "香港科學館全新常設展廳-創科廊-innotech-gallery-人工智能廳-ai-gallery-機械狗競技場-ai-對弈-手勢控制車": {
+    "hash": "5e829e7e1dc4",
+    "title": "Hong Kong Science Museum New Permanent Galleries: InnoTech Gallery & AI Gallery (Robot Dog Arena / Gesture Car / AI Games)",
+    "summary": "Two newest interactive STEM galleries at Hong Kong Science Museum! InnoTech Gallery features ~25 hands-on exhibits including a Robot Dog Arena, quantum computer game, 3D printing, and gene editing; AI Gallery offers 90%+ interactive exhibits like Gesture-Controlled Vehicle, Rock-Paper-Scissors AI challenge, AI painting, and music composition.",
+    "location": "1/F Exhibition Hall, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East",
+    "dateText": "Now – 31 Mar 2027 (Mon–Wed & Fri 10:00–19:00; Sat, Sun & Public Holidays 10:00–21:00; closed Thu)",
+    "costAge": "Permanent exhibition: full-time student / senior / PWD $10, standard $20, under age 4 free (free on Wednesdays, no booking required); all ages",
+    "costSummary": "$10–$20 (Free Wed & under 4)",
+    "parking": "Public hourly parking nearby at Chinachem Golden Plaza, New Mandarin Plaza, and Empire Centre",
+    "parkingShort": "TST East plaza hourly parking",
+    "notes": [],
+    "linkLabels": [
+      "HK Science Museum InnoTech Gallery",
+      "HK Science Museum AI Gallery"
     ]
   },
   "香港科學館專題展覽-遇見海洋": {

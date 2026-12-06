@@ -73,12 +73,17 @@
         "count": 21
       },
       {
+        "name": "新增-2026-12-06.md",
+        "updated": "",
+        "count": 8
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-05T11:00:11.986Z"
+    "syncedAt": "2026-12-06T03:03:05.346Z"
   },
   "events": [
     {
@@ -15369,6 +15374,460 @@
       "imageUrl": "./official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
+    },
+    {
+      "id": "屯門公共圖書館-stem-sir-鄧文瀚-親子聲控機械狗工作坊-stem-ai-世代與未來系列",
+      "title": "屯門公共圖書館 × STEM Sir 鄧文瀚：《親子聲控機械狗工作坊》（STEM + AI 世代與未來系列）",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日 14:30–16:00",
+      "location": "屯門屯喜路 1 號屯門公共圖書館推廣活動室（港鐵屯門站步行約 7 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "鄰近屯門市廣場、屯門大會堂及屯門政府合署設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（須預先留座，名額有限，先到先得；預約者如逾時未到，座位將即場分配予現場候補人士）；適合 4–10 歲兒童及一位家長",
+      "costSummary": "免費",
+      "summary": "由人氣 STEM 導師鄧文瀚先生（STEM Sir）親自帶領的免費親子創科工作坊，讓小朋友動手組裝並操作聲控機械狗、認識感應器與 AI 科技，館方提供活動材料；建議致電 2450 0671 查詢最新餘額或候補安排",
+      "links": [
+        {
+          "label": "香港公共圖書館官方活動頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/306986/stem-ai-generations-and-future-programme-series-sound-sensing-robot-dog-parent-child-workshop"
+        },
+        {
+          "label": "「STEM + AI 世代與未來」系列專頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event/306975/stem-ai-generations-and-future-programme-series"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館官方活動頁、「STEM + AI 世代與未來」系列專頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:00",
+      "imageUrl": "./official-photos/hkpl-tuenmun-stem-ai-robot-dog-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/306986/stem-ai-generations-and-future-programme-series-sound-sensing-robot-dog-parent-child-workshop"
+    },
+    {
+      "id": "屯門公共圖書館-stem-ai-體驗營-未來的生活-ar-vr-ai-互動體驗區-stem-攤位遊戲",
+      "title": "屯門公共圖書館：《STEM+AI 體驗營：未來的生活》（AR／VR／AI 互動體驗區＋STEM 攤位遊戲）",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "嘉年華",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月19日 12:00–16:30（AI 互動體驗區及 STEM 攤位遊戲 12:00–16:00；AR 及 VR 互動體驗區 13:30–16:30）",
+      "location": "屯門屯喜路 1 號屯門公共圖書館（港鐵屯門站步行約 7 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "鄰近屯門市廣場、屯門大會堂及屯門政府合署時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預先登記，即場先到先得參與）；年齡不限（建議兒童由家長陪同）",
+      "costSummary": "免費",
+      "summary": "屯門公共圖書館「STEM + AI 世代與未來」壓軸週末免費體驗日！四大免費互動區雲集 AI 互動體驗、擴增實境（AR）、虛擬實境（VR）及 STEM 攤位遊戲，同場仲可免費參觀由香港科學館科學推廣組提供的《好奇號—納米世界》漫畫圖說展覽（至 12/20）及《AI 生成藝術》作品展（12/12–12/31）；查詢 2450 0671",
+      "links": [
+        {
+          "label": "香港公共圖書館官方系列專頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event/306975/stem-ai-generations-and-future-programme-series"
+        },
+        {
+          "label": "AI 互動體驗區詳情",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/306987/stem-ai-generations-and-future-programme-series-stem-ai-day-camp-future-living-ai-interactive-zone"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館官方系列專頁、AI 互動體驗區詳情",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–16:30",
+      "imageUrl": "./official-photos/hkpl-tuenmun-stem-ai-daycamp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event/306975/stem-ai-generations-and-future-programme-series"
+    },
+    {
+      "id": "上水-香港仔公共圖書館-規劃署-做個小小規劃師-樂高積木模擬城市親子工作坊",
+      "title": "上水／香港仔公共圖書館 × 規劃署：《做個小小規劃師》樂高積木模擬城市親子工作坊",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "工作坊",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月23日 15:30–17:00（上水公共圖書館）；2027年2月14日 10:30–12:00（香港仔公共圖書館）",
+      "location": "上水智昌路 13 號石湖墟市政大廈 3 樓上水公共圖書館（另設香港仔大道 203 號香港仔市政大廈 3 樓香港仔公共圖書館場次）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "石湖墟市政大廈或鄰近上水廣場／香港仔中心設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（名額有限，先到先得，須致電或親臨相關圖書館報名）；適合 8–12 歲兒童及一位家長",
+      "costSummary": "免費",
+      "summary": "香港公共圖書館與規劃署合辦的免費城市規劃體驗工作坊，小朋友運用樂高積木（LEGO）、硬卡紙及過膠基礎地圖，親手設計心目中的未來模擬城市！上水場於 2027 年 1 月 9 日起接受報名（查詢 2679 2804），香港仔場於 2027 年 1 月 31 日起接受報名（查詢 2921 1056）",
+      "links": [
+        {
+          "label": "上水公共圖書館官方頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/296878/be-a-little-town-planner-workshops"
+        },
+        {
+          "label": "香港仔公共圖書館官方頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/296879/be-a-little-town-planner-workshops"
+        }
+      ],
+      "sourceLabel": "上水公共圖書館官方頁、香港仔公共圖書館官方頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-23",
+        "2027-02-14"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–17:00",
+      "imageUrl": "./official-photos/hkpl-little-town-planner-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/296878/be-a-little-town-planner-workshops"
+    },
+    {
+      "id": "沙田-粉嶺-柴灣-新蒲崗公共圖書館-古蹟辦-歷史建築填色親子工作坊-穿越北都",
+      "title": "沙田／粉嶺／柴灣／新蒲崗公共圖書館 × 古蹟辦：《歷史建築填色親子工作坊－穿越北都》",
+      "tags": [
+        "免費",
+        "室內",
+        "人文",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日 15:00–16:00（沙田）；2026年12月13日 14:00–15:00（粉嶺）及 15:30–16:30（柴灣）；2026年12月20日 15:30–16:30（新蒲崗）",
+      "location": "沙田源禾路 1 號沙田公共圖書館（另設粉嶺、柴灣及新蒲崗公共圖書館巡迴場次）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "沙田大會堂／新城市廣場或各分館鄰近市政大廈及商場時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（致電或親臨各分館先到先得報名）；適合 4 歲或以上兒童及家長",
+      "costSummary": "免費",
+      "summary": "香港公共圖書館與文物保育專員辦事處合辦的《2026 古蹟周遊樂－穿越北都》親子美術工作坊，由美術導師指導以木顏色筆及水筆創作香港歷史建築畫作並認識古蹟故事（材料由館方提供）；新蒲崗 12/20 場次剛於 12 月 6 日開放免費報名（2927 6107），沙田（2694 3788）、粉嶺（2669 4444）及柴灣（2921 5055）亦可致電查詢餘額",
+      "links": [
+        {
+          "label": "新蒲崗公共圖書館官方頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/304635/parent-child-historic-building-colouring-workshop-traversing-northern-metropolis"
+        },
+        {
+          "label": "全港巡迴系列專頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event/304622/parent-child-historic-building-colouring-workshop-traversing-northern-metropolis"
+        }
+      ],
+      "sourceLabel": "新蒲崗公共圖書館官方頁、全港巡迴系列專頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–16:00",
+      "imageUrl": "./official-photos/hkpl-historic-building-colouring-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/304635/parent-child-historic-building-colouring-workshop-traversing-northern-metropolis"
+    },
+    {
+      "id": "香港科學館-古生物工作坊-12-月至-1-月週末-怪誕寒武紀-溯古尋龍-遠古植物園",
+      "title": "香港科學館：《古生物工作坊》（12 月至 1 月週末《怪誕寒武紀》／《溯古尋龍》／《遠古植物園》）",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "工作坊",
+        "免預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月19日（怪誕寒武紀）；2026年12月20日（溯古尋龍）；2027年1月9日（怪誕寒武紀）；2027年1月17日（遠古植物園）；2027年1月31日（怪誕寒武紀）（每日兩節 15:30–16:00 及 16:30–17:00）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館一樓地球科學廳地球探知角（港鐵紅磡站 D1 出口或尖東站步行約 15 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "尖東市政局百週年紀念花園附近及華懋廣場／新文華中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "工作坊即場免費參加（每節名額 18 人，須持常設展入場票：全日制學生 $10、成人 $20、4 歲以下免費，逢星期三免費入場）；適合 4–12 歲兒童及家長",
+      "costSummary": "免費入場（部分項目 $10 起）",
+      "summary": "香港科學館週末超人氣免費親子自然科學工作坊！近距離認識五億年前三葉蟲與奇蝦（《怪誕寒武紀》）、辨識真實恐龍與遠古化石（《溯古尋龍》），以及結合趣味挑戰與手作的《遠古植物園》，行完順路打卡地下《滅絕．新生》機械暴龍保羅",
+      "links": [
+        {
+          "label": "香港科學館古生物工作坊官方頁",
+          "url": "https://hk.science.museum/tc/web/scm/event/pg_workshop.html"
+        }
+      ],
+      "sourceLabel": "香港科學館古生物工作坊官方頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20",
+        "2027-01-09",
+        "2027-01-17",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–16:00",
+      "imageUrl": "./official-photos/hkscm-palaeontology-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/pg_workshop.html"
+    },
+    {
+      "id": "香港科學館全新常設展廳-創科廊-innotech-gallery-人工智能廳-ai-gallery-機械狗競技場-ai-對弈-手勢控制車",
+      "title": "香港科學館全新常設展廳：《創科廊 InnoTech Gallery》＆《人工智能廳 AI Gallery》（機械狗競技場／AI 對弈／手勢控制車）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "科學",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "即日起至 2027年3月31日（星期一至三及五 10:00–19:00；星期六、日及公眾假期 10:00–21:00；逢星期四休館）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館一樓展覽廳",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近華懋廣場、新文華中心及帝國中心公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "常設展全日制學生／長者／殘疾人士 $10、標準票 $20、4 歲以下免費（逢星期三免費入場，免預約）；年齡不限",
+      "costSummary": "$10–$20",
+      "summary": "香港科學館兩大最新前沿科技互動展廳！《創科廊》設約 25 件涵蓋機械狗競技場、量子電腦、3D 打印及基因剪刀的動手展品；《人工智能廳》逾九成互動裝置，小朋友可大玩「手勢控制車」、「猜拳大師：包剪揼競技」、「從塗鴉到傑作」AI 繪畫及 AI 作曲，半日放電學 STEM 性價比滿分",
+      "links": [
+        {
+          "label": "香港科學館《創科廊》官方頁",
+          "url": "https://hk.science.museum/tc/web/scm/exhibition/itg.html"
+        },
+        {
+          "label": "香港科學館《人工智能廳》官方頁",
+          "url": "https://hk.science.museum/tc/web/scm/exhibition/aig.html"
+        }
+      ],
+      "sourceLabel": "香港科學館《創科廊》官方頁、香港科學館《人工智能廳》官方頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        4
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–19:00",
+      "imageUrl": "./official-photos/hkscm-innotech-robot-dog-gallery-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/exhibition/itg.html"
+    },
+    {
+      "id": "香港科學館-香港科技大學-35-周年-全民科學-2027-ai-小鎮星原-海洋微生物-vr-解剖免費探索",
+      "title": "香港科學館 × 香港科技大學 35 周年：《全民科學 2027》（AI 小鎮星原／海洋微生物／VR 解剖免費探索）",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "工作坊",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年1月16日、2027年1月30日、2027年2月13日（1月16日 AI 小鎮星原 15:00–17:00；1月30日科大海洋微生物工作坊 10:00–12:30；2月13日 VR 解剖探袐 11:00–12:30 及 14:00–15:30）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館（1/16 及 2/13 場次；1/30 海洋微生物場次於香港科技大學清水灣校園舉行）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "科學館鄰近華懋廣場／新文華中心時租停車場；香港科技大學設有訪客時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參加（現正網上報名，名額每場 40–100 人，成功申請者將於 2026 年 12 月底接獲電郵通知）；適合小五或以上學生（約 10 歲或以上）",
+      "costSummary": "免費",
+      "summary": "香港科技大學與香港科學館 35 周年聯手呈獻三大免費高小及中學前沿 STEM 探索——跟科大數學系教授走進由自主 AI 驅動的虛擬世界《AI 小鎮：星原》（1/16）、親赴科大探索影響氣候的海洋微生物（1/30），以及用可自訂互動 VR 平台 3D 探索人體與大鼠解剖（2/13）；查詢 2358 6083",
+      "links": [
+        {
+          "label": "香港科學館《全民科學 2027》官方報名頁",
+          "url": "https://hk.science.museum/tc/web/scm/event/scienceforeveryone2027.html"
+        }
+      ],
+      "sourceLabel": "香港科學館《全民科學 2027》官方報名頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-16",
+        "2027-01-30",
+        "2027-02-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2027-01-30",
+          "note": "科大海洋微生物工作坊 10:00–12:30"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–17:00",
+      "imageUrl": "./official-photos/hkscm-science-for-everyone-ai-town-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/scienceforeveryone2027.html"
+    },
+    {
+      "id": "香港太空館大堂特備免費展覽-逐夢太空-航天員的天宮日誌-天宮機械臂-火箭發射互動展品",
+      "title": "香港太空館大堂特備免費展覽：《逐夢太空——航天員的天宮日誌》（天宮機械臂／火箭發射互動展品）",
+      "tags": [
+        "免費",
+        "室內",
+        "科學",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "即日起至 2027年7月19日（星期一、三至五 13:00–21:00；星期六、日及公眾假期 10:00–21:00；逢星期二休館）",
+      "location": "尖沙咀梳士巴利道 10 號香港太空館大堂（港鐵尖東站 J 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近 K11 MUSEA、香港藝術館周邊或星光行公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預約）；年齡不限",
+      "costSummary": "免費",
+      "summary": "香港太空館大堂全新免費航天科技特備展覽！跟隨香港首位載荷專家黎家盈的太空任務，親手操作「火箭發射！」及「天宮機械臂」互動展品、近距離細看天宮空間站模型與太空飲食奧祕，更設有 1:1 艙外航天服失重漂浮空間站打卡位，一家大小行經尖沙咀海旁必到",
+      "links": [
+        {
+          "label": "香港太空館《逐夢太空》官方展覽頁",
+          "url": "https://hk.space.museum/tc/web/spm/exhibitions/special-exhibitions/alat.html"
+        }
+      ],
+      "sourceLabel": "香港太空館《逐夢太空》官方展覽頁",
+      "sourceFile": "新增-2026-12-06.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-11-28",
+        "end": "2027-07-19"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–21:00",
+      "imageUrl": "./official-photos/hkspm-tiangong-diary-space-exhibition-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.space.museum/tc/web/spm/exhibitions/special-exhibitions/alat.html"
     }
   ]
 }

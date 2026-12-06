@@ -1870,5 +1870,45 @@
     "url": "./official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
     "source": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html",
     "kind": "official-event"
+  },
+  "屯門公共圖書館-stem-sir-鄧文瀚-親子聲控機械狗工作坊-stem-ai-世代與未來系列": {
+    "url": "./official-photos/hkpl-tuenmun-stem-ai-robot-dog-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/306986/stem-ai-generations-and-future-programme-series-sound-sensing-robot-dog-parent-child-workshop",
+    "kind": "official-event"
+  },
+  "屯門公共圖書館-stem-ai-體驗營-未來的生活-ar-vr-ai-互動體驗區-stem-攤位遊戲": {
+    "url": "./official-photos/hkpl-tuenmun-stem-ai-daycamp-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event/306975/stem-ai-generations-and-future-programme-series",
+    "kind": "official-event"
+  },
+  "上水-香港仔公共圖書館-規劃署-做個小小規劃師-樂高積木模擬城市親子工作坊": {
+    "url": "./official-photos/hkpl-little-town-planner-2027.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/296878/be-a-little-town-planner-workshops",
+    "kind": "official-event"
+  },
+  "沙田-粉嶺-柴灣-新蒲崗公共圖書館-古蹟辦-歷史建築填色親子工作坊-穿越北都": {
+    "url": "./official-photos/hkpl-historic-building-colouring-2026.jpg",
+    "source": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/304635/parent-child-historic-building-colouring-workshop-traversing-northern-metropolis",
+    "kind": "official-event"
+  },
+  "香港科學館-古生物工作坊-12-月至-1-月週末-怪誕寒武紀-溯古尋龍-遠古植物園": {
+    "url": "./official-photos/hkscm-palaeontology-workshop-2026.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/event/pg_workshop.html",
+    "kind": "official-event"
+  },
+  "香港科學館全新常設展廳-創科廊-innotech-gallery-人工智能廳-ai-gallery-機械狗競技場-ai-對弈-手勢控制車": {
+    "url": "./official-photos/hkscm-innotech-robot-dog-gallery-2026.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/exhibition/itg.html",
+    "kind": "official-event"
+  },
+  "香港科學館-香港科技大學-35-周年-全民科學-2027-ai-小鎮星原-海洋微生物-vr-解剖免費探索": {
+    "url": "./official-photos/hkscm-science-for-everyone-ai-town-2027.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/event/scienceforeveryone2027.html",
+    "kind": "official-event"
+  },
+  "香港太空館大堂特備免費展覽-逐夢太空-航天員的天宮日誌-天宮機械臂-火箭發射互動展品": {
+    "url": "./official-photos/hkspm-tiangong-diary-space-exhibition-2026.jpg",
+    "source": "https://hk.space.museum/tc/web/spm/exhibitions/special-exhibitions/alat.html",
+    "kind": "official-event"
   }
 }
