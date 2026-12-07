@@ -3193,7 +3193,10 @@
     } else if (title) {
       title.textContent = '週末親子精選';
     }
-    const html = buildFeaturedBannersHtml(filteredEvents, todayPicks.length ? todayPicks : null);
+    // One event shows in one rail only: today → this week → ongoing, each skips what an earlier rail already shows.
+    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents)));
+    const shownIds = new Set(topPicks.map((p) => p.ev.id));
+    const html = buildFeaturedBannersHtml(filteredEvents, topPicks);
     rail.innerHTML = html;
     showcase.hidden = !html;
 
@@ -3201,7 +3204,8 @@
     const weekShowcase = document.getElementById('weekShowcase');
     const weekRail = document.getElementById('weekRail');
     if (weekShowcase && weekRail) {
-      const weekPicks = pickWeekEvents(filteredEvents, new Set(todayPicks.map((p) => p.ev.id)));
+      const weekPicks = pickWeekEvents(filteredEvents, shownIds);
+      weekPicks.forEach((p) => shownIds.add(p.ev.id));
       weekRail.innerHTML = weekPicks.length ? buildFeaturedBannersHtml(filteredEvents, weekPicks) : '';
       weekShowcase.hidden = !weekPicks.length;
       const weekDates = document.getElementById('weekRailDates');
@@ -3219,7 +3223,7 @@
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
-      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(sortNewestAddedFirst(pickOngoingEvents(filteredEvents)));
+      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(sortNewestAddedFirst(pickOngoingEvents(filteredEvents.filter((ev) => !shownIds.has(ev.id)))));
       ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
       ongoingShowcase.hidden = !ongoing.length;
       const sub = document.getElementById('ongoingRailSub');
