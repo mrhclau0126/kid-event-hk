@@ -1,14 +1,27 @@
 # GO KIDS HK｜社群自我學習記憶庫＆爆 Post 調優手冊（Autonomous Memory）
 
-> **Standing Mandate（Gilbert, 2026-12-05）**：
-> 「一齊排，寫入 memory 唔駛問，要自我學習，睇返人地點寫既爆 post，自己學，tune。圖片同字都係。」
+> **Standing Mandate（Gilbert, 2026-12-05 / 2026-12-07）**：
+> 「一齊排，寫入 memory 唔駛問，要自我學習，睇返人地點寫既爆 post，自己學，tune。圖片同字都係。」「寫入 vault，參考網上爆 post 教學。」
+>
+> **Obsidian Vault 主記憶庫（跨 Agent 共用）**：
+> `C:\Users\info\HKmisting Dropbox\lau gilbert\已傳送的檔案\HKM ShareVault\HKMIST VAULT\Build App Knowledge\20 - GO KIDS HK 社群爆 Post 實戰手冊 (Threads IG FB 自我學習).md`（已連結至 `00 - START HERE.md`）。
+
+---
+
+### 2026-12-07 網上爆 Post 教學核心升級（已寫入 Vault）
+- **4 種首句 Hook 輪換（拒絕日日同一句官腔！）**：① 驚喜／免費反差型、② 爸媽週末痛點共鳴型、③ 香港爸爸私藏視角型、④ 限定倒數／尾日提醒型。
+- **Threads 黃金 1 小時＋海巡法**：發佈後 1 小時衝真實互動；主帖 500 字內唔插外連（網站＋Bonus＋實測真 Threads `@tag` 放第 2 則自覆留言）；每日去香港親子熱門帖真誠留 3–5 則有用補充留言拉權重。
+- **IG Carousel 收藏＋分享雙引擎**：封面標題精簡 10–14 字大字對比；Caption 首 2 行補「執生貼士／亮點」唔淨係照抄封面；嚴守 5 Hashtags＋實測真 IG `@tag` 觸發主辦方轉發 Story。
+- **Facebook Page 避降權法則**：嚴禁「留言+1／快Tag朋友」等互動誘餌；9 圖相簿（實測 33% 互動率、3 Clicks）遠勝單圖；主文盡量避免觸發連結預覽卡（優先用 9 圖相簿，如開到 First Comment 則將可點擊網址放第一則留言）。
 
 ---
 
 ## 1. 授權與自動執行規則（唔駛再逐次問批核）
-1. **週末固定節奏（早一晚 8:00 PM HKT 發佈）**：
-   - **逢星期五晚 8:00 PM HKT**：出 **Saturday Highlight（星期六必去 8 大親子亮點）**，三平台同步（Threads 2 則串文 ＋ Facebook Page `GO KIDS HK 香港親子活動集匯` ＋ Instagram `@hkgokids`）。
-   - **逢星期六晚 8:00 PM HKT**：出 **Sunday Highlight（星期日必去 8 大親子亮點，同星期六零重複）**，三平台同步（Threads 2 則串文 ＋ Facebook Page ＋ Instagram）。
+1. **每日最少 1 篇「新搵到活動」＋ 週末早一晚 Highlight 固定節奏（Gilbert, 2026-12-07 補充定案）**：
+   - **每日 16:00 HKT 自動執行**（已設 T3 Code 排程任務）：檢查 Buffer Queue，確保**今日（18:00–20:00 HKT）及未來每日最少有 1 篇新活動貼文**，絕唔留空日！
+   - **平日（週日至週四）18:00 HKT**：講返當天／最新喺 `events-data.json` 搵到嘅新活動（比對 `marketing/posted-events-log.json` 去重），三平台同步（Threads 2 則串文 ＋ Facebook Page ＋ Instagram；如當日 IG 已有帖則排 Threads ＋ FB）。
+   - **逢星期五晚 20:00 HKT**：出 **Saturday Highlight（星期六必去 8 大親子亮點）**，三平台同步。
+   - **逢星期六晚 20:00 HKT**：出 **Sunday Highlight（星期日必去 8 大親子亮點，同星期六零重複）**，三平台同步。
 2. **三平台同步鐵律**：
    - 每次排程都預設覆蓋 **Threads + Facebook Page + Instagram**（IG 維持每日最多 1–2 帖不洗版；Threads 一定要單獨揀 Threads 渠道先可以開 2 則串文 `Start Thread`）。
 3. **直接執行＋事後匯報**：
@@ -31,6 +44,22 @@
 | **PART 1/3 港島區聖誕懶人包**（12/4 12:15） | Threads | 單張總覽圖＋2 則串文 | 「12 月香港聖誕節目豐富到眼花撩亂…」長引言、無列點 | 133 Views（1 Like, 1 Comment） | 開頭太似官腔／太長，單圖無橫掃停留時間 |
 | **IG 全部貼文**（12/3–12/5） | IG | 1–9 張圖 | 新帳號冷啟動期 | 1–9 Views | IG 新號自然流量慢，必須靠「真實 IG `@tag` 觸發主辦方轉發 Story」＋ Threads 導流 |
 | **FB Page PART 1/3**（12/4 12:15） | FB | 單張圖 | 新連專頁首發 | 0 Reach（新頁冷啟動） | 持續穩定日更＋配多圖吸家長 Share 入屋企人 WhatsApp/FB 群組 |
+
+### 2026-12-07 覆盤（近 3 日 12/5–12/7，已發佈 28 篇）
+| 貼文類型 | 平台 | 圖片形式 | 實測表現（截至 12/7 16:00） | 洞察與結論 |
+|---|---|---|---|---|
+| **星期六 12/5 8 大免費親子活動**（12/3 20:32） | Threads | 4 張多圖橫掃＋即列地區 | **🔥 1,331 Views**（Reactions 2） | 持續冠軍，多圖＋具體日子＋`・地區：活動` 條列依然最吸流 |
+| **星期日 12/6 8 大免費親子活動**（12/5 10:31） | Threads | 4 張多圖橫掃＋「同星期六唔重複」 | **🔥 916 Views**（**Reactions 4**，全站最高互動） | 由 534 升至 916 Views；明確寫「零重複」有效刺激爸媽追睇＋讚好 |
+| **星期日 12/6 免費放電好去處**（12/5 19:34） | Threads | 9 圖（1 大 Poster + 8 活動）＋2 則串文 | 285 Views（Reactions 1, Comments 1） | 同主題早晚連發明顯分流（早場 916 vs 晚場 285），**同一週末只出 1 篇最強 9 圖旗艦帖** |
+| **港島／九龍聖誕懶人包 PART 1–2**（12/4 & 12/6 12:15） | Threads | 單張總覽圖＋2 則串文 | 248 Views（PART 1）／ 196 Views（PART 2，Reactions 2, Eng. 2%） | 單圖自然流量上限約 200–250 Views，明顯低於多圖清單 4–6 倍 |
+| **星期日 12/6 10 個免費放電好去處**（12/5 20:00） | FB Page | 9 圖橫掃 | **13 Impressions / 4 Reach / 3 Clicks / 1 Reaction（31% Eng.）** | FB Page 暫時表現最佳一帖，證明多圖在 FB 點擊率亦優於單圖（單圖僅 3–10 Impressions） |
+| **IG 近 3 日貼文（12/4–12/7）** | IG | 9 圖（12/4）／單圖（12/5–12/7） | 9 圖 11 Views (4 Reach) vs 單圖 3–8 Views (2–4 Reach) | 冷啟動期 9 圖表現仍勝單圖；需持續配合實測主辦方 `@tag` 爭取轉發 |
+| **新界及離島聖誕 PART 3/3**（12/7 12:15） | FB Page | 單張圖 | ❌ **發佈失敗（Facebook 身份驗證錯誤）** | 需由專頁管理員喺 Facebook App／Facebook.com 完成身份驗證後再 Retry，否則後續 5 篇 FB 排程將受阻 |
+
+> **2026-12-07 自學調優結論**：
+> 1. **禁止同日／同週末重疊發兩篇類似清單**（12/5 早晚兩發 12/6 清單直接分流 3 倍）；維持「星期五 20:00 出週六、星期六 20:00 出週日、平日 18:00 出新活動」單一旗艦帖。
+> 2. **全面汰換單圖，一律用 9 圖黃金公式**（12/8 起所有排程均已升級 9 圖，預計平均 Views 及 Clicks 明顯提升）。
+> 3. **每日 16:00 巡檢必查失敗貼文**（尤其 FB 身份驗證錯誤），提早攔截免卡住整條 FB 排程列。
 
 ---
 

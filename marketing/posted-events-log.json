@@ -1,0 +1,81 @@
+{
+  "updatedAt": "2026-12-07T15:02:00+08:00",
+  "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
+  "batches": [
+    {
+      "date": "2026-12-08",
+      "theme": "新搵到 8 大科學 × STEM × AI 親子活動",
+      "channels": ["threads", "facebook"],
+      "images": [
+        "official-photos/hkpl-tuenmun-stem-ai-robot-dog-2026.jpg",
+        "official-photos/hkpl-tuenmun-stem-ai-daycamp-2026.jpg",
+        "official-photos/hkscm-innotech-robot-dog-gallery-2026.jpg",
+        "official-photos/hkscm-palaeontology-workshop-2026.jpg",
+        "official-photos/hkscm-science-for-everyone-ai-town-2027.jpg",
+        "official-photos/hkspm-tiangong-diary-space-exhibition-2026.jpg",
+        "official-photos/hkpl-historic-building-colouring-2026.jpg",
+        "official-photos/hkpl-little-town-planner-2027.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "theme": "新搵到 8 大焦點特展 × 啟德聖誕攻略",
+      "channels": ["threads", "facebook", "instagram"],
+      "images": [
+        "official-photos/sogo-kaitak-disney-2026.jpg",
+        "official-photos/the-twins-gundam-2026.jpg",
+        "official-photos/kaitak-click-bear-2026.jpg",
+        "official-photos/disney-on-ice-2027.jpg",
+        "official-photos/mplus-design-ah-2026.jpg",
+        "official-photos/doremi-25th-exhibition-2026.jpg",
+        "official-photos/island-shangrila-santa-2026.jpg",
+        "official-photos/four-seasons-kids-workshop-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "theme": "新搵到 8 大農莊 × 戶外歷奇 × 手作坊",
+      "channels": ["threads", "facebook", "instagram"],
+      "images": [
+        "official-photos/green-park-tsw-2026.jpg",
+        "official-photos/produce-green-tour-2027.jpg",
+        "official-photos/herbs-country-farmer-2026.jpg",
+        "official-photos/jccac-floral-workshop-2026.jpg",
+        "official-photos/gopark-sup-sunset-2026.jpg",
+        "official-photos/gopark-kayak-mangrove-2026.jpg",
+        "official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
+        "official-photos/sportival-asia-2027.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "theme": "Saturday Highlight — 12月12日（六）必去 8 大親子亮點",
+      "channels": ["threads", "facebook", "instagram"],
+      "images": [
+        "official-photos/hkjc-pre-hkir-carnival-2026.jpg",
+        "official-photos/social-56aaca0c5d63.jpg",
+        "official-photos/repulsebay-xmasmarket-1.jpg",
+        "popcorn-moomin",
+        "official-photos/spca-party-1.jpg",
+        "official-photos/20261201-oi-garden.jpg",
+        "official-photos/roadsafety-2026-1.jpg",
+        "official-photos/hkmh-coinpress-workshop-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "theme": "Sunday Highlight — 12月13日（日）必去 8 大親子亮點",
+      "channels": ["threads", "facebook", "instagram"],
+      "images": [
+        "festivalwalk-pokemon",
+        "official-photos/20261130-db-winter-wonderland.jpg",
+        "official-photos/social-c5a0cbe0a02a.jpg",
+        "olympiancity-teddylulu",
+        "official-photos/lohas-xmas-2026-1.jpg",
+        "official-photos/20261201-greenhub-xmas.jpg",
+        "mtr-hunghom-rail",
+        "official-photos/20261201-cbf-awe.jpg"
+      ]
+    }
+  ]
+}
