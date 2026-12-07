@@ -3022,7 +3022,8 @@
       })
       .sort((a, b) => b.score - a.score);
 
-    return scored.slice(0, 8);
+    // A wider pool than the 8 shown, so fair rotation can bring different weekend picks forward.
+    return scored.filter((x) => x.score > 0).slice(0, 24);
   }
 
   // Last day an event can still be visited (from today on), or null if it is already over.
@@ -3061,7 +3062,7 @@
       if (picks.some((p) => p.ev.id === ev.id)) continue;
       picks.push({ ev, featureDate: today, featureNote: '', stamp: '長駐｜今日截止', tone: 'is-urgent', endsToday: true });
     }
-    return demoteWidelyHidden(sortNewestAddedFirst(picks)).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
+    return demoteWidelyHidden(fairOrder(picks)).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
   }
 
   // Second rail: the rest of the week (tomorrow to 6 days on) — events starting and events ending, by date.
@@ -3088,7 +3089,9 @@
         }
       }
     }
-    return demoteWidelyHidden(sortNewestAddedFirst(picks).sort((a, b) => a.key.localeCompare(b.key)));
+    // Ends tomorrow goes first; everything else takes turns so no event is always buried at the back.
+    const lastCall = addDays(today, 1);
+    return demoteWidelyHidden(fairOrder(picks)).sort((a, b) => Number(b.kind === 'end' && b.key === lastCall) - Number(a.kind === 'end' && a.key === lastCall));
   }
 
   function pickOngoingEvents(filteredEvents) {
@@ -3105,17 +3108,72 @@
       }));
   }
 
-  // Carousels show the most recently added batch first (新增-YYYY-MM-DD.md), cover photo first within a batch;
-  // otherwise the rail's own order (closing date, end date, weekend score) is kept.
-  function sortNewestAddedFirst(picks) {
+  // Fair rotation for the home rails. Each device keeps a light count of which banners it has
+  // actually seen (once per day per event). Unseen events come first, then the least seen; ties
+  // are shuffled with a per-device, per-day seed, so every event gets its turn at the front.
+  const RAIL_SEEN_KEY = 'kidEventHk.railSeen.v1';
+  const RAIL_SALT_KEY = 'kidEventHk.railSalt.v1';
+  let railSeenCache = null;
+  function loadRailSeen() {
+    if (railSeenCache) return railSeenCache;
+    try { railSeenCache = JSON.parse(localStorage.getItem(RAIL_SEEN_KEY) || '{}') || {}; } catch { railSeenCache = {}; }
+    return railSeenCache;
+  }
+  function getRailSalt() {
+    try {
+      let salt = localStorage.getItem(RAIL_SALT_KEY);
+      if (!salt) { salt = Math.random().toString(36).slice(2, 10); localStorage.setItem(RAIL_SALT_KEY, salt); }
+      return salt;
+    } catch { return 'x'; }
+  }
+  function seededRank(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  // Order uses the counts as they were when the page opened, so cards don't jump around while
+  // someone is scrolling or saving; the new counts take effect on the next visit.
+  let railSeenSnapshot = null;
+  function fairOrder(picks) {
+    if (!railSeenSnapshot) railSeenSnapshot = JSON.parse(JSON.stringify(loadRailSeen()));
+    const seen = railSeenSnapshot;
+    const seed = `${getTodayIso()}|${getRailSalt()}|`;
     return picks
-      .map((p, i) => ({ p, i, added: getEventAddedDate(p.ev), photo: getEventPhoto(p.ev) ? 1 : 0 }))
-      .sort((a, b) => b.added.localeCompare(a.added) || (a.added ? b.photo - a.photo : 0) || a.i - b.i)
+      .map((p) => ({ p, n: (seen[p.ev.id] && seen[p.ev.id].n) || 0, r: seededRank(seed + p.ev.id) }))
+      .sort((a, b) => a.n - b.n || a.r - b.r)
       .map((x) => x.p);
+  }
+  function markRailSeen(eventId) {
+    const seen = loadRailSeen();
+    const today = getTodayIso();
+    const row = seen[eventId] || { n: 0, d: '' };
+    if (row.d === today) return;
+    seen[eventId] = { n: row.n + 1, d: today };
+    // Keep the store small: drop rows not seen for 60 days.
+    const cutoff = addDays(today, -60);
+    for (const [id, r] of Object.entries(seen)) if (!r || r.d < cutoff) delete seen[id];
+    try { localStorage.setItem(RAIL_SEEN_KEY, JSON.stringify(seen)); } catch { /* private mode: rotation still works per day */ }
+  }
+  let railSeenObserver = null;
+  function observeRailSeen() {
+    if (!('IntersectionObserver' in window)) return;
+    if (!railSeenObserver) {
+      railSeenObserver = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const id = e.target.querySelector('[data-open-event]')?.dataset.openEvent;
+          if (id) markRailSeen(id);
+          railSeenObserver.unobserve(e.target);
+        }
+      }, { threshold: 0.6 });
+    }
+    railSeenObserver.disconnect();
+    document.querySelectorAll('#featuredBanners .featured-banner, #weekRail .featured-banner, #ongoingRail .featured-banner')
+      .forEach((el) => railSeenObserver.observe(el));
   }
 
   function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
-    const picks = picksOverride || demoteWidelyHidden(sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents)));
+    const picks = picksOverride || demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents))).slice(0, 8);
     if (!picks.length) return '';
 
     return picks
@@ -3194,7 +3252,7 @@
       title.textContent = '週末親子精選';
     }
     // One event shows in one rail only: today → this week → ongoing, each skips what an earlier rail already shows.
-    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(sortNewestAddedFirst(pickFeaturedBannerEvents(filteredEvents)));
+    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents))).slice(0, 8);
     const shownIds = new Set(topPicks.map((p) => p.ev.id));
     const html = buildFeaturedBannersHtml(filteredEvents, topPicks);
     rail.innerHTML = html;
@@ -3223,12 +3281,13 @@
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
-      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(sortNewestAddedFirst(pickOngoingEvents(filteredEvents.filter((ev) => !shownIds.has(ev.id)))));
+      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(fairOrder(pickOngoingEvents(filteredEvents.filter((ev) => !shownIds.has(ev.id)))));
       ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
       ongoingShowcase.hidden = !ongoing.length;
       const sub = document.getElementById('ongoingRailSub');
-      if (sub) sub.textContent = `${ongoing.length} 個長駐展覽，慢慢去都得；最快完結排先`;
+      if (sub) sub.textContent = `${ongoing.length} 個長駐展覽，慢慢去都得；未睇過嘅排先`;
     }
+    observeRailSeen();
   }
 
   // The day a phone shows in 7-day mode: the picked day if it is in the range, else today, else the first day.
