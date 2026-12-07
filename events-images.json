@@ -1910,5 +1910,101 @@
     "url": "./official-photos/hkspm-tiangong-diary-space-exhibition-2026.jpg",
     "source": "https://hk.space.museum/tc/web/spm/exhibitions/special-exhibitions/alat.html",
     "kind": "official-event"
+  },
+  "啟德體藝館-冰上迪士尼-disney-on-ice-presents-let-s-dance": {
+    "url": "./official-photos/disney-on-ice-2027.jpg",
+    "source": "https://www.kaitaksportspark.com.hk/tc/events-tickets/disney-on-ice-presents-lets-dance",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "崇光啟德店-sogo-雙子匯-1-期-香港迪士尼樂園-step-into-christmas-magic": {
+    "url": "./official-photos/sogo-kaitak-disney-2026.jpg",
+    "source": "https://www.sogo.com.hk/tc/happenings/step-into-christmas-magic%E2%80%9D-by-sogo-and-hong-kong-d",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德雙子匯-2-期-三道-the-gundam-base-hong-kong-the-twins-1st-anniversary-展覽": {
+    "url": "./official-photos/the-twins-gundam-2026.jpg",
+    "source": "https://thetwins.com.hk/tc/happening/promotion/ce31513a-141a-49fc-b69f-99d15c59f2d1",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德零售館-2-啟德體育園-星願-啟-航聖誕-jisoo-click-bear-限定店": {
+    "url": "./official-photos/kaitak-click-bear-2026.jpg",
+    "source": "https://www.kaitaksportspark.com.hk/tc/events-tickets/ctf-life-presents-starry-christmas-voyage",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西九-m-博物館大型互動親子特展-設計啊-感受日常設計之奇妙-design-ah-neo": {
+    "url": "./official-photos/mplus-design-ah-2026.jpg",
+    "source": "https://www.mplus.org.hk/tc/press/mplus-presents-the-interactive-family-friendly-special-exhibition-design-ah-this-saturday/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "中環-香港四季酒店-香港國際文學節-兒童故事及創意工作坊": {
+    "url": "./official-photos/four-seasons-kids-workshop-2026.jpg",
+    "source": "https://press.fourseasons.com/hongkong/hotel-news/2026/festive-season/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "金鐘-港島香格里拉-聖誕老人的秘密國度-魔法故事儀式-santa-s-secret-kingdom": {
+    "url": "./official-photos/island-shangrila-santa-2026.jpg",
+    "source": "https://www.shangri-la.com/hongkong/islandshangrila/offer-detail/excursions/isl-christmas-experiences-2026/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "旺角創興廣場-incubase-arena-小魔女doremi-25-週年紀念展-角色見面會-from-klook": {
+    "url": "./official-photos/doremi-25th-exhibition-2026.jpg",
+    "source": "https://www.etnet.com.hk/www/tc/attraction/5980/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "粉嶺鶴藪-綠田園基金-綠遊蹓躂-免費有機農場導賞-2027-年-1-月及-2-月場": {
+    "url": "./official-photos/produce-green-tour-2027.jpg",
+    "source": "https://www.producegreen.org.hk/news/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大埔林村-香草農莊-herbs-country-兔仔小農夫環保循環耕種體驗-diy-香草包": {
+    "url": "./official-photos/herbs-country-farmer-2026.jpg",
+    "source": "https://www.herbscountry.com/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "天水圍-綠田園-green-park-免費入場親子農莊-餵羊-水上單車-撈金魚及燒烤": {
+    "url": "./official-photos/green-park-tsw-2026.jpg",
+    "source": "https://www.yl.hk/green/location.htm",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西沙-go-park-aqua-直立板日落身心靈之旅-6-歲或以上": {
+    "url": "./official-photos/gopark-sup-sunset-2026.jpg",
+    "source": "https://goparksports.hk/event-booking/EVT-01M751J57963KAMGVVJWP714H9C52D",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西沙-go-park-aqua-獨木舟跳島之旅-企嶺下老圍生態遊-8-歲或以上": {
+    "url": "./official-photos/gopark-kayak-island-2026.jpg",
+    "source": "https://goparksports.hk/event-booking/EVT-01M74XP1133SSTGMPMVEV9X1BME771",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西沙-go-park-aqua-紅樹林獨木舟生態體驗-6-歲或以上": {
+    "url": "./official-photos/gopark-kayak-mangrove-2026.jpg",
+    "source": "https://goparksports.hk/event-booking/EVT-01M74WPRHR43VY6TZNPXY832T28571",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "石硤尾-jccac-賽馬會創意藝術中心-藝術社區共享試驗項目-聖誕花藝-lego-版畫聖誕卡工作坊": {
+    "url": "./official-photos/jccac-floral-workshop-2026.jpg",
+    "source": "https://www.art-mate.net/doc/102304",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "亞洲國際博覽館-awe-亞洲室內運動節-2027-年度品牌開倉節": {
+    "url": "./official-photos/sportival-asia-2027.jpg",
+    "source": "https://www.exhibitiongroup.com.hk/exhibitions/sportivalasia2027",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }

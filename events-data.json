@@ -78,12 +78,17 @@
         "count": 8
       },
       {
+        "name": "新增-2026-12-07.md",
+        "updated": "2026年12月7日",
+        "count": 16
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-06T11:00:12.649Z"
+    "syncedAt": "2026-12-07T02:13:17.911Z"
   },
   "events": [
     {
@@ -15828,6 +15833,857 @@
       "imageUrl": "./official-photos/hkspm-tiangong-diary-space-exhibition-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://hk.space.museum/tc/web/spm/exhibitions/special-exhibitions/alat.html"
+    },
+    {
+      "id": "啟德體藝館-冰上迪士尼-disney-on-ice-presents-let-s-dance",
+      "title": "啟德體藝館：《冰上迪士尼 Disney On Ice presents Let's Dance!》",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2027年1月29日 15:30–17:30、19:30–21:30；2027年1月30日 11:30–13:30、15:30–17:30、19:30–21:30；2027年1月31日 11:30–13:30、15:30–17:30、19:30–21:30",
+      "location": "啟德承啟道 38 號啟德體育園啟德體藝館（競技場）（港鐵啟德站 D 出口或宋皇臺站 D 出口步行約 10 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "啟德體育園及啟德零售館停車場（設時租泊車；大型演出散場車流較多，建議乘港鐵屯馬綫往返）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "門票 $128 起（另設 Magical Pass 角色見面會套票；適合一家大小，2 歲或以上須各自持票入場）",
+      "costSummary": "$128",
+      "summary": "米奇、米妮、唐老鴨及高飛化身 DJ 混音演繹《星願奇緣》、《魔雪奇緣 2》、《獅子王》、《小魚仙》及《魔海奇緣》等經典故事，史迪仔驚喜登場；全室內場館不受天氣影響，門票經快達票 HK Ticketing 公開發售。",
+      "links": [
+        {
+          "label": "啟德體育園官方活動頁",
+          "url": "https://www.kaitaksportspark.com.hk/tc/events-tickets/disney-on-ice-presents-lets-dance"
+        }
+      ],
+      "sourceLabel": "啟德體育園官方活動頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-29",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:30–17:30",
+      "imageUrl": "./official-photos/disney-on-ice-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kaitaksportspark.com.hk/tc/events-tickets/disney-on-ice-presents-lets-dance"
+    },
+    {
+      "id": "崇光啟德店-sogo-雙子匯-1-期-香港迪士尼樂園-step-into-christmas-magic",
+      "title": "崇光啟德店 SOGO（雙子匯 1 期）× 香港迪士尼樂園：《Step Into Christmas Magic》",
+      "tags": [
+        "免費",
+        "商場活動",
+        "展覽",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月3日 10:00–22:00",
+      "location": "啟德協調道 12 號雙子匯 1 期崇光啟德店戶外廣場、正門及地下 G10 號舖（港鐵啟德站 B 出口直達）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "雙子匯停車場（設時租及指定消費免費泊車優惠；港鐵啟德站 B 出口直達極方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場打卡及參與小白尋寶任務（不限年齡）",
+      "costSummary": "免費",
+      "summary": "三大迪士尼聖誕主題裝置包括戶外 5.3 米高《魔雪奇緣世界》聖誕樹及指定日子飄雪表演、正門米奇米妮奇妙夢想城堡，以及地下 G10 號舖近 2 米高巨型 Duffy 毛公仔遊玩屋；完成 5 點掃碼任務可換小白禮品，指定週末 14:00–18:00 更有繪畫師即席製作個人化貼紙。",
+      "links": [
+        {
+          "label": "崇光百貨 SOGO 官方活動頁",
+          "url": "https://www.sogo.com.hk/tc/happenings/step-into-christmas-magic%E2%80%9D-by-sogo-and-hong-kong-d"
+        }
+      ],
+      "sourceLabel": "崇光百貨 SOGO 官方活動頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/sogo-kaitak-disney-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.sogo.com.hk/tc/happenings/step-into-christmas-magic%E2%80%9D-by-sogo-and-hong-kong-d"
+    },
+    {
+      "id": "啟德雙子匯-2-期-三道-the-gundam-base-hong-kong-the-twins-1st-anniversary-展覽",
+      "title": "啟德雙子匯 2 期（三道）：《THE GUNDAM BASE HONG KONG × The Twins 1st Anniversary》展覽",
+      "tags": [
+        "免費",
+        "商場活動",
+        "展覽",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月10日 10:00–22:00",
+      "location": "啟德協調道 12 號雙子匯 2 期三道（SNDO）地下中庭及指定樓層（港鐵啟德站 B 出口步行約 3 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "雙子匯停車場（設時租及商場消費免費泊車優惠；港鐵啟德站直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀及參與集章換領任務（不限年齡；期間限定店 11:00–20:00）",
+      "costSummary": "免費",
+      "summary": "全港首度展出 3.6 米高「PG UNLEASHED 1/60 ν高達」巨型立像、6 米高高達模型盒聖誕樹、3 米高聖誕限定充氣哈囉及高達香港名場景；小朋友可於商場各層集齊 5 個印章免費換領限量版高達模型（12 月 20 日起推出第 2 彈透明版，換完即止），同場亦可免費欣賞戶外 5 米高草間彌生《舞動的南瓜》雕塑。",
+      "links": [
+        {
+          "label": "啟德雙子匯 The Twins 官方活動頁",
+          "url": "https://thetwins.com.hk/tc/happening/promotion/ce31513a-141a-49fc-b69f-99d15c59f2d1"
+        }
+      ],
+      "sourceLabel": "啟德雙子匯 The Twins 官方活動頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-01-10"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/the-twins-gundam-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://thetwins.com.hk/tc/happening/promotion/ce31513a-141a-49fc-b69f-99d15c59f2d1"
+    },
+    {
+      "id": "啟德零售館-2-啟德體育園-星願-啟-航聖誕-jisoo-click-bear-限定店",
+      "title": "啟德零售館 2 × 啟德體育園：《星願「啟」航聖誕》× JISOO「CLICK BEAR」限定店",
+      "tags": [
+        "免費",
+        "商場活動",
+        "展覽",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月3日 12:00–20:00",
+      "location": "啟德承啟道 38 號啟德體育園啟德零售館 2 地下中庭及中央廣場（港鐵啟德站 D 出口或宋皇臺站 D 出口步行約 10 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "啟德體育園及啟德零售館停車場（設時租及電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場打卡（不限年齡；戶外聖誕樹亮燈至 23:00，限定店商品另計）",
+      "costSummary": "免費",
+      "summary": "韓國人氣角色「CLICK BEAR」首度登陸香港，場內設 3 米高巨型 CLICK BEAR 主展區、小熊許願摩天輪、星願光廊動態雪花投影及中央廣場 8 米高「守護星願聖誕樹」，適合一家大小午後逛啟德零售館及入夜賞燈打卡。",
+      "links": [
+        {
+          "label": "啟德體育園官方活動頁",
+          "url": "https://www.kaitaksportspark.com.hk/tc/events-tickets/ctf-life-presents-starry-christmas-voyage"
+        }
+      ],
+      "sourceLabel": "啟德體育園官方活動頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-01-03"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/kaitak-click-bear-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kaitaksportspark.com.hk/tc/events-tickets/ctf-life-presents-starry-christmas-voyage"
+    },
+    {
+      "id": "西九-m-博物館大型互動親子特展-設計啊-感受日常設計之奇妙-design-ah-neo",
+      "title": "西九 M+ 博物館大型互動親子特展：《設計啊！感受日常設計之奇妙》（Design Ah! neo）",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月10日 10:00–18:00",
+      "location": "西九龍西九文化區博物館道 38 號 M+ 地下大展廳（港鐵九龍站 E4／E5 出口步行約 10 分鐘，或乘文化區免費循環巴士）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園及 M+ 地下停車場（設時租泊車）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "特惠門票（7–11 歲）$100、標準門票 $190、大小同樂套票 $250–$400（6 歲或以下小童不另收費；不限年齡）",
+      "costSummary": "$100–$400",
+      "summary": "概念源自日本 NHK 知名兒童設計教育節目《Design Ah! neo》，場內滿佈可親手觸摸與操作嘅趣味設計遊戲、互動裝置及沉浸式視聽空間，極受幼童至小學生歡迎；逢星期一休館，星期五開放至 22:00，室內歎冷氣／避寒一流。",
+      "links": [
+        {
+          "label": "M+ 博物館官方特展專頁",
+          "url": "https://www.mplus.org.hk/tc/press/mplus-presents-the-interactive-family-friendly-special-exhibition-design-ah-this-saturday/"
+        }
+      ],
+      "sourceLabel": "M+ 博物館官方特展專頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-01-10"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/mplus-design-ah-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mplus.org.hk/tc/press/mplus-presents-the-interactive-family-friendly-special-exhibition-design-ah-this-saturday/"
+    },
+    {
+      "id": "中環-香港四季酒店-香港國際文學節-兒童故事及創意工作坊",
+      "title": "中環 香港四季酒店 × 香港國際文學節：《兒童故事及創意工作坊》",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月21日 11:00–12:00；2026年12月22日 11:00–12:00；2026年12月23日 11:00–12:00",
+      "location": "中環金融街 8 號香港四季酒店 2 樓維港廳 1（Victoria I）（港鐵香港站 E1 出口經國際金融中心商場步行約 5 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "鄰近 ifc mall 國際金融中心商場停車場或四季酒店代客泊車（乘港鐵香港站直達最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$380（每張門票包 1 位 4–12 歲小童及 1 位陪同家長，須提前最少 24 小時經酒店網店預訂）",
+      "costSummary": "$380",
+      "summary": "香港四季酒店聯同香港國際文學節合辦三場互動故事及藝術手作坊：12 月 21 日由插畫家 Bonnie Pang 以英語分享繪本《My Unique Friend》並設計專屬帽子，12 月 22 日（英語）及 23 日（普通話）由 Shana Cheung 帶領透過日常物件創作圖像與故事，淨收益撥捐香港國際文學節推廣社區閱讀。",
+      "links": [
+        {
+          "label": "香港四季酒店官方聖誕專頁",
+          "url": "https://www.fourseasons.com/zh_hant/hongkong/seasonal/christmas/"
+        }
+      ],
+      "sourceLabel": "香港四季酒店官方聖誕專頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–12:00",
+      "imageUrl": "./official-photos/four-seasons-kids-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://press.fourseasons.com/hongkong/hotel-news/2026/festive-season/"
+    },
+    {
+      "id": "金鐘-港島香格里拉-聖誕老人的秘密國度-魔法故事儀式-santa-s-secret-kingdom",
+      "title": "金鐘 港島香格里拉：《聖誕老人的秘密國度》魔法故事儀式（Santa's Secret Kingdom）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "見面會",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月11日 09:00–17:30；2026年12月12日 09:00–17:30；2026年12月13日 09:00–17:30；2026年12月18日 09:00–17:30；2026年12月19日 09:00–17:30；2026年12月20日 09:00–17:30；2026年12月23日 09:00–17:30；2026年12月24日 09:00–17:30；2026年12月25日 09:00–17:30；2026年12月26日 09:00–17:30",
+      "location": "金鐘法院道太古廣場港島香格里拉（港鐵金鐘站 F 出口直達）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "太古廣場停車場（設時租及指定消費免費泊車優惠；港鐵金鐘站直達極方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$648–$748（每節 1 小時含故事儀式、手作及私人見聖誕老人，2 歲或以下幼童不另收費；適合一家大小）",
+      "costSummary": "$648–$748",
+      "summary": "小朋友化身精靈助手走進 1 小時沉浸式《The Enchanted Story Ceremony》魔法國度，參與音樂遊戲、紙燈籠手作及尋找失落故事任務，壓軸於夢幻房間私人會見聖誕老人合照並獲贈北極回信（同場大堂另設 Meet Santa 合照體驗，每組 $358 起）；室內舉行不受天氣影響。",
+      "links": [
+        {
+          "label": "港島香格里拉官方聖誕體驗頁",
+          "url": "https://www.shangri-la.com/hongkong/islandshangrila/offer-detail/excursions/isl-christmas-experiences-2026/"
+        }
+      ],
+      "sourceLabel": "港島香格里拉官方聖誕體驗頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:00–17:30",
+      "imageUrl": "./official-photos/island-shangrila-santa-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.shangri-la.com/hongkong/islandshangrila/offer-detail/excursions/isl-christmas-experiences-2026/"
+    },
+    {
+      "id": "旺角創興廣場-incubase-arena-小魔女doremi-25-週年紀念展-角色見面會-from-klook",
+      "title": "旺角創興廣場 INCUBASE Arena：《小魔女DoReMi》25 週年紀念展＆角色見面會〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "見面會",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月3日 11:00–22:00；2026年12月12日 角色見面會；2026年12月13日 角色見面會；2026年12月19日 角色見面會；2026年12月20日 角色見面會",
+      "location": "旺角彌敦道 601 號創興廣場地庫 B1 INCUBASE Arena（港鐵旺角站 E1 出口步行約 2 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "鄰近旺角朗豪坊、雅蘭中心或荷李活商業中心時租停車場（乘港鐵旺角站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "單人票 $78、二人票 $148、特典票 $230（經 Klook 預訂，from Klook；不限年齡）",
+      "costSummary": "$78–$230",
+      "summary": "經典魔法少女動畫 25 週年香港站展覽，設多個互動魔法場景打卡、角色立牌及紀念卡（平日 12:00 開放，週末及假期 11:00 開放）；12 月 12–13 日及 19–20 日兩個週末更設有現場角色見面會，門票可經 Klook 預訂（from Klook）。",
+      "links": [
+        {
+          "label": "Klook 預訂頁面（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/243018-magical-doremi-25th-anniversary-memorial-exhibition/"
+        }
+      ],
+      "sourceLabel": "Klook 預訂頁面（from Klook）",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-12",
+          "note": "角色見面會"
+        },
+        {
+          "date": "2026-12-13",
+          "note": "角色見面會"
+        },
+        {
+          "date": "2026-12-19",
+          "note": "角色見面會"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "角色見面會"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–22:00",
+      "imageUrl": "./official-photos/doremi-25th-exhibition-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/5980/"
+    },
+    {
+      "id": "粉嶺鶴藪-綠田園基金-綠遊蹓躂-免費有機農場導賞-2027-年-1-月及-2-月場",
+      "title": "粉嶺鶴藪 綠田園基金：《「綠遊蹓躂」免費有機農場導賞》（2027 年 1 月及 2 月場）",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外",
+        "NGO／社區",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2027年1月10日 14:00–15:00；2027年2月14日 14:00–15:00",
+      "location": "北區粉嶺鶴藪村 18 號綠田園基金有機教育農場（港鐵粉嶺站 C 出口轉乘 52B 專線小巴至鶴藪圍步行約 5 分鐘）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "鶴藪村一帶公眾車位有限，建議乘港鐵粉嶺站轉乘 52B 專線小巴前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費（每場上限 20 人，須於官網填寫網上報名表；適合任何年齡）",
+      "costSummary": "免費",
+      "summary": "由綠田園基金有機耕種導師帶領一家大小漫步有機教育農場，認識冬季時令作物並近距離觀看農耕實務示範，戶外活動請自備水壺及輕便波鞋。",
+      "links": [
+        {
+          "label": "綠田園基金官方最新消息",
+          "url": "https://www.producegreen.org.hk/news/"
+        }
+      ],
+      "sourceLabel": "綠田園基金官方最新消息",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-10",
+        "2027-02-14"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:00",
+      "imageUrl": "./official-photos/produce-green-tour-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.producegreen.org.hk/news/"
+    },
+    {
+      "id": "大埔林村-香草農莊-herbs-country-兔仔小農夫環保循環耕種體驗-diy-香草包",
+      "title": "大埔林村 香草農莊 Herbs Country：《兔仔小農夫環保循環耕種體驗＋DIY 香草包》",
+      "tags": [
+        "收費活動",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年2月28日 12:00–17:00",
+      "location": "大埔林村新村塘面村香草農莊（港鐵太和站轉乘 64K 巴士或 25K 小巴至林村新村站步行約 5 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "農莊內設有少量免費泊車位（先到先得或預約時查詢留位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$68–$168／位（1 歲以下手抱嬰兒不另收費，二人即可成團；不限年齡）",
+      "costSummary": "$68–$168",
+      "summary": "60 分鐘戶外小農夫體驗由農夫導師帶領落田收割有機菜、餵飼羊咩咩與小兔、探訪盾臂龜、玩兔仔彈彈床及 DIY 迷迭香包，完結更送時令有機蔬菜一包；另設香草薄餅、客家茶果及火箭爐等預約工作坊，可經官網 WhatsApp 或 KKday 預訂。",
+      "links": [
+        {
+          "label": "香草農莊 Herbs Country 官方網站",
+          "url": "https://www.herbscountry.com/"
+        }
+      ],
+      "sourceLabel": "香草農莊 Herbs Country 官方網站",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-02-28"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–17:00",
+      "imageUrl": "./official-photos/herbs-country-farmer-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.herbscountry.com/"
+    },
+    {
+      "id": "天水圍-綠田園-green-park-免費入場親子農莊-餵羊-水上單車-撈金魚及燒烤",
+      "title": "天水圍 綠田園 Green Park（免費入場親子農莊・餵羊、水上單車、撈金魚及燒烤）",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外",
+        "不限"
+      ],
+      "dateText": "即日至2027年3月31日 10:00–18:00",
+      "location": "天水圍沙江圍側天華路綠田園（輕鐵頌富站或天富站沿天華路步行約 15 分鐘，或天水圍站乘的士約 5 分鐘）",
+      "district": "天水圍",
+      "region": "新界西",
+      "lat": 22.4601,
+      "lng": 114.0038,
+      "parking": "農莊自設大型免費停車場（先到先得，不設預留）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀動物農莊（不限年齡；水上單車、撈金魚、充氣彈床、電動車及燒烤等設施按項自費，主要收現金）",
+      "costSummary": "免費",
+      "summary": "毋須預約即可免費入園親親小動物及購買飼料餵羊，週末及公眾假期全面開放水上單車、水上大滾筒、手搖船、撈金魚及大型有蓋燒烤場（週末 BBQ 開至 21:30），適合假日一家大小輕鬆放電半日遊。",
+      "links": [
+        {
+          "label": "天水圍綠田園官方資料頁",
+          "url": "https://www.yl.hk/green/location.htm"
+        }
+      ],
+      "sourceLabel": "天水圍綠田園官方資料頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-07",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/green-park-tsw-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.yl.hk/green/location.htm"
+    },
+    {
+      "id": "西沙-go-park-aqua-直立板日落身心靈之旅-6-歲或以上",
+      "title": "西沙 GO PARK Aqua：《直立板日落身心靈之旅》（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月13日 16:00–19:00",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua（港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$690／位（包專業導師及直立板器材；適合 6 歲或以上，12 月 10 日截止報名）",
+      "costSummary": "$690",
+      "summary": "由專業教練帶領乘直立板划出海中心欣賞西沙冬日日落，路程較短適合不同體能之大小朋友一同體驗水上親子放鬆時光（參加者須自備包趾包跟涉水鞋及防風／泳衣裝備）。",
+      "links": [
+        {
+          "label": "GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M751J57963KAMGVVJWP714H9C52D"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "16:00–19:00",
+      "imageUrl": "./official-photos/gopark-sup-sunset-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M751J57963KAMGVVJWP714H9C52D"
+    },
+    {
+      "id": "西沙-go-park-aqua-獨木舟跳島之旅-企嶺下老圍生態遊-8-歲或以上",
+      "title": "西沙 GO PARK Aqua：《獨木舟跳島之旅：企嶺下老圍生態遊》（8 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月16日 10:00–16:00",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua（港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費可換免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$680／位（包專業導師、獨木舟及助浮衣；適合 8 歲或以上並能無協助游泳 50 米，12 月 13 日截止報名）",
+      "costSummary": "$680",
+      "summary": "結合初級獨木舟教學與企嶺下老圍海岸生態導賞，讓大童與家長在導師帶領下親手划獨木舟跳島探索自然環境，名額有限額滿即止。",
+      "links": [
+        {
+          "label": "GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M74XP1133SSTGMPMVEV9X1BME771"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-16"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–16:00",
+      "imageUrl": "./official-photos/gopark-kayak-island-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M74XP1133SSTGMPMVEV9X1BME771"
+    },
+    {
+      "id": "西沙-go-park-aqua-紅樹林獨木舟生態體驗-6-歲或以上",
+      "title": "西沙 GO PARK Aqua：《紅樹林獨木舟生態體驗》（6 歲或以上）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月17日 13:00–17:00",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua（港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費可換免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$580／位（包專業導師、獨木舟及助浮衣；適合 6 歲或以上，12 月 14 日截止報名）",
+      "costSummary": "$580",
+      "summary": "包含基礎獨木舟操作教學，新手亦可輕鬆上手，沿平靜水域划進西沙紅樹林近距離觀察海岸生態，適合熱愛戶外探索之親子家庭。",
+      "links": [
+        {
+          "label": "GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M74WPRHR43VY6TZNPXY832T28571"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-17"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–17:00",
+      "imageUrl": "./official-photos/gopark-kayak-mangrove-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M74WPRHR43VY6TZNPXY832T28571"
+    },
+    {
+      "id": "石硤尾-jccac-賽馬會創意藝術中心-藝術社區共享試驗項目-聖誕花藝-lego-版畫聖誕卡工作坊",
+      "title": "石硤尾 JCCAC 賽馬會創意藝術中心：《藝術社區共享試驗項目：聖誕花藝＆Lego 版畫聖誕卡工作坊》",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "文藝",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月12日 14:00–18:30；2026年12月19日 13:30–15:00",
+      "location": "九龍長沙灣石硤尾白田街 30 號賽馬會創意藝術中心 JCCAC L4-03A（港鐵石硤尾站 C 出口步行約 6 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "JCCAC 不設公眾停車場，駕車可泊鄰近石硤尾邨、白田邨或美荷樓附近時租停車場（乘港鐵石硤尾站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$220–$400（12 月 19 日手工聖誕花圈 $220、12 月 12 日 Lego 版畫聖誕卡連 30cm 迷你聖誕樹組合 $400；適合 6 歲或以上，12 歲以下須由家長陪同且陪同家長不另收費，共用一份材料）",
+      "costSummary": "$220–$400",
+      "summary": "JCCAC 藝術資助試驗項目以親民價帶來高質聖誕手作體驗，12 月 12 日以 Lego 版畫印製聖誕卡並製作松杉迷你聖誕樹，12 月 19 日同場可順道逛 JCCAC《聖誕手作發現號》市集並編織 20–25cm 諾貝松聖誕花圈。",
+      "links": [
+        {
+          "label": "art-mate 官方報名頁",
+          "url": "https://www.art-mate.net/doc/102304"
+        }
+      ],
+      "sourceLabel": "art-mate 官方報名頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–18:30",
+      "imageUrl": "./official-photos/jccac-floral-workshop-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/102304"
+    },
+    {
+      "id": "亞洲國際博覽館-awe-亞洲室內運動節-2027-年度品牌開倉節",
+      "title": "亞洲國際博覽館（AWE）：《亞洲室內運動節 2027 ＆ 年度品牌開倉節》",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "不限"
+      ],
+      "dateText": "2027年1月15日 10:00–20:00；2027年1月16日 10:00–20:00；2027年1月17日 10:00–20:00",
+      "location": "大嶼山赤鱲角航展道 1 號亞洲國際博覽館 5、7、9、11 號展館（機場快綫博覽館站直達，或東涌轉乘 S1／X1 巴士）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "亞洲國際博覽館航天城大型公眾停車場（時租約 $24–$30）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "成人及小童門票 $20（身高 1 米以下小童、65 歲或以上長者及傷殘人士不另收費，現場購票；不限年齡）",
+      "costSummary": "$20",
+      "summary": "全室內大型親子體育博覽會，設空手道、柔道、劍擊及足球賽事觀賞，以及匹克球、高輪單車、手球與 VR 科技運動即場試玩區；同場 5 號展館舉行「年度品牌開倉節」涵蓋嬰幼用品及家居好物，落雨或凍天放電首選。",
+      "links": [
+        {
+          "label": "展覽集團官方活動頁",
+          "url": "https://www.exhibitiongroup.com.hk/exhibitions/sportivalasia2027"
+        }
+      ],
+      "sourceLabel": "展覽集團官方活動頁",
+      "sourceFile": "新增-2026-12-07.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-15",
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–20:00",
+      "imageUrl": "./official-photos/sportival-asia-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.exhibitiongroup.com.hk/exhibitions/sportivalasia2027"
     }
   ]
 }
