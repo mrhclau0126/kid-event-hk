@@ -2272,7 +2272,7 @@
     return true;
   }
 
-  const FILTER_GROUPS = { free: 'price', 收費活動: 'price', 見面會: 'type', 市集: 'type', 工作坊: 'type', 文藝: 'type', 人文: 'type' };
+  const FILTER_GROUPS = { free: 'price', 收費活動: 'price', 見面會: 'type', 市集: 'type', 工作坊: 'type', 文藝: 'type', 人文: 'type', 教會: 'type' };
   // Older listings were tagged before 文藝／人文 existed; these tags count towards them too.
   const FILTER_ALIASES = { 文藝: ['展覽', '博物館', '音樂會', '劇場'], 人文: ['NGO／社區', '教會', '歷史'] };
 
@@ -3535,7 +3535,7 @@
   }
 
   function eventCategoryTags(ev) {
-    return ['見面會', '市集', '戶外', '工作坊', '文藝', '人文']
+    return ['見面會', '市集', '戶外', '工作坊', '文藝', '人文', '教會']
       .filter((category) => (ev.tags || []).includes(category))
       .map((category) => `<span class="tag" data-category="${category}">${category}</span>`);
   }

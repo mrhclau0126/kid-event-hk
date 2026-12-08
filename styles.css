@@ -36,6 +36,8 @@
   --plum-soft: #f1e6f0;
   --teal: #1f5f5b;
   --teal-soft: #e0efed;
+  --wine: #7a2f3a;
+  --wine-soft: #f6e5e7;
   --danger: #a62c2b;
   --danger-soft: #f7e4e4;
 
@@ -113,6 +115,8 @@
   --plum-soft: #2f2030;
   --teal: #8fd0c8;
   --teal-soft: #19302d;
+  --wine: #eaa9b2;
+  --wine-soft: #33191d;
   --danger: #ee7d7c;
   --danger-soft: #341d1d;
 
@@ -912,6 +916,12 @@ a:hover {
   --category-paper: var(--teal-soft);
 }
 
+.chip[data-filter="教會"],
+.tag[data-category="教會"] {
+  --category-ink: var(--wine);
+  --category-paper: var(--wine-soft);
+}
+
 .chip[data-filter="free"] {
   --category-ink: var(--green);
   --category-paper: var(--green-soft);
@@ -927,7 +937,7 @@ a:hover {
   --category-paper: var(--surface-sunday);
 }
 
-.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="文藝"], [data-filter="人文"], [data-filter="free"], [data-filter="Klook"], [data-filter="saved"]):not(.is-active),
+.chip:is([data-filter="見面會"], [data-filter="市集"], [data-filter="戶外"], [data-filter="工作坊"], [data-filter="文藝"], [data-filter="人文"], [data-filter="教會"], [data-filter="free"], [data-filter="Klook"], [data-filter="saved"]):not(.is-active),
 .tag[data-category] {
   color: var(--category-ink);
   background-color: var(--category-paper);
