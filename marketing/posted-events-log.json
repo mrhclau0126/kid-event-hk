@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-07T15:02:00+08:00",
+  "updatedAt": "2026-12-08T16:15:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
+    {
+      "date": "2026-12-08",
+      "theme": "⏰ 提早報名／抽籤截止提醒（12/9–12/15 必搶 8 大親子活動）",
+      "channels": ["threads", "facebook", "instagram"],
+      "scheduledTime": "2026-12-08T20:30:00+08:00",
+      "images": [
+        "official-photos/20261201-lvnp-tour.jpg",
+        "official-photos/ymca-beacon-stories-2026.jpg",
+        "official-photos/20261201-lvnp-wreath.jpg",
+        "official-photos/hkmh-porcelain-keychain-2026.jpg",
+        "official-photos/lcsd-lymp-horticulture-xmas-evening-camp-2026.jpg",
+        "official-photos/owlhk-winter-light-xmas-2026.jpg",
+        "official-photos/gopark-kayak-island-2026.jpg",
+        "official-photos/tso-kung-tam-stargazing-camp-2026.jpg"
+      ]
+    },
     {
       "date": "2026-12-08",
       "theme": "新搵到 8 大科學 × STEM × AI 親子活動",
