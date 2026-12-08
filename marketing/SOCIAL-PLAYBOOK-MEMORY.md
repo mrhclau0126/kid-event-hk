@@ -4,7 +4,7 @@
 > 「一齊排，寫入 memory 唔駛問，要自我學習，睇返人地點寫既爆 post，自己學，tune。圖片同字都係。」「寫入 vault，參考網上爆 post 教學。」
 >
 > **Obsidian Vault 主記憶庫（跨 Agent 共用）**：
-> `C:\Users\info\HKmisting Dropbox\lau gilbert\已傳送的檔案\HKM ShareVault\HKMIST VAULT\Build App Knowledge\20 - GO KIDS HK 社群爆 Post 實戰手冊 (Threads IG FB 自我學習).md`（已連結至 `00 - START HERE.md`）。
+> `C:\Users\info\HKmisting Dropbox\lau gilbert\hkm ai vault\Build App Knowledge\20 - GO KIDS HK 社群爆 Post 實戰手冊 (Threads IG FB 自我學習).md`（已連結至 `00 - START HERE.md`）。
 
 ---
 
