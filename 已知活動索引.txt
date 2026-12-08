@@ -1,5 +1,5 @@
 # 已知活動索引（自動生成，請 Bot 跳過以下已收錄項目以節省 Token）
-# 更新：2026-12-07T11:00:13.649Z | 有效活動：256 項
+# 更新：2026-12-08T03:10:51.917Z | 有效活動：261 項
 - 屯門市廣場《芝麻街》寶貝聖誕派對 | 長駐至 2027-01-03 | 屯門
 - 朗豪坊 Hello Kitty Bowtiful Christmas | 長駐至 2027-01-10 | 旺角／奧運
 - PopCorn 姆明冬日暖心物語及飄雪 | 長駐至 2027-01-03 | 將軍澳
@@ -256,3 +256,8 @@
 - 西沙 GO PARK Aqua：《紅樹林獨木舟生態體驗》（6 歲或以上） | 限定 2026-12-17 | 大埔
 - 石硤尾 JCCAC 賽馬會創意藝術中心：《藝術社區共享試驗項目：聖誕花藝＆Lego 版畫聖誕卡工作坊》 | 限定 2026-12-12,2026-12-19 | 九龍塘／長沙灣
 - 亞洲國際博覽館（AWE）：《亞洲室內運動節 2027 ＆ 年度品牌開倉節》 | 限定 2027-01-15,2027-01-16,2027-01-17 | 東涌／大嶼山
+- 油麻地／佐敦 西貢街遊樂場 New Life Church Hong Kong：《Saigon Street Playground Christmas Carnival 2026》免費聖誕嘉年華 | 限定 2026-12-12 | 尖沙咀／佐敦
+- 黃竹坑 Watermark Community Church（Viva Place 3 樓）：《Christmas Wonder Fair 2026》免費聖誕市集及親子同樂日 | 限定 2026-12-12 | 港島南
+- 長沙灣／荔枝角 D2 Place TWO 飛躍網絡 Network J × 香港學園傳道會：《耶穌生日應援市集 Jesus Birthday Market 2026》 | 限定 2026-12-24,2026-12-25,2026-12-26,2026-12-27 | 九龍塘／長沙灣
+- 九龍塘基督堂 Christ Church Kowloon Tong：《Christmas at Christ Church 2026》兒童聖誕劇及平安夜 Christingle 家庭燭光崇拜 | 限定 2026-12-13,2026-12-24,2026-12-25 | 九龍塘／長沙灣
+- 黃竹坑 Watermark Community Church：《The Humble King》聖誕頌歌晚會及聖誕日家庭崇拜 | 限定 2026-12-20,2026-12-25 | 港島南

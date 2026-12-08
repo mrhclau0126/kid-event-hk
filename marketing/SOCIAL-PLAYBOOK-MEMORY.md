@@ -19,7 +19,7 @@
 ## 1. 授權與自動執行規則（唔駛再逐次問批核）
 1. **每日最少 1 篇「新搵到活動」＋ 週末早一晚 Highlight 固定節奏（Gilbert, 2026-12-07 補充定案）**：
    - **每日 16:00 HKT 自動執行**（已設 T3 Code 排程任務）：檢查 Buffer Queue，確保**今日（18:00–20:00 HKT）及未來每日最少有 1 篇新活動貼文**，絕唔留空日！
-   - **平日（週日至週四）18:00 HKT**：講返當天／最新喺 `events-data.json` 搵到嘅新活動（比對 `marketing/posted-events-log.json` 去重），三平台同步（Threads 2 則串文 ＋ Facebook Page ＋ Instagram；如當日 IG 已有帖則排 Threads ＋ FB）。
+   - **平日（週日至週四）18:00 HKT**：雙線並進——① 講返當天／最新喺 `events-data.json` 搵到嘅新活動（比對 `marketing/posted-events-log.json` 去重）；② 自動掃描未來 1–7 日內截止／要抽籤／需預約嘅 **「⏰ 提早報名提醒」** 活動（達 4 個以上可獨立出「記得提早報名」9 圖專題，平日新活動帖亦必標明截止報名日），三平台同步（Threads 2 則串文 ＋ Facebook Page ＋ Instagram；如當日 IG 已有帖則排 Threads ＋ FB）。
    - **逢星期五晚 20:00 HKT**：出 **Saturday Highlight（星期六必去 8 大親子亮點）**，三平台同步。
    - **逢星期六晚 20:00 HKT**：出 **Sunday Highlight（星期日必去 8 大親子亮點，同星期六零重複）**，三平台同步。
 2. **三平台同步鐵律**：

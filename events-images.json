@@ -2006,5 +2006,30 @@
     "source": "https://www.exhibitiongroup.com.hk/exhibitions/sportivalasia2027",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "油麻地-佐敦-西貢街遊樂場-new-life-church-hong-kong-saigon-street-playground-christmas-carnival-2026-免費聖誕嘉年華": {
+    "url": "./official-photos/newlife-saigon-street-xmas-carnival-2026.jpg",
+    "source": "https://www.newlifechurchhk.com/",
+    "kind": "official-event"
+  },
+  "黃竹坑-watermark-community-church-viva-place-3-樓-christmas-wonder-fair-2026-免費聖誕市集及親子同樂日": {
+    "url": "./official-photos/watermark-christmas-wonder-fair-2026.jpg",
+    "source": "https://www.watermarkchurch.hk/events/christmas-fair-christmas-wonder/",
+    "kind": "official-event"
+  },
+  "長沙灣-荔枝角-d2-place-two-飛躍網絡-network-j-香港學園傳道會-耶穌生日應援市集-jesus-birthday-market-2026": {
+    "url": "./official-photos/networkj-jesus-birthday-market-2026.jpg",
+    "source": "https://www.networkj.org/2026-jesus-birthday-market/",
+    "kind": "official-event"
+  },
+  "九龍塘基督堂-christ-church-kowloon-tong-christmas-at-christ-church-2026-兒童聖誕劇及平安夜-christingle-家庭燭光崇拜": {
+    "url": "./official-photos/christchurch-kowloontong-christmas-2026.jpg",
+    "source": "https://www.christchurch.hk/event/christmas-at-christ-church-2026",
+    "kind": "official-event"
+  },
+  "黃竹坑-watermark-community-church-the-humble-king-聖誕頌歌晚會及聖誕日家庭崇拜": {
+    "url": "./official-photos/watermark-christmas-carols-2026.jpg",
+    "source": "https://www.watermarkchurch.hk/events/christmas-carols-service-and-christmas-day-service/",
+    "kind": "official-event"
   }
 }

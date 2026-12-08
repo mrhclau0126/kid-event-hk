@@ -83,12 +83,17 @@
         "count": 16
       },
       {
+        "name": "新增-2026-12-08.md",
+        "updated": "",
+        "count": 5
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-07T11:00:13.649Z"
+    "syncedAt": "2026-12-08T03:10:51.917Z"
   },
   "events": [
     {
@@ -16684,6 +16689,272 @@
       "imageUrl": "./official-photos/sportival-asia-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.exhibitiongroup.com.hk/exhibitions/sportivalasia2027"
+    },
+    {
+      "id": "油麻地-佐敦-西貢街遊樂場-new-life-church-hong-kong-saigon-street-playground-christmas-carnival-2026-免費聖誕嘉年華",
+      "title": "油麻地／佐敦 西貢街遊樂場 New Life Church Hong Kong：《Saigon Street Playground Christmas Carnival 2026》免費聖誕嘉年華",
+      "tags": [
+        "免費",
+        "戶外",
+        "嘉年華",
+        "人文",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月12日 14:00–17:00",
+      "location": "佐敦／油麻地 Saigon Street Playground（渡船街與廣東道交界遊樂場，港鐵佐敦站 A 出口或油麻地站 C 出口步行約 8 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近渡船街公眾咪錶、油麻地多層停車場一帶及圓方／九龍站方向時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預約，歡迎公眾一家大小即場參與）；年齡不限",
+      "costSummary": "免費",
+      "summary": "扎根油尖旺服務本地及多元文化家庭逾十年的 New Life Church Hong Kong 於佐敦西貢街遊樂場主辦免費戶外社區聖誕嘉年華，現場設多個親子遊戲攤位（Game Booths）、扭波波（Balloon Modeling）及免費聖誕禮物派發，讓小朋友在輕鬆共融氣氛中歡度週末",
+      "links": [
+        {
+          "label": "New Life Church Hong Kong 官方網站",
+          "url": "https://www.newlifechurchhk.com/"
+        }
+      ],
+      "sourceLabel": "New Life Church Hong Kong 官方網站",
+      "sourceFile": "新增-2026-12-08.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–17:00",
+      "imageUrl": "./official-photos/newlife-saigon-street-xmas-carnival-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.newlifechurchhk.com/"
+    },
+    {
+      "id": "黃竹坑-watermark-community-church-viva-place-3-樓-christmas-wonder-fair-2026-免費聖誕市集及親子同樂日",
+      "title": "黃竹坑 Watermark Community Church（Viva Place 3 樓）：《Christmas Wonder Fair 2026》免費聖誕市集及親子同樂日",
+      "tags": [
+        "免費",
+        "室內",
+        "市集",
+        "嘉年華",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月12日 13:00–18:00",
+      "location": "黃竹坑香葉道 36 號 Viva Place（大新金融中心）3 樓（港鐵黃竹坑站步行約 5 分鐘，鄰近香港仔）",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
+      "parking": "鄰近香葉道商廈及 THE SOUTHSIDE 商場設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預約，歡迎公眾一家大小自由進出；市集購物及餐飲消費另計）；年齡不限",
+      "costSummary": "免費",
+      "summary": "由黃竹坑 Watermark Community Church 主辦的免費室內社區聖誕市集，匯聚特色美食飲品、聖誕禮物攤檔及本地社企與社區夥伴，讓家庭於港島南區輕鬆逛市集感受溫馨聖誕氣氛；查詢 2857 6160",
+      "links": [
+        {
+          "label": "Watermark Community Church 官方活動頁",
+          "url": "https://www.watermarkchurch.hk/events/christmas-fair-christmas-wonder/"
+        }
+      ],
+      "sourceLabel": "Watermark Community Church 官方活動頁",
+      "sourceFile": "新增-2026-12-08.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–18:00",
+      "imageUrl": "./official-photos/watermark-christmas-wonder-fair-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.watermarkchurch.hk/events/christmas-fair-christmas-wonder/"
+    },
+    {
+      "id": "長沙灣-荔枝角-d2-place-two-飛躍網絡-network-j-香港學園傳道會-耶穌生日應援市集-jesus-birthday-market-2026",
+      "title": "長沙灣／荔枝角 D2 Place TWO 飛躍網絡 Network J × 香港學園傳道會：《耶穌生日應援市集 Jesus Birthday Market 2026》",
+      "tags": [
+        "免費",
+        "室內",
+        "市集",
+        "文藝",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月24日 12:00–21:00；2026年12月25日–12月26日 10:00–21:00；2026年12月27日 10:00–20:00",
+      "location": "長沙灣／荔枝角長順街 15 號 D2 Place TWO 地下 The Garage（港鐵荔枝角站 D2 出口步行約 2 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "D2 Place ONE 及 D2 Place TWO 均設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預約；市集消費另計，完成互動任務可免費換領限定紀念品）；年齡不限",
+      "costSummary": "免費",
+      "summary": "首爾、釜山、全州與香港四城跨國聯動！由飛躍網絡國際（Network J）聯同韓國及香港學園傳道會首度把潮流「生日應援」文化引入香港，場內設人氣韓式自拍亭（Photo Booth）、聖誕咖啡車、限定造型杯套、多個本地原創文創攤檔及「耶穌快問快答」互動任務",
+      "links": [
+        {
+          "label": "飛躍網絡 Network J 官方活動專頁",
+          "url": "https://www.networkj.org/2026-jesus-birthday-market/"
+        }
+      ],
+      "sourceLabel": "飛躍網絡 Network J 官方活動專頁",
+      "sourceFile": "新增-2026-12-08.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–21:00",
+      "imageUrl": "./official-photos/networkj-jesus-birthday-market-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.networkj.org/2026-jesus-birthday-market/"
+    },
+    {
+      "id": "九龍塘基督堂-christ-church-kowloon-tong-christmas-at-christ-church-2026-兒童聖誕劇及平安夜-christingle-家庭燭光崇拜",
+      "title": "九龍塘基督堂 Christ Church Kowloon Tong：《Christmas at Christ Church 2026》兒童聖誕劇及平安夜 Christingle 家庭燭光崇拜",
+      "tags": [
+        "免費",
+        "室內",
+        "文藝",
+        "人文",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月13日 10:00（兒童聖嬰劇家庭崇拜 Nativity Play）及 18:00（Nine Lessons & Carols 詩歌崇拜）；2026年12月24日 17:00（平安夜 Christingle 兒童燭光及馬槽家庭崇拜）；2026年12月25日 10:00（聖誕日家庭崇拜）",
+      "location": "九龍塘窩打老道 132 號九龍塘基督堂 Christ Church（港鐵九龍塘站步行約 10 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近又一城商場或九龍塘一帶路旁咪錶車位",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費入場（無須預約，歡迎所有家庭及公眾參與）；年齡不限",
+      "costSummary": "免費",
+      "summary": "百年歷史英式紅磚教堂九龍塘基督堂年度聖誕合家歡聚會——12/13 早上欣賞可愛小朋友演出的 Nativity Play 聖嬰劇、晚上於燭光詩班頌歌後品嚐傳統免治批及熱飲；12/24 傍晚 5 時特設深受小朋友喜愛的平安夜 Christingle 燭光及馬槽家庭崇拜；查詢 2336 0848",
+      "links": [
+        {
+          "label": "九龍塘基督堂 Christ Church 官方聖誕專頁",
+          "url": "https://www.christchurch.hk/event/christmas-at-christ-church-2026"
+        }
+      ],
+      "sourceLabel": "九龍塘基督堂 Christ Church 官方聖誕專頁",
+      "sourceFile": "新增-2026-12-08.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/christchurch-kowloontong-christmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.christchurch.hk/event/christmas-at-christ-church-2026"
+    },
+    {
+      "id": "黃竹坑-watermark-community-church-the-humble-king-聖誕頌歌晚會及聖誕日家庭崇拜",
+      "title": "黃竹坑 Watermark Community Church：《The Humble King》聖誕頌歌晚會及聖誕日家庭崇拜",
+      "tags": [
+        "免費",
+        "室內",
+        "文藝",
+        "人文",
+        "免預約",
+        "不限"
+      ],
+      "dateText": "2026年12月20日 18:00（聖誕頌歌晚會 Carols Service）；2026年12月25日 10:30（聖誕日家庭崇拜 Christmas Day Service）",
+      "location": "黃竹坑香葉道 36 號 Viva Place（大新金融中心）3 樓（港鐵黃竹坑站步行約 5 分鐘，鄰近香港仔）",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
+      "parking": "鄰近香葉道商廈及 THE SOUTHSIDE 商場公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（無須預約，歡迎一家大小及親友參與）；年齡不限",
+      "costSummary": "免費",
+      "summary": "黃竹坑 Watermark Community Church 年度合家歡聖誕頌歌聚會，以悠揚現場詩歌敬拜與溫馨故事陪伴港島南區家庭慶祝聖誕節，12/20 黃昏頌歌晚會及 12/25 聖誕日早上家庭聚會均歡迎公眾免費參加；查詢 2857 6160",
+      "links": [
+        {
+          "label": "Watermark Community Church 官方活動頁",
+          "url": "https://www.watermarkchurch.hk/events/christmas-carols-service-and-christmas-day-service/"
+        }
+      ],
+      "sourceLabel": "Watermark Community Church 官方活動頁",
+      "sourceFile": "新增-2026-12-08.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/watermark-christmas-carols-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.watermarkchurch.hk/events/christmas-carols-service-and-christmas-day-service/"
     }
   ]
 }
