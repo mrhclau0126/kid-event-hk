@@ -91,7 +91,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-09.md",
         "updated": "2026年12月9日",
-        "count": 13
+        "count": 19
       },
       {
         "name": "活動清單.md",
@@ -99,7 +99,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-09T02:11:06.071Z"
+    "syncedAt": "2026-12-09T03:53:40.622Z"
   },
   "events": [
     {
@@ -17724,6 +17724,343 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/cchc-shuichuenau-xmas-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://cchchk.org/article/city/care/hk261204c/"
+    },
+    {
+      "id": "九龍灣-小本室-little-studio-boxing-day-聖誕舞蹈-拼布聖誕布袋一日體驗日-3-8-歲",
+      "title": "九龍灣 小本室 LITTLE STUDIO：《Boxing Day 聖誕舞蹈 × 拼布聖誕布袋一日體驗日》（3–8 歲）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "運動",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月26日 11:00–17:00（舞蹈體驗 11:00–17:00 每小時分齡課堂；拼布聖誕布袋工作坊每節 30 分鐘）",
+      "location": "九龍灣 本室 The Studio（@thestudio_bun2sat1，港鐵九龍灣站步行前往）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "鄰近九龍灣宏開道／常悅道商廈及 MegaBox／德福廣場設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "拼布聖誕布袋早鳥 $80（原價 $90，同家庭第 2 位加購 +$65）；舞蹈體驗班早鳥 $85（原價 $100，連報 2 堂起低至 $75）；Combo 套票（1 堂舞蹈＋1 堂聖誕布袋）早鳥 $150（原價 $165）；適合 3–8 歲兒童（3–5 歲 Ballet／Kiddy Dance、6–8 歲 Ballet／K-Pop／Hip Hop）",
+      "costSummary": "$80–$165",
+      "summary": "拆禮物日超抵小眾親子放電＋手作體驗日！3–8 歲零基礎均可輕鬆上手分齡舞蹈課，同場由導師 Mary 指導自選花紋布料剪裁拼貼、熱燙印製專屬聖誕布袋即時帶回家；12 月 13 日或之前付款享早鳥優惠，凡參加小朋友均免費獲贈「聖誕節小禮包」一份",
+      "links": [
+        {
+          "label": "小本室 Boxing Day 官方報名表",
+          "url": "https://forms.gle/zZdacB4xS8qLr8Fy5"
+        },
+        {
+          "label": "Threads 官方帖文",
+          "url": "https://www.threads.com/@thestudio_bun2sat1/post/Dgrj_bMkkeV"
+        }
+      ],
+      "sourceLabel": "小本室 Boxing Day 官方報名表、Threads 官方帖文",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-26"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–17:00",
+      "imageUrl": "./official-photos/littlestudio-boxing-day-dance-craft-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://forms.gle/zZdacB4xS8qLr8Fy5"
+    },
+    {
+      "id": "荃灣南豐中心-yoasis-studio-柔藝綠洲-喵-到聖誕-繪本與立體紙藝工作坊-3-12-歲",
+      "title": "荃灣南豐中心 Yoasis Studio 柔藝綠洲：《喵～到聖誕》繪本與立體紙藝工作坊（3–12 歲）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "文藝",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月19日 14:15–16:45；2026年12月23日 10:15–12:45（每場 2.5 小時）",
+      "location": "荃灣青山公路荃灣段 264–298 號南豐中心（港鐵荃灣站 A 出口步行約 3 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "南豐中心及鄰近愉景新城／荃錦中心設公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$380／位（已包全套材料，導師另會拍攝上課及創作精華短片傳送予家長）；適合 3–12 歲小朋友",
+      "costSummary": "$380",
+      "summary": "極溫馨小班繪本藝術工作坊！共讀繪本《流浪貓過聖誕》培養小朋友同理心、玩轉環保聖誕樹分類與規律排列遊戲，再用瓦楞紙板親手繪製剪裁立體小貓及盛開聖誕花藝花座帶回家作聖誕裝飾；名額有限，經 IG @yoasis.studio_hk DM 或連結留位",
+      "links": [
+        {
+          "label": "Yoasis Studio 柔藝綠洲官方帖文",
+          "url": "https://www.threads.com/@yoasis.studio_hk/post/Dgsbyi2EoWd"
+        }
+      ],
+      "sourceLabel": "Yoasis Studio 柔藝綠洲官方帖文",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:15–16:45",
+      "imageUrl": "./official-photos/yoasis-studio-meow-christmas-paper-art-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.com/@yoasis.studio_hk/post/Dgsbyi2EoWd"
+    },
+    {
+      "id": "長沙灣-荔枝角-sm-rtland-hej-jul-北歐聖誕藝創營-四大聖誕立體手作工作坊-報-3-送-1-低至-200",
+      "title": "長沙灣／荔枝角 Smårtland!：《Hej Jul! 北歐聖誕藝創營》四大聖誕立體手作工作坊（報 3 送 1 低至 $200）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "文藝",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日–2026年12月31日（四大 75 分鐘工作坊自由預約配搭）",
+      "location": "長沙灣／荔枝角 Smårtland!（港鐵荔枝角站 A 出口步行約 3 分鐘，鄰近 D2 Place）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近 D2 Place ONE 及 D2 Place TWO 公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "平均低至 $200／個（報 3 送 1 共 $800，可與兄弟姊妹或朋友夾單；單報 1 個 $299、2 個 $560）；適合 3–12 歲小朋友及親子",
+      "costSummary": "$200–$560",
+      "summary": "由前日校視藝老師創立的北歐風藝術空間推出四大 75 分鐘節日工作坊——《閃爍聖誕老人／雪人奇幻雪球》、《閃耀小聖誕樹燈畫》、《姆明聖誕冬日小屋》及《Fika 肉桂卷咖啡杯》，渡過暖心北歐冬日 Fika 時光；WhatsApp 7023 3111 查詢及預約",
+      "links": [
+        {
+          "label": "Smårtland! 官方帖文",
+          "url": "https://www.threads.com/@smartland.hk/post/DgsoJDCE2sb"
+        }
+      ],
+      "sourceLabel": "Smårtland! 官方帖文",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-12",
+        "end": "2026-12-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/smartland-nordic-xmas-art-camp-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.com/@smartland.hk/post/DgsoJDCE2sb"
+    },
+    {
+      "id": "新蒲崗-yaya-kids-dance-the-yard-聖誕幼兒限定-pop-up-反斗奇兵-超級英雄-動物派對街舞體驗-2-5-6-歲",
+      "title": "新蒲崗 YAYA KIDS DANCE（THE YARD）：《聖誕幼兒限定 Pop Up!》反斗奇兵／超級英雄／動物派對街舞體驗（2.5–6 歲）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "運動",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日、2026年12月29日、2026年12月30日（12/28 反斗奇兵、12/29 超級英雄、12/30 動物派對；2.5–3.5 歲親子街舞 10:00–11:00；4–6 歲幼兒主題街舞 11:30–13:00）",
+      "location": "新蒲崗六合街 21 號 Trium Lab 7 樓全層 THE YARD（港鐵鑽石山站 A2 出口步行約 6 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "鄰近 Mikiki 商場、越秀廣場或六合街一帶商廈公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "設單堂體驗及三堂套票自由配搭（收費請 WhatsApp 9183 3560 查詢）；適合 2.5–6 歲幼童（2.5–3.5 歲親子班、4–6 歲獨立班）",
+      "costSummary": "詳見活動頁",
+      "summary": "新蒲崗 8,200 呎星級兒童街舞學校 YAYA KIDS 聖誕假期限定 Pop Up 主題街舞班！一連三日大玩反斗奇兵、超級英雄及動物派對三大主題，透過節奏感訓練與遊戲讓幼兒盡情放電",
+      "links": [
+        {
+          "label": "YAYA KIDS 官方帖文",
+          "url": "https://www.threads.com/@yayakidshk/post/Dgrh-lgmtr6"
+        },
+        {
+          "label": "THE YARD / YAYA KIDS 官方網站",
+          "url": "https://www.theyard.com.hk/yayakids.html"
+        }
+      ],
+      "sourceLabel": "YAYA KIDS 官方帖文、THE YARD / YAYA KIDS 官方網站",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–11:00",
+      "imageUrl": "./official-photos/yayakids-christmas-toddler-dance-popup-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.com/@yayakidshk/post/Dgrh-lgmtr6"
+    },
+    {
+      "id": "中環冬日小鎮-yaya-kids-dance-小精靈訓練員-聖誕舞台舞蹈演出招募-4-8-歲零基礎歡迎",
+      "title": "中環冬日小鎮 × YAYA KIDS DANCE：《小精靈訓練員》聖誕舞台舞蹈演出招募（4–8 歲零基礎歡迎）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "運動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月13日 13:00–14:30；2026年12月20日 13:00–14:30；2026年12月23日 16:00–17:30；2026年12月26日 13:00–14:30（4 堂排舞）；2026年12月27日（中環冬日小鎮正式舞台演出）",
+      "location": "中環冬日小鎮大聖誕樹下舞台演出（4 堂排舞於新蒲崗六合街 21 號 Trium Lab 7 樓 THE YARD 進行）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "中環演出可泊大會堂／遮打花園一帶時租停車場；排舞可泊新蒲崗 Mikiki／越秀廣場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費詳情請 WhatsApp 9183 3560 查詢（已包全套服裝造型、化妝及髮型，另設 2 人同行折扣優惠）；適合 4–8 歲兒童（零基礎都歡迎）",
+      "costSummary": "詳見活動頁",
+      "summary": "想讓小朋友踏上閃亮聖誕大舞台？經過 4 堂 × 1.5 小時緊密排練（須全數出席），於 12 月 27 日下午化身「小精靈訓練員」在中環冬日小鎮巨型聖誕樹下公開演出，2 人同行每人更減 $100，留下難忘聖誕舞台回憶",
+      "links": [
+        {
+          "label": "YAYA KIDS 官方帖文",
+          "url": "https://www.threads.com/@yayakidshk/post/Dgrh-lgmtr6"
+        },
+        {
+          "label": "THE YARD / YAYA KIDS 官方網站",
+          "url": "https://www.theyard.com.hk/yayakids.html"
+        }
+      ],
+      "sourceLabel": "YAYA KIDS 官方帖文、THE YARD / YAYA KIDS 官方網站",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-13",
+        "2026-12-20",
+        "2026-12-23",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:00–14:30",
+      "imageUrl": "./official-photos/yayakids-pokemon-central-xmas-stage-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.threads.com/@yayakidshk/post/Dgrh-lgmtr6"
+    },
+    {
+      "id": "佐敦-油麻地-starry-learning-centre-聖誕-ai-創作工作坊-ai-賀卡送-3d-打印-nfc-鎖匙扣-ai-遊戲創作-3-14-歲",
+      "title": "佐敦／油麻地 Starry Learning Centre：《聖誕 AI 創作工作坊》（AI 賀卡送 3D 打印 NFC 鎖匙扣／AI 遊戲創作・3–14 歲）",
+      "tags": [
+        "收費活動",
+        "室內",
+        "科學",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月10日–2026年12月31日（60–90 分鐘小班教學，2 人成班、上限 6 人，彈性預約時段）",
+      "location": "佐敦／油麻地 Starry Learning Centre 分校（港鐵佐敦站或油麻地站步行前往）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近佐敦莊士倫敦廣場、彌敦道商廈或油麻地一帶公眾時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "AI 遊戲創作工作坊 $280／1 堂（初級班 5–9 歲／高級班 10–14 歲）；親子 AI 聖誕賀卡工作坊 $580／2 人（3–6 歲親子，已包 3D 打印 NFC 鎖匙扣）；適合 3–14 歲兒童及親子",
+      "costSummary": "$280–$580",
+      "summary": "小班制創新 AI STEAM 聖誕工作坊！3–6 歲親子可合力設計專屬 AI 聖誕賀卡網站並獲贈 3D 打印 NFC 鎖匙扣「一拍分享祝福」；5–14 歲小朋友則由構思、設計、測試到分享親手用 AI 打造專屬聖誕小遊戲；WhatsApp +852 6485 7582 預約",
+      "links": [
+        {
+          "label": "Starry Learning Centre 官方工作坊頁",
+          "url": "https://starrylearning.com/workshops/themed-workshops"
+        },
+        {
+          "label": "Threads 官方帖文",
+          "url": "https://www.threads.com/@willakwok_/post/Dgsir56Ek3K"
+        }
+      ],
+      "sourceLabel": "Starry Learning Centre 官方工作坊頁、Threads 官方帖文",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-10",
+        "end": "2026-12-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/starry-learning-xmas-ai-workshops-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://starrylearning.com/workshops/themed-workshops"
     }
   ]
 };
