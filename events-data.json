@@ -88,12 +88,17 @@
         "count": 5
       },
       {
+        "name": "新增-2026-12-09.md",
+        "updated": "2026年12月9日",
+        "count": 13
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-08T11:00:19.303Z"
+    "syncedAt": "2026-12-09T02:11:06.071Z"
   },
   "events": [
     {
@@ -16973,6 +16978,751 @@
       "imageUrl": "./official-photos/watermark-christmas-carols-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.watermarkchurch.hk/events/christmas-carols-service-and-christmas-day-service/"
+    },
+    {
+      "id": "深水埗-dx-設計館-香港設計中心-吃喝-玩樂-吃在當下-免費互動展覽",
+      "title": "深水埗 DX 設計館（香港設計中心）：吃喝・玩樂《吃在當下》免費互動展覽",
+      "tags": [
+        "免費",
+        "展覽",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "即日至2027年3月29日（逢星期一、三至日 11:00–19:00；逢星期二休館，公眾假期照常開放）",
+      "location": "深水埗／長沙灣通州街 280 號 DX 設計館 1 樓體驗館（港鐵深水埗站 C2 出口或南昌站 D1 出口步行約 8 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "DX 設計館不設公眾停車場，駕車可泊鄰近西九龍中心、南昌薈或通州街公園附近時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合任何年齡（一家大小皆宜）",
+      "costSummary": "免費",
+      "summary": "香港設計中心 2 週年主題展覽，設「虛擬餐桌」桌面投影動畫與「你會怎樣吃呢？」互動體驗，從日常夾菜、傳碟與斟茶探索餐桌設計巧思，室內冷氣場地全天候適合親子漫遊。",
+      "links": [
+        {
+          "label": "香港設計中心（DX 設計館）",
+          "url": "https://www.hkdesigncentre.org/tc/whats-on/Food_Drinks/1386"
+        }
+      ],
+      "sourceLabel": "香港設計中心（DX 設計館）",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-09",
+        "end": "2027-03-29"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": [
+        1,
+        3
+      ],
+      "needsConfirm": false,
+      "primaryTime": "11:00–19:00",
+      "imageUrl": "./official-photos/dx-eat-in-the-moment-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkdesigncentre.org/tc/whats-on/Food_Drinks/1386"
+    },
+    {
+      "id": "尖沙咀-海港城港威商場-b-wing-cloverwood-christmas-四葉草之森-及聖誕老人慈善見面會",
+      "title": "尖沙咀 海港城港威商場 × b.wing《Cloverwood Christmas 四葉草之森》及聖誕老人慈善見面會",
+      "tags": [
+        "免費",
+        "商場活動",
+        "展覽",
+        "見面會",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月3日 10:00–22:00（海港城美術館 11:00–22:00）；聖誕老人慈善見面會：2026年12月19日、20日、24日及25日 15:00–18:30",
+      "location": "尖沙咀廣東道海港城港威商場大堂 II 及海港城美術館（港鐵尖沙咀站 A1 出口步行約 8 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "海港城停車場（設時租及指定電子消費免費泊車優惠；週末車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場參觀打卡（聖誕老人見面會及許願站工作坊須現場捐款予香港血癌基金參加），適合任何年齡",
+      "costSummary": "免費",
+      "summary": "海港城 60 周年聯乘藝術家 b.wing 打造《四葉草之森》，設近 5 米高聖誕樹、1.7 米高 A 仔及新角色「小小紅」雕塑；指定週末現場捐款港幣 50 元予香港血癌基金即可參與聖誕老人合照（每組最多 4 人，先到先得）或四葉草掛飾許願工作坊。",
+      "links": [
+        {
+          "label": "海港城官方活動頁",
+          "url": "https://www.harbourcity.com.hk/tc/article/cloverwood-christmas-harbour-city/"
+        }
+      ],
+      "sourceLabel": "海港城官方活動頁",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-09",
+        "end": "2027-01-03"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-19",
+          "note": "角色見面會 15:00–18:30"
+        },
+        {
+          "date": "2026-12-20",
+          "note": "角色見面會 15:00–18:30"
+        },
+        {
+          "date": "2026-12-24",
+          "note": "角色見面會 15:00–18:30"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "角色見面會 15:00–18:30"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–22:00",
+      "imageUrl": "./official-photos/harbourcity-cloverwood-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/cloverwood-christmas-harbour-city/"
+    },
+    {
+      "id": "奧海城-2-期戶外-oc-commons-暖笠笠可可市集-20-米星光聖誕樹",
+      "title": "奧海城 2 期戶外 OC Commons：《暖笠笠可可市集》＆ 20 米星光聖誕樹",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集",
+        "戶外",
+        "不限"
+      ],
+      "dateText": "2026年12月11日、12日、13日、18日、19日、20日、24日、25日、26日及27日（星期四及五 16:00–21:00；星期六、日及公眾假期 12:00–21:00）；2026年12月10日 18:30 設星光聖誕樹亮燈音樂派對",
+      "location": "大角咀海庭道 18 號奧海城 2 期戶外空間 OC Commons（港鐵奧運站 D 出口步行約 5 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "奧海城 2 期停車場（設時租及 S+ REWARDS 會員電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，適合任何年齡（一家大小及毛孩皆宜）",
+      "costSummary": "免費",
+      "summary": "近 11 萬平方呎戶外空間化身為聖誕可可市集，雲集近 120 個本地美食、朱古力熱飲及聖誕手作攤檔，並矗立九龍區最高 20 米戶外聖誕樹及 6 米毛絨貓 Cici 打卡裝置（戶外活動請留意天氣）。",
+      "links": [
+        {
+          "label": "etnet 活動專頁",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/6200/%E5%A5%A7%E6%B5%B7%E5%9F%8E2%E6%9C%9F%EF%BD%9C%E5%A5%A7%E6%B5%B7%E5%9F%8E%E6%88%B6%E5%A4%96%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%E6%9A%96%E5%BF%83%E5%9B%9E%E6%AD%B8+%E5%8D%B3%E5%B0%87%E7%99%BB%E9%99%B8%E8%BF%91+11+%E8%90%AC%E5%B9%B3%E6%96%B9%E5%91%8EOC+Commons+%E3%80%8C%E6%9A%96%E7%AC%A0%E7%AC%A0%E5%8F%AF%E5%8F%AF%E5%B8%82%E9%9B%86%E3%80%8D%E8%BF%91120+%E5%80%8B%E7%89%B9%E8%89%B2%E5%93%81%E7%89%8C%E9%80%B2%E9%A7%90+%E9%99%90%E5%AE%9A%E5%8F%AF%E5%8F%AF%E7%BE%8E%E9%A3%9F%E5%8F%8A%E8%81%96%E8%AA%95%E6%89%8B%E4%BD%9C%E7%A6%AE%E7%89%A9"
+        }
+      ],
+      "sourceLabel": "etnet 活動專頁",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2026-12-10",
+          "note": "聖誕樹亮燈 18:30–19:30"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "16:00–21:00",
+      "imageUrl": "./official-photos/olympiancity-cocoa-market-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/6200/%E5%A5%A7%E6%B5%B7%E5%9F%8E2%E6%9C%9F%EF%BD%9C%E5%A5%A7%E6%B5%B7%E5%9F%8E%E6%88%B6%E5%A4%96%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%E6%9A%96%E5%BF%83%E5%9B%9E%E6%AD%B8+%E5%8D%B3%E5%B0%87%E7%99%BB%E9%99%B8%E8%BF%91+11+%E8%90%AC%E5%B9%B3%E6%96%B9%E5%91%8EOC+Commons+%E3%80%8C%E6%9A%96%E7%AC%A0%E7%AC%A0%E5%8F%AF%E5%8F%AF%E5%B8%82%E9%9B%86%E3%80%8D%E8%BF%91120+%E5%80%8B%E7%89%B9%E8%89%B2%E5%93%81%E7%89%8C%E9%80%B2%E9%A7%90+%E9%99%90%E5%AE%9A%E5%8F%AF%E5%8F%AF%E7%BE%8E%E9%A3%9F%E5%8F%8A%E8%81%96%E8%AA%95%E6%89%8B%E4%BD%9C%E7%A6%AE%E7%89%A9"
+    },
+    {
+      "id": "馬灣挪亞方舟-職趣童萌派對-小小見習聖誕老人-arktopia-10-大職感任務-星際樂園",
+      "title": "馬灣挪亞方舟：《職趣童萌派對》（小小見習聖誕老人、ARKtopia 10 大職感任務＆星際樂園）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月19日、20日、25日、26日、27日、2027年1月1日、2日及3日 10:00–18:00（逢星期六、日及公眾假期）",
+      "location": "荃灣區馬灣珀欣路 33 號香港挪亞方舟（設珀麗灣巴士、渡輪及旺角新世紀廣場方舟專線直達）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "馬灣屬無私家車管制區；駕車家庭可泊青衣城或荃灣西商場車場再轉乘珀麗灣巴士（NR330/NR331/NR332）或渡輪",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "小童及長者 $158、成人 $198（3 歲以下不收費；官網購票另設買 2 送 1 優惠），適合 3–11 歲及一家大小",
+      "costSummary": "$158–$198",
+      "summary": "全新冬日限定「職趣童萌派對」結合 10 大 ARKtopia 職業體驗（小小見習聖誕老人、愛心動物護理員、天婦羅食品模型工匠、12 月 25–27 日限定玉兔號月球車工程師）及宇宙主題室內「星際樂園」，購兩票額外贈送 10 個遊戲代幣及港幣 100 元餐飲零售現金券。",
+      "links": [
+        {
+          "label": "香港挪亞方舟官方活動頁",
+          "url": "https://www.noahsark.com.hk/tra/2026christmasevent.jsp"
+        }
+      ],
+      "sourceLabel": "香港挪亞方舟官方活動頁",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/noahsark-jobparty-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.noahsark.com.hk/tra/2026christmasevent.jsp"
+    },
+    {
+      "id": "康文署-冬日開懷集-偶友街作-糖果屋iv毛毛菌大作戰-合家歡木偶音樂劇-牛池灣文娛中心",
+      "title": "康文署「冬日開懷集」：偶友街作《糖果屋IV毛毛菌大作戰》合家歡木偶音樂劇（牛池灣文娛中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月11日 19:45；2026年12月12日 14:30、19:45；2026年12月13日 14:30、17:00",
+      "location": "九龍鑽石山／彩虹牛池灣清水灣道 11 號牛池灣文娛中心劇院（港鐵彩虹站 B 出口直達）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "牛池灣文娛中心不設公眾停車場，駕車可泊鄰近坪石邨、彩雲商場或新清水灣道一帶時租停車場（港鐵彩虹站直達最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "全日制學生優惠票 $140、標準票 $280（設家庭套票折扣），適合 3 歲或以上",
+      "costSummary": "$140–$280",
+      "summary": "本地人氣偶劇團「偶友街作」全新合家歡木偶音樂劇，以繽紛偶戲、原創歌舞與互動劇情帶領大小朋友對抗毛毛菌，屬室內冷氣劇場演出，適合週末親子輕鬆看劇。",
+      "links": [
+        {
+          "label": "康文署文化節目組",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2018.html"
+        }
+      ],
+      "sourceLabel": "康文署文化節目組",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/lcsd-candy-house-iv-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2018.html"
+    },
+    {
+      "id": "康文署-冬日開懷集-巴西鬼馬劇團-搗蛋四人組-喜劇馬戲劇場-親子工作坊-屯門大會堂",
+      "title": "康文署「冬日開懷集」：巴西鬼馬劇團《搗蛋四人組》喜劇馬戲劇場＆親子工作坊（屯門大會堂）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月8日 19:30；2027年1月9日 19:30（同日 15:00 另設親子小丑形體工作坊）；2027年1月10日 11:00、15:00",
+      "location": "屯門屯喜路 3 號屯門大會堂文娛廳（港鐵屯門站 B 出口步行約 5 分鐘）",
+      "district": "屯門",
+      "region": "新界西",
+      "lat": 22.3916,
+      "lng": 113.9771,
+      "parking": "鄰近屯門市廣場、屯門時代廣場或 V city 停車場（設時租及消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "全日制學生優惠票 $150、標準票 $300（設家庭套票折扣），適合 3 歲或以上（親子工作坊適合 6 歲或以上）",
+      "costSummary": "$150–$300",
+      "summary": "亞洲首演！巴西頂尖小丑與形體劇場「鬼馬劇團」以無語言障礙的肢體喜劇、紅梯與日常道具帶來爆笑歷險（長約 45 分鐘，設演後藝人談），1 月 9 日下午特設 1 小時親子小丑形體工作坊（小童 $90、家長 $180）。",
+      "links": [
+        {
+          "label": "康文署文化節目組",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_1992.html"
+        }
+      ],
+      "sourceLabel": "康文署文化節目組",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-08",
+        "2027-01-10"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2027-01-09",
+          "note": "19:30（同日 15:00 另設親子小丑形體工作坊）"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/lcsd-dias-four-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_1992.html"
+    },
+    {
+      "id": "康文署-冬日開懷集-澳洲泡泡實驗室-玩轉太空泡泡show-香港大會堂-大埔文娛中心",
+      "title": "康文署「冬日開懷集」：澳洲泡泡實驗室《玩轉太空泡泡Show》（香港大會堂／大埔文娛中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月13日 19:30；2027年1月14日 19:30；2027年1月15日 15:30、19:30（香港大會堂）；2027年1月16日 19:30；2027年1月17日 14:30（大埔文娛中心，同日 11:00 及 17:00 另設親子泡泡體驗工作坊）",
+      "location": "中環愛丁堡廣場 5 號香港大會堂劇院（港鐵中環站 K 出口步行約 7 分鐘）／大埔安邦路 12 號大埔文娛中心演藝廳",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "香港大會堂停車場（愛丁堡廣場地庫）或大埔超級城／大埔中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "全日制學生優惠票 $110、標準票 $220–$320（設家庭套票折扣），適合 3 歲或以上",
+      "costSummary": "$110–$320",
+      "summary": "榮獲悉尼藝穗節最佳兒童節目獎！澳洲泡泡實驗室呈獻泡泡火箭、超級包泡與壓軸「百萬泡泡派對」（全長約 60 分鐘，演出尾聲有泡泡飄落觀眾席），1 月 17 日大埔站同設親子泡泡體驗工作坊（小童 $90、家長 $180）。",
+      "links": [
+        {
+          "label": "康文署文化節目組",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2002.html"
+        }
+      ],
+      "sourceLabel": "康文署文化節目組",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-13",
+        "2027-01-14",
+        "2027-01-15",
+        "2027-01-16"
+      ],
+      "ongoingRange": null,
+      "specialDates": [
+        {
+          "date": "2027-01-17",
+          "note": "14:30（大埔文娛中心 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/lcsd-space-bubble-show-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2002.html"
+    },
+    {
+      "id": "康文署-冬日開懷集-丹麥保羅納尼劇團-芙烈達的奇幻旅程-無對白小丑劇場-西灣河文娛中心",
+      "title": "康文署「冬日開懷集」：丹麥保羅納尼劇團《芙烈達的奇幻旅程》無對白小丑劇場（西灣河文娛中心）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月22日 19:30；2027年1月23日 15:00、19:30；2027年1月24日 11:00、14:30、17:00",
+      "location": "港島東太古城鄰近西灣河筲箕灣道 111 號西灣河文娛中心文娛廳（港鐵西灣河站 B 出口直達）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "西灣河文娛中心不設公眾停車場，駕車可泊鄰近欣景花園、嘉亨灣或太古城中心時租停車場（港鐵西灣河站直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "全日制學生優惠票 $150、標準票 $300（設家庭套票折扣），適合 3 歲或以上",
+      "costSummary": "$150–$300",
+      "summary": "丹麥保羅納尼劇團無對白獨腳戲小丑劇場（長約 40 分鐘，不設中場休息），主角芙烈達帶着母雞、貓咪與神奇行李箱展開暖心尋友奇遇，色彩繽紛且節奏明快，非常適合幼兒首次入劇場體驗。",
+      "links": [
+        {
+          "label": "康文署文化節目組",
+          "url": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2001.html"
+        }
+      ],
+      "sourceLabel": "康文署文化節目組",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-22",
+        "2027-01-23",
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/lcsd-frida-journey-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.lcsd.gov.hk/CE/CulturalService/Programme/tc/multi_arts/programs_2001.html"
+    },
+    {
+      "id": "香港兒童音樂劇團-hkcmt-broadway-express-2026-百老匯之夜-搞事鵝-神奇小盒子-兒童音樂劇",
+      "title": "香港兒童音樂劇團（HKCMT）：《Broadway Express 2026》百老匯之夜（《搞事鵝》／《神奇小盒子》兒童音樂劇）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月21日 20:30–22:00；2026年12月22日 20:30–21:45；2026年12月23日 20:30–21:45；2026年12月24日 11:45–12:45、16:00–17:00、20:30–21:45；2026年12月27日 11:45–12:45、16:30–17:30、20:30–21:30",
+      "location": "港島東太古城鄰近西灣河筲箕灣道 111 號西灣河文娛中心文娛廳（港鐵西灣河站 B 出口直達）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "西灣河文娛中心不設公眾停車場，駕車可泊鄰近欣景花園、嘉亨灣或太古城中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$160（大小同價，不設劃位），無觀眾年齡限制（適合一家大小）",
+      "costSummary": "$160",
+      "summary": "由 3–17 歲兒童及青少年團員粵語演繹三齣原創及繪本改編音樂劇，12 月 24 及 27 日日場主打 3–4 歲幼兒主演《搞事鵝》（學習輪流玩與分享）及與樂施會聯乘之《神奇小盒子》，票價親民溫馨。",
+      "links": [
+        {
+          "label": "香港兒童音樂劇團官網",
+          "url": "https://www.hkcmt.org/zh-hant/%E6%B4%BB%E5%8B%95/%E3%80%8Abroadway-express%E3%80%8B%E9%9F%B3%E6%A8%82%E5%8A%87%E6%BC%94%E5%87%BA%EF%BD%9C%E7%AB%8B%E5%8D%B3%E8%B3%BC%E7%A5%A8/"
+        }
+      ],
+      "sourceLabel": "香港兒童音樂劇團官網",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:30–22:00",
+      "imageUrl": "./official-photos/hkcmt-broadway-express-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkcmt.org/zh-hant/%E6%B4%BB%E5%8B%95/%E3%80%8Abroadway-express%E3%80%8B%E9%9F%B3%E6%A8%82%E5%8A%87%E6%BC%94%E5%87%BA%EF%BD%9C%E7%AB%8B%E5%8D%B3%E8%B3%BC%E7%A5%A8/"
+    },
+    {
+      "id": "漁護署-體驗自然-郊野公園遊客中心免費親子自然手作坊-12-月環保樹形擺設-1-月豹貓紙手偶-樹葉拓印",
+      "title": "漁護署「體驗自然」郊野公園遊客中心免費親子自然手作坊（12 月環保樹形擺設／1 月豹貓紙手偶＆樹葉拓印）",
+      "tags": [
+        "免費",
+        "大自然",
+        "戶外",
+        "工作坊",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月31日逢星期六、日及公眾假期（獅子會中心 12 月逢週末及假期〔12月13日及27日除外〕；林邊中心 12 月逢週六及假期、1 月逢週日及假期；城門中心 12 月及 1 月逢週日及假期）",
+      "location": "西貢蕉坑獅子會自然教育中心（同步於鰂魚涌林邊生物多樣性自然教育中心及城門郊野公園遊客中心舉行）",
+      "district": "西貢",
+      "region": "新界東",
+      "lat": 22.3814,
+      "lng": 114.2705,
+      "parking": "西貢獅子會自然教育中心設有免費訪客泊車位（先到先得）；林邊中心及城門遊客中心不設公眾停車場，建議乘公共交通",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，無須預先報名（即場參與，額滿即止），適合一家大小",
+      "costSummary": "免費",
+      "summary": "漁護署義工及職員帶領親子動手製作自然保育手工藝，12 月全線三館主題為「環保樹形擺設」，2027 年 1 月輪替為「豹貓紙手偶」、「樹葉拓印」及「葉片名牌」，同場週末另設免費自然故事劇場。",
+      "links": [
+        {
+          "label": "漁護署「體驗自然」工作坊專頁",
+          "url": "https://www.natureintouch.gov.hk/nature-in-touch-workshops"
+        }
+      ],
+      "sourceLabel": "漁護署「體驗自然」工作坊專頁",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-09",
+        "end": "2027-01-31"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-13",
+          "note": "即日至2027年1月31日逢星期六 等 2 項"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "即日至2027年1月31日逢星期六 等 2 項"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/afcd-nature-workshops-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.natureintouch.gov.hk/nature-in-touch-workshops"
+    },
+    {
+      "id": "漁護署-大欖郊野公園楓香林紅葉特備節目-免費自然導賞-2026-2027",
+      "title": "漁護署 大欖郊野公園楓香林紅葉特備節目＆免費自然導賞（2026–2027）",
+      "tags": [
+        "免費",
+        "戶外",
+        "大自然",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月31日逢星期六、日及公眾假期 10:30–16:30（楓香樹定點自然導賞：2026年12月12日至2027年1月17日逢星期六、日及公眾假期 10:30–16:00）",
+      "location": "元朗大欖郊野公園大棠楓香林（港鐵朗屏站或元朗市乘 K66 巴士至大棠山路下車步行約 60 分鐘）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "大棠山道週末賞楓期間一般實施封路及交通管制，不建議駕車上山，可泊元朗形點 YOHO MALL 或朗屏附近車場轉乘 K66 巴士",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費參加，無須報名，適合一家大小",
+      "costSummary": "免費",
+      "summary": "全港最受歡迎冬日親子賞楓路線！漁護署於楓香林設紅葉相片展覽、攤位遊戲及定點生態導賞員講解楓香樹奧秘，大棠山道為平緩石屎馬路，適合推車或學齡小童輕鬆健行（戶外活動請留意天氣及官網紅葉指數）。",
+      "links": [
+        {
+          "label": "漁護署大欖楓香林紅葉情報",
+          "url": "https://www.natureintouch.gov.hk/red-leaves-express-2026-2027"
+        }
+      ],
+      "sourceLabel": "漁護署大欖楓香林紅葉情報",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-09",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:30–16:30",
+      "imageUrl": "./official-photos/afcd-taotong-red-leaves-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.natureintouch.gov.hk/red-leaves-express-2026-2027"
+    },
+    {
+      "id": "漁護署-八仙嶺郊野公園流水響-落羽杉-聖誕免費自然導賞",
+      "title": "漁護署 八仙嶺郊野公園流水響「落羽杉」聖誕免費自然導賞",
+      "tags": [
+        "免費",
+        "戶外",
+        "大自然",
+        "不限"
+      ],
+      "dateText": "2026年12月25日、26日及27日 09:00–16:00",
+      "location": "北區粉嶺八仙嶺郊野公園流水響水塘（流水響郊遊徑牌樓至落羽杉林沿途；港鐵粉嶺站 C 出口轉乘 52B 專線小巴至流水響道交界步行前往）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "流水響水塘一帶公眾泊車位極少且假期容易擠塞，建議於港鐵粉嶺站轉乘 52B 專線小巴或的士前往",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "免費參加，無須報名，適合一家大小",
+      "costSummary": "免費",
+      "summary": "聖誕三日限定！生態導賞員於被譽為「天空之鏡」的流水響水塘沿途駐點解說冬季轉紅的落羽杉與水塘生態，環塘步道平坦易行，非常適合聖誕假期帶小朋友親親大自然（戶外活動請留意天氣）。",
+      "links": [
+        {
+          "label": "漁護署郊野公園自然導賞 2026",
+          "url": "https://www.natureintouch.gov.hk/country-parks-highlights-nature-excursion-2026"
+        }
+      ],
+      "sourceLabel": "漁護署郊野公園自然導賞 2026",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:00–16:00",
+      "imageUrl": "./official-photos/afcd-laushuiheung-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.natureintouch.gov.hk/country-parks-highlights-nature-excursion-2026"
+    },
+    {
+      "id": "沙田-水泉澳-2026-普邨同慶泉聖誕-香港華人基督教聯會全港分區聯合聖誕報佳音",
+      "title": "沙田 水泉澳「2026 普邨同慶泉聖誕」（香港華人基督教聯會全港分區聯合聖誕報佳音）",
+      "tags": [
+        "免費",
+        "教會",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月19日 14:00–16:30（設免費旅遊巴士來往朗泉樓對出，去程 13:00–14:00、回程 16:30–17:30）",
+      "location": "沙田水泉澳邨東華三院蔡榮星小學禮堂（港鐵沙田圍站轉乘 288 巴士至水泉澳邨，或於朗泉樓對出乘免費接駁旅巴）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "鄰近水泉澳廣場時租停車場（或乘巴士及免費接駁旅遊巴前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（須登記參加，首 100 位登記可獲禮品乙份），適合一家大小",
+      "costSummary": "免費",
+      "summary": "由香港華人基督教聯會主辦，聯同沙田浸信會、宣道會尊主堂、安流幼稚園及多間本地教會學校合辦之聖誕社區同樂日，設親子拼豆比賽（設冠亞季軍獎）、精彩舞台表演、生命故事及信息分享，室內禮堂不怕日曬雨淋。",
+      "links": [
+        {
+          "label": "《號角》香港版活動海報及詳情",
+          "url": "https://cchchk.org/article/city/care/hk261204c/"
+        }
+      ],
+      "sourceLabel": "《號角》香港版活動海報及詳情",
+      "sourceFile": "新增-2026-12-09.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:30",
+      "imageUrl": "./official-photos/cchc-shuichuenau-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://cchchk.org/article/city/care/hk261204c/"
     }
   ]
 }

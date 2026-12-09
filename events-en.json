@@ -1602,6 +1602,23 @@
       "Pacific Place A Christmas Night's Dream"
     ]
   },
+  "奧海城-2-期戶外-oc-commons-暖笠笠可可市集-20-米星光聖誕樹": {
+    "hash": "e3982bb47bcf",
+    "title": "Olympian City 2 Outdoor OC Commons: \"Cosy Cocoa Market\" & 20 m Starlight Christmas Tree",
+    "summary": "Nearly 110,000 sq ft of outdoor space becomes a Christmas cocoa market with about 120 stalls selling local food, hot chocolate and Christmas handicrafts. It also has Kowloon's tallest outdoor Christmas tree at 20 m and a 6 m plush Cici the cat photo spot. The event is outdoors, so check the weather.",
+    "location": "OC Commons, outdoor space of Olympian City 2, 18 Hoi Ting Road, Tai Kok Tsui (about 5 min walk from MTR Olympic Station Exit D)",
+    "dateText": "11, 12, 13, 18, 19, 20, 24, 25, 26 and 27 Dec 2026 (Thu & Fri 16:00–21:00; Sat, Sun & public holidays 12:00–21:00); Christmas tree lighting music party on 10 Dec 2026 at 18:30",
+    "costAge": "Free admission, all ages (good for families and pets)",
+    "costSummary": "Free",
+    "parking": "Olympian City 2 car park (hourly parking, with free parking for S+ REWARDS members who spend by e-payment)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "Christmas tree lighting 18:30–19:30"
+    ],
+    "linkLabels": [
+      "etnet event page"
+    ]
+  },
   "奧海城-teddy-lulu-見面會": {
     "hash": "951d5b03c92e",
     "title": "Olympian City Teddy LuLu Meet-and-Greet",
@@ -1647,6 +1664,26 @@
     "notes": [],
     "linkLabels": [
       "HKET Property Station (Park Central × Kiztopia)"
+    ]
+  },
+  "尖沙咀-海港城港威商場-b-wing-cloverwood-christmas-四葉草之森-及聖誕老人慈善見面會": {
+    "hash": "fbbfe98d0c45",
+    "title": "Tsim Sha Tsui Harbour City Gateway Arcade × b.wing \"Cloverwood Christmas\" & Santa Charity Meet-and-Greet",
+    "summary": "For Harbour City's 60th anniversary, artist b.wing has created \"Cloverwood\", with a Christmas tree nearly 5 m tall, a 1.7 m A Boy and a sculpture of new character Little Red. On selected weekends, donate HK$50 on site to the Hong Kong Blood Cancer Foundation to take a photo with Santa (up to 4 people per group, first come, first served) or join a four-leaf clover ornament wishing workshop.",
+    "location": "Gateway Arcade Atrium II and Gallery by the Harbour, Harbour City, Canton Road, Tsim Sha Tsui (about 8 min walk from MTR Tsim Sha Tsui Station Exit A1)",
+    "dateText": "Now until 3 Jan 2027, 10:00–22:00 (Gallery by the Harbour 11:00–22:00); Santa charity meet-and-greet: 19, 20, 24 and 25 Dec 2026, 15:00–18:30",
+    "costAge": "Free to visit and take photos (on-site donation to the Hong Kong Blood Cancer Foundation required for the Santa meet-and-greet and wishing workshop), all ages",
+    "costSummary": "Free",
+    "parking": "Harbour City car park (hourly parking, with free parking for set e-payment spending; spaces are tight at weekends, so MTR is recommended)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "Character meet-and-greet 15:00–18:30",
+      "Character meet-and-greet 15:00–18:30",
+      "Character meet-and-greet 15:00–18:30",
+      "Character meet-and-greet 15:00–18:30"
+    ],
+    "linkLabels": [
+      "Harbour City official event page"
     ]
   },
   "尖沙咀-香港基督教服務處-pario-芬蘭之旅-聖誕感官-美食-木棋工作坊-4-10-歲": {
@@ -1793,6 +1830,36 @@
       "SOGO official event page"
     ]
   },
+  "康文署-冬日開懷集-丹麥保羅納尼劇團-芙烈達的奇幻旅程-無對白小丑劇場-西灣河文娛中心": {
+    "hash": "4942f4b48f8e",
+    "title": "LCSD Winter Funfest: Paolo Nani Teater (Denmark) \"Frida's Journey\" Wordless Clown Theatre (Sai Wan Ho Civic Centre)",
+    "summary": "A wordless one-woman clown show by Denmark's Paolo Nani Teater (about 40 min, no interval). Frida sets off with a hen, a cat and a magical suitcase on a heartwarming journey to find a friend. It is colourful and fast-paced, a great first theatre visit for young children.",
+    "location": "Cultural Activities Hall, Sai Wan Ho Civic Centre, 111 Shau Kei Wan Road, Sai Wan Ho, near Taikoo Shing, Island East (direct access from MTR Sai Wan Ho Station Exit B)",
+    "dateText": "22 Jan 2027 19:30; 23 Jan 2027 15:00, 19:30; 24 Jan 2027 11:00, 14:30, 17:00",
+    "costAge": "Full-time student concession $150, standard $300 (family package discounts available), ages 3+",
+    "costSummary": "$150–$300",
+    "parking": "No public car park at Sai Wan Ho Civic Centre; drivers can use nearby hourly car parks at Yan King Garden, Grand Promenade or Cityplaza (direct access from MTR Sai Wan Ho Station)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Cultural Presentations Section"
+    ]
+  },
+  "康文署-冬日開懷集-偶友街作-糖果屋iv毛毛菌大作戰-合家歡木偶音樂劇-牛池灣文娛中心": {
+    "hash": "b50fd932c017",
+    "title": "LCSD Winter Funfest: 偶友街作 \"Candy House IV: Battle of the Fuzzy Germs\" Family Puppet Musical (Ngau Chi Wan Civic Centre)",
+    "summary": "A new family puppet musical from popular local puppet troupe 偶友街作. Colourful puppetry, original songs and dances, and an interactive story lead kids and adults against the fuzzy germs. It plays in an indoor, air-conditioned theatre, an easy weekend show for families.",
+    "location": "Theatre, Ngau Chi Wan Civic Centre, 11 Clear Water Bay Road, Ngau Chi Wan, Diamond Hill / Choi Hung, Kowloon (direct access from MTR Choi Hung Station Exit B)",
+    "dateText": "11 Dec 2026 19:45; 12 Dec 2026 14:30, 19:45; 13 Dec 2026 14:30, 17:00",
+    "costAge": "Full-time student concession $140, standard $280 (family package discounts available), ages 3+",
+    "costSummary": "$140–$280",
+    "parking": "No public car park at Ngau Chi Wan Civic Centre; drivers can use nearby hourly car parks at Ping Shek Estate, Choi Wan Shopping Centre or along New Clear Water Bay Road (MTR Choi Hung Station is the easiest option)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "LCSD Cultural Presentations Section"
+    ]
+  },
   "康文署-冬日開懷集-厘米概念-小蟻大暴走-跨媒體兒童劇場-香港文化中心": {
     "hash": "c6fe3cf443d2",
     "title": "LCSD Winter FunFest: Centimetre Concept's Ants on the Run, Multimedia Children's Theatre (Hong Kong Cultural Centre)",
@@ -1806,6 +1873,40 @@
     "notes": [],
     "linkLabels": [
       "LCSD Cultural Presentations official website"
+    ]
+  },
+  "康文署-冬日開懷集-巴西鬼馬劇團-搗蛋四人組-喜劇馬戲劇場-親子工作坊-屯門大會堂": {
+    "hash": "a6f8fa72fd4b",
+    "title": "LCSD Winter Funfest: Brazilian comedy troupe \"The Mischievous Four\" Comedy Circus Theatre & Parent-Child Workshop (Tuen Mun Town Hall)",
+    "summary": "Asian premiere! A top Brazilian clown and physical theatre troupe brings a hilarious adventure using wordless physical comedy, a red ladder and everyday props (about 45 min, with a post-show artist talk). A 1-hour parent-child clown and movement workshop runs on the afternoon of 9 Jan (child $90, parent $180).",
+    "location": "Cultural Activities Hall, Tuen Mun Town Hall, 3 Tuen Hi Road, Tuen Mun (about 5 min walk from MTR Tuen Mun Station Exit B)",
+    "dateText": "8 Jan 2027 19:30; 9 Jan 2027 19:30 (parent-child clown and movement workshop at 15:00 the same day); 10 Jan 2027 11:00, 15:00",
+    "costAge": "Full-time student concession $150, standard $300 (family package discounts available), ages 3+ (parent-child workshop ages 6+)",
+    "costSummary": "$150–$300",
+    "parking": "Nearby car parks at Tuen Mun Town Plaza, Tuen Mun Trend Plaza or V city (hourly parking, with free parking for spending)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "19:30 (parent-child clown and movement workshop at 15:00 the same day)"
+    ],
+    "linkLabels": [
+      "LCSD Cultural Presentations Section"
+    ]
+  },
+  "康文署-冬日開懷集-澳洲泡泡實驗室-玩轉太空泡泡show-香港大會堂-大埔文娛中心": {
+    "hash": "74cb635d7634",
+    "title": "LCSD Winter Funfest: Australia's Bubble Lab \"Space Bubble Show\" (Hong Kong City Hall / Tai Po Civic Centre)",
+    "summary": "Winner of Best Children's Show at the Sydney Fringe Festival! Australia's Bubble Lab presents bubble rockets, giant wrap-around bubbles and a grand finale \"Million Bubble Party\" (about 60 min, with bubbles floating over the audience at the end). The Tai Po show on 17 Jan also has parent-child bubble workshops (child $90, parent $180).",
+    "location": "Theatre, Hong Kong City Hall, 5 Edinburgh Place, Central (about 7 min walk from MTR Central Station Exit K) / Auditorium, Tai Po Civic Centre, 12 On Pong Road, Tai Po",
+    "dateText": "13 Jan 2027 19:30; 14 Jan 2027 19:30; 15 Jan 2027 15:30, 19:30 (Hong Kong City Hall); 16 Jan 2027 19:30; 17 Jan 2027 14:30 (Tai Po Civic Centre, with parent-child bubble workshops at 11:00 and 17:00 the same day)",
+    "costAge": "Full-time student concession $110, standard $220–$320 (family package discounts available), ages 3+",
+    "costSummary": "$110–$320",
+    "parking": "Hong Kong City Hall car park (basement, Edinburgh Place) or hourly car parks at Tai Po Mega Mall / Tai Po Centre",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "14:30 (Tai Po Civic Centre and 2 more"
+    ],
+    "linkLabels": [
+      "LCSD Cultural Presentations Section"
     ]
   },
   "康文署-冬日開懷集-韓國-ssak-創意劇團-幻想空間-偶戲劇場-沙田大會堂": {
@@ -2341,6 +2442,21 @@
       "People's Place official site"
     ]
   },
+  "沙田-水泉澳-2026-普邨同慶泉聖誕-香港華人基督教聯會全港分區聯合聖誕報佳音": {
+    "hash": "10bfdc1d5b4a",
+    "title": "Sha Tin Shui Chuen O \"2026 Estate-wide Christmas Celebration\" (Hong Kong Chinese Christian Churches Union District Joint Christmas Carolling)",
+    "summary": "A Christmas community fun day organised by the Hong Kong Chinese Christian Churches Union with Shatin Baptist Church, C&MA Tsun Chu Church, On Lau Kindergarten and several local church schools. Features a parent-child bead art competition (with prizes for 1st to 3rd place), stage performances, and life stories and message sharing. Held in an indoor hall, rain or shine.",
+    "location": "School Hall, TWGHs Tsoi Wing Sing Primary School, Shui Chuen O Estate, Sha Tin (from MTR Sha Tin Wai Station take bus 288 to Shui Chuen O Estate, or take the free shuttle coach from outside Long Chuen House)",
+    "dateText": "19 Dec 2026 14:00–16:30 (free shuttle coach to and from outside Long Chuen House: outbound 13:00–14:00, return 16:30–17:30)",
+    "costAge": "Free admission (registration required; gift for the first 100 registrants), suitable for the whole family",
+    "costSummary": "Free",
+    "parking": "Hourly car park at nearby Shui Chuen O Plaza (or go by bus or the free shuttle coach)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "The Herald (HK edition) event poster and details"
+    ]
+  },
   "沙田-田舍-oikos-farmhouse-聖誕童創大派對-聖誕童創大-boss-市集": {
     "hash": "c6bb9c3a00d5",
     "title": "Sha Tin OIKOS Farmhouse: Christmas Kids Creative Party & Little Boss Market",
@@ -2464,6 +2580,21 @@
       "Harbour City Christmas Togetherness"
     ]
   },
+  "深水埗-dx-設計館-香港設計中心-吃喝-玩樂-吃在當下-免費互動展覽": {
+    "hash": "e203de8e162e",
+    "title": "Sham Shui Po DX Design Experience (Hong Kong Design Centre): Eat & Play \"Eat in the Moment\" Free Interactive Exhibition",
+    "summary": "Hong Kong Design Centre's 2nd-anniversary exhibition, with a \"Virtual Dining Table\" of tabletop projection animations and a \"How Would You Eat?\" interactive experience. It looks at the design ideas behind everyday dining habits like picking up food, passing plates and pouring tea. The venue is indoors and air-conditioned, so families can visit in any weather.",
+    "location": "1/F Experience Gallery, DX, 280 Tung Chau Street, Sham Shui Po / Cheung Sha Wan (about 8 min walk from MTR Sham Shui Po Station Exit C2 or Nam Cheong Station Exit D1)",
+    "dateText": "Now until 29 Mar 2027 (Mon and Wed–Sun 11:00–19:00; closed Tue, open on public holidays)",
+    "costAge": "Free admission, all ages (great for the whole family)",
+    "costSummary": "Free",
+    "parking": "No public car park at DX; drivers can use nearby hourly car parks at Dragon Centre, 南昌薈 or near Tung Chau Street Park",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Design Centre (DX)"
+    ]
+  },
   "深水埗-walk-with-you-小小雙手-大大溫暖-街市愛心剩食回收親子義工行動-加開第二場": {
     "hash": "ad3e28613616",
     "title": "Sham Shui Po Walk With You \"Little Hands, Big Warmth\" Market Food Rescue Parent-Child Volunteering (Extra 2nd Session)",
@@ -2525,6 +2656,54 @@
     "linkLabels": [
       "Green Power Hike official website",
       "Key dates & registration"
+    ]
+  },
+  "漁護署-八仙嶺郊野公園流水響-落羽杉-聖誕免費自然導賞": {
+    "hash": "3111890d0996",
+    "title": "AFCD Pat Sin Leng Country Park Lau Shui Heung \"Bald Cypress\" Christmas Free Nature Guided Tours",
+    "summary": "Three days only over Christmas! Eco-guides are stationed along Lau Shui Heung Reservoir, known as the \"Mirror of the Sky\", explaining the bald cypresses that turn red in winter and the reservoir's ecology. The flat, easy trail around the reservoir is ideal for bringing kids closer to nature over the Christmas holidays (check the weather for outdoor activities).",
+    "location": "Lau Shui Heung Reservoir, Pat Sin Leng Country Park, Fanling, North District (along the route from the Lau Shui Heung Nature Trail entrance arch to the bald cypress grove; from MTR Fanling Station Exit C take green minibus 52B to the Lau Shui Heung Road junction, then walk)",
+    "dateText": "25, 26 and 27 Dec 2026 09:00–16:00",
+    "costAge": "Free, no registration needed, suitable for the whole family",
+    "costSummary": "Free",
+    "parking": "Very few public parking spaces around Lau Shui Heung Reservoir and traffic is often congested on holidays; take green minibus 52B or a taxi from MTR Fanling Station",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Country Park Nature Guided Tours 2026"
+    ]
+  },
+  "漁護署-大欖郊野公園楓香林紅葉特備節目-免費自然導賞-2026-2027": {
+    "hash": "ecc1f469f5e5",
+    "title": "AFCD Tai Lam Country Park Sweet Gum Woods Red Leaves Special Programme & Free Nature Guided Tours (2026–2027)",
+    "summary": "Hong Kong's most popular winter red-leaf walk for families! AFCD runs a red-leaf photo exhibition, game booths and fixed-point eco-guides explaining sweet gum trees at the Sweet Gum Woods. Tai Tong Shan Road is a gentle concrete road, easy for strollers and school-age kids (check the weather and the official red-leaf index for outdoor activities).",
+    "location": "Tai Tong Sweet Gum Woods, Tai Lam Country Park, Yuen Long (take bus K66 from MTR Long Ping Station or Yuen Long town to Tai Tong Shan Road, then walk about 60 mins)",
+    "dateText": "Now until 31 Jan 2027, every Sat, Sun and public holiday 10:30–16:30 (fixed-point sweet gum guided tours: 12 Dec 2026 to 17 Jan 2027, every Sat, Sun and public holiday 10:30–16:00)",
+    "costAge": "Free, no registration needed, suitable for the whole family",
+    "costSummary": "Free",
+    "parking": "Road closures and traffic control usually apply on Tai Tong Shan Road at weekends during the red-leaf season, so driving up is not recommended; park at YOHO MALL in Yuen Long or car parks near Long Ping and take bus K66",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Tai Lam Sweet Gum Woods red-leaf info"
+    ]
+  },
+  "漁護署-體驗自然-郊野公園遊客中心免費親子自然手作坊-12-月環保樹形擺設-1-月豹貓紙手偶-樹葉拓印": {
+    "hash": "d05064496713",
+    "title": "AFCD \"Experience Nature\" Free Family Nature Craft Workshops at Country Park Visitor Centres (Dec: Eco Tree Ornament / Jan: Leopard Cat Paper Puppet & Leaf Printing)",
+    "summary": "AFCD volunteers and staff guide families in making nature conservation crafts. In December, all three centres make an \"Eco Tree Ornament\"; in January 2027 the themes rotate to \"Leopard Cat Paper Puppet\", \"Leaf Printing\" and \"Leaf Name Tag\". Free nature storytelling sessions are also held at weekends.",
+    "location": "Lions Nature Education Centre, Tsiu Hang, Sai Kung (also held at Woodside Biodiversity Education Centre, Quarry Bay and Shing Mun Country Park Visitor Centre)",
+    "dateText": "Now until 31 Jan 2027, every Sat, Sun and public holiday (Lions Centre: Dec weekends and holidays, except 13 and 27 Dec; Woodside: Dec Sat and holidays, Jan Sun and holidays; Shing Mun: Dec and Jan Sun and holidays)",
+    "costAge": "Free admission, no registration needed (walk in, first come first served), suitable for the whole family",
+    "costSummary": "Free",
+    "parking": "Lions Nature Education Centre in Sai Kung has free visitor parking (first come first served); Woodside and Shing Mun Visitor Centre have no public car park, so public transport is recommended",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [
+      "Now until 31 Jan 2027, every Sat + 2 more",
+      "Now until 31 Jan 2027, every Sat + 2 more"
+    ],
+    "linkLabels": [
+      "AFCD \"Experience Nature\" workshops page"
     ]
   },
   "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華": {
@@ -3976,6 +4155,21 @@
       "Union Church Christmas service schedule"
     ]
   },
+  "香港兒童音樂劇團-hkcmt-broadway-express-2026-百老匯之夜-搞事鵝-神奇小盒子-兒童音樂劇": {
+    "hash": "0003e94af2a2",
+    "title": "Hong Kong Children's Musical Theatre (HKCMT): Broadway Express 2026 – A Broadway Night (Kids' Musicals \"The Naughty Goose\" / \"The Magic Little Box\")",
+    "summary": "Child and youth members aged 3–17 perform three original and picture-book-based musicals in Cantonese. The 24 and 27 Dec matinees feature \"The Naughty Goose\", starring 3–4-year-olds (about taking turns and sharing), and \"The Magic Little Box\", a collaboration with Oxfam. A heartwarming show at a family-friendly price.",
+    "location": "Cultural Activities Hall, Sai Wan Ho Civic Centre, 111 Shau Kei Wan Road, Sai Wan Ho, near Taikoo Shing, Hong Kong Island East (direct access from MTR Sai Wan Ho Station Exit B)",
+    "dateText": "21 Dec 2026 20:30–22:00; 22 Dec 2026 20:30–21:45; 23 Dec 2026 20:30–21:45; 24 Dec 2026 11:45–12:45, 16:00–17:00, 20:30–21:45; 27 Dec 2026 11:45–12:45, 16:30–17:30, 20:30–21:30",
+    "costAge": "$160 (same price for adults and children, free seating); no age limit (suitable for the whole family)",
+    "costSummary": "$160",
+    "parking": "Sai Wan Ho Civic Centre has no public car park; drivers can use the hourly car parks at nearby Yan King Garden, Grand Promenade or Cityplaza",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "HKCMT official website"
+    ]
+  },
   "香港公共圖書館-大會堂-新蒲崗-粉嶺-電氣道-12-月免費-聖誕故事大派對-聖誕手工": {
     "hash": "595b4431f106",
     "title": "HK Public Libraries (City Hall / San Po Kong / Fanling / Electric Rd): Free Christmas Story Parties",
@@ -4535,6 +4729,21 @@
     "notes": [],
     "linkLabels": [
       "Noah's Ark Hong Kong \"Noah's Academy Experience Camp\" official page"
+    ]
+  },
+  "馬灣挪亞方舟-職趣童萌派對-小小見習聖誕老人-arktopia-10-大職感任務-星際樂園": {
+    "hash": "d588c5fb66db",
+    "title": "Noah's Ark Hong Kong, Ma Wan: \"Kids' Job Party\" (Little Trainee Santa, ARKtopia 10 Career Missions & Galaxy Playland)",
+    "summary": "A new winter-only \"Kids' Job Party\" with 10 ARKtopia career experiences (Little Trainee Santa, Animal Carer, Tempura Food Replica Maker, and Yutu Lunar Rover Engineer on 25–27 Dec only) plus a space-themed indoor \"Galaxy Playland\". Buy two tickets to get 10 extra game tokens and a HK$100 dining and retail cash voucher.",
+    "location": "Noah's Ark Hong Kong, 33 Pak Yan Road, Ma Wan, Tsuen Wan District (reachable by Park Island bus, ferry, or the Noah's Ark shuttle from Grand Century Place, Mong Kok)",
+    "dateText": "19, 20, 25, 26, 27 Dec 2026 and 1, 2, 3 Jan 2027, 10:00–18:00 (Sat, Sun & public holidays)",
+    "costAge": "Child & senior $158, adult $198 (free for under 3; buy 2 get 1 free when booking on the official website), for ages 3–11 and the whole family",
+    "costSummary": "$158–$198",
+    "parking": "Ma Wan is closed to private cars; drivers can park at Maritime Square or a Tsuen Wan West mall car park, then take the Park Island bus (NR330/NR331/NR332) or ferry",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "Noah's Ark Hong Kong official event page"
     ]
   },
   "馬鞍山-bgca-中心-精靈-bb-聖誕樂-a-17-35-個月": {
