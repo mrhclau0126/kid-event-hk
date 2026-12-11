@@ -1,3 +1,4 @@
+import argparse
 import base64
 import hashlib
 import math
@@ -32,6 +33,8 @@ def to_data_uri(path: Path) -> str:
 
 
 LOGO_URI = to_data_uri(ROOT / "logo-transparent.png")
+BIG_POSTER_BG_PATH = ROOT / "marketing" / "ig-ready" / "xmas-guide-family-bg-4x5.png"
+BIG_POSTER_BG_URI = to_data_uri(BIG_POSTER_BG_PATH)
 MASCOT_FILES = {
     "ticket": ROOT / "mascot-limited.png",
     "weekend": ROOT / "mascot-weekend.png",
@@ -81,10 +84,12 @@ def resolve_photo(src: str, slug: str) -> Path:
 PACKS = [
     {
         "slug": "dec09-kaitak",
-        "big_poster_src": ROOT / "marketing" / "ig-ready" / "daily-dec08-10" / "dec09-kaitak" / "00-big-poster.jpg",
+        "poster_eyebrow": "今日新上架精選 · NEW EVENTS 12/09",
+        "poster_title": "新搵到 8 大焦點特展 × 啟德聖誕攻略",
+        "poster_sub": "免費迪士尼 × 3.6米高達 × M+ 設計展 × 冰上迪士尼",
         "outro_headline": "新搵到 8 大焦點特展<br/>啟德聖誕攻略一次睇晒",
         "outro_sub": "免費迪士尼 · 3.6米高達 · M+ 設計展 · 泊車資訊",
-        "video_indices": [0, 1, 4],  # SOGO Disney, Gundam, M+ Design Ah
+        "video_indices": [0, 1, 2, 3, 4, 5, 6, 7],
         "items": [
             {
                 "num": "01",
@@ -194,10 +199,12 @@ PACKS = [
     },
     {
         "slug": "dec10-outdoor",
-        "big_poster_src": ROOT / "marketing" / "ig-ready" / "daily-dec08-10" / "dec10-outdoor" / "00-big-poster.jpg",
+        "poster_eyebrow": "今日新上架精選 · NEW EVENTS 12/10",
+        "poster_title": "新搵到 8 大農莊 × 戶外歷奇 × 手作坊",
+        "poster_sub": "免費餵羊農莊 × 林村小農夫 × 獨木舟 × LEGO 版畫",
         "outro_headline": "8 大農莊 × 戶外歷奇<br/>週末帶小朋友親親大自然",
         "outro_sub": "免費餵羊農莊 · 獨木舟生態遊 · $30 康文署宿營",
-        "video_indices": [0, 2, 5],  # Green Park, Herbs Country, Mangrove Kayak
+        "video_indices": [0, 1, 2, 3, 4, 5, 6, 7],
         "items": [
             {
                 "num": "01",
@@ -307,10 +314,12 @@ PACKS = [
     },
     {
         "slug": "dec11-sat",
-        "big_poster_src": ROOT / "marketing" / "ig-ready" / "weekend-dec12-13" / "2026-12-12-sat-highlight.jpg",
-        "outro_headline": "12月12日（六）週末精選<br/>全港 288+ 親子活動免費睇",
+        "poster_eyebrow": "2026 週末親子精選 · SATURDAY HIGHLIGHT",
+        "poster_title": "12月12日（六）必去 8 大親子亮點",
+        "poster_sub": "星期六限定 · 市集 × 姆明見面會 × 親親小馬",
+        "outro_headline": "12月12日（六）週末精選<br/>全港 300+ 親子活動免費睇",
         "outro_sub": "親親小馬 · 車尾箱市集 · 免費見姆明＆飄雪",
-        "video_indices": [0, 1, 3],  # Shatin Pony, Car Boot Market, PopCorn Moomin
+        "video_indices": [0, 1, 2, 3, 4, 5, 6, 7],
         "items": [
             {
                 "num": "01",
@@ -420,10 +429,12 @@ PACKS = [
     },
     {
         "slug": "dec12-sun",
-        "big_poster_src": ROOT / "marketing" / "ig-ready" / "weekend-dec12-13" / "2026-12-13-sun-highlight.jpg",
-        "outro_headline": "12月13日（日）零重複精選<br/>全港 288+ 親子活動免費睇",
+        "poster_eyebrow": "2026 週末親子精選 · SUNDAY HIGHLIGHT",
+        "poster_title": "12月13日（日）必去 8 大親子亮點",
+        "poster_sub": "星期日限定 · 耿鬼首登場 × 氣球巡遊 × 露天市集",
+        "outro_headline": "12月13日（日）零重複精選<br/>全港 300+ 親子活動免費睇",
         "outro_sub": "耿鬼香港首登場 · 企鵝氣球巡遊 · 愉景灣市集",
-        "video_indices": [0, 1, 2],  # Festival Walk Pokemon, Discovery Bay, Aberdeen Penguin
+        "video_indices": [0, 1, 2, 3, 4, 5, 6, 7],
         "items": [
             {
                 "num": "01",
@@ -808,6 +819,310 @@ def build_card_html(item: dict, photo_path: Path, mascot_key: str, overlay_only:
 """
 
 
+def build_big_poster_html(pack: dict, photo_paths: list[Path]) -> str:
+    cards_html = []
+    for item, p in zip(pack["items"], photo_paths):
+        uri = to_data_uri(p)
+        badge_cls = "free" if item["is_free"] else "paid"
+        badge_txt = "免費" if item["is_free"] else "門票"
+        # Keep full date_pill so multi-date events & ticket/deadline info show on the big poster
+        short_loc = item["location"].split("（")[0].strip()
+        short_date = item["date_pill"].strip()
+        cards_html.append(f"""
+        <div class="ev-card">
+          <div class="thumb-wrap">
+            <img src="{uri}" style="object-position: {item['pos']};" />
+            <span class="badge {badge_cls}">{badge_txt}</span>
+          </div>
+          <div class="ev-info">
+            <div class="ev-top">
+              <div class="ev-title">{item['title']}</div>
+              <span class="dist-tag">{item['district']}</span>
+            </div>
+            <div class="ev-meta">
+              <div class="ev-row"><span class="ico pin">{SVG_PIN}</span><span class="txt">{short_loc}</span></div>
+              <div class="ev-row"><span class="ico clk">{SVG_CLOCK}</span><span class="txt">{short_date}</span></div>
+            </div>
+          </div>
+        </div>
+        """)
+    cards_joined = "\n".join(cards_html)
+    return f"""<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8" />
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: {W}px;
+    height: {H}px;
+    overflow: hidden;
+    font-family: "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0D3320;
+  }}
+  .poster {{
+    position: relative;
+    width: {W}px;
+    height: {H}px;
+    overflow: hidden;
+  }}
+  /* Exact 1080x1350 distortion-free 4:5 background — NEVER stretch! */
+  .bg-img {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }}
+  .top-readability {{
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 235px;
+    background: linear-gradient(180deg, rgba(8, 28, 18, 0.56) 0%, rgba(8, 28, 18, 0.64) 68%, rgba(8, 28, 18, 0) 100%);
+  }}
+  .frame {{
+    position: absolute;
+    inset: 18px;
+    border: 1.5px solid rgba(255, 224, 150, 0.34);
+    border-radius: 26px;
+    pointer-events: none;
+    z-index: 5;
+  }}
+  .header {{
+    position: relative;
+    z-index: 10;
+    padding-top: 52px;
+    text-align: center;
+  }}
+  .eyebrow {{
+    display: inline-block;
+    padding: 6px 24px;
+    border-radius: 999px;
+    background: rgba(14, 38, 24, 0.84);
+    border: 1px solid rgba(255, 214, 128, 0.55);
+    color: #FFE4A8;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }}
+  .main-title {{
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFDF7;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
+    margin-bottom: 8px;
+  }}
+  .sub-title {{
+    font-size: 21px;
+    font-weight: 700;
+    color: #FFE099;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
+    letter-spacing: 0.03em;
+  }}
+  .grid {{
+    position: relative;
+    z-index: 10;
+    margin: 18px 34px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 14px;
+  }}
+  .ev-card {{
+    background: rgba(252, 249, 240, 0.96);
+    border-radius: 18px;
+    padding: 9px 11px;
+    height: 114px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+  }}
+  .thumb-wrap {{
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 13px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #1C2520;
+  }}
+  .thumb-wrap img {{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }}
+  .badge {{
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.3;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }}
+  .badge.free {{ background: #1F8A5B; }}
+  .badge.paid {{ background: #D9452C; }}
+  .ev-info {{
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2px 0;
+  }}
+  .ev-top {{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }}
+  .ev-title {{
+    font-size: 18px;
+    font-weight: 900;
+    color: #16261E;
+    line-height: 1.24;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }}
+  .dist-tag {{
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 7px;
+    background: #E2F1EC;
+    color: #1B6B52;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }}
+  .ev-meta {{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }}
+  .ev-row {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #46574F;
+    line-height: 1.25;
+  }}
+  .ev-row .txt {{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }}
+  .ico {{
+    display: inline-flex;
+    flex-shrink: 0;
+    color: #C85A32;
+  }}
+  .ico.clk {{ color: #266A52; }}
+  .ico svg {{ width: 14px; height: 14px; }}
+  .footer-bar {{
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    bottom: 24px;
+    height: 76px;
+    border-radius: 20px;
+    background: rgba(11, 33, 21, 0.92);
+    border: 1px solid rgba(255, 224, 150, 0.34);
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }}
+  .foot-left {{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }}
+  .foot-logo {{
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }}
+  .foot-title {{
+    font-size: 21px;
+    font-weight: 900;
+    color: #FAF8F2;
+    letter-spacing: 0.02em;
+  }}
+  .foot-sub {{
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(250, 248, 242, 0.78);
+    margin-top: 2px;
+  }}
+  .foot-right {{
+    text-align: right;
+  }}
+  .url-badge {{
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: #F4DB8D;
+    color: #16261E;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }}
+  .foot-note {{
+    font-size: 12px;
+    color: rgba(250, 248, 242, 0.65);
+    margin-top: 3px;
+  }}
+</style>
+</head>
+<body>
+  <div class="poster">
+    <img class="bg-img" src="{BIG_POSTER_BG_URI}" />
+    <div class="top-readability"></div>
+    <div class="frame"></div>
+    <div class="header">
+      <div class="eyebrow">{pack['poster_eyebrow']}</div>
+      <div class="main-title">{pack['poster_title']}</div>
+      <div class="sub-title">✦ {pack['poster_sub']} ✦</div>
+    </div>
+    <div class="grid">
+      {cards_joined}
+    </div>
+    <div class="footer-bar">
+      <div class="foot-left">
+        <img class="foot-logo" src="{LOGO_URI}" />
+        <div>
+          <div class="foot-title">GO KIDS HK · 全站 300+ 親子活動</div>
+          <div class="foot-sub">輕鬆計劃，把時間留給孩子。</div>
+        </div>
+      </div>
+      <div class="foot-right">
+        <div class="url-badge">GoKids-hk.com</div>
+        <div class="foot-note">詳情以主辦方最新公佈為準</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_outro_html(headline: str, sub: str) -> str:
     return f"""<!doctype html>
 <html lang="zh-HK">
@@ -911,7 +1226,7 @@ def draw_story_progress(frame_rgb: np.ndarray, scene_idx: int, scene_progress: f
     return out
 
 
-def build_pack(pack: dict, logo_pil: Image.Image) -> None:
+def build_pack(pack: dict, logo_pil: Image.Image, big_poster_only: bool = False) -> None:
     slug = pack["slug"]
     pack_dir = OUT_BASE / slug
     pack_dir.mkdir(parents=True, exist_ok=True)
@@ -928,20 +1243,30 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
         photo_paths.append(p)
     print(f"[{slug}] MD5 dedupe PASSED (8/8 unique photos)")
 
-    # 2. Copy Big Poster as 00-big-poster.jpg
-    shutil.copy2(pack["big_poster_src"], pack_dir / "00-big-poster.jpg")
+    if big_poster_only:
+        big_poster_html = build_big_poster_html(pack, photo_paths)
+        big_poster_png = pack_dir / "00-big-poster.png"
+        render_html_to_png(big_poster_html, big_poster_png, False)
+        Image.open(big_poster_png).convert("RGB").save(pack_dir / "00-big-poster.jpg", "JPEG", quality=93)
+        print(f"[{slug}] Big poster updated!")
+        return
 
-    # 3. Render 8 Static V2 Magazine Cards + 3 Transparent Video Overlays + 1 Outro in parallel
+    # 2. Render Distortion-Free 4:5 Big Poster + 8 Static V2 Cards + ALL 8 Video Overlays + 1 Outro in parallel
+    video_indices = pack.get("video_indices") or list(range(len(pack["items"])))
     jobs = []
+    big_poster_html = build_big_poster_html(pack, photo_paths)
+    big_poster_png = pack_dir / "00-big-poster.png"
+    jobs.append((big_poster_html, big_poster_png, False))
+
     for idx, item in enumerate(pack["items"]):
-        mascot_k = MASCOT_CYCLE[idx]
+        mascot_k = MASCOT_CYCLE[idx % len(MASCOT_CYCLE)]
         html = build_card_html(item, photo_paths[idx], mascot_k, overlay_only=False)
         out_png = pack_dir / f"{item['num']}-card.png"
         jobs.append((html, out_png, False))
 
-    for v_pos, item_idx in enumerate(pack["video_indices"]):
+    for v_pos, item_idx in enumerate(video_indices):
         item = pack["items"][item_idx]
-        ov_html = build_card_html(item, photo_paths[item_idx], MASCOT_CYCLE[item_idx], overlay_only=True)
+        ov_html = build_card_html(item, photo_paths[item_idx], MASCOT_CYCLE[item_idx % len(MASCOT_CYCLE)], overlay_only=True)
         jobs.append((ov_html, pack_dir / f"_ov_{v_pos}.png", True))
 
     outro_html = build_outro_html(pack["outro_headline"], pack["outro_sub"])
@@ -949,6 +1274,9 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
 
     with ThreadPoolExecutor(max_workers=6) as ex:
         list(ex.map(lambda j: render_html_to_png(j[0], j[1], j[2]), jobs))
+
+    # Save crisp JPG for Big Poster
+    Image.open(big_poster_png).convert("RGB").save(pack_dir / "00-big-poster.jpg", "JPEG", quality=93)
 
     # Convert static PNGs to crisp JPGs & assemble 4x2 QA contact sheet
     sheet = Image.new("RGB", (4 * 540, 2 * 675), (18, 22, 29))
@@ -961,11 +1289,13 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
         sheet.paste(thumb, ((idx % 4) * 540, (idx // 4) * 675))
     sheet.save(pack_dir / "qa-contact-sheet.jpg", "JPEG", quality=88)
 
-    # 4. Composite 9.2s 30fps Animated MP4 Video
-    video_mascots = [load_rgba_resized(MASCOT_FILES[k], 150) for k in ("ticket", "weekend", "calendar")]
+    # 4. Composite Full 8-Event Animated MP4 Video (ALL 8 events 01->08 + Outro, ~16.2s, 30fps)
+    total_scenes = len(video_indices)
+    mascot_cache = {k: load_rgba_resized(v, 150) for k, v in MASCOT_FILES.items()}
+    video_mascots = [mascot_cache[MASCOT_CYCLE[item_idx % len(MASCOT_CYCLE)]] for item_idx in video_indices]
     overlays = []
     photos_bgr = []
-    for v_pos, item_idx in enumerate(pack["video_indices"]):
+    for v_pos, item_idx in enumerate(video_indices):
         ov_p = pack_dir / f"_ov_{v_pos}.png"
         overlays.append(np.array(Image.open(ov_p).convert("RGBA")))
         ov_p.unlink(missing_ok=True)
@@ -976,8 +1306,8 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
     outro_rgb = np.array(Image.open(outro_p).convert("RGB"))
     outro_p.unlink(missing_ok=True)
 
-    scene_sec, outro_sec = 2.8, 1.6
-    scene_frames, outro_frames, xfade = int(scene_sec * FPS), int(outro_sec * FPS), 8
+    scene_sec, outro_sec = 2.0, 1.8
+    scene_frames, outro_frames, xfade = int(scene_sec * FPS), int(outro_sec * FPS), 6
     rng = np.random.default_rng(abs(hash(slug)) % 10000)
     motes = [
         (rng.uniform(40, W - 40), rng.uniform(40, 620), rng.uniform(2.0, 4.8), rng.uniform(18, 42), rng.uniform(0, 6.28))
@@ -987,7 +1317,7 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
     def render_sc(v_pos: int, lf: int, gt: float) -> np.ndarray:
         p = lf / max(1, scene_frames - 1)
         ep = ease_in_out_sine(p)
-        zm = 1.02 + 0.11 * ep
+        zm = 1.02 + 0.10 * ep
         cy = 0.38 + 0.05 * ep
         canvas = np.full((H, W, 3), (18, 22, 29), dtype=np.uint8)
         hero = ken_burns_crop(photos_bgr[v_pos], W, 760, 0.50, cy, zm)
@@ -1000,8 +1330,8 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
             cv2.circle(mote_layer, (mx, my), int(r), (255, 245, 220), -1, lineType=cv2.LINE_AA)
         canvas[:700] = cv2.addWeighted(mote_layer, 0.28, canvas[:700], 0.72, 0)
 
-        enter_p = min(1.0, lf / 14.0)
-        slide_dy = int((1.0 - ease_out_cubic(enter_p)) * 40)
+        enter_p = min(1.0, lf / 12.0)
+        slide_dy = int((1.0 - ease_out_cubic(enter_p)) * 36)
         canvas = alpha_blend_rgba(canvas, overlays[v_pos], dx=0, dy=slide_dy, opacity=ease_out_cubic(enter_p))
 
         # Bouncing Smiley mascot
@@ -1020,7 +1350,7 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
             dy=(588 + bob_y) - rot.height // 2,
             opacity=min(1.0, lf / 8.0),
         )
-        return draw_story_progress(canvas, v_pos, p, total_scenes=3)
+        return draw_story_progress(canvas, v_pos, p, total_scenes=total_scenes)
 
     def render_outro(lf: int, gt: float) -> np.ndarray:
         canvas = outro_rgb.copy()
@@ -1042,7 +1372,7 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
 
     clips = []
     t_cur = 0.0
-    for v_pos in range(3):
+    for v_pos in range(total_scenes):
         clips.append([render_sc(v_pos, f, t_cur + f / FPS) for f in range(scene_frames)])
         t_cur += scene_sec
     clips.append([render_outro(f, t_cur + f / FPS) for f in range(outro_frames)])
@@ -1062,20 +1392,26 @@ def build_pack(pack: dict, logo_pil: Image.Image) -> None:
         codec="libx264",
         pix_fmt_out="yuv420p",
         macro_block_size=2,
-        output_params=["-crf", "18", "-preset", "medium", "-movflags", "+faststart"],
+        output_params=["-crf", "20", "-preset", "medium", "-movflags", "+faststart"],
     )
     writer.send(None)
     for fr in frames:
         writer.send(fr.tobytes())
     writer.close()
-    print(f"[{slug}] DONE! 8 cards + QA sheet + MP4 ({mp4_path.stat().st_size / (1024*1024):.2f} MB)")
+    dur_s = len(frames) / FPS
+    print(f"[{slug}] DONE! Big poster + 8 cards + QA sheet + {total_scenes}-scene MP4 ({dur_s:.1f}s, {mp4_path.stat().st_size / (1024*1024):.2f} MB)")
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", help="Only build specified pack slugs")
+    ap.add_argument("--big-poster-only", action="store_true", help="Only re-render 00-big-poster")
+    args = ap.parse_args()
     logo_pil = load_rgba_resized(ROOT / "logo-transparent.png", 290)
-    for pack in PACKS:
-        build_pack(pack, logo_pil)
-    print("ALL 4 V2 PACKS BUILT SUCCESSFULLY!")
+    selected = [p for p in PACKS if not args.only or p["slug"] in args.only]
+    for pack in selected:
+        build_pack(pack, logo_pil, big_poster_only=args.big_poster_only)
+    print(f"BUILT {len(selected)} PACK(S) SUCCESSFULLY!")
 
 
 if __name__ == "__main__":

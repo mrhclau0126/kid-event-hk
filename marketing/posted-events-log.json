@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:15:00+08:00",
+  "updatedAt": "2026-12-11T16:15:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -91,6 +91,23 @@
         "official-photos/20261201-greenhub-xmas.jpg",
         "mtr-hunghom-rail",
         "official-photos/20261201-cbf-awe.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "theme": "新發現 8 大活動（5 個免費）× $13 萬宜地質營＆提早報名提醒",
+      "channels": ["threads", "facebook", "instagram"],
+      "scheduledTime": "2026-12-13T18:00:00+08:00",
+      "instagramScheduledTime": "2026-12-13T18:20:00+08:00",
+      "images": [
+        "official-photos/mtr-parts-of-the-everyday-2026.jpg",
+        "official-photos/harbourcity-cloverwood-2026.jpg",
+        "official-photos/jccac-dramagic-winter-story-box-2026.jpg",
+        "official-photos/dx-eat-in-the-moment-2026.jpg",
+        "official-photos/afcd-nature-workshops-2026.jpg",
+        "official-photos/joypolis-sports-angry-birds-2026.jpg",
+        "official-photos/mplus-myths-and-monsters-2026.jpg",
+        "official-photos/lcsd-lmhv-geopark-high-island-tour-2027.jpg"
       ]
     }
   ]

@@ -4,7 +4,7 @@
 > 「一齊排，寫入 memory 唔駛問，要自我學習，睇返人地點寫既爆 post，自己學，tune。圖片同字都係。」「寫入 vault，參考網上爆 post 教學。」
 >
 > **Obsidian Vault 主記憶庫（跨 Agent 共用）**：
-> `C:\Users\info\HKmisting Dropbox\lau gilbert\hkm ai vault\Build App Knowledge\20 - GO KIDS HK 社群爆 Post 實戰手冊 (Threads IG FB 自我學習).md`（已連結至 `00 - START HERE.md`）。
+> `C:\Users\info\HKmisting Dropbox\lau gilbert\hkm ai vault\Build App Knowledge\06 個人\31 - GO KIDS HK 社群爆 Post 實戰手冊 (Threads IG FB 自我學習).md`（已連結至 `00 - START HERE.md`）。
 
 ---
 
@@ -104,15 +104,35 @@
 > 3. **FB 外連降權 A/B 測試（12/13 起執行）**：下批 12/13（日）18:00 FB 主文移除 `https://` 可點擊連結，改寫「Google 搜尋 GoKids-hk.com」，實測能否重返 15–20+ Impressions。
 > 4. **順手提醒**：Buffer `Community` 顯示有 **1 則未回覆留言／提及**，建議 Gilbert 抽空回覆以拉高互動權重。
 
+### 2026-12-11 覆盤（近 3 日 12/8–12/10，已發佈 41 篇｜⚠️ Buffer Queue 累積 2 則 IG Spam 誤報失敗卡）
+| 貼文類型 | 平台 | 圖片形式 | 實測表現（截至 12/11 16:00） | 洞察與結論 |
+|---|---|---|---|---|
+| **12/10 18:06 農莊 × 戶外歷奇 × 手作坊** | IG | **10 媒體（雜誌風＋動態短片）** | **🔥 15 Views・5 Reach・1 Save（20% Eng）**（`Published via Instagram`）；⚠️ Buffer 18:00 卡再報 `potential spam` | **刷新 IG 歷史最高 Views ＋ 首個 Save！** 證明 10 媒體雜誌風輪播喺 IG 收藏與觸及遠勝單圖；但連續兩日 18:00 同秒同文案均觸發 Buffer IG Spam 警告，今批 12/13 起正式落實 IG 延後 20 分鐘（18:20）＋獨立開頭文案 |
+| **12/9 18:05 8 大焦點特展 × 啟德聖誕攻略** | Threads / IG | **10 媒體（雜誌風＋動態短片）** | Threads 續飆至 **🔥 340 Views・2 Reactions・1 Comment**；IG 升至 **12 Views・3 Reach** | 10 媒體高對比雜誌風＋迪士尼／高達／M+ 強 IP 組合長尾爆發力極強，直逼 12/8 冠軍帖 |
+| **12/8 18:04 新上架 8 大 STEM × AI（7 個免費）** | Threads | 9 圖橫掃＋2 則串文 | **🔥 377 Views・2 Reactions・4 Comments（2% Eng）** | 續居近期 Threads 冠軍；同晚 20:31 第 2 帖僅 **88 Views**（落後 **4.3 倍**），繼續堅守「每日只發 1 篇最強旗艦帖」 |
+| **12/10 18:04 農莊 × 戶外歷奇 × 手作坊** | Threads | 10 媒體＋2 則串文 | **96 Views・1 Reaction・1 Comment（2% Eng）** | 明顯低於 12/8（377）與 12/9（340）！拆因：① 僅 1 個免費（其餘多屬收費戶外團）；② 連續 3 日重複用「新上架 8 大…」同一開頭疲勞 → **12/13 立即輪換 Hook #3（香港爸爸私藏視角）＋拉高至 5/8 免費＋強 IP（港鐵、海港城、Angry Birds、M+ 哥斯拉、$13 萬宜營）** |
+| **12/8–12/10 Facebook Page 三帖** | FB Page | 9 圖相簿（主文含 `https://`） | 12/8：**1 Imp**；12/9：**2 Imp・1 Reach**；12/10：**1 Imp・1 Reach** | 連三帖主文帶 `https://GoKids-hk.com` 均停喺 0–2 Imp；**12/13 18:00 FB 正式啟動 A/B 測試**，移除主文 `https://` 外連，改寫純文字「Google 搜尋 GoKids-hk.com」驗證曝光反彈 |
+
+> **2026-12-11 自學調優與自動排程動作**：
+> 1. **今日（12/11 20:00 週六 Highlight）及明日（12/12 20:00 週日 Highlight）三平台已排齊**：嚴守「不於同晚加發第 2 帖」原則避免分流。
+> 2. **自動填補下一個空檔 — 12/13（日）三平台旗艦帖（10 媒體新標準）**：整合 12/11 今朝新上架 10 項活動（港鐵退役列車展、JCCAC 免費繪本節、JOYPOLIS × Angry Birds、M+ 神話與怪獸）＋12/9 精選免費活動（海港城 b.wing、DX 設計館、漁護署手作坊）＋$13 康文署萬宜地質營（12/20 截表）及加碼臨近截止提示（挪亞方舟 12/13 23:59、中央圖書館 12/13 開報、YMCA 12/14、西九充氣嘉年華早鳥 12/17）。
+> 3. **落實 3 項實戰升級**：① **IG 排 18:20（延後 20 分鐘）＋Video 拖至 Slide 1＋獨立 Hook #1 開頭＋Bio 連結**防 Spam；② **Threads 輪換 Hook #3（481 字無外連）＋2/2 附連結與 `@harbourcity 🙌`**；③ **FB 9 圖相簿移除 `https://` 外連做 A/B 實測**。
+> 4. **提醒 Gilbert 清理 2 則失敗卡（切勿 Retry）**：Queue 中 `Dec 9 6:00 PM` 及 `Dec 10 6:00 PM` 兩則 IG 失敗卡實際已於 IG 上架（各獲 12 & 15 Views），刪除即可騰出 2/10 排程位；另 `Community` 仍有 1 則未回覆留言。
+
 ---
 
 ## 3. 爆 Post 自學準則（圖片 ＋ 文案 雙軌持續 Tune）
 
 ### A. 圖片視覺調優規則（Visual Tuning）
-1. **黃金 9 圖公式：`1 張大 Poster（總覽）＋ 8 張對應活動官方 Poster 圖`（Gilbert 2026-12-05 定案鐵律）**：
-   - **Slide 1（必放首位）**：`1080×1350` 4:5 **大 Poster（一圖 8 格懶人包）**，用已批核嘅「一家三口＋聖誕帽 GO KIDS Smiley」底圖＋主辦方真官方相 → 一眼吸睛、高 Save & Share 率！
-   - **Slides 2–9（8 張雜誌風高清活動卡｜參考 `@gottago_hk` 2026-12-09 升級）**：按 **01→08 嚴格對齊**，採用 **上半 55% 全幅官方大圖（左上 `GO KIDS HK` 標誌）＋ 下半 45% 深色高對比雜誌資訊區**（亮色大編號 `01`–`08` ＋ 高對比日期膠囊 ＋ 白色大字標題 ＋ 2–3 行香港爸媽精煉亮點簡介 ＋ 底部地點/時間/收費三欄），確保連 Threads 細縮圖都字字清晰、拉高 Share 與停留時間！
-   - **動態短片混播（Mixed Video + Photo Carousel）**：可喺 Carousel 混插 1–2 段 6–10 秒自動生成 MP4 動態卡（會郁嘅 GO KIDS Smiley 公仔＋Ken Burns 鏡頭推進＋清晰大字字幕），突破純靜態圖流量天花板；Threads 內文識郁貼圖／音樂條則為手機 App 原生功能（Buffer API 未支援）。
+1. **黃金 10 媒體公式（2026-12-11 Gilbert 修正定案鐵律）**：
+   - **Threads & Instagram（10 件媒體，Video 必放第 1 位！）**：
+     - **Slide 1（必放首位｜完整 8 活動動態短片）**：`00-motion-reel.mp4`（`1080×1350` 4:5 · 30fps · ~16.2 秒），**必須包含齊晒全部 8 個活動（`01` → `08` 一個都唔少）＋ 識郁 GO KIDS Smiley 公仔 ＋ 頂部 8 格進度條 ＋ 品牌結尾頁**！嚴禁只剪 3 個活動（唔齊會被家長問「其餘活動去咗邊」）。
+     - **Slide 2（零變形總覽大 Poster）**：`00-big-poster.jpg`（`1080×1350` 4:5 **一圖 8 格懶人包**），**必須使用已裁切好嘅真 4:5 無變形底圖 `marketing/ig-ready/xmas-guide-family-bg-4x5.png`（`1080×1350`）**，嚴禁將原本 2:3（`1024×1536`）嘅 `xmas-guide-family-bg-gpt.png` 直接拉闊壓扁成 4:5（會令 Smiley、摩天輪同人物橫向變形 20%！）；8 張縮圖一律用 `object-fit: cover` 零變形。
+     - **Slides 3–10（8 張雜誌風高清活動卡｜參考 `@gottago_hk` 2026-12-09 升級）**：按 **01→08 嚴格對齊**，採用 **上半 55% 全幅官方大圖（左上 `GO KIDS HK` 標誌）＋ 下半 45% 深色高對比雜誌資訊區**（亮色大編號 `01`–`08` ＋ 高對比日期膠囊 ＋ 白色大字標題 ＋ 2–3 行香港爸媽精煉亮點簡介 ＋ 底部地點/時間/收費三欄），確保連 Threads 細縮圖都字字清晰、拉高 Share 與停留時間！
+   - **Facebook Page（9 張相簿）**：因 Buffer / FB 單帖不支援混插影片＋相片，FB 用 `Slide 1 零變形大 Poster` ＋ `Slides 2–9 雜誌風活動卡（01→08）`。
+   - **Buffer 平台限制實測（2026-12-11）**：
+     - **Instagram**：喺 Buffer 上載完 10 件媒體後，將 Video 拖去第 1 格再按 Save，Buffer 會**正常保留 Video 喺 Slide 1**（留意：單獨先上載 MP4 會觸發 IG 自動切換做 Reel，要先切返 `Post` 模式先可以再加 9 張圖）。
+     - **Threads**：Buffer 嘅 Threads 後端會分開存 `images[]` 同 `video`，即使喺介面將 Video 拖去第 1 格，Save 後 Buffer 都會自動將 9 張圖排喺 Video 前面。如要在 Threads 強制 Video 放第 1 格，須將 **Video 單獨放主帖（1/3）**、9 張圖放回覆（2/3），或經 Threads 原生 API／App 發佈。
    - **App Screenshot 限制**：唔好再用 4–9 張 App 截圖頂替活動圖！如需展示 App 功能，最多只加 **1 張**（或單獨開 App 介紹帖）。
 2. **圖文順序 100% 嚴格對齊鐵律**：
    - **絕不可「文不對圖」**：貼文清單 #1–#8 嘅次序必須同大 Poster（01→08）以及第 2–9 張獨立活動 Poster 圖 **100% 一一對應**！出帖前必須逐項核對次序。
