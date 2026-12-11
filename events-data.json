@@ -93,12 +93,17 @@
         "count": 19
       },
       {
+        "name": "新增-2026-12-11.md",
+        "updated": "2026年12月11日",
+        "count": 10
+      },
+      {
         "name": "活動清單.md",
         "updated": "2026年12月2日（星期三）（香港時間）",
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-10T11:00:14.201Z"
+    "syncedAt": "2026-12-11T02:10:51.254Z"
   },
   "events": [
     {
@@ -18060,6 +18065,560 @@
       "imageUrl": "./official-photos/starry-learning-xmas-ai-workshops-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://starrylearning.com/workshops/themed-workshops"
+    },
+    {
+      "id": "油麻地-奧運-屋宇署-樓宇安全周-2026-屋宇署開放日-無人機操作體驗-13-大遊戲攤位",
+      "title": "油麻地／奧運 屋宇署「樓宇安全周 2026」屋宇署開放日（無人機操作體驗＋13 大遊戲攤位）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "展覽",
+        "NGO／社區",
+        "不限"
+      ],
+      "dateText": "2026年12月12日 12:00–17:00",
+      "location": "旺角／奧運油麻地海庭道 11 號西九龍政府合署北座屋宇署總部地下大堂（港鐵奧運站 D3 出口步行約 6 分鐘／油麻地站步行約 10 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "政府合署不設公眾停車場，駕車可泊鄰近奧海城二期、奧海城三期或海富苑時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（展覽及遊戲攤位無須預先登記；同日二樓 4 場公眾專題講座免費但須預先網上登記），適合一家大小",
+      "costSummary": "免費",
+      "summary": "屋宇署年度開放日設 13 個互動展覽及遊戲攤位，涵蓋無人機操作體驗（親身感受以無人機及 AI 勘察樓宇外牆）、流動指揮車、消防處消防安全、土力工程處斜坡保養及渠管健康等，室內舉行不怕天氣，寓教於樂。",
+      "links": [
+        {
+          "label": "屋宇署「樓宇齊愛護」活動專頁",
+          "url": "https://www.careyourbuilding.bd.gov.hk/tc/events_publicity/100.html"
+        }
+      ],
+      "sourceLabel": "屋宇署「樓宇齊愛護」活動專頁",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–17:00",
+      "imageUrl": "./official-photos/bd-building-safety-week-open-day-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.careyourbuilding.bd.gov.hk/tc/events_publicity/100.html"
+    },
+    {
+      "id": "大角咀西九匯-基督教家庭服務中心-cfsc-we-green-零廢禮遇-綠享佳節-esg-聖誕綠色市集",
+      "title": "大角咀西九匯 基督教家庭服務中心（CFSC）× We Green：《零廢禮遇・綠享佳節》ESG 聖誕綠色市集",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集",
+        "NGO／社區",
+        "不限"
+      ],
+      "dateText": "2026年12月12日 10:30–17:30",
+      "location": "旺角／奧運大角咀櫻桃街 38 號西九匯（West 9 Zone）1 樓中庭 Cherry Hub（港鐵奧運站 C5 出口步行約 4 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "鄰近西九匯、奧海城二期或櫻桃街附近時租停車場（乘港鐵奧運站直達最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（完成攤位遊戲任務可免費兌換 We Green 學員現場即製爆谷），適合一家大小",
+      "costSummary": "免費",
+      "summary": "由基督教家庭服務中心（CFSC）旗下 CFSC GREEN 及 We Green 主辦嘅室內零廢聖誕親子市集，匯聚多間本地非牟利社福團體手作創意攤位、舊物回收互動遊戲、免費爆谷補給站及 Unbox 減廢快閃特賣區，帶小朋友開心玩遊戲兼學減廢。",
+      "links": [
+        {
+          "label": "etnet 活動詳情（CFSC GREEN × We Green）",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/6248/%E5%A4%A7%E8%A7%92%E5%92%80%E8%A5%BF%E4%B9%9D%E5%8C%AF%EF%BD%9C%E3%80%90%E9%9B%B6%E5%BB%A2%E7%A6%AE%E9%81%87%E3%80%80%E7%B6%A0%E4%BA%AB%E4%BD%B3%E7%AF%80%E3%80%91ESG+%E8%81%96%E8%AA%95%E7%B6%A0%E8%89%B2%E5%B8%82%E9%9B%86"
+        }
+      ],
+      "sourceLabel": "etnet 活動詳情（CFSC GREEN × We Green）",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–17:30",
+      "imageUrl": "./official-photos/west-9-zone-esg-christmas-market-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/6248/%E5%A4%A7%E8%A7%92%E5%92%80%E8%A5%BF%E4%B9%9D%E5%8C%AF%EF%BD%9C%E3%80%90%E9%9B%B6%E5%BB%A2%E7%A6%AE%E9%81%87%E3%80%80%E7%B6%A0%E4%BA%AB%E4%BD%B3%E7%AF%80%E3%80%91ESG+%E8%81%96%E8%AA%95%E7%B6%A0%E8%89%B2%E5%B8%82%E9%9B%86"
+    },
+    {
+      "id": "中環-香港站-港鐵公司-載造日常-鐵路部件新譯展-退役列車部件創意藝術裝置",
+      "title": "中環／香港站 港鐵公司：《載造日常：鐵路部件新譯展》（退役列車部件創意藝術裝置）",
+      "tags": [
+        "免費",
+        "展覽",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "即日至2026年12月20日（香港站互動體驗區即日至 12 月 20 日；中環站 J 出口「港鐵‧藝術」展廊同步展出）",
+      "location": "中環港鐵香港站中環行人隧道（已付車費區近 C 出口）及中環站 J 出口「港鐵‧藝術」展廊",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "乘港鐵直達最方便；駕車可泊鄰近 ifc mall 或天星碼頭多層時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參觀（香港站展區位於已付車費區內），適合鐵路迷小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "港鐵「ReMADE for GOOD 退役再同行」計劃呈獻雙站聯展，展出逾 600 件退役列車部件（轉棍閘機、紅色扶手環、閃燈路線圖、車廂座椅等）變身成書架、中國象棋檯及互動故事站，室內空調環境，極啱各位小小鐵路迷打卡探索。",
+      "links": [
+        {
+          "label": "etnet 活動詳情（港鐵載造日常展覽）",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/6205/%E6%B8%AF%E9%90%B5%E9%A6%99%E6%B8%AF%E7%AB%99%E5%8F%8A%E4%B8%AD%E7%92%B0%E7%AB%99%EF%BD%9C%E8%BC%89%E9%80%A0%E6%97%A5%E5%B8%B8%EF%BC%9A%E9%90%B5%E8%B7%AF%E9%83%A8%E4%BB%B6%E6%96%B0%E8%AD%AF%E5%B1%95%EF%BC%9A%E7%86%9F%E6%82%89%E7%9A%84%E9%90%B5%E8%B7%AF%E9%83%A8%E4%BB%B6%E9%80%80%E5%BD%B9%E5%86%8D%E5%90%8C%E8%A1%8C%E3%80%80%E9%A6%99%E6%B8%AF%E7%AB%99%E5%8F%8A%E4%B8%AD%E7%92%B0%E7%AB%99%E8%81%AF%E5%B1%95%E3%80%80%E7%B4%B0%E8%AA%AA%E9%80%BE%E5%85%AD%E7%99%BE%E4%BB%B6%E9%80%80%E5%BD%B9%E9%83%A8%E4%BB%B6%E7%9A%84%E7%A4%BE%E5%8D%80%E6%96%B0%E6%95%85%E4%BA%8B"
+        }
+      ],
+      "sourceLabel": "etnet 活動詳情（港鐵載造日常展覽）",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-11",
+        "end": "2026-12-20"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/mtr-parts-of-the-everyday-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hk01.com/%E8%A6%AA%E5%AD%90/60417570/%E6%B8%AF%E9%90%B5%E9%80%80%E5%BD%B9%E9%83%A8%E4%BB%B6%E8%AE%8A%E8%BA%AB%E5%9C%96%E6%9B%B8%E6%9E%B6%E5%8F%8A%E6%A3%8B%E6%9E%B1-%E4%B8%AD%E7%92%B0%E7%AB%99%E5%B1%95%E8%A6%BD%E9%87%8D%E7%8F%BE%E9%90%B5%E8%B7%AF%E5%9B%9E%E6%86%B6%E9%80%A3%E7%B9%AB%E7%A4%BE%E5%8D%80"
+    },
+    {
+      "id": "西沙-go-park-aqua-深涌大埔漁村生態發現之旅-快艇探秘-三門仔魚排手絲釣魚-海鮮午餐",
+      "title": "西沙 GO PARK Aqua：《深涌大埔漁村生態發現之旅》（快艇探秘＋三門仔魚排手絲釣魚＆海鮮午餐）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月12日 10:00–15:00；2026年12月19日 10:00–15:00；2026年12月26日 10:00–15:00；2027年1月2日 10:00–15:00；2027年1月9日 10:00–15:00；2027年1月16日 10:00–15:00；2027年1月23日 10:00–15:00；2027年1月30日 10:00–15:00",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua 集合出發（經深涌草原及三門仔魚排；由港鐵大學站或烏溪沙站轉乘巴士或小巴前往西沙 GO PARK）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "$600／位（已包來回快艇接送、魚排海鮮午餐及手絲釣魚裝備），適合 3 歲或以上",
+      "costSummary": "$600",
+      "summary": "5 小時深度漁村親子生態團（原價 $738），由 GO PARK Aqua 乘快艇出發漫步深涌大草原及三王來朝小堂，再登陸三門仔魚排欣賞本地漁民織網示範、體驗手絲釣魚工作坊兼歎即場魚排海鮮午餐（6 人成團，上限 30 人）。",
+      "links": [
+        {
+          "label": "GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M745CV2N0CWBERPXB5KJAP21D2D1"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26",
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–15:00",
+      "imageUrl": "./official-photos/gopark-aqua-sham-chung-fish-rafts-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M745CV2N0CWBERPXB5KJAP21D2D1"
+    },
+    {
+      "id": "石硤尾-jccac-融樹頭創意藝術文化基金會-藝動聖誕-慈善正向藝術節-冬日故事盒",
+      "title": "石硤尾 JCCAC 融樹頭創意藝術文化基金會：《「藝動聖誕」慈善正向藝術節 — 冬日故事盒》",
+      "tags": [
+        "免費",
+        "文藝",
+        "工作坊",
+        "展覽",
+        "NGO／社區",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月23日 14:30–16:30",
+      "location": "九龍長沙灣／石硤尾白田街 30 號賽馬會創意藝術中心（JCCAC）黑盒劇場（港鐵石硤尾站 C 出口步行約 6 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "JCCAC 不設公眾停車場，駕車可泊鄰近石硤尾邨、白田邨或美荷樓附近時租停車場（乘港鐵最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參與（須經 art-mate 預先網上登記預留名額），適合 3 歲或以上親子家庭",
+      "costSummary": "免費",
+      "summary": "由香港第 88 條註冊慈善機構「融樹頭創意藝術文化基金會」主辦、JCCAC 作藝文夥伴，匯聚 10 位本地初創繪本作家舉行繪本展覽、創作心得及親子遊戲互動分享會（報名時須付可退還之五十元按金，出席後全數退回）。",
+      "links": [
+        {
+          "label": "art-mate 網上報名專頁",
+          "url": "https://www.art-mate.net/doc/102984"
+        }
+      ],
+      "sourceLabel": "art-mate 網上報名專頁",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:30",
+      "imageUrl": "./official-photos/jccac-dramagic-winter-story-box-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/102984"
+    },
+    {
+      "id": "大埔嘉道理農場暨植物園-年輪間的漣漪與脈動-森林脈動-貓頭鷹圖騰鉛筆親子木刻工作坊",
+      "title": "大埔嘉道理農場暨植物園：《年輪間的漣漪與脈動》｜森林脈動：貓頭鷹圖騰鉛筆親子木刻工作坊",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月23日 13:30–16:30；2026年12月28日 13:30–16:30",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "設有訪客停車場（車位有限，須預先於官網預約車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$680／對親子（已包括入園入場費、活動費用及木藝材料，每場名額 8 對），適合 8 歲或以上兒童及一名家長",
+      "costSummary": "$680",
+      "summary": "由嘉道理農場駐園木雕藝術家森川步帶領 3 小時親子工作坊，選用園區修葺所得天然樹枝，親子一同親手削去樹皮並雕刻兩支專屬貓頭鷹圖騰鉛筆帶回家，須於活動前一星期網上報名。",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園官網",
+          "url": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-forest-rhythms-owl-totem-pencil-family-carving-workshop"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園官網",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-23",
+        "2026-12-28"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "13:30–16:30",
+      "imageUrl": "./official-photos/kfbg-owl-totem-pencil-carving-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-forest-rhythms-owl-totem-pencil-family-carving-workshop"
+    },
+    {
+      "id": "大埔嘉道理農場暨植物園-年輪間的漣漪與脈動-木藝及下山區樹木導賞團",
+      "title": "大埔嘉道理農場暨植物園：《年輪間的漣漪與脈動》｜木藝及下山區樹木導賞團",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "文藝",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2026年12月12日 14:00–15:30；2026年12月19日 14:00–15:30；2026年12月25日 14:00–15:30；2026年12月26日 14:00–15:30；2026年12月27日 14:00–15:30",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "設有訪客停車場（車位有限，須預先於官網預約車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$120／位（大小同價，已包括入園門票及精美紀念品），適合 6 歲或以上（16 歲以下須由家長全程陪同）",
+      "costSummary": "$120",
+      "summary": "1.5 小時結合自然生態與木雕藝術嘅聖誕假期導賞團，由專業導賞員帶領從《年輪間的漣漪與脈動》木藝展廳出發，走進下山區山林認識本土瀕危樹種與木材循環再生故事，須於活動前 3 天網上報名。",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園官網",
+          "url": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-exhibition-lower-area-tree-tour"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園官網",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:30",
+      "imageUrl": "./official-photos/kfbg-woodcraft-tree-tour-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-exhibition-lower-area-tree-tour"
+    },
+    {
+      "id": "啟德體育園-joypolis-sports-hong-kong-jp-超動感世界-angry-birds-憤怒鳥-冬日主題企劃-from-klook",
+      "title": "啟德體育園 JOYPOLIS SPORTS HONG KONG（JP 超動感世界）×《Angry Birds 憤怒鳥》冬日主題企劃〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "見面會",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年2月15日（每日四節 120 分鐘場次：10:30–12:30、13:00–15:00、15:45–17:45、18:30–20:30）",
+      "location": "啟德承啟道 38 號啟德體育園運動健康中心 G 樓至 3 樓（港鐵啟德站 D 出口或宋皇臺站 D 出口步行約 10 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "啟德體育園及啟德零售館停車場（設時租及消費泊車優惠；假日建議乘港鐵屯馬綫）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$256–$360（2 小時全票，經 Klook 預訂 from Klook；3 歲或以下由持票成人陪同豁免門票），適合一家大小（部分體感及攀爬設施設有身高限制）",
+      "costSummary": "$256–$360",
+      "summary": "三萬呎日本室內科技運動樂園（超音鼠競技場兒童波波池、忍者道場及未來運動館）聯乘《Angry Birds 憤怒鳥》推出冬日限定企劃，遍佈巨型憤怒鳥角色充氣波波、真人版投射挑戰及主角阿雄指定日子見面會，經 Klook 預訂門票（from Klook）。",
+      "links": [
+        {
+          "label": "Klook 預訂（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/137248-joypolis-sports-hong-kong-ticket/"
+        }
+      ],
+      "sourceLabel": "Klook 預訂（from Klook）",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-11",
+        "end": "2027-02-15"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:30",
+      "imageUrl": "./official-photos/joypolis-sports-angry-birds-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.klook.com/zh-HK/activity/137248-joypolis-sports-hong-kong-ticket/",
+      "imageGallery": [
+        "./official-photos/joypolis-sports-angry-birds-ballpit-2026.jpg"
+      ]
+    },
+    {
+      "id": "西九文化區-香港故宮文化博物館-雲光萬里-絲綢之路的文化交流與佛教藝術-特別展覽-展廳-8",
+      "title": "西九文化區 香港故宮文化博物館：《雲光萬里──絲綢之路的文化交流與佛教藝術》特別展覽（展廳 8）",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "文藝",
+        "人文",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年5月5日（星期一、三、四、日 10:00–18:00；星期五、六及公眾假期 10:00–20:00；12月24日至27日延長至22:00；星期二休館）",
+      "location": "西九龍西九文化區博物館道 8 號香港故宮文化博物館展廳 8（港鐵九龍站 E4／E5 出口步行約 10–15 分鐘，或乘文化區免費循環巴士）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園／香港故宮文化博物館地下時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "特惠票（7–11 歲）$75–$90、成人 $150–$180（6 歲或以下小童豁免門票；一票兼看展廳 1 至 8），適合一家大小",
+      "costSummary": "$75–$180",
+      "summary": "香港故宮文化博物館聯手法國吉美國立亞洲藝術博物館呈獻約 150 件絲路千年珍寶，結合重現巴米揚大佛沉浸式數碼投影，展廳內更特設由知專設計學院製作嘅立體打印模型觸感體驗及親子互動區。",
+      "links": [
+        {
+          "label": "香港故宮文化博物館官網",
+          "url": "https://www.hkpm.org.hk/tc/exhibition/gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads"
+        }
+      ],
+      "sourceLabel": "香港故宮文化博物館官網",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-11",
+        "end": "2027-05-05"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-24",
+          "note": "至27日延長至22:00"
+        },
+        {
+          "date": "2026-12-25",
+          "note": "至27日延長至22:00"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "至27日延長至22:00"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "至27日延長至22:00"
+        }
+      ],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/hkpm-silk-roads-buddhist-art-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpm.org.hk/tc/exhibition/gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads"
+    },
+    {
+      "id": "西九文化區-m-博物館-神話與怪獸-亞洲的奇幻異境-大型特展-含-奇幻星球-互動創作",
+      "title": "西九文化區 M+ 博物館：《神話與怪獸：亞洲的奇幻異境》大型特展（含「奇幻星球」互動創作）",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "文藝",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "即日至2027年4月4日（星期二至四及週末 10:00–18:00；星期五 10:00–22:00；星期一休館，公眾假期照常開放）",
+      "location": "西九龍西九文化區博物館道 38 號 M+ 博物館二樓西展廳（港鐵九龍站 E4／E5 出口步行約 10 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園或 M+ 地庫時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "特惠票（7–11 歲）$100、成人 $190、大小同樂二人套票 $250、三人套票 $400（6 歲或以下小童豁免門票；兼看常設展），適合 6 歲或以上及家庭",
+      "costSummary": "$100–$400",
+      "summary": "M+ 首個橫跨二百年亞洲奇幻視覺文化大型特展，展出逾 400 件涵蓋《哥斯拉》、《小飛俠阿童木》、浮世繪、皮影戲及 10 米高《恐懼捕手》壁畫等作品，同場設「奇幻星球」數碼互動裝置讓小朋友親手創作奇幻生物。",
+      "links": [
+        {
+          "label": "M+ 博物館官方展覽頁",
+          "url": "https://www.mplus.org.hk/tc/exhibitions/myths-and-monsters-the-art-of-fantasy-in-asia/"
+        }
+      ],
+      "sourceLabel": "M+ 博物館官方展覽頁",
+      "sourceFile": "新增-2026-12-11.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-11",
+        "end": "2027-04-04"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        1
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/mplus-myths-and-monsters-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mplus.org.hk/tc/exhibitions/myths-and-monsters-the-art-of-fantasy-in-asia/"
     }
   ]
 }

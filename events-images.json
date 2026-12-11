@@ -2139,5 +2139,68 @@
     "url": "./official-photos/starry-learning-xmas-ai-workshops-2026.jpg",
     "source": "https://starrylearning.com/workshops/themed-workshops",
     "kind": "official-event"
+  },
+  "油麻地-奧運-屋宇署-樓宇安全周-2026-屋宇署開放日-無人機操作體驗-13-大遊戲攤位": {
+    "url": "./official-photos/bd-building-safety-week-open-day-2026.jpg",
+    "source": "https://www.careyourbuilding.bd.gov.hk/tc/events_publicity/100.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大角咀西九匯-基督教家庭服務中心-cfsc-we-green-零廢禮遇-綠享佳節-esg-聖誕綠色市集": {
+    "url": "./official-photos/west-9-zone-esg-christmas-market-2026.jpg",
+    "source": "https://www.etnet.com.hk/www/tc/attraction/6248/%E5%A4%A7%E8%A7%92%E5%92%80%E8%A5%BF%E4%B9%9D%E5%8C%AF%EF%BD%9C%E3%80%90%E9%9B%B6%E5%BB%A2%E7%A6%AE%E9%81%87%E3%80%80%E7%B6%A0%E4%BA%AB%E4%BD%B3%E7%AF%80%E3%80%91ESG+%E8%81%96%E8%AA%95%E7%B6%A0%E8%89%B2%E5%B8%82%E9%9B%86",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "中環-香港站-港鐵公司-載造日常-鐵路部件新譯展-退役列車部件創意藝術裝置": {
+    "url": "./official-photos/mtr-parts-of-the-everyday-2026.jpg",
+    "source": "https://www.hk01.com/%E8%A6%AA%E5%AD%90/60417570/%E6%B8%AF%E9%90%B5%E9%80%80%E5%BD%B9%E9%83%A8%E4%BB%B6%E8%AE%8A%E8%BA%AB%E5%9C%96%E6%9B%B8%E6%9E%B6%E5%8F%8A%E6%A3%8B%E6%9E%B1-%E4%B8%AD%E7%92%B0%E7%AB%99%E5%B1%95%E8%A6%BD%E9%87%8D%E7%8F%BE%E9%90%B5%E8%B7%AF%E5%9B%9E%E6%86%B6%E9%80%A3%E7%B9%AB%E7%A4%BE%E5%8D%80",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西沙-go-park-aqua-深涌大埔漁村生態發現之旅-快艇探秘-三門仔魚排手絲釣魚-海鮮午餐": {
+    "url": "./official-photos/gopark-aqua-sham-chung-fish-rafts-2026.jpg",
+    "source": "https://goparksports.hk/event-booking/EVT-01M745CV2N0CWBERPXB5KJAP21D2D1",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "石硤尾-jccac-融樹頭創意藝術文化基金會-藝動聖誕-慈善正向藝術節-冬日故事盒": {
+    "url": "./official-photos/jccac-dramagic-winter-story-box-2026.jpg",
+    "source": "https://www.art-mate.net/doc/102984",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大埔嘉道理農場暨植物園-年輪間的漣漪與脈動-森林脈動-貓頭鷹圖騰鉛筆親子木刻工作坊": {
+    "url": "./official-photos/kfbg-owl-totem-pencil-carving-2026.jpg",
+    "source": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-forest-rhythms-owl-totem-pencil-family-carving-workshop",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大埔嘉道理農場暨植物園-年輪間的漣漪與脈動-木藝及下山區樹木導賞團": {
+    "url": "./official-photos/kfbg-woodcraft-tree-tour-2026.jpg",
+    "source": "https://www.kfbg.org/tc/events/ripples-pulses-between-the-rings-exhibition-lower-area-tree-tour",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德體育園-joypolis-sports-hong-kong-jp-超動感世界-angry-birds-憤怒鳥-冬日主題企劃-from-klook": {
+    "url": "./official-photos/joypolis-sports-angry-birds-2026.jpg",
+    "source": "https://www.klook.com/zh-HK/activity/137248-joypolis-sports-hong-kong-ticket/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "gallery": [
+      "./official-photos/joypolis-sports-angry-birds-ballpit-2026.jpg"
+    ]
+  },
+  "西九文化區-香港故宮文化博物館-雲光萬里-絲綢之路的文化交流與佛教藝術-特別展覽-展廳-8": {
+    "url": "./official-photos/hkpm-silk-roads-buddhist-art-2026.jpg",
+    "source": "https://www.hkpm.org.hk/tc/exhibition/gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西九文化區-m-博物館-神話與怪獸-亞洲的奇幻異境-大型特展-含-奇幻星球-互動創作": {
+    "url": "./official-photos/mplus-myths-and-monsters-2026.jpg",
+    "source": "https://www.mplus.org.hk/tc/exhibitions/myths-and-monsters-the-art-of-fantasy-in-asia/",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }
