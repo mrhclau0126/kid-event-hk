@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T16:15:00+08:00",
+  "updatedAt": "2026-12-12T16:15:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -108,6 +108,23 @@
         "official-photos/joypolis-sports-angry-birds-2026.jpg",
         "official-photos/mplus-myths-and-monsters-2026.jpg",
         "official-photos/lcsd-lmhv-geopark-high-island-tour-2027.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "theme": "下週末＋聖誕 8 大親子精選（5 個免費）× 西九充氣 12/17 截早鳥＆留位提醒",
+      "channels": ["threads", "facebook", "instagram"],
+      "scheduledTime": "2026-12-14T18:00:00+08:00",
+      "instagramScheduledTime": "2026-12-14T18:20:00+08:00",
+      "images": [
+        "official-photos/afcd-taotong-red-leaves-2026.jpg",
+        "official-photos/olympiancity-cocoa-market-2026.jpg",
+        "official-photos/cchc-shuichuenau-xmas-2026.jpg",
+        "official-photos/ekcc-starry-notes-concert-2026.jpg",
+        "official-photos/20261201-mplus-imagination.jpg",
+        "official-photos/westk-hkland-1.jpg",
+        "official-photos/taikwun-little-circus-2026.jpg",
+        "official-photos/20261201-forest-village-2026.jpg"
       ]
     }
   ]
