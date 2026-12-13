@@ -3104,7 +3104,7 @@ a:hover {
 }
 
 .mail-prefs-row input {
-  margin-top: 3px;
+  margin-top: var(--space-1);
   flex: none;
 }
 
