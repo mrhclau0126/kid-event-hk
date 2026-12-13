@@ -103,7 +103,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-13T13:01:43.094Z"
+    "syncedAt": "2026-12-13T13:22:16.256Z"
   },
   "events": [
     {
@@ -2277,7 +2277,30 @@
       "primaryTime": "11:00–23:00",
       "imageUrl": "https://www.hkapm.com.hk/cccms/lib/uploads/system/application_20261123_E72hr.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.hkapm.com.hk/whatshot/detail/?u=SM1a3Lk9_Vc"
+      "imageSourceUrl": "https://www.hkapm.com.hk/whatshot/detail/?u=SM1a3Lk9_Vc",
+      "review": {
+        "verdict": "mixed",
+        "summary": "去過嘅帖話放大版公主造型 Molly 得意，可以企埋一齊合照；屬於行街順路影相嘅佈置。",
+        "pros": [
+          "巨型公主造型 Molly 裝置可愛",
+          "可以同公仔近距離合照"
+        ],
+        "cons": [
+          "以影相為主，未見有帖提到玩樂設施"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@winnielui123/post/DgryPwWExvc",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@maggie_chow_05/post/DguU_dtGUns",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "德福廣場-line-friends-冬日郵蹤",
@@ -2660,7 +2683,35 @@
       "imageSourceUrl": "https://www.newtownplaza.com.hk/happenings/%e3%80%90new-town-crystal-palace%e3%80%91-makes-a-dazzling-debut/",
       "imageGallery": [
         "./official-photos/gallery-0dd240a39902-2a9c7471.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "mixed",
+        "summary": "7 樓天台花園嘅拱門燈飾同水面倒影多人讚，而且免費；亦有帖覺得同期望有落差。",
+        "pros": [
+          "金色拱門燈飾配水面倒影，夜晚有氣氛",
+          "免費入場，食完飯上去行下影相啱"
+        ],
+        "cons": [
+          "匯演完大約一分鐘後地面會再噴水，有帖提到小朋友同家長企喺噴水位會濕身，帶細路留意企位",
+          "有帖覺得實際感受一般，期望唔好放太高"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@wingchan_1881/post/DgOpzL-Eez8",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@little_cloud_bichon0410/post/DggUDBbkrN7",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@q0w0p.ha/post/DghmgnoEwyT",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "冬日小鎮-中環",
@@ -5757,7 +5808,30 @@
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/landmarknorth-snoopy-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.landmarknorth.com.hk/"
+      "imageSourceUrl": "https://www.landmarknorth.com.hk/",
+      "review": {
+        "verdict": "mixed",
+        "summary": "Snoopy 迷嘅帖話精品款式多，聖誕花圈同聖誕樹可愛；影相位就比較少。",
+        "pros": [
+          "Snoopy 精品款式多",
+          "聖誕花圈、聖誕樹佈置可愛"
+        ],
+        "cons": [
+          "有帖提到得一隻 Snoopy 可以打卡，以買精品為主"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@desiree_dumbo/post/DgtsYlrmhM0",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@katsuki_qq/post/Dg1hQtYkUJE",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "中環海濱-aia-友邦嘉年華-2026-2027-及-circus-pop-雜技匯演-from-klook",
@@ -6438,7 +6512,35 @@
       "primaryTime": "10:00–19:00",
       "imageUrl": "./official-photos/oceanpark-xmas-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.oceanpark.com.hk/tc"
+      "imageSourceUrl": "https://www.oceanpark.com.hk/tc",
+      "review": {
+        "verdict": "good",
+        "summary": "近日去過嘅帖都讚夜晚亮燈好有聖誕氣氛，機動遊戲變身發光「香港重機」好型，有家庭帖都話正。",
+        "pros": [
+          "夜晚亮燈靚，有帖話夜晚去更有氣氛",
+          "有聖誕老人同噴泡泡",
+          "機動遊戲有發光重機造型，影相好睇"
+        ],
+        "cons": [
+          "亮燈要入夜先睇到，想睇就預留到傍晚之後；出發前睇定當日開放時間"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@desiree_dumbo/post/Dg4ppCCFHW3",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@agnes_storytelling/post/Dg2OcSHlACA",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@lctyfamily/post/Dg4GRjLk3oc",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "元朗大棠-朗屏士多啤梨葡萄園-2026-冬日摘士多啤梨季",
@@ -6877,7 +6979,28 @@
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/20261130-timessquare-santa.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://timessquare.com.hk/"
+      "imageSourceUrl": "https://timessquare.com.hk/",
+      "review": {
+        "verdict": "mixed",
+        "summary": "路過嘅帖都話聖誕樹海同燈飾靚、有節日氣氛，隨手影都好睇；暫時未見到家長帶小朋友玩互動任務嘅實測。",
+        "pros": [
+          "聖誕樹海同燈飾靚，隨手影都得",
+          "傍晚後更有氣氛"
+        ],
+        "cons": [],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@carrieyuuuu/post/DgusTeVmBR0",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@rachelgao123/post/DgVCQLVkty-",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "第-60-屆工展會-銅鑼灣維多利亞公園",
@@ -6933,7 +7056,30 @@
       "primaryTime": "11:00–21:00",
       "imageUrl": "./official-photos/20261130-hkbpe-60th-a.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.hkbpe.com.hk/web/index.php"
+      "imageSourceUrl": "https://www.hkbpe.com.hk/web/index.php",
+      "review": {
+        "verdict": "mixed",
+        "summary": "近日帖文主要講着數：有參茸海味買一送二、$1 優惠美食；熱門優惠攤位比較多人。",
+        "pros": [
+          "優惠多，有帖提到買一送二",
+          "有 $1 限定美食"
+        ],
+        "cons": [
+          "有帖提到 $1 優惠攤位前比較迫，帶小朋友可以避開搶購時段"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@joyce119988/post/Dg4NbCkCRoa",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@tips_001hk/post/Dg4o_umlhqL",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "第-24-屆香港冬日美食節-灣仔會展",
@@ -10839,7 +10985,31 @@
       "primaryTime": "10:30–19:30",
       "imageUrl": "./official-photos/landmark-gloucester-hotel-christmas-2026.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.landmark.hk/tc/whats-on/happenings/christmas-at-the-gloucester-hotel-2026/christmas-at-the-gloucester-hotel"
+      "imageSourceUrl": "https://www.landmark.hk/tc/whats-on/happenings/christmas-at-the-gloucester-hotel-2026/christmas-at-the-gloucester-hotel",
+      "review": {
+        "verdict": "mixed",
+        "summary": "有去過嘅帖分享滑梯上網揀時段買飛就得，唔使計商場消費；外面旋轉木馬係真係會轉。口碑帖暫時唔多。",
+        "pros": [
+          "滑梯門票網上揀時段買，$80 一張，唔使商場消費",
+          "門票收益撥捐明愛",
+          "旋轉木馬可以真係坐同轉"
+        ],
+        "cons": [
+          "滑梯要預先買飛揀時段，去之前上官網睇定"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@thedorothylau/post/Df_dzFikiB-",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@kkkooonnn23/post/DgxYy6So7KC",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "將軍澳中心-kiztopia-聖誕叢林大冒險-逾-50-米充氣障礙賽道",
