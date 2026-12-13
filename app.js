@@ -2375,6 +2375,7 @@
     if (f === 'free') return Boolean(ev.isFree);
     if (f === 'saved') return state.savedIds.has(ev.id);
     if (f === 'indoor') return isIndoorEvent(ev);
+    if (f === 'praise') return Boolean(ev.review && ev.review.verdict === 'good');
     if ((ev.tags || []).includes(f)) return true;
     if (FILTER_ALIASES[f] && FILTER_ALIASES[f].some((t) => (ev.tags || []).includes(t))) return true;
     if (f === '要報名／預約' && ev.needsBooking) return true;
@@ -3130,6 +3131,7 @@
           parking: '明確泊車',
           saved: '已收藏',
           indoor: '落雨都去得',
+          praise: '好評中',
           hidden: '我不感興趣'
         };
         const parts = [];
