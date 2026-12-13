@@ -5197,9 +5197,203 @@
   function wrapAtomicDateTimeHtml(rawText) {
     const escaped = esc(rawText);
     return escaped.replace(
-      /(?:20\d{2}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}(?:\s*[–\-—~～]\s*\d{1,2})?\s*日(?:\s*[（(][^）)]{1,6}[）)])?|\d{1,2}(?:\s*[–\-—]\s*\d{1,2})?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+20\d{2})?|\b\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?/g,
+      /(?:20\d{2}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}(?:\s*[–\-—~～]\s*\d{1,2})?\s*日(?:\s*[（(][^）)]{1,6}[）)])?|(?:20\d{2}\s*年\s*)?\d{1,2}\s*月|\b\d{1,2}(?:\s*[–\-—~～]\s*\d{1,2})?\s*日|\b20\d{2}\s*年|\d{1,2}(?:\s*[–\-—]\s*\d{1,2})?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+20\d{2})?|\b\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?/g,
       (m) => `<span class="dt-nowrap">${m}</span>`
     );
+  }
+
+  function renderDetailNoteBlock(noteText, isEn) {
+    const clean = String(noteText || '').trim();
+    if (!clean) return '';
+    const subClauses = splitTopLevelText(clean, isEn ? ';' : '；;。');
+    if (subClauses.length >= 2) {
+      return `<div class="detail-date-lines detail-date-sublines">${subClauses
+        .map((c) => `<div class="detail-date-line">${wrapAtomicDateTimeHtml(c)}</div>`)
+        .join('')}</div>`;
+    }
+    return `<div class="detail-schedule-footnote">${wrapAtomicDateTimeHtml(clean)}</div>`;
+  }
+
+  function parseSharedTimeDateList(rawText, evDates, isEn) {
+    if (isEn) return null;
+    const text = String(rawText || '').trim();
+    if (!text || splitTopLevelText(text, '。').length >= 2) return null;
+
+    // Split optional trailing parenthetical note (...)
+    let main = text;
+    let note = '';
+    const noteM = main.match(/^(.+?)\s*[（(]([^）)]+)[）)]$/);
+    if (noteM && splitTopLevelText(noteM[1], '（(').length === 1) {
+      main = noteM[1].trim();
+      note = noteM[2].trim();
+    }
+
+    // Separate optional trailing shared time (e.g. "，12:00–21:00" or " 10:00–18:00")
+    let sharedTime = '';
+    const timeM = main.match(/^(.+?)(?:[，,\s]+(?:每日\s*)?)(\d{1,2}:\d{2}\s*[–\-—~～]\s*\d{1,2}:\d{2})$/);
+    if (timeM) {
+      main = timeM[1].trim();
+      sharedTime = timeM[2].trim();
+    }
+
+    // Must contain multiple date tokens separated by 、 / 及 / 和
+    if (!/[、及和]/.test(main)) return null;
+    // Reject if main contains range words like 至 or non-date prose
+    if (/[至到逢每]|星期/.test(main)) return null;
+
+    const tokens = main
+      .split(/[、,，]|(?:及|和)/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+    if (tokens.length < 2) return null;
+
+    let curYear = 2026;
+    if (evDates && evDates[0]) {
+      const ym = String(evDates[0]).match(/^(\d{4})-/);
+      if (ym) curYear = Number(ym[1]);
+    }
+    let curMonth = 0;
+    const dates = [];
+
+    for (const tok of tokens) {
+      let m;
+      if ((m = tok.match(/^(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日?$/))) {
+        const expY = Boolean(m[1]);
+        const mo = Number(m[2]);
+        const dy = Number(m[3]);
+        if (expY) curYear = Number(m[1]);
+        else if (curMonth && mo < curMonth) curYear += 1;
+        curMonth = mo;
+        dates.push({ year: curYear, month: mo, day: dy });
+      } else if (curMonth && (m = tok.match(/^(\d{1,2})\s*日?$/))) {
+        const dy = Number(m[1]);
+        dates.push({ year: curYear, month: curMonth, day: dy });
+      } else {
+        return null;
+      }
+    }
+    if (dates.length < 2) return null;
+    if (dates.some((d) => d.month < 1 || d.month > 12 || d.day < 1 || d.day > 31)) return null;
+
+    // Group consecutive calendar days into compact spans
+    const WK_SHORT_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    const withTs = dates.map((d) => {
+      const dt = new Date(d.year, d.month - 1, d.day);
+      const iso = `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`;
+      return { ...d, iso, dow: dt.getDay(), ts: Date.UTC(d.year, d.month - 1, d.day) };
+    });
+
+    const spans = [];
+    for (const item of withTs) {
+      const prev = spans[spans.length - 1];
+      if (prev && item.ts - prev.end.ts === 86400000) {
+        prev.end = item;
+        prev.count += 1;
+      } else {
+        spans.push({ start: item, end: item, count: 1 });
+      }
+    }
+
+    const firstYear = withTs[0].year;
+    const multiYear = withTs.some((d) => d.year !== firstYear);
+    let shownYear = firstYear;
+
+    const pills = spans.map((sp) => {
+      const s = sp.start;
+      const e = sp.end;
+      const showYr = multiYear && s.year !== shownYear;
+      if (showYr) shownYear = s.year;
+      const yrPrefix = showYr ? `${s.year}年` : '';
+      if (sp.count === 1) {
+        return {
+          iso: s.iso,
+          label: `${yrPrefix}${s.month}月${s.day}日`,
+          wk: `（${WK_SHORT_ZH[s.dow]}）`
+        };
+      }
+      const sameMonth = s.year === e.year && s.month === e.month;
+      const endPart = sameMonth
+        ? `${e.day}日`
+        : `${e.year !== s.year ? `${e.year}年` : ''}${e.month}月${e.day}日`;
+      const wkStr = sp.count === 2
+        ? `（${WK_SHORT_ZH[s.dow]}、${WK_SHORT_ZH[e.dow]}）`
+        : `（${WK_SHORT_ZH[s.dow]}至${WK_SHORT_ZH[e.dow]}）`;
+      return {
+        iso: s.iso,
+        label: `${yrPrefix}${s.month}月${s.day}–${endPart}`,
+        wk: wkStr
+      };
+    });
+
+    return { pills, sharedTime, note };
+  }
+
+  function parseMultiRangeSchedule(rawText, isEn) {
+    if (isEn) return null;
+    const text = String(rawText || '').trim();
+    if (!text || splitTopLevelText(text, '。').length >= 2) return null;
+
+    let main = text;
+    let note = '';
+    const noteM = main.match(/^(.+?)\s*[（(]([^）)]+)[）)]$/);
+    if (noteM && splitTopLevelText(noteM[1], '（(').length === 1) {
+      main = noteM[1].trim();
+      note = noteM[2].trim();
+    }
+
+    const parts = splitTopLevelText(main, '、；;');
+    if (parts.length < 2) return null;
+
+    const rows = [];
+    let firstYear = 2026;
+    const ym = main.match(/(20\d{2})\s*年/);
+    if (ym) firstYear = Number(ym[1]);
+
+    for (const p of parts) {
+      const m = p.match(
+        /^(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日?\s*(?:至|[–\-—~～])\s*(?:(20\d{2})\s*年\s*)?(?:(\d{1,2})\s*月\s*)?(\d{1,2})\s*日(?:\s+(.*))?$/
+      );
+      if (!m) return null;
+      const y1 = m[1] ? Number(m[1]) : firstYear;
+      const mo1 = Number(m[2]);
+      const d1 = Number(m[3]);
+      const y2 = m[4] ? Number(m[4]) : y1;
+      const mo2 = m[5] ? Number(m[5]) : mo1;
+      const d2 = Number(m[6]);
+      const rest = (m[7] || '').trim();
+      const sameMonth = y1 === y2 && mo1 === mo2;
+      const rangeLabel = sameMonth
+        ? `${y1 !== firstYear ? `${y1}年` : ''}${mo1}月${d1}–${d2}日`
+        : `${y1 !== firstYear ? `${y1}年` : ''}${mo1}月${d1}日–${y2 !== y1 ? `${y2}年` : ''}${mo2}月${d2}日`;
+      rows.push({ rangeLabel, rest });
+    }
+    return { rows, note };
+  }
+
+  function parseHeadlineWithParenthetical(rawText, isEn) {
+    const text = String(rawText || '').trim();
+    if (!text) return null;
+    if (!isEn && splitTopLevelText(text, '。；;').length >= 2) return null;
+    if (isEn && splitTopLevelText(text, ';').length >= 2) return null;
+
+    const m = text.match(/^(.+?)\s*[（(]([^）)]+)[）)]$/);
+    if (!m) return null;
+    const head = m[1].trim();
+    const inside = m[2].trim();
+    if (!head || !inside) return null;
+    // Only unpack when parenthetical has multiple clauses (；/;) or is reasonably detailed
+    const hasMulti = splitTopLevelText(inside, isEn ? ';' : '；;。').length >= 2;
+    if (!hasMulti && inside.length < 22) return null;
+
+    // Extract optional clean trailing time on headline (e.g. "2026年11月10日至2027年1月3日，10:00–22:00")
+    let headDate = head;
+    let headTime = '';
+    const tm = head.match(/^(.+?)(?:[，,\s]+(?:每日\s*)?)(\d{1,2}:\d{2}\s*[–\-—~～]\s*\d{1,2}:\d{2})$/);
+    if (tm && !/[；;。]/.test(tm[1])) {
+      headDate = tm[1].trim();
+      headTime = tm[2].trim();
+    }
+    return { headDate, headTime, inside };
   }
 
   function parseStructuredDateSchedule(rawText, evDates, isEn) {
@@ -5375,13 +5569,61 @@
         .join('');
 
       const footHtml = schedule.footnote
-        ? `<div class="detail-schedule-footnote">${wrapAtomicDateTimeHtml(schedule.footnote)}</div>`
+        ? renderDetailNoteBlock(schedule.footnote, isEn)
         : '';
 
       return `<div class="detail-schedule-list">${rowsHtml}</div>${footHtml}`;
     }
 
-    // Multi-clause fallback: break long run-on descriptions cleanly at top-level 。 / ； / ;
+    // Pattern 2: Multi-range date blocks with times (e.g. AIRSIDE market, winter camp blocks)
+    const multiRange = parseMultiRangeSchedule(raw, isEn);
+    if (multiRange) {
+      const PURE_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?$/;
+      const rowsHtml = multiRange.rows
+        .map((r) => {
+          const slotHtml = r.rest
+            ? (PURE_TIME_RE.test(r.rest)
+                ? `<span class="detail-time-chip">${esc(r.rest)}</span>`
+                : `<span class="detail-slot-note">${wrapAtomicDateTimeHtml(r.rest)}</span>`)
+            : '';
+          return `
+            <div class="detail-schedule-row">
+              <span class="detail-schedule-date">${esc(r.rangeLabel)}</span>
+              ${slotHtml ? `<div class="detail-schedule-slots">${slotHtml}</div>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+      return `<div class="detail-schedule-list">${rowsHtml}</div>${renderDetailNoteBlock(multiRange.note, isEn)}`;
+    }
+
+    // Pattern 3: Shared-time / shared-note multi-date list (e.g. Stanley Plaza, Noah's Ark, Repulse Bay)
+    const sharedList = parseSharedTimeDateList(raw, ev.dates, isEn);
+    if (sharedList) {
+      const pillsHtml = sharedList.pills
+        .map((p) => {
+          const canJump = jumpSet.has(p.iso);
+          return canJump
+            ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(p.iso)}">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></button>`
+            : `<span class="detail-date-pill">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></span>`;
+        })
+        .join('');
+      const timeHtml = sharedList.sharedTime
+        ? `<div class="detail-shared-time"><span class="detail-time-chip">${esc(sharedList.sharedTime)}</span></div>`
+        : '';
+      return `<div class="detail-date-pills">${pillsHtml}</div>${timeHtml}${renderDetailNoteBlock(sharedList.note, isEn)}`;
+    }
+
+    // Pattern 4: Headline date/range + parenthetical multi-clause details (museums, farms, malls)
+    const headParen = parseHeadlineWithParenthetical(raw, isEn);
+    if (headParen) {
+      const headHtml = `<div class="detail-date-head"><span>${wrapAtomicDateTimeHtml(headParen.headDate)}</span>${
+        headParen.headTime ? `<span class="detail-time-chip">${esc(headParen.headTime)}</span>` : ''
+      }</div>`;
+      return `${headHtml}${renderDetailNoteBlock(headParen.inside, isEn)}`;
+    }
+
+    // Pattern 5: Multi-clause fallback: break long run-on descriptions cleanly at top-level 。 / ； / ;
     const clauses = splitTopLevelText(raw, isEn ? ';' : '。；;');
     if (clauses.length >= 2) {
       return `<div class="detail-date-lines">${clauses
