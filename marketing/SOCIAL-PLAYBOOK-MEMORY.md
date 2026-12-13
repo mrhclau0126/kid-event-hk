@@ -133,6 +133,19 @@
 > 3. **三平台差異化配置**：FB（18:00・9 圖・Hook #2・無 `https://` A/B 實測）；Threads（18:00・10 媒體・2 則串文・Hook #2・438 字無外連・2/2 附 `@taikwun.hk 🙌`）；IG（**18:20 錯開 20 分鐘**・10 媒體且 **Video 已拖至 Slide 1**・獨立 Hook #4 早鳥倒數開頭・Bio 連結・5 Hashtags・4 個實測 IG `@tag`）。
 > 4. **提醒 Gilbert 清理 3 則 IG 失敗卡（切勿 Retry）**：Queue 中 `Dec 9 6:00 PM`、`Dec 10 6:00 PM`、`Dec 11 8:00 PM` 三則 IG 失敗卡均已於 IG 實發（12 / 15 / 8 Views），刪除即可騰出 3/10 排程位（現 IG 佔 6/10）；另 `Community` 仍有 1 則未回覆留言。
 
+### 2026-12-13 覆盤（近 3 日 12/10–12/12，已發佈 47 篇｜⚠️ Buffer Queue 累積 4 則 IG Spam 誤報失敗卡）
+| 貼文類型 | 平台 | 圖片形式 | 實測表現（截至 12/13 16:00） | 洞察與結論 |
+|---|---|---|---|---|
+| **12/12 20:05 週日 12/13 Highlight（7 個免費＋耿鬼／零重複）** | Threads / IG / FB | **10 媒體（Threads/IG）＋ 9 圖（FB）** | Threads 不足 20 小時衝至 **🔥 262 Views・1 Reaction・1 Comment**（勝過 12/11 週六 Highlight 187 Views 達 40%！）；IG **11 Views・3 Reach**（`Published via Instagram`）；FB 暫 **1 Imp・1 Reach** | 「高免費比例（7/8）＋零重複賣點＋強 IP（Pokémon 耿鬼）」喺 Threads 爆發速度明顯領先；長尾冠軍 12/9 啟德特展亦續升至 **387 Views** |
+| **12/10 18:06 農莊 × 戶外歷奇 × 手作坊** | IG / Threads | **10 媒體（雜誌風＋動態短片）** | IG 再破紀錄 **🔥 19 Views・6 Reach・1 Save（17% Eng）**；Threads 僅 **126 Views** | 再次證明 IG 10 媒體輪播最吸 Save 與自然長尾（12/9 15 Views、12/11 11 Views、12/12 11 Views）；但 Threads 須維持 **≥5–6/8 免費** 先有高觸及 |
+| **12/12 20:20 IG 排程卡（已延後＋改文仍報 Spam）** | IG（Buffer API） | 10 媒體（Video 喺 Slide 10 ＋ 9 圖） | ⚠️ Buffer 仍彈 `Instagram flagged this post as potential spam`，但 3 分鐘後（20:23）已於 IG 實發獲 **11 Views・3 Reach** | **關鍵技術發現**：連續 4 日（12/9–12/12）全部 **10 媒體混插（Video＋9 JPG）** 均喺 Buffer 彈 Spam 誤報卻實發成功，反觀 12/8 **純 9 圖（無片）** 零錯誤直發！今晚 12/13 18:20 將首測「Video 放 Slide 1」會否解除誤報，明日覆盤定案 |
+| **12/9–12/12 Facebook Page 四帖（舊版含 `https://`）** | FB Page | 9 圖相簿 | 均停留在 **1–2 Imp・1 Reach** | 今晚（12/13 18:00）首篇「無 `https://` 外連 A/B 實測」正式出街，明日起追蹤曝光反彈幅度 |
+
+> **2026-12-13 自學調優與自動排程動作**：
+> 1. **今日（12/13）及明日（12/14）三平台已排齊**，依例不於同日加發免分流，主動填補下一個空檔 — **12/15（二）三平台 10 媒體旗艦帖（`dec15-xmas-free-highlights`）**：嚴守 8/8 MD5 零重複＋1:1 視覺質檢（執靚 4 項微排版），拉高至 **6/8 免費**（西營盤《片片雲海》戶外白雲彈床、香港太空館 12/23 免費天台觀星、啟德 AIRSIDE 12/17 聖誕市集、石硤尾 JCCAC × LIFE MART 12/19–20 市集、天水圍水務署《水知園》須官網預約、粉嶺流水響落羽杉 12/25–27 導賞）＋2 大 **12/18 新開鑼焦點**（啟德 Merry Balloon 氣球市集＆12/27 免費巡遊、科學館《遇見海洋》7 日前預售）。
+> 2. **三平台差異化與 Hook 輪換**：FB（18:00・9 圖・**Hook #1 驚喜免費反差**・延續無 `https://` A/B 實測）；Threads（18:00・10 媒體・2 則串文・Hook #1・408 字無外連・2/2 補 12/17 西九早鳥＆12/20 $13 萬宜營截止提醒＋實測 `@airsidehk`、`@lifemarthk`）；IG（**18:20 錯開 20 分鐘**・10 媒體且 **Video 已拖至 Slide 1**・獨立 **Hook #3 香港爸爸私藏視角**・Bio 連結・5 Hashtags・實測 `@airsidehk` `@lifemarthk`）。
+> 3. **緊急提醒 Gilbert 清理 4 則 IG 失敗卡（切勿 Retry）**：`Dec 9 6:00 PM`、`Dec 10 6:00 PM`、`Dec 11 8:00 PM`、`Dec 12 8:20 PM` 四則 IG 失敗卡均已實發（15 / 19 / 11 / 11 Views），現 IG Queue 已佔 **7/10**，刪除該 4 張失敗卡可即時騰出 4 個排程名額；另 `Community` 仍有 1 則未回覆留言。
+
 ---
 
 ## 3. 爆 Post 自學準則（圖片 ＋ 文案 雙軌持續 Tune）

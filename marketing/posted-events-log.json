@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T16:15:00+08:00",
+  "updatedAt": "2026-12-13T16:15:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -125,6 +125,23 @@
         "official-photos/westk-hkland-1.jpg",
         "official-photos/taikwun-little-circus-2026.jpg",
         "official-photos/20261201-forest-village-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "theme": "聖誕前夕 8 大親子焦點（6 個免費）× 西營盤白雲彈床、太空館天台觀星＆12/18 新展預售提醒",
+      "channels": ["threads", "facebook", "instagram"],
+      "scheduledTime": "2026-12-15T18:00:00+08:00",
+      "instagramScheduledTime": "2026-12-15T18:20:00+08:00",
+      "images": [
+        "official-photos/sai-ying-pun-waterfront-cloud-2026.jpg",
+        "official-photos/hkspm-winter-star-party-2026.jpg",
+        "official-photos/airside-soho-market-christmas-2026.jpg",
+        "official-photos/jccac-lifemart-christmas-2026.jpg",
+        "official-photos/h2ope-centre-tsw-2026.jpg",
+        "official-photos/afcd-laushuiheung-2026.jpg",
+        "official-photos/kaitak-balloon-1.jpg",
+        "official-photos/20261130-science-ocean.jpg"
       ]
     }
   ]
