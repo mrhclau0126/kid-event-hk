@@ -104,7 +104,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-13T12:42:14.811Z"
+    "syncedAt": "2026-12-13T12:45:52.916Z"
   },
   "events": [
     {
@@ -231,7 +231,31 @@ window.__KID_EVENTS_DATA__ = {
         "./official-photos/gallery-a3f1da50e25f-5e0a0f32.jpg",
         "./official-photos/gallery-a3f1da50e25f-5f903138.jpg",
         "./official-photos/gallery-a3f1da50e25f-b63cb23a.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "good",
+        "summary": "去過嘅親子帖都話呢度唔止得打卡，係少有真係可以畀小朋友放足電嘅商場聖誕場。",
+        "pros": [
+          "有投擲、滾筒過三關等遊戲區，小朋友有嘢玩",
+          "6 米高芝麻街聖誕樹掛滿角色公仔，影相靚",
+          "打卡、玩樂、食嘢一次過，大細都啱"
+        ],
+        "cons": [
+          "部分禮品要消費或玩遊戲先換到"
+        ],
+        "ages": "幼兒至小學初班",
+        "sources": [
+          {
+            "url": "https://www.instagram.com/p/DgjJ9bgDycM/",
+            "label": ""
+          },
+          {
+            "url": "https://www.instagram.com/reel/DgdzHCCv9oY/",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "朗豪坊-hello-kitty-bowtiful-christmas",
@@ -286,7 +310,36 @@ window.__KID_EVENTS_DATA__ = {
       "imageGallery": [
         "./official-photos/gallery-8a90f6fb445e-a7aa496e.jpg",
         "./official-photos/gallery-8a90f6fb445e-4655ec13.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "good",
+        "summary": "多個帖都讚今年主題佈置靚，有媽媽話 3 歲女好鍾意；主要係影相打卡，唔係放電場。",
+        "pros": [
+          "紅絲絨蝴蝶結聖誕樹同影相位氣氛足",
+          "有得影貼紙相，可以換造型",
+          "大人小朋友都啱行"
+        ],
+        "cons": [
+          "AI 相要消費每 $300 先影到一張",
+          "以影相打卡同限定店為主"
+        ],
+        "ages": "幼兒起，鍾意 Hello Kitty 嘅小朋友",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@amyuli/post/DghI4XHEjiA",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@tikiiiiiii/post/DgmB12hEqUh",
+            "label": ""
+          },
+          {
+            "url": "https://www.instagram.com/reel/DgmwlhQBI5A/",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "popcorn-姆明冬日暖心物語及飄雪",
@@ -1980,7 +2033,33 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://www.tsuenwanplaza.com.hk/happening/%f0%9f%a7%8a-tsuen-wan-plaza-a-christmas-presentation-the-coolest-xmas-zero-degree-ice-snow-park/",
       "imageGallery": [
         "./official-photos/gallery-973c047b12dd-f7143b0d.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "good",
+        "summary": "去過嘅帖都話冇諗過香港戶外都玩到雪，大人細路一齊放電；夜晚聖誕樹亮燈好有氣氛。",
+        "pros": [
+          "有冰雪滑梯、雪橇、堆雪人、雪球大戰",
+          "指定時間有戶外飄雪",
+          "L5 空中花園聖誕樹夜晚亮燈靚"
+        ],
+        "cons": [],
+        "ages": "幼兒至小學",
+        "sources": [
+          {
+            "url": "https://www.instagram.com/p/DgWNY2eE171/",
+            "label": ""
+          },
+          {
+            "url": "https://www.instagram.com/p/DghXUX7kxbd/",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@minisy/post/DgTzMKskqi7",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "d-park-冬日飄雪小鎮",
@@ -2308,7 +2387,35 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://www.plazahollywood.com.hk/tc/whats-on/%e8%8d%b7%e9%87%8c%e6%b4%bb%e5%bb%a3%e5%a0%b4-x-%e9%ba%b5%e5%8c%85%e8%b6%85%e4%ba%ba%e3%80%8c%e5%86%ac%e6%97%a5%e6%98%9f%e9%9a%9b%e4%b9%8b%e6%97%85%e3%80%8d-4/",
       "imageGallery": [
         "./official-photos/gallery-666b96917fd4-4ab6dea1.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "good",
+        "summary": "家長帖都話小朋友見到麵包超人好興奮；見面會用少少商場積分就換到，覺得抵玩。",
+        "pros": [
+          "麵包超人同細菌小子見面會，合照可愛",
+          "彈跳區啱放電，小朋友玩完想再玩",
+          "免費自助貼紙相，有麵包超人相框"
+        ],
+        "cons": [
+          "見面會要用商場積分換領，唔係人人即場入到"
+        ],
+        "ages": "幼兒至幼稚園",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@miriyau/post/DgsJoRqEZmZ",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@chiuping6019/post/DgpcewDknCj",
+            "label": ""
+          },
+          {
+            "url": "https://www.instagram.com/p/DgXVkTdEoen/",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "太古城中心-festival-of-wonders",
@@ -2481,7 +2588,31 @@ window.__KID_EVENTS_DATA__ = {
         "./official-photos/gallery-58ae217f71c7-ccfe09fe.jpg",
         "./official-photos/gallery-58ae217f71c7-9c389900.jpg",
         "./official-photos/gallery-58ae217f71c7-57b13124.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "good",
+        "summary": "家長帖話小朋友一見到 Pingu 就跑過去玩；兩個場都免費入，露天廣場影完火車站再上 LCX 玩。",
+        "pros": [
+          "有冰雪滑梯同幫 Pinga 釣魚遊戲",
+          "火車站同 Pingu 小鎮都免費入場",
+          "小朋友圍住聖誕樹跑，玩得開心"
+        ],
+        "cons": [
+          "Pingu 見面會只限指定日子，要提早喺 LCX 正門拎籌，每節名額少"
+        ],
+        "ages": "幼兒至幼稚園",
+        "sources": [
+          {
+            "url": "https://www.instagram.com/p/DgZTiHcoF5P/",
+            "label": ""
+          },
+          {
+            "url": "https://www.instagram.com/p/DgbnA4EIPpB/",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "新城市廣場星願水晶殿",
@@ -5887,7 +6018,35 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "14:00–23:00",
       "imageUrl": "./official-photos/westk-xmas-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.westk.hk/tc/whats-on"
+      "imageSourceUrl": "https://www.westk.hk/tc/whats-on",
+      "review": {
+        "verdict": "mixed",
+        "summary": "聖誕樹好多人讚靚，市集今年多咗特色美食攤；但人好多，戶外場地遇上風雨就辛苦。",
+        "pros": [
+          "聖誕樹亮燈靚，有人話睇到感動",
+          "市集多咗特別嘅食物攤"
+        ],
+        "cons": [
+          "人多，有帖直言「太多人」",
+          "海濱戶外，落雨粉、大風時影相同行都辛苦"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@cynnncc_/post/DgfF-FRGB7_",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@aspisme/post/DgkS7NpHf_k",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@crystal_lwt_39/post/Dg38Wq6klUA",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-13"
+      }
     },
     {
       "id": "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華",
