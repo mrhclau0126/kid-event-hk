@@ -3397,16 +3397,91 @@ a:hover {
 
 /* 今個週末去邊: one-tap choices above the weekend rail */
 .decide-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
+.decide-row .decide-district {
+  grid-column: 1 / -1;
+  display: flex;
+}
+
+.decide-row .decide-select {
+  flex: 1;
+  max-width: none;
+}
+
 .decide-row .decide-chip {
+  width: 100%;
   height: var(--touch-target);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-2);
   font-size: 14px;
+}
+
+/* 好評中: the one chip that asks for attention until it is pressed */
+.decide-row .decide-praise {
+  border-color: var(--accent-ink);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+  animation: praise-nudge 3.2s var(--ease) infinite;
+}
+
+.decide-praise svg {
+  flex-shrink: 0;
+  animation: praise-twinkle 3.2s var(--ease) infinite;
+}
+
+.decide-praise[aria-pressed="true"],
+.decide-praise[aria-pressed="true"] svg {
+  animation: none;
+}
+
+.decide-praise[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+@keyframes praise-nudge {
+  0%, 70%, 100% { transform: scale(1); }
+  78% { transform: scale(1.05); }
+  86% { transform: scale(0.98); }
+  93% { transform: scale(1.02); }
+}
+
+@keyframes praise-twinkle {
+  0%, 70%, 100% { transform: rotate(0deg) scale(1); }
+  80% { transform: rotate(-16deg) scale(1.25); }
+  90% { transform: rotate(12deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decide-row .decide-praise,
+  .decide-praise svg {
+    animation: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .decide-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .decide-row .decide-district {
+    display: inline-flex;
+  }
+
+  .decide-row .decide-select {
+    flex: initial;
+    max-width: 180px;
+  }
+
+  .decide-row .decide-chip {
+    width: auto;
+    padding: 0 var(--space-4);
+  }
 }
 
 .decide-district {
