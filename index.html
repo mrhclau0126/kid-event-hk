@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="df0510cccd">
+  <meta name="gokids-build" content="7cbc27c608">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=df0510cccd">
+  <link rel="stylesheet" href="./styles.css?v=7cbc27c608">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1100,6 +1100,39 @@
   <div id="toolbarHome" hidden></div>
   <!-- A post's own list: lands above the filters, so the first screen shows what the post promised -->
   <div class="list-landing" id="listLanding" hidden>
+    <section class="featured-showcase decide-showcase" id="decideShowcase" aria-labelledby="decideTitle" hidden>
+      <div class="featured-head">
+        <div class="featured-head-copy">
+          <div class="featured-title-group">
+            <h2 class="featured-title" id="decideTitle">今個週末，帶小朋友去邊？</h2>
+            <div class="featured-weekend-dates" id="decideDates"></div>
+          </div>
+        </div>
+        <div class="featured-head-actions">
+          <button type="button" class="icon-btn" data-rail-scroll="decideRail" data-rail-dir="-1" aria-label="上一個週末活動">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+          </button>
+          <button type="button" class="icon-btn" data-rail-scroll="decideRail" data-rail-dir="1" aria-label="下一個週末活動">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="decide-row" role="group" aria-label="一撳揀啱你嘅週末活動">
+        <label class="decide-district">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          <select id="decideDistrict" class="decide-select" aria-label="揀我嗰區">
+            <option value="all">我嗰區：全港</option>
+          </select>
+        </label>
+        <button type="button" class="chip decide-chip" data-decide-filter="free" aria-pressed="false">免費</button>
+        <button type="button" class="chip decide-chip" data-decide-filter="indoor" aria-pressed="false">落雨都去得</button>
+        <button type="button" class="chip decide-chip" data-decide-age="學前" aria-pressed="false">0 至 2 歲</button>
+        <button type="button" class="chip decide-chip" data-decide-age="幼稚園" aria-pressed="false">3 至 5 歲</button>
+        <button type="button" class="chip decide-chip" data-decide-age="小學" aria-pressed="false">6 歲以上</button>
+      </div>
+      <div class="featured-banners" id="decideRail" role="region" aria-label="今個週末活動橫幅"></div>
+      <p class="decide-empty" id="decideEmpty" hidden><span id="decideEmptyText">呢個組合今個週末未有活動，放寬一個條件試下。</span><button type="button" class="text-btn" data-decide-reset>清除條件</button></p>
+    </section>
     <section class="featured-showcase list-showcase" id="listShowcase" aria-labelledby="listRailTitle" hidden>
       <div class="featured-head">
         <div class="featured-head-copy">
@@ -1985,10 +2018,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=df0510cccd"></script>
-  <script src="./events-data.js?v=df0510cccd"></script>
-  <script src="./events-en.js?v=df0510cccd"></script>
-  <script src="./i18n.js?v=df0510cccd"></script>
-  <script src="./app.js?v=df0510cccd"></script>
+  <script src="./parser.js?v=7cbc27c608"></script>
+  <script src="./events-data.js?v=7cbc27c608"></script>
+  <script src="./events-en.js?v=7cbc27c608"></script>
+  <script src="./i18n.js?v=7cbc27c608"></script>
+  <script src="./app.js?v=7cbc27c608"></script>
 </body>
 </html>

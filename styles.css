@@ -3328,6 +3328,69 @@ a:hover {
   margin-bottom: var(--space-4);
 }
 
+/* 今個週末去邊: one-tap choices above the weekend rail */
+.decide-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.decide-row .decide-chip {
+  height: var(--touch-target);
+  padding: 0 var(--space-4);
+  font-size: 14px;
+}
+
+.decide-district {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--touch-target);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink-2);
+}
+
+.decide-district.is-active {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+.decide-select {
+  height: 100%;
+  max-width: 180px;
+  border: 0;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.decide-district.is-active .decide-select {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.decide-empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.decide-empty[hidden],
+.featured-banners[hidden] {
+  display: none;
+}
+
 .list-rail-sub {
   margin: 0;
   font-size: 13px;

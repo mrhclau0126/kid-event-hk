@@ -2321,6 +2321,19 @@
   // Older listings were tagged before 文藝／人文 existed; these tags count towards them too.
   const FILTER_ALIASES = { 文藝: ['展覽', '博物館', '音樂會', '劇場'], 人文: ['NGO／社區', '教會', '歷史'] };
 
+  // 落雨都去得: same rule as the /indoor page (api/_seo-shared.js). Tagged indoor, or held in a mall,
+  // museum, theatre or similar; hiking, farms, beaches and open-air outings are left out.
+  const INDOOR_VENUE_RE = /商場|博物館|科學館|太空館|藝術館|M\+|故宮|圖書館|Playhouse|室內|戲院|電影|劇院|劇場|文化中心|大會堂|展覽館|會展|博覽館/;
+  const OUTDOOR_ONLY_RE = /行山|農莊|農場|沙灘|露營|單車|郊野|遠足|露天/;
+  function isIndoorEvent(ev) {
+    const tags = Array.isArray(ev.tags) ? ev.tags : [];
+    const taggedIndoor = tags.includes('室內');
+    if ((ev.isOutdoor || tags.includes('戶外')) && !taggedIndoor) return false;
+    const where = `${ev.title || ''} ${ev.location || ''}`;
+    if (OUTDOOR_ONLY_RE.test(where)) return false;
+    return taggedIndoor || tags.includes('商場活動') || INDOOR_VENUE_RE.test(where);
+  }
+
   function getFilterList() {
     return state.filter && state.filter !== 'all' ? state.filter.split('+').filter(Boolean) : [];
   }
@@ -2349,6 +2362,7 @@
     if (f === 'parking') return ev.parkingLevel === 'confirmed';
     if (f === 'free') return Boolean(ev.isFree);
     if (f === 'saved') return state.savedIds.has(ev.id);
+    if (f === 'indoor') return isIndoorEvent(ev);
     if ((ev.tags || []).includes(f)) return true;
     if (FILTER_ALIASES[f] && FILTER_ALIASES[f].some((t) => (ev.tags || []).includes(t))) return true;
     if (f === '要報名／預約' && ev.needsBooking) return true;
@@ -2993,6 +3007,7 @@
           near: `近${origin.label}`,
           parking: '明確泊車',
           saved: '已收藏',
+          indoor: '落雨都去得',
           hidden: '我不感興趣'
         };
         const parts = [];
@@ -3343,6 +3358,100 @@
       }));
   }
 
+  // --- 今個週末，帶小朋友去邊？ ---
+  // The first thing on the home page: the coming Saturday and Sunday, with one-tap choices
+  // (district, free, rain-proof, age). The choices are the same filters as the bar below.
+  // From Sunday 17:00 (Hong Kong time) the weekend is nearly over: parents are planning the next one.
+  function isDecideNextWeekend() {
+    const today = getTodayIso();
+    const { sun } = getCurrentWeekend();
+    if (today > sun) return true;
+    if (today !== sun) return false;
+    const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', hour12: false }).format(new Date()));
+    return hour >= 17;
+  }
+  function getDecideDays() {
+    const today = getTodayIso();
+    const { sat, sun } = getCurrentWeekend();
+    if (isDecideNextWeekend()) return [addDays(sat, 7), addDays(sun, 7)];
+    return [sat, sun].filter((d) => d >= today);
+  }
+
+  function pickDecideEvents(filteredEvents, skipIds) {
+    const days = getDecideDays();
+    const seen = new Set(skipIds);
+    const limited = [];
+    const ongoing = [];
+    for (const d of days) {
+      const bucket = getDayBucket(d, filteredEvents);
+      for (const entry of bucket.dated) {
+        const ev = entry.event;
+        if (ev.isAlert || seen.has(ev.id)) continue;
+        seen.add(ev.id);
+        limited.push({ ev, featureDate: d, featureNote: entry.highlight || '', stamp: '', tone: '' });
+      }
+      for (const ev of bucket.ongoing) {
+        if (ev.isAlert || seen.has(ev.id)) continue;
+        seen.add(ev.id);
+        ongoing.push({ ev, featureDate: d, featureNote: '', stamp: `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`, tone: 'is-ongoing' });
+      }
+    }
+    // Events that only run this weekend come first; ongoing shows fill the rail when few are on.
+    const picks = demoteWidelyHidden(fairOrder(limited)).slice(0, 8);
+    return picks.length >= 4 ? picks : [...picks, ...demoteWidelyHidden(fairOrder(ongoing)).slice(0, 8 - picks.length)];
+  }
+
+  function renderDecideBlock(filteredEvents, skipIds) {
+    const block = document.getElementById('decideShowcase');
+    const rail = document.getElementById('decideRail');
+    if (!block || !rail) return [];
+    // A post's own list takes this spot: the visitor came for those events.
+    if (skipIds.size) {
+      block.hidden = true;
+      return [];
+    }
+    const days = getDecideDays();
+    const picks = pickDecideEvents(filteredEvents, skipIds);
+    block.hidden = false;
+    const decideTitle = document.getElementById('decideTitle');
+    if (decideTitle) decideTitle.textContent = isDecideNextWeekend() ? '下個週末，帶小朋友去邊？' : '今個週末，帶小朋友去邊？';
+    const decideEmptyText = document.getElementById('decideEmptyText');
+    if (decideEmptyText) decideEmptyText.textContent = isDecideNextWeekend() ? '呢個組合下個週末未有活動，放寬一個條件試下。' : '呢個組合今個週末未有活動，放寬一個條件試下。';
+    rail.innerHTML = picks.length ? buildFeaturedBannersHtml(filteredEvents, picks) : '';
+    rail.hidden = !picks.length;
+    const empty = document.getElementById('decideEmpty');
+    if (empty) empty.hidden = Boolean(picks.length);
+    const dates = document.getElementById('decideDates');
+    if (dates) {
+      dates.innerHTML = days.map((iso) => {
+        const count = getDayBucket(iso, filteredEvents).dated.length;
+        return `<span class="featured-wk-chip"><time datetime="${iso}">${formatShortDate(iso)}</time><span>${parseIso(iso).getDay() === 6 ? '週六' : '週日'} ${count} 場</span></span>`;
+      }).join('');
+    }
+    const from = document.getElementById('districtSelect');
+    const sel = document.getElementById('decideDistrict');
+    if (from && sel) {
+      if (sel.dataset.sig !== from.dataset.sig || sel.options.length !== from.options.length) {
+        sel.innerHTML = from.innerHTML;
+        sel.dataset.sig = from.dataset.sig || '';
+        if (sel.options[0]) sel.options[0].textContent = '我嗰區：全港';
+      }
+      sel.value = state.district || 'all';
+      sel.closest('.decide-district')?.classList.toggle('is-active', state.district !== 'all');
+    }
+    document.querySelectorAll('[data-decide-filter]').forEach((btn) => {
+      const on = hasFilterValue(btn.dataset.decideFilter);
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll('[data-decide-age]').forEach((btn) => {
+      const on = state.ageStage === btn.dataset.decideAge;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    return picks;
+  }
+
   function renderWeekendTicket(allFiltered) {
     const filteredEvents = allFiltered.filter((ev) => !state.hiddenIds.has(ev.id));
     const showcase = document.getElementById('featuredShowcase');
@@ -3372,8 +3481,6 @@
     if (listShowcase && listRail) {
       listRail.innerHTML = listPicks.length ? buildFeaturedBannersHtml(filteredEvents, listPicks) : '';
       listShowcase.hidden = !listPicks.length;
-      const listLanding = document.getElementById('listLanding');
-      if (listLanding) listLanding.hidden = !listPicks.length;
       if (listPicks.length) {
         const listTitle = document.getElementById('listRailTitle');
         if (listTitle) listTitle.textContent = state.listDef.title || '呢篇帖講嘅活動';
@@ -3386,6 +3493,11 @@
         if (listDates) listDates.innerHTML = `<span class="featured-wk-chip"><span>帖內 ${listPicks.length} 個活動</span></span><span class="featured-wk-chip"><span>撳心心收藏，唔使登入</span></span>`;
       }
     }
+
+    // No post list: the same spot asks 今個週末去邊. The rails below skip what it shows.
+    renderDecideBlock(filteredEvents, listIds).forEach((p) => listIds.add(p.ev.id));
+    const listLanding = document.getElementById('listLanding');
+    if (listLanding) listLanding.hidden = false;
 
     // Top rail: what is on today. Falls back to the weekend picks on a day with nothing on.
     const todayPicks = pickTodayEvents(filteredEvents).filter((p) => !listIds.has(p.ev.id));
@@ -5901,6 +6013,32 @@
         return;
       }
 
+      const decideFilter = e.target.closest('[data-decide-filter]');
+      if (decideFilter) {
+        toggleFilterValue(decideFilter.dataset.decideFilter);
+        state.showOngoingInAgenda = null;
+        trackFunnel('decide', decideFilter.dataset.decideFilter);
+        renderAll();
+        return;
+      }
+      const decideAge = e.target.closest('[data-decide-age]');
+      if (decideAge) {
+        state.ageStage = state.ageStage === decideAge.dataset.decideAge ? 'all' : decideAge.dataset.decideAge;
+        state.showOngoingInAgenda = null;
+        trackFunnel('decide', 'age');
+        renderAll();
+        if (state.user) saveMemberAgeStage(state.ageStage);
+        return;
+      }
+      if (e.target.closest('[data-decide-reset]')) {
+        state.filter = 'all';
+        state.district = 'all';
+        state.ageStage = 'all';
+        state.showOngoingInAgenda = null;
+        renderAll();
+        return;
+      }
+
       const filterChip = e.target.closest('#filterStrip .chip:not(.chip-reset)');
       if (filterChip) {
         if (filterChip.dataset.filter === 'hidden' && !(await ensureSignedInUser())) {
@@ -6303,6 +6441,14 @@
             localStorage.removeItem(STORAGE_KEYS.rememberedEmail);
           }
         } catch (_) {}
+        return;
+      }
+
+      if (e.target && e.target.id === 'decideDistrict') {
+        state.district = e.target.value || 'all';
+        state.showOngoingInAgenda = null;
+        trackFunnel('decide', 'district');
+        renderAll();
         return;
       }
 
