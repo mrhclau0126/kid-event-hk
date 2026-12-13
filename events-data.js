@@ -104,7 +104,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-13T11:00:22.357Z"
+    "syncedAt": "2026-12-13T12:42:14.811Z"
   },
   "events": [
     {
@@ -5707,11 +5707,11 @@ window.__KID_EVENTS_DATA__ = {
         "不限"
       ],
       "dateText": "2026年12月18日、19日、20日及12月24日、25日、26日、27日，12:00–21:00",
-      "location": "港島南赤柱佳美道 23 號赤柱廣場地下、天幕廣場及美利樓（指定市集日設金鐘往返免費穿梭巴士）",
-      "district": "中環／金鐘",
+      "location": "港島南赤柱佳美道 23 號赤柱廣場地下、天幕廣場及美利樓（指定市集日設免費穿梭巴士）",
+      "district": "港島南",
       "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
+      "lat": 22.2484,
+      "lng": 114.1552,
       "parking": "赤柱廣場停車場（市集日車位極緊張，強烈建議於金鐘乘免費穿梭巴士或巴士前往）",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
@@ -5755,10 +5755,7 @@ window.__KID_EVENTS_DATA__ = {
       "primaryTime": "12:00–21:00",
       "imageUrl": "./official-photos/stanley-xmas-2.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.linkhk.com/tc/promotion/",
-      "imageGallery": [
-        "./official-photos/stanley-xmas-1.jpg"
-      ]
+      "imageSourceUrl": "https://www.linkhk.com/tc/promotion/"
     },
     {
       "id": "西九文化區-西九聖誕小鎮及聖誕市集-2026",

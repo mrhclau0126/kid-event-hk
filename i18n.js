@@ -79,6 +79,7 @@
     '此活動已結束並自動歸檔，資料僅供參考。': 'This event has ended and been archived; details are for reference only.',
     '此活動日期或場次標記為待確認，出發前請核實官方頁面。': 'Dates or sessions are unconfirmed — please check the official page before going.',
     '此為戶外或天氣敏感活動，出發前留意天氣狀況。': 'Outdoor or weather-dependent event — check the weather before you go.',
+    '好評中': 'Well reviewed', '家長口碑': 'Parent reviews', '家長讚': 'Parents liked', '留意': 'Watch out for', '去 Threads 睇原帖': 'Read the post on Threads', '去 Instagram 睇原帖': 'Read the post on Instagram', '睇原帖': 'Read the post',
     '加入時間或泊車備忘（例如：14:00 出發、泊一期車場）': 'Add a time or parking note (e.g. leave 14:00, park in Phase 1)',
     '標記已完成': 'Mark done', '移除行程': 'Remove plan', '移除': 'Remove', '已排入行程': 'Planned', '已排行程': 'Planned', '當日家庭行程': 'Family plan for the day',
     // Day sheet & agenda

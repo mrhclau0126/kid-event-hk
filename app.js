@@ -3975,10 +3975,52 @@
     grid.innerHTML = cellsHtml.join('');
   }
 
+  // 家長口碑: events-reviews.json, merged by sync-events.mjs. Only present when real public posts back it.
+  function praiseTag(ev) {
+    return ev.review && ev.review.verdict === 'good' ? '<span class="tag tag-praise">好評中</span>' : '';
+  }
+
+  function reviewSourceLabel(url) {
+    if (/instagram\.com/.test(url)) return '去 Instagram 睇原帖';
+    if (/threads\.(com|net)/.test(url)) return '去 Threads 睇原帖';
+    return '睇原帖';
+  }
+
+  function renderReviewRow(ev) {
+    const r = ev.review;
+    if (!r || !r.summary || !Array.isArray(r.sources) || !r.sources.length) return '';
+    const list = (title, items) =>
+      Array.isArray(items) && items.length
+        ? `<div class="review-group"><span class="review-group-title">${title}</span><ul class="review-points">${items
+            .map((p) => `<li>${esc(p)}</li>`)
+            .join('')}</ul></div>`
+        : '';
+    return `
+        <div class="detail-kv">
+          <div class="detail-k">家長口碑</div>
+          <div class="detail-v review-body">
+            ${praiseTag(ev) ? `<div class="item-badges">${praiseTag(ev)}</div>` : ''}
+            <span>${esc(r.summary)}</span>
+            ${list('家長讚', r.pros)}
+            ${list('留意', r.cons)}
+            ${r.ages ? `<span class="dir-subtext">啱：${esc(r.ages)}</span>` : ''}
+            <div class="link-list">${r.sources
+              .map(
+                (s) =>
+                  `<a class="ext-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-review-out="${esc(ev.id)}">${ICONS.ext}<span>${esc(s.label || reviewSourceLabel(s.url))}</span></a>`
+              )
+              .join('')}</div>
+            <span class="dir-subtext">綜合自家長公開帖文${r.checked ? `，${esc(r.checked)} 整理` : ''}；意見屬發帖者，完整內容請睇原帖。</span>
+          </div>
+        </div>`;
+  }
+
   function eventCategoryTags(ev) {
-    return ['見面會', '市集', '戶外', '工作坊', '文藝', '人文', '教會']
+    const tags = ['見面會', '市集', '戶外', '工作坊', '文藝', '人文', '教會']
       .filter((category) => (ev.tags || []).includes(category))
       .map((category) => `<span class="tag" data-category="${category}">${category}</span>`);
+    if (praiseTag(ev)) tags.unshift(praiseTag(ev));
+    return tags;
   }
 
   function renderEventAgendaRow(ev, dateIso, highlightText, entry) {
@@ -5074,6 +5116,7 @@
                     ${expired ? '<span class="tag tag-archived">已結束</span>' : ''}
                     ${visited ? '<span class="tag tag-visited">已去</span>' : ''}
                     ${planned ? '<span class="tag tag-free">已排入行程</span>' : ''}
+                    ${praiseTag(ev)}
                     ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
                     ${ev.dateText ? `<span class="tag">${esc(ev.dateText.slice(0, 32))}${ev.dateText.length > 32 ? '…' : ''}</span>` : ''}
                   </div>
@@ -5178,6 +5221,7 @@
       ${expired ? '<span class="tag tag-archived">已結束（歸檔）</span>' : ''}
       <span class="tag ${ev.scheduleType === 'dated' ? 'tag-accent' : ''}">${ev.scheduleType === 'dated' ? '限定日期' : '長駐檔期'}</span>
       ${distLabel && origin.key !== 'none' ? `<span class="tag ${isNearActiveOrigin(ev) ? 'tag-near' : ''}">距${esc(origin.label)} ${esc(distLabel)}</span>` : ''}
+      ${praiseTag(ev)}
       ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
       ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
       ${isKlookEvent(ev) ? '<span class="tag tag-klook">from Klook</span>' : ''}
@@ -5211,6 +5255,7 @@
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
 
       <div class="detail-kv-list">
+        ${renderReviewRow(ev)}
         <div class="detail-kv">
           <div class="detail-k">日期時間</div>
           <div class="detail-v">
@@ -6286,6 +6331,9 @@
         }
         return;
       }
+
+      const reviewOut = e.target.closest('[data-review-out]');
+      if (reviewOut) trackFunnel('review_out', reviewOut.dataset.reviewOut);
 
       const shareBtn = e.target.closest('[data-share-event]');
       if (shareBtn) {

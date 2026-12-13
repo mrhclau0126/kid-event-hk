@@ -122,6 +122,7 @@
     f_share_list: '漏斗｜Share 收藏清單畀屋企人',
     f_decide: '首頁｜撳「今個週末」快速揀',
     f_mail_on: '會員｜開電郵提醒',
+    f_review_out: '口碑｜撳去睇原帖',
     f_mail_off: '會員｜熄電郵提醒／取消訂閱'
   };
 

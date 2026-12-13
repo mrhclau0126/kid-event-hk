@@ -88,6 +88,31 @@ function run() {
     } catch (_) {}
   }
 
+  // 家長口碑: only publish a review that links to at least one real public Threads / Instagram post.
+  const reviewPath = path.join(__dirname, 'events-reviews.json');
+  if (fs.existsSync(reviewPath)) {
+    try {
+      const reviews = JSON.parse(fs.readFileSync(reviewPath, 'utf8'));
+      const isPostUrl = (url) => /^https:\/\/(www\.)?(threads\.(com|net)|instagram\.com)\/\S+/.test(String(url || ''));
+      const clean = (items) => (Array.isArray(items) ? items.map(String).filter(Boolean).slice(0, 3) : []);
+      for (const ev of merged.events) {
+        const hit = reviews[ev.id];
+        if (!hit || !hit.summary) continue;
+        const sources = (hit.sources || []).filter((s) => s && isPostUrl(s.url)).slice(0, 3);
+        if (!sources.length) continue;
+        ev.review = {
+          verdict: hit.verdict === 'good' ? 'good' : 'mixed',
+          summary: String(hit.summary),
+          pros: clean(hit.pros),
+          cons: clean(hit.cons),
+          ages: hit.ages ? String(hit.ages) : '',
+          sources: sources.map((s) => ({ url: String(s.url), label: s.label ? String(s.label) : '' })),
+          checked: hit.checked ? String(hit.checked) : '',
+        };
+      }
+    } catch (_) {}
+  }
+
   const jsonPath = path.join(__dirname, 'events-data.json');
   const jsPath = path.join(__dirname, 'events-data.js');
   const indexPath = path.join(__dirname, '已知活動索引.txt');

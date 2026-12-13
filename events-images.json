@@ -787,9 +787,7 @@
     "kind": "official-event",
     "via": "manual-capture",
     "note": "official Stanley Plaza Up Beat By The Sea Christmas market poster saved locally",
-    "gallery": [
-      "./official-photos/stanley-xmas-1.jpg"
-    ]
+    "galleryRemoved": "stanley-xmas-1.jpg was a Kaohsiung (Taiwan) Christmas tree photo, not Stanley; removed 2026-12-13"
   },
   "西九文化區-西九聖誕小鎮及聖誕市集-2026": {
     "url": "./official-photos/westk-xmas-1.jpg",
