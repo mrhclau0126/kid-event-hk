@@ -38,7 +38,7 @@
     '西九龍／九龍站': 'West Kowloon / Kowloon Station', '香港': 'Hong Kong', '九龍東': 'Kowloon East', '九龍西': 'Kowloon West',
     '新界西': 'New Territories West', '新界東': 'New Territories East', '青衣／荃灣': 'Tsing Yi / Tsuen Wan', '港島': 'HK Island',
     '葵青': 'Kwai Tsing', '大嶼山': 'Lantau', '其他地區': 'Other areas', '香港島（全部）': 'HK Island (all)', '香港島': 'Hong Kong Island',
-    '九龍（全部）': 'Kowloon (all)', '九龍': 'Kowloon', '新界及離島（全部）': 'NT & Islands (all)', '新界': 'New Territories', '離島': 'Outlying Islands',
+    '九龍（全部）': 'Kowloon (all)', '九龍': 'Kowloon', '新界及離島（全部）': 'NT & Islands (all)', '新界及離島': 'NT & Islands', '新界': 'New Territories', '離島': 'Outlying Islands',
     '全部地區': 'All districts', '分區總覽': 'Regions', '按細分地區': 'Districts', '同區': 'Same district', '呢區': 'This area', '自訂出發點': 'Custom start point', '查看紀錄': 'View record',
     // Weekdays
     '星期日': 'Sunday', '星期一': 'Monday', '星期二': 'Tuesday', '星期三': 'Wednesday', '星期四': 'Thursday', '星期五': 'Friday', '星期六': 'Saturday',
@@ -105,6 +105,7 @@
     '&copy; 地政總署地圖資料': '© Lands Department map data', '© 地政總署地圖資料': '© Lands Department map data',
     // Account & auth
     '會員': 'Member', '登入／註冊': 'Sign in / Sign up', '登入或註冊帳號': 'Sign in or sign up', '會員帳號': 'Account', '電郵帳號': 'Email account',
+    '電郵提醒': 'Email reminders', '登入之後，喺會員帳號可以開或者熄電郵提醒。': 'Sign in, then turn email reminders on or off in Account.', '收藏嘅活動報名就快截止，提我': 'Remind me before booking closes for events I saved', '逢星期四，寄今個週末精選畀我': 'Send me this weekend\'s picks every Thursday', '隨時可以喺呢度熄，或者撳電郵入面嘅「取消訂閱」。': 'Turn these off here any time, or tap Unsubscribe in any email.', '全港': 'All of Hong Kong', '所有年齡': 'All ages', '已儲存電郵提醒設定': 'Email reminder settings saved', '已停止所有電郵提醒': 'All email reminders are off', '未能儲存電郵提醒設定，請稍後再試': 'Could not save email reminder settings. Please try again later.', '已取消訂閱，唔會再收到 GO KIDS 電郵': 'Unsubscribed. You will not get GO KIDS emails any more.', '呢條取消訂閱連結已失效': 'This unsubscribe link no longer works', '未能取消訂閱，請登入後喺會員帳號熄電郵提醒': 'Could not unsubscribe. Sign in and turn off email reminders in Account.',
     'Google 帳號': 'Google account', 'Apple 帳號': 'Apple account', 'Outlook / Microsoft 帳號': 'Outlook / Microsoft account', '已以': 'Signed in as',
     '自家新增活動': 'My own events', '已排家庭行程': 'Family plans', '登出帳號': 'Sign out', '新增自家活動': 'Add my own event', '完成': 'Done',
     '免費註冊 GO KIDS HK 帳號': 'Create a free GO KIDS HK account', '會員登入': 'Sign in', '寄出登入連結': 'Email me a sign-in link', '免費註冊帳號': 'Sign up free',

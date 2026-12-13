@@ -181,6 +181,8 @@
     authReason: '', // '' | 'save' | 'savedFilter' | 'addEvent'
     authNotice: null, // { kind: 'error' | 'ok' | 'info', text: string } | null
     authProviders: { google: false, apple: false, azure: false, email: true },
+    mailPrefs: null,
+    mailPrefsFor: '',
     pendingAuthAction: null,
     rememberLogin: true,
     rememberedEmail: ''
@@ -1539,6 +1541,7 @@
       } catch (_) {}
     }
     if (!state.user && reason) state.authMode = 'signup';
+    if (state.user && state.mailPrefsFor !== state.user.id) loadMailPrefs();
     renderAuthModalBody();
     const b = document.getElementById('authBackdrop');
     if (b) {
@@ -2739,6 +2742,114 @@
 
   const PASSWORD_TOGGLE = `<button type="button" class="icon-btn password-toggle" data-toggle-password aria-label="顯示密碼" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye"></use></svg></button>`;
 
+  // ---- Email reminders (members only, off until the member turns them on) ----
+  const MAIL_AREAS = [['all', '全港'], ['hk', '香港島'], ['kln', '九龍'], ['nt', '新界及離島']];
+  const MAIL_AGES = [['all', '所有年齡'], ['學前', '0 至 2 歲'], ['幼稚園', '3 至 5 歲'], ['小學', '6 歲以上']];
+
+  function defaultMailPrefs() {
+    const age = state.user && (state.user.user_metadata || {}).age_stage;
+    return { digest: false, deadline: false, area: 'all', age: MAIL_AGES.some((a) => a[0] === age) ? age : 'all' };
+  }
+
+  async function loadMailPrefs() {
+    if (!sbClient || !state.user) return;
+    const uid = state.user.id;
+    state.mailPrefsFor = uid;
+    state.mailPrefs = null;
+    try {
+      const { data, error } = await sbClient
+        .from('kid_mail_prefs')
+        .select('digest,deadline,area,age')
+        .eq('user_id', uid)
+        .maybeSingle();
+      if (error) throw error;
+      if (!state.user || state.user.id !== uid) return;
+      state.mailPrefs = data || defaultMailPrefs();
+    } catch (_) {
+      state.mailPrefsFor = '';
+      return;
+    }
+    if (document.getElementById('signOutBtn')) renderAuthModalBody();
+  }
+
+  async function saveMailPrefs(patch) {
+    if (!sbClient || !state.user) return;
+    const before = state.mailPrefs || defaultMailPrefs();
+    const next = { ...before, ...patch };
+    state.mailPrefs = next;
+    renderAuthModalBody();
+    try {
+      const { error } = await sbClient.from('kid_mail_prefs').upsert({
+        user_id: state.user.id,
+        digest: next.digest,
+        deadline: next.deadline,
+        area: next.area,
+        age: next.age,
+        updated_at: new Date().toISOString()
+      });
+      if (error) throw error;
+      if ('digest' in patch) trackFunnel(patch.digest ? 'mail_on' : 'mail_off', 'digest');
+      if ('deadline' in patch) trackFunnel(patch.deadline ? 'mail_on' : 'mail_off', 'deadline');
+      showToast(next.digest || next.deadline ? '已儲存電郵提醒設定' : '已停止所有電郵提醒');
+    } catch (_) {
+      state.mailPrefs = before;
+      renderAuthModalBody();
+      showToast('未能儲存電郵提醒設定，請稍後再試');
+    }
+  }
+
+  function mailPrefsHtml() {
+    const p = state.mailPrefs;
+    if (!p) return '';
+    const opts = (list, cur) => list.map(([v, label]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`).join('');
+    return `
+        <div class="mail-prefs" id="mailPrefs">
+          <h3 class="mail-prefs-title">電郵提醒</h3>
+          <label class="checkbox-row mail-prefs-row">
+            <input type="checkbox" data-mail-pref="deadline"${p.deadline ? ' checked' : ''}>
+            <span>收藏嘅活動報名就快截止，提我</span>
+          </label>
+          <label class="checkbox-row mail-prefs-row">
+            <input type="checkbox" data-mail-pref="digest"${p.digest ? ' checked' : ''}>
+            <span>逢星期四，寄今個週末精選畀我</span>
+          </label>
+          <div class="mail-prefs-pick"${p.digest ? '' : ' hidden'}>
+            <select class="select-input" data-mail-pref="area" aria-label="週末精選地區">${opts(MAIL_AREAS, p.area)}</select>
+            <select class="select-input" data-mail-pref="age" aria-label="週末精選年齡">${opts(MAIL_AGES, p.age)}</select>
+          </div>
+          <p class="mail-prefs-note">隨時可以喺呢度熄，或者撳電郵入面嘅「取消訂閱」。</p>
+        </div>`;
+  }
+
+  // Links inside our emails: ?unsub=<token> stops everything at once, ?mail=1 opens these settings.
+  async function handleMailLinks() {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('unsub');
+    const wantsSettings = params.get('mail') === '1';
+    if (!token && !wantsSettings) return;
+    params.delete('unsub');
+    params.delete('mail');
+    const qs = params.toString();
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`);
+    } catch (_) {}
+    if (token && sbClient && /^[0-9a-f-]{36}$/i.test(token)) {
+      try {
+        const { data, error } = await sbClient.rpc('kid_mail_unsubscribe', { p_token: token });
+        if (error) throw error;
+        showToast(data ? '已取消訂閱，唔會再收到 GO KIDS 電郵' : '呢條取消訂閱連結已失效');
+        if (data) {
+          trackFunnel('mail_off', 'link');
+          state.mailPrefsFor = '';
+        }
+      } catch (_) {
+        showToast('未能取消訂閱，請登入後喺會員帳號熄電郵提醒');
+      }
+      return;
+    }
+    if (wantsSettings) setTimeout(() => openAuthModal(state.user ? '' : 'mail'), 600);
+  }
+
   function renderAuthModalBody() {
     const body = document.getElementById('authModalBody');
     const titleEl = document.getElementById('authModalTitle');
@@ -2822,7 +2933,7 @@
             <span class="auth-stat-num">${state.plans.length}</span>
             <span class="auth-stat-label">已排家庭行程</span>
           </div>
-        </div>
+        </div>${mailPrefsHtml()}
         <div class="modal-footer">
           <button type="button" class="text-btn" id="signOutBtn">登出帳號</button>
           <div class="modal-btn-group">
@@ -2856,7 +2967,9 @@
               ? '「我不感興趣」係會員功能。登入後，唔啱嘅活動會由橫幅同清單收起。'
               : state.authReason === 'plan'
                 ? '「我的行程」日曆係會員功能。登入後可以加入自己嘅活動、幫收藏活動排時間。'
-                : '';
+                : state.authReason === 'mail'
+                  ? '登入之後，喺會員帳號可以開或者熄電郵提醒。'
+                  : '';
 
     // One form for both: an existing email signs in, a new email gets an account on the spot (no confirmation email).
     const isMagic = state.authMode === 'magic';
@@ -6499,6 +6612,12 @@
     });
 
     document.addEventListener('change', (e) => {
+      const mailPref = e.target.closest('[data-mail-pref]');
+      if (mailPref) {
+        const key = mailPref.dataset.mailPref;
+        saveMailPrefs({ [key]: mailPref.type === 'checkbox' ? mailPref.checked : mailPref.value });
+        return;
+      }
       const doneCb = e.target.closest('[data-plan-done]');
       if (doneCb) {
         const p = state.plans.find((x) => x.id === doneCb.dataset.planDone);
@@ -6936,6 +7055,7 @@
     initSupabaseClient();
     loadLocalState();
     readUrlState();
+    handleMailLinks();
     syncOriginInputs();
     bindEvents();
     initInstallApp();

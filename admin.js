@@ -120,7 +120,9 @@
     f_auth_done: '漏斗｜完成登入／註冊',
     f_share: '漏斗｜撳分享',
     f_share_list: '漏斗｜Share 收藏清單畀屋企人',
-    f_decide: '首頁｜撳「今個週末」快速揀'
+    f_decide: '首頁｜撳「今個週末」快速揀',
+    f_mail_on: '會員｜開電郵提醒',
+    f_mail_off: '會員｜熄電郵提醒／取消訂閱'
   };
 
   async function loadTraffic() {
