@@ -2770,7 +2770,9 @@ a:hover {
 .detail-title {
   font-size: 22px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.32;
+  text-wrap: pretty;
+  line-break: strict;
 }
 
 .detail-banner {
@@ -2802,10 +2804,154 @@ a:hover {
 
 .detail-v {
   font-size: 14px;
+  line-height: 1.55;
+  line-break: strict;
   color: var(--ink);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.dt-nowrap {
+  white-space: nowrap;
+}
+
+.detail-schedule-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-schedule-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2) var(--space-3);
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.detail-schedule-row:first-child {
+  padding-top: 0;
+}
+
+.detail-schedule-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.detail-schedule-date {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.detail-schedule-date.is-jump {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
+}
+
+.detail-schedule-date.is-jump:hover {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.detail-schedule-wk {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.detail-schedule-date.is-jump:hover .detail-schedule-wk {
+  color: var(--accent-ink);
+}
+
+.detail-schedule-slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.detail-schedule-slots.is-notes {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.detail-time-chip {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.detail-slot-note {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.detail-slot-time {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-right: 6px;
+}
+
+.detail-schedule-footnote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.detail-date-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-date-line {
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.55;
+}
+
+.detail-date-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--ink-3);
+  opacity: 0.65;
+}
+
+.detail-date-plain {
+  line-height: 1.55;
 }
 
 .date-chip-row {

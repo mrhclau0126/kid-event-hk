@@ -5175,6 +5175,230 @@
     });
   }
 
+  function splitTopLevelText(str, seps) {
+    const out = [];
+    let cur = '';
+    let depth = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if ('（([［「《'.includes(ch)) depth++;
+      else if ('）)]］」》'.includes(ch)) depth = Math.max(0, depth - 1);
+      if (depth === 0 && seps.includes(ch)) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function wrapAtomicDateTimeHtml(rawText) {
+    const escaped = esc(rawText);
+    return escaped.replace(
+      /(?:20\d{2}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}(?:\s*[–\-—~～]\s*\d{1,2})?\s*日(?:\s*[（(][^）)]{1,6}[）)])?|\d{1,2}(?:\s*[–\-—]\s*\d{1,2})?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+20\d{2})?|\b\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?/g,
+      (m) => `<span class="dt-nowrap">${m}</span>`
+    );
+  }
+
+  function parseStructuredDateSchedule(rawText, evDates, isEn) {
+    const text = String(rawText || '').trim();
+    if (!text) return null;
+    // Reject prose containing top-level Chinese full stops (handled by multi-clause renderer)
+    if (!isEn && splitTopLevelText(text, '。').length >= 2) return null;
+
+    const semiParts = splitTopLevelText(text, '；;');
+    const seps = semiParts.length >= 2 ? '；;' : (isEn ? ',' : '、');
+    const parts = splitTopLevelText(text, seps);
+    if (parts.length < 1) return null;
+
+    let defaultYear = 2026;
+    if (evDates && evDates[0]) {
+      const ym = String(evDates[0]).match(/^(\d{4})-/);
+      if (ym) defaultYear = Number(ym[1]);
+    }
+    const firstYm = text.match(/(20\d{2})\s*年|\b(20\d{2})\b/);
+    if (firstYm) defaultYear = Number(firstYm[1] || firstYm[2]);
+
+    const EN_MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+    const WK_SHORT_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+    const WK_SHORT_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const EN_MON_LABEL = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const PURE_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?$/;
+
+    let lastYear = defaultYear;
+    let lastMonth = 0;
+    const parsed = [];
+
+    for (const p of parts) {
+      let year = lastYear;
+      let month = 0;
+      let day = 0;
+      let explicitYear = false;
+      let rest = '';
+
+      const zhM = p.match(/^(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日(?:\s*[（(](?:星期|週|周)?[日一二三四五六][)）])?\s*(.*)$/);
+      if (zhM) {
+        rest = (zhM[4] || '').trim();
+        if (!rest || /^[至到\-–—~～、,及和]/.test(rest)) return null;
+        explicitYear = Boolean(zhM[1]);
+        year = explicitYear ? Number(zhM[1]) : lastYear;
+        month = Number(zhM[2]);
+        day = Number(zhM[3]);
+      } else {
+        const enM = p.match(/^(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:\s+(20\d{2}))?\s*(.*)$/i);
+        if (!enM) return null;
+        rest = (enM[4] || '').trim();
+        if (!rest || /^[–\-—~]|^to\b/i.test(rest)) return null;
+        explicitYear = Boolean(enM[3]);
+        year = explicitYear ? Number(enM[3]) : lastYear;
+        month = EN_MONTHS[enM[2].toLowerCase()];
+        day = Number(enM[1]);
+      }
+
+      // Single-part entry must start with a time (avoid converting a single date-prefixed sentence)
+      if (parts.length === 1 && !/^[（(]?\d{1,2}:\d{2}/.test(rest)) return null;
+      if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+      if (!explicitYear && lastMonth && month < lastMonth) year = lastYear + 1;
+      lastYear = year;
+      lastMonth = month;
+      parsed.push({ year, month, day, rest });
+    }
+
+    if (parsed.length < 1) return null;
+
+    // Extract shared trailing parenthetical note attached to the last item (e.g. Science Museum)
+    let footnote = '';
+    if (parsed.length >= 2) {
+      const lastEntry = parsed[parsed.length - 1];
+      const earlierAllPure = parsed.slice(0, -1).every((x) => {
+        const subs = splitTopLevelText(x.rest, '、,');
+        return subs.length > 0 && subs.every((t) => PURE_TIME_RE.test(t.replace(/^[（(]|[）)]$/g, '').trim()));
+      });
+      if (earlierAllPure) {
+        const noteM = lastEntry.rest.match(/^(\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?)\s*[（(]([^）)]+)[）)]$/);
+        if (noteM && noteM[2].length >= 6) {
+          lastEntry.rest = noteM[1].trim();
+          footnote = noteM[2].trim();
+        }
+      }
+    }
+
+    const groups = [];
+    const byIso = new Map();
+    const firstYear = parsed[0].year;
+    let multiYear = false;
+    for (const item of parsed) {
+      if (item.year !== firstYear) multiYear = true;
+      const iso = `${item.year}-${String(item.month).padStart(2, '0')}-${String(item.day).padStart(2, '0')}`;
+      let g = byIso.get(iso);
+      if (!g) {
+        const dt = new Date(item.year, item.month - 1, item.day);
+        g = {
+          iso,
+          year: item.year,
+          month: item.month,
+          day: item.day,
+          wk: isEn ? WK_SHORT_EN[dt.getDay()] : WK_SHORT_ZH[dt.getDay()],
+          monLabel: EN_MON_LABEL[item.month - 1],
+          slots: []
+        };
+        byIso.set(iso, g);
+        groups.push(g);
+      }
+      const cleanRest = item.rest.replace(/^[（(](\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?)[）)]$/, '$1');
+      const subTimes = splitTopLevelText(cleanRest, '、,');
+      const allPure = subTimes.length > 1 && subTimes.every((t) => PURE_TIME_RE.test(t));
+      if (allPure) {
+        subTimes.forEach((st) => {
+          if (!g.slots.includes(st)) g.slots.push(st);
+        });
+      } else if (!g.slots.includes(cleanRest)) {
+        g.slots.push(cleanRest);
+      }
+    }
+
+    return { groups, multiYear, firstYear, footnote, isEn };
+  }
+
+  function renderDetailDateSection(ev, jumpDates) {
+    const raw = (ev.dateText || '').trim();
+    const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
+    const jumpSet = new Set(jumpDates || []);
+
+    if (!raw) {
+      return `<span>${esc('請見官方頁')}</span>`;
+    }
+
+    const schedule = parseStructuredDateSchedule(raw, ev.dates, isEn);
+    if (schedule) {
+      const PURE_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?$/;
+      let shownYear = schedule.firstYear;
+
+      const rowsHtml = schedule.groups
+        .map((g) => {
+          const showYr = schedule.multiYear && g.year !== shownYear;
+          if (showYr) shownYear = g.year;
+          const dateMain = schedule.isEn
+            ? `${g.day} ${g.monLabel}${showYr ? ` ${g.year}` : ''}`
+            : `${showYr ? `${g.year}年` : ''}${g.month}月${g.day}日`;
+          const wkHtml = schedule.isEn
+            ? `<span class="detail-schedule-wk">${esc(g.wk)}</span>`
+            : `<span class="detail-schedule-wk">（${esc(g.wk)}）</span>`;
+          const canJump = jumpSet.has(g.iso);
+          const dateEl = canJump
+            ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(g.iso)}">${esc(dateMain)}${wkHtml}</button>`
+            : `<span class="detail-schedule-date">${esc(dateMain)}${wkHtml}</span>`;
+
+          const allPure = g.slots.every((s) => PURE_TIME_RE.test(s));
+          const slotsHtml = allPure
+            ? g.slots.map((s) => `<span class="detail-time-chip">${esc(s)}</span>`).join('')
+            : g.slots
+                .map((s) => {
+                  const tm = s.match(/^(\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?)\s*(.+)$/);
+                  if (tm) {
+                    const desc = tm[2].replace(/^[（(](.+)[）)]$/, '$1').trim();
+                    return `<div class="detail-slot-note"><span class="detail-slot-time">${esc(tm[1])}</span><span>${wrapAtomicDateTimeHtml(desc)}</span></div>`;
+                  }
+                  return `<div class="detail-slot-note">${wrapAtomicDateTimeHtml(s)}</div>`;
+                })
+                .join('');
+
+          return `
+            <div class="detail-schedule-row">
+              ${dateEl}
+              <div class="detail-schedule-slots${allPure ? '' : ' is-notes'}">${slotsHtml}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const footHtml = schedule.footnote
+        ? `<div class="detail-schedule-footnote">${wrapAtomicDateTimeHtml(schedule.footnote)}</div>`
+        : '';
+
+      return `<div class="detail-schedule-list">${rowsHtml}</div>${footHtml}`;
+    }
+
+    // Multi-clause fallback: break long run-on descriptions cleanly at top-level 。 / ； / ;
+    const clauses = splitTopLevelText(raw, isEn ? ';' : '。；;');
+    if (clauses.length >= 2) {
+      return `<div class="detail-date-lines">${clauses
+        .map((c) => `<div class="detail-date-line">${wrapAtomicDateTimeHtml(c)}</div>`)
+        .join('')}</div>`;
+    }
+    if (isEn && raw.length > 90) {
+      const enSentences = raw.split(/\.\s+(?=[A-Z0-9])/).map((s) => s.trim()).filter(Boolean);
+      if (enSentences.length >= 2) {
+        return `<div class="detail-date-lines">${enSentences
+          .map((c) => `<div class="detail-date-line">${wrapAtomicDateTimeHtml(c)}</div>`)
+          .join('')}</div>`;
+      }
+    }
+    return `<span class="detail-date-plain">${wrapAtomicDateTimeHtml(raw)}</span>`;
+  }
+
   function renderDetailDrawer() {
     const backdrop = document.getElementById('detailBackdrop');
     const drawer = document.getElementById('detailDrawer');
@@ -5261,15 +5485,7 @@
         <div class="detail-kv">
           <div class="detail-k">日期時間</div>
           <div class="detail-v">
-            <span>${esc(ev.dateText || '請見官方頁')}</span>
-            ${
-              jumpDates.length > 0
-                ? `<div class="date-chip-row">${jumpDates
-                    .slice(0, 10)
-                    .map((d) => `<button type="button" class="date-jump-chip" data-jump-date="${esc(d)}">${esc(formatShortDate(d))}</button>`)
-                    .join('')}</div>`
-                : ''
-            }
+            ${renderDetailDateSection(ev, jumpDates)}
           </div>
         </div>
 
