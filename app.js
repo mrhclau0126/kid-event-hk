@@ -18,6 +18,30 @@
       return `s-${Date.now().toString(36)}`;
     }
   }
+  // Where this visit came from: a post's own short link (/go/th-… → ?list=th-…) or utm_* tags.
+  // Kept for the browser session, so later steps (favourite, sign-up) can be counted per source.
+  const LIST_SOURCES = { th: 'threads', ig: 'instagram', fb: 'facebook', wa: 'whatsapp' };
+  function readLandingSource() {
+    try {
+      const kept = sessionStorage.getItem('kidEventHk.landing');
+      if (kept) return JSON.parse(kept);
+      const params = new URLSearchParams(location.search);
+      const list = (params.get('list') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+      const prefix = list.split('-')[0];
+      const source = (params.get('utm_source') || LIST_SOURCES[prefix] || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+      const campaign = (params.get('utm_campaign') || list || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
+      const landing = source || campaign ? { source: source || 'link', campaign } : null;
+      if (landing) sessionStorage.setItem('kidEventHk.landing', JSON.stringify(landing));
+      return landing;
+    } catch (_) {
+      return null;
+    }
+  }
+  const landingSource = readLandingSource();
+  // Funnel steps share the page-view table: view = "f_<step>", event_id = the event or list it is about.
+  function trackFunnel(step, id) {
+    trackView(`f_${step}`, id);
+  }
   function trackView(view, eventId) {
     if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
     const key = `${view}|${eventId || ''}`;
@@ -29,6 +53,7 @@
       const ref = document.referrer ? new URL(document.referrer).hostname : '';
       referrerHost = ref && ref !== location.hostname ? ref.slice(0, 120) : null;
     } catch (_) {}
+    if (landingSource) referrerHost = `${landingSource.source}｜${landingSource.campaign || '-'}`.slice(0, 120);
     try {
       fetch(`${SUPABASE_URL}/rest/v1/kid_page_views`, {
         method: 'POST',
@@ -122,6 +147,8 @@
     plans: [], // [{ id, eventId, date, time, endTime, note, done }]
     planCalAnchor: null, // 我的行程 calendar: a date inside the shown range
     savedIds: new Set(),
+    listSlug: '',
+    listDef: null,
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
     originCustom: '',
@@ -1428,7 +1455,7 @@
   }
 
   function renderSaveIconButton(ev) {
-    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
+    const saved = state.savedIds.has(ev.id);
     const count = getEventFavCount(ev.id);
     const label = count > 0
       ? `${saved ? '取消收藏' : '收藏活動'}（已有 ${count} 人收藏）`
@@ -1503,6 +1530,12 @@
   function openAuthModal(reason = '') {
     state.authReason = reason;
     state.authNotice = null;
+    if (!state.user) {
+      trackFunnel('auth_prompt', reason || 'menu');
+      try {
+        sessionStorage.setItem('kidEventHk.authStarted', reason || 'menu');
+      } catch (_) {}
+    }
     if (!state.user && reason) state.authMode = 'signup';
     renderAuthModalBody();
     const b = document.getElementById('authBackdrop');
@@ -1659,6 +1692,14 @@
           }
           // supabase-js deadlocks if this callback awaits another Supabase call; run the sync after it returns.
           setTimeout(async () => {
+            try {
+              const started = sessionStorage.getItem('kidEventHk.authStarted');
+              if (started && !wasSignedIn) {
+                sessionStorage.removeItem('kidEventHk.authStarted');
+                trackFunnel('auth_done', started);
+              }
+            } catch (_) {}
+            hideSyncNudge();
             await pullUserStateFromSupabase();
             if (!wasSignedIn || event === 'SIGNED_IN') {
               replayPendingAuthAction();
@@ -1695,13 +1736,8 @@
         renderSyncUi();
         await pullUserStateFromSupabase();
         replayPendingAuthAction();
-      } else {
-        // No valid session -> ensure cached guest favorites don't linger
-        if (state.savedIds.size > 0) {
-          state.savedIds = new Set();
-          renderAll();
-        }
       }
+      // No session: favourites saved on this device stay (guest favourites).
 
       authReady = true;
       if (hadAuthCallback) {
@@ -1750,15 +1786,16 @@
       const plansRaw = localStorage.getItem(STORAGE_KEYS.plans);
       if (plansRaw) state.plans = JSON.parse(plansRaw);
 
-      // Optimistically hydrate cached savedIds if a persisted Supabase session exists in storage
+      // Favourites work without an account: they live on this device and join the account at sign-in.
+      const savedRaw = localStorage.getItem(STORAGE_KEYS.saved);
+      if (savedRaw) {
+        const arr = JSON.parse(savedRaw);
+        if (Array.isArray(arr)) state.savedIds = new Set(arr);
+      }
+      loadPendingEdits();
+      // 不感興趣 stays a member feature: only restore it when a session is stored.
       const hasPersistedAuth = Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k));
       if (hasPersistedAuth) {
-        const savedRaw = localStorage.getItem(STORAGE_KEYS.saved);
-        if (savedRaw) {
-          const arr = JSON.parse(savedRaw);
-          if (Array.isArray(arr)) state.savedIds = new Set(arr);
-        }
-        loadPendingEdits();
         const hiddenRaw = localStorage.getItem(STORAGE_KEYS.hidden);
         if (hiddenRaw) {
           const arr = JSON.parse(hiddenRaw);
@@ -1877,6 +1914,12 @@
     if (district) state.district = district;
     const sharedEvent = params.get('event');
     if (sharedEvent) state.activeEventId = sharedEvent;
+    // A post's own list (?list=th-1219-weekend4): the home page opens with exactly those events on top.
+    const list = (params.get('list') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+    if (list) {
+      state.listSlug = list;
+      if (!view) state.view = 'calendar';
+    }
     const q = params.get('q');
     if (q) {
       state.search = q;
@@ -1898,6 +1941,7 @@
     if (state.district && state.district !== 'all') params.set('district', state.district);
     if (state.search.trim()) params.set('q', state.search.trim());
     if (state.activeEventId) params.set('event', state.activeEventId);
+    if (state.listSlug) params.set('list', state.listSlug);
     const qs = params.toString();
     const next = qs ? `?${qs}` : window.location.pathname;
     window.history.replaceState(window.history.state, '', next);
@@ -1989,6 +2033,7 @@
     const ev = getAllEventsIncludingArchived().find((item) => item.id === eventId);
     if (!ev) return;
     const url = getEventShareUrl(ev);
+    trackFunnel('share', ev.id);
     const lines = [ev.title, ev.dateText, ev.location].filter(Boolean).map((t) => String(t).trim());
     const text = `${lines.join('\n')}\n（GO KIDS HK 親子活動）`;
     if (navigator.share) {
@@ -2506,18 +2551,54 @@
   const pendingSaveEdits = new Map();
   const savesInFlight = new Set();
 
+  // Guests: after the 2nd favourite, one quiet bar offers the free sync. Closing it rests it for 14 days.
+  const SYNC_NUDGE_KEY = 'kidEventHk.syncNudge.v1';
+  function hideSyncNudge() {
+    const bar = document.getElementById('syncNudge');
+    if (bar) bar.hidden = true;
+  }
+  function maybeShowSyncNudge() {
+    const bar = document.getElementById('syncNudge');
+    if (!bar || state.user || state.savedIds.size < 2) return;
+    try {
+      const rested = Number(localStorage.getItem(SYNC_NUDGE_KEY) || 0);
+      if (rested && Date.now() - rested < 14 * 86400000) return;
+    } catch (_) {}
+    const text = document.getElementById('syncNudgeText');
+    if (text) text.textContent = `已收藏 ${state.savedIds.size} 個活動喺呢部手機`;
+    if (!bar.hidden) return;
+    // Wait for the "saved" toast to clear; both sit in the same spot.
+    clearTimeout(maybeShowSyncNudge._t);
+    maybeShowSyncNudge._t = setTimeout(() => {
+      if (state.user || state.savedIds.size < 2) return;
+      trackFunnel('sync_nudge', String(state.savedIds.size));
+      bar.hidden = false;
+    }, 3000);
+  }
+  function restSyncNudge() {
+    hideSyncNudge();
+    try {
+      localStorage.setItem(SYNC_NUDGE_KEY, String(Date.now()));
+    } catch (_) {}
+  }
+  function guestSyncStripHtml() {
+    if (state.user || !state.savedIds.size) return '';
+    return `
+      <div class="sync-strip">
+        <p class="sync-strip-text"><strong>已收藏 ${state.savedIds.size} 個活動喺呢部手機</strong><span>免費登入就換機都睇到，仲可以幫活動排時間入「我的行程」。</span></p>
+        <button type="button" class="btn btn-primary" data-open-auth-save>免費同步</button>
+      </div>
+    `;
+  }
+
   async function toggleSaved(eventId) {
     // A second tap while the first is still checking the login would cancel it out.
     if (savesInFlight.has(eventId)) return;
     savesInFlight.add(eventId);
     try {
-      // Members only: signed out, the heart opens sign-in and saves the event right after.
+      // No account needed: a guest's favourites stay on this device and join the account at sign-in
+      // (kept as pending edits, so the first sync sends them up).
       const user = state.user || (await ensureSignedInUser());
-      if (!user) {
-        setPendingAuthAction({ type: 'save', eventId });
-        openAuthModal('save');
-        return;
-      }
       if (state.savedIds.has(eventId)) {
         state.savedIds.delete(eventId);
         pendingSaveEdits.set(eventId, false);
@@ -2527,10 +2608,12 @@
         state.savedIds.add(eventId);
         pendingSaveEdits.set(eventId, true);
         if (user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-        showToast('已加入收藏（喺底部「收藏」睇返）');
+        showToast(user ? '已加入收藏（喺底部「收藏」睇返）' : '已收藏喺呢部手機（喺底部「收藏」睇返）');
+        trackFunnel(user ? 'save_member' : 'save_guest', eventId);
       }
       saveBookmarks();
       renderAll();
+      if (!user) maybeShowSyncNudge();
     } finally {
       savesInFlight.delete(eventId);
     }
@@ -2621,7 +2704,7 @@
     if (cloudStatusText) {
       cloudStatusText.textContent = state.user
         ? `已登入 ${state.user.email || ''}｜收藏與自家活動會自動保存`
-        : '每日自動更新全港最新親子活動｜免費註冊即可收藏及新增自家活動';
+        : '每日自動更新全港最新親子活動｜撳心心即收藏，唔使登入';
     }
 
     const modalBody = document.getElementById('authModalBody');
@@ -2728,11 +2811,20 @@
       return;
     }
 
-    if (titleEl) titleEl.textContent = state.authMode === 'magic' ? '用電郵連結登入' : '登入／免費註冊';
+    const guestSaved = state.savedIds.size;
+    if (titleEl) {
+      titleEl.textContent = state.authMode === 'magic'
+        ? '用電郵連結登入'
+        : state.authReason === 'save' && guestSaved > 0
+          ? `同步 ${guestSaved} 個收藏活動`
+          : '登入／免費註冊';
+    }
 
     const reasonText =
       state.authReason === 'save'
-        ? '請先註冊或登入帳號，即可收藏心水活動並於不同裝置隨時查閱。'
+        ? guestSaved > 0
+          ? '免費登入之後，你收藏咗嘅活動手機同電腦都睇到，仲可以幫活動排時間入「我的行程」。'
+          : '收藏唔使登入。免費登入係為咗手機同電腦同步，同埋幫活動排時間入「我的行程」。'
         : state.authReason === 'savedFilter'
           ? '請先登入帳號，即可查看及篩選你收藏嘅親子活動。'
           : state.authReason === 'addEvent'
@@ -2748,7 +2840,7 @@
     const submitLabel = isMagic ? '寄出登入連結' : '繼續';
 
     body.innerHTML = `
-      ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費建立帳號即可使用「收藏活動」及「新增自家活動」，瀏覽全港活動則毋須登入。</p>'}
+      ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費會員可以將收藏同步去所有裝置、幫活動排時間入「我的行程」、收起唔啱嘅活動同加入自家活動。瀏覽同收藏都唔使登入。</p>'}
       <div class="auth-provider-stack">
         <button type="button" class="auth-provider-btn" data-oauth-provider="google">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-google"></use></svg>
@@ -3217,6 +3309,40 @@
       .join('');
   }
 
+  // --- A post's own list ---
+  // Each social post links to /go/<source>-<key> (th- Threads, ig- Instagram, fb- Facebook), which lands on
+  // ?list=<source>-<key>. lists.json holds key → { title, sub, ids }; the events show first, in the post's order.
+  async function loadPostList() {
+    if (!state.listSlug || !/^https?:$/.test(location.protocol)) return;
+    try {
+      const res = await fetch('./lists.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const lists = await res.json();
+      const key = state.listSlug.replace(/^(th|ig|fb|wa)-/, '');
+      const def = lists[state.listSlug] || lists[key];
+      if (!def || !Array.isArray(def.ids) || !def.ids.length) return;
+      state.listDef = { title: String(def.title || ''), sub: String(def.sub || ''), ids: def.ids.map(String) };
+      trackFunnel('list_land', state.listSlug);
+      renderAll();
+    } catch (_) {}
+  }
+
+  function getPostListPicks() {
+    if (!state.listDef) return [];
+    const today = getTodayIso();
+    const byId = new Map(getAllEventsIncludingArchived().map((ev) => [ev.id, ev]));
+    return state.listDef.ids
+      .map((id) => byId.get(id))
+      .filter((ev) => ev && !isEventExpired(ev, today))
+      .map((ev) => ({
+        ev,
+        featureDate: getNextOpenDate(ev, today) || today,
+        featureNote: '',
+        stamp: ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end ? `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}` : '',
+        tone: ev.scheduleType === 'ongoing' ? 'is-ongoing' : ''
+      }));
+  }
+
   function renderWeekendTicket(allFiltered) {
     const filteredEvents = allFiltered.filter((ev) => !state.hiddenIds.has(ev.id));
     const showcase = document.getElementById('featuredShowcase');
@@ -3238,8 +3364,31 @@
       `;
     }).join('');
 
+    // A post's own list sits above everything, whatever filters are on; the rails below skip its events.
+    const listPicks = getPostListPicks();
+    const listIds = new Set(listPicks.map((p) => p.ev.id));
+    const listShowcase = document.getElementById('listShowcase');
+    const listRail = document.getElementById('listRail');
+    if (listShowcase && listRail) {
+      listRail.innerHTML = listPicks.length ? buildFeaturedBannersHtml(filteredEvents, listPicks) : '';
+      listShowcase.hidden = !listPicks.length;
+      const listLanding = document.getElementById('listLanding');
+      if (listLanding) listLanding.hidden = !listPicks.length;
+      if (listPicks.length) {
+        const listTitle = document.getElementById('listRailTitle');
+        if (listTitle) listTitle.textContent = state.listDef.title || '呢篇帖講嘅活動';
+        const listSub = document.getElementById('listRailSub');
+        if (listSub) {
+          listSub.textContent = state.listDef.sub || '';
+          listSub.hidden = !state.listDef.sub;
+        }
+        const listDates = document.getElementById('listRailDates');
+        if (listDates) listDates.innerHTML = `<span class="featured-wk-chip"><span>帖內 ${listPicks.length} 個活動</span></span><span class="featured-wk-chip"><span>撳心心收藏，唔使登入</span></span>`;
+      }
+    }
+
     // Top rail: what is on today. Falls back to the weekend picks on a day with nothing on.
-    const todayPicks = pickTodayEvents(filteredEvents);
+    const todayPicks = pickTodayEvents(filteredEvents).filter((p) => !listIds.has(p.ev.id));
     const title = document.getElementById('featuredBannerTitle');
     if (todayPicks.length) {
       const endingCount = todayPicks.filter((p) => p.endsToday).length;
@@ -3252,8 +3401,8 @@
       title.textContent = '週末親子精選';
     }
     // One event shows in one rail only: today → this week → ongoing, each skips what an earlier rail already shows.
-    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents))).slice(0, 8);
-    const shownIds = new Set(topPicks.map((p) => p.ev.id));
+    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents.filter((ev) => !listIds.has(ev.id))))).slice(0, 8);
+    const shownIds = new Set([...listIds, ...topPicks.map((p) => p.ev.id)]);
     const html = buildFeaturedBannersHtml(filteredEvents, topPicks);
     rail.innerHTML = html;
     showcase.hidden = !html;
@@ -3542,7 +3691,7 @@
 
   function renderEventAgendaRow(ev, dateIso, highlightText, entry) {
     const planned = isPlanned(ev.id, dateIso);
-    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
+    const saved = state.savedIds.has(ev.id);
     const firstLink = ev.links && ev.links[0];
     const distLabel = formatDistanceLabel(ev);
     const nearNow = isNearActiveOrigin(ev);
@@ -4160,7 +4309,7 @@
             return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(done ? '已去' : formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
           });
         // Saved one-off events on their own dates, not scheduled yet: tap to give them a time.
-        for (const id of signedIn ? state.savedIds : []) {
+        for (const id of state.savedIds) {
           if (isVisited(id)) continue;
           const ev = allMap.get(id);
           if (!ev || ev.scheduleType !== 'dated' || !(ev.dates || []).includes(d)) continue;
@@ -4496,7 +4645,12 @@
         return;
       }
       if (e.target.closest('[data-open-auth-save]')) {
+        hideSyncNudge();
         openAuthModal('save');
+        return;
+      }
+      if (e.target.closest('[data-sync-nudge-close]')) {
+        restSyncNudge();
         return;
       }
       if (e.target.closest('#scheduleVisitedBtn') && scheduleCtx) {
@@ -4570,13 +4724,13 @@
       .map((id) => allMap.get(id))
       .filter(Boolean);
 
-    if (!state.user) {
+    if (!state.user && savedEvents.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
-          <p class="empty-title">收藏係會員功能</p>
-          <p>免費登入之後撳心心收藏活動，手機同電腦都會同步。</p>
-          <button type="button" class="btn btn-primary" data-open-auth-save>登入／免費註冊</button>
+          <p class="empty-title">撳心心就收藏到，唔使登入</p>
+          <p>收藏會留喺呢部手機；想手機同電腦同步，先至免費登入。</p>
+          <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
       return;
@@ -4667,7 +4821,7 @@
       `;
     }
 
-    container.innerHTML = savedHtml;
+    container.innerHTML = guestSyncStripHtml() + savedHtml;
     container.querySelector('[data-plan-ended]')?.addEventListener('toggle', (e) => {
       state.planEndedOpen = e.currentTarget.open;
     });
@@ -4706,7 +4860,7 @@
       });
     }
 
-    const saved = Boolean(state.user) && state.savedIds.has(ev.id);
+    const saved = state.savedIds.has(ev.id);
     const favCount = getEventFavCount(ev.id);
     const expired = isEventExpired(ev);
     const origin = getActiveOrigin();
@@ -5542,6 +5696,8 @@
     updateHiddenChip();
     const filtered = getFilteredEvents();
     renderHeaderAndStats(filtered);
+    const listLandingEl = document.getElementById('listLanding');
+    if (listLandingEl && state.view !== 'calendar') listLandingEl.hidden = true;
     if (state.view === 'calendar') {
       renderWeekendTicket(filtered);
       renderCalendarGrid(filtered);
@@ -5750,14 +5906,6 @@
         if (filterChip.dataset.filter === 'hidden' && !(await ensureSignedInUser())) {
           openAuthModal('hide');
           return;
-        }
-        if (filterChip.dataset.filter === 'saved') {
-          const user = await ensureSignedInUser();
-          if (!user) {
-            setPendingAuthAction({ type: 'filterSaved' });
-            openAuthModal('savedFilter');
-            return;
-          }
         }
         toggleFilterValue(filterChip.dataset.filter);
         state.showOngoingInAgenda = null;
@@ -6575,7 +6723,7 @@
     if (!hasPendingAuthCallbackInUrl()) {
       initAppHistoryGuard();
     }
-    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase()]);
+    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList()]);
   }
 
   if (document.readyState === 'loading') {

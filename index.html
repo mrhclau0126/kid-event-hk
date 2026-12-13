@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="bb0dc2dbe2">
+  <meta name="gokids-build" content="df0510cccd">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=bb0dc2dbe2">
+  <link rel="stylesheet" href="./styles.css?v=df0510cccd">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1098,6 +1098,31 @@
   </header>
 
   <div id="toolbarHome" hidden></div>
+  <!-- A post's own list: lands above the filters, so the first screen shows what the post promised -->
+  <div class="list-landing" id="listLanding" hidden>
+    <section class="featured-showcase list-showcase" id="listShowcase" aria-labelledby="listRailTitle" hidden>
+      <div class="featured-head">
+        <div class="featured-head-copy">
+          <img class="featured-mascot" src="./mascot-favorite.png?v=2" alt="" width="60" height="60" aria-hidden="true">
+          <div class="featured-title-group">
+            <h2 class="featured-title" id="listRailTitle">呢篇帖講嘅活動</h2>
+            <p class="list-rail-sub" id="listRailSub" hidden></p>
+            <div class="featured-weekend-dates" id="listRailDates"></div>
+          </div>
+        </div>
+        <div class="featured-head-actions">
+          <button type="button" class="icon-btn" data-rail-scroll="listRail" data-rail-dir="-1" aria-label="上一個帖內活動">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+          </button>
+          <button type="button" class="icon-btn" data-rail-scroll="listRail" data-rail-dir="1" aria-label="下一個帖內活動">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="featured-banners" id="listRail" role="region" aria-label="帖內活動橫幅"></div>
+    </section>
+  </div>
+
   <section class="toolbar" aria-label="活動類別、地區、搜尋與篩選">
     <div class="toolbar-inner">
       <div id="kindFilterHome" hidden></div>
@@ -1919,6 +1944,15 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Guests with favourites: a quiet offer to sync them (never a pop-up) -->
+  <div class="sync-nudge" id="syncNudge" role="status" aria-live="polite" hidden>
+    <p class="sync-nudge-text"><strong id="syncNudgeText">已收藏活動喺呢部手機</strong><span>免費登入，換機都睇到</span></p>
+    <button type="button" class="btn btn-sm btn-primary" data-open-auth-save>免費同步</button>
+    <button type="button" class="icon-btn" data-sync-nudge-close aria-label="暫時唔使">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-close"></use></svg>
+    </button>
+  </div>
+
   <!-- Full-size photo viewer -->
   <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
     <div class="lightbox-bar">
@@ -1951,10 +1985,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=bb0dc2dbe2"></script>
-  <script src="./events-data.js?v=bb0dc2dbe2"></script>
-  <script src="./events-en.js?v=bb0dc2dbe2"></script>
-  <script src="./i18n.js?v=bb0dc2dbe2"></script>
-  <script src="./app.js?v=bb0dc2dbe2"></script>
+  <script src="./parser.js?v=df0510cccd"></script>
+  <script src="./events-data.js?v=df0510cccd"></script>
+  <script src="./events-en.js?v=df0510cccd"></script>
+  <script src="./i18n.js?v=df0510cccd"></script>
+  <script src="./app.js?v=df0510cccd"></script>
 </body>
 </html>

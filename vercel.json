@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/go/:slug",
+      "destination": "/?list=:slug",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/events",
@@ -52,7 +59,7 @@
   ],
   "headers": [
     {
-      "source": "/(index.html|version.json|app.js|styles.css|parser.js|events-data.js|events-data.json|events-en.js|i18n.js|admin|admin.html|admin.js|admin.css)",
+      "source": "/(index.html|version.json|app.js|styles.css|parser.js|events-data.js|events-data.json|lists.json|events-en.js|i18n.js|admin|admin.html|admin.js|admin.css)",
       "headers": [
         {
           "key": "Cache-Control",

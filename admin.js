@@ -111,7 +111,14 @@
     directory: '活動',
     map: '地圖',
     plan: '收藏',
-    event: '打開活動詳情'
+    event: '打開活動詳情',
+    f_list_land: '漏斗｜由帖專屬連結入嚟',
+    f_save_guest: '漏斗｜未登入收藏',
+    f_save_member: '漏斗｜會員收藏',
+    f_sync_nudge: '漏斗｜見到「免費同步」提示',
+    f_auth_prompt: '漏斗｜打開登入／註冊窗',
+    f_auth_done: '漏斗｜完成登入／註冊',
+    f_share: '漏斗｜撳分享'
   };
 
   async function loadTraffic() {
