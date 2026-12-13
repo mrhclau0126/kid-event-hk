@@ -119,6 +119,7 @@
     f_auth_prompt: '漏斗｜打開登入／註冊窗',
     f_auth_done: '漏斗｜完成登入／註冊',
     f_share: '漏斗｜撳分享',
+    f_share_list: '漏斗｜Share 收藏清單畀屋企人',
     f_decide: '首頁｜撳「今個週末」快速揀'
   };
 

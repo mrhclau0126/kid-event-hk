@@ -30,7 +30,8 @@
       const prefix = list.split('-')[0];
       const source = (params.get('utm_source') || LIST_SOURCES[prefix] || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
       const campaign = (params.get('utm_campaign') || list || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60);
-      const landing = source || campaign ? { source: source || 'link', campaign } : null;
+      const fromFamily = !source && !campaign && params.get('pick');
+      const landing = fromFamily ? { source: 'family', campaign: 'pick' } : source || campaign ? { source: source || 'link', campaign } : null;
       if (landing) sessionStorage.setItem('kidEventHk.landing', JSON.stringify(landing));
       return landing;
     } catch (_) {
@@ -149,6 +150,7 @@
     savedIds: new Set(),
     listSlug: '',
     listDef: null,
+    pickCodes: [],
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
     originCustom: '',
@@ -1920,6 +1922,12 @@
       state.listSlug = list;
       if (!view) state.view = 'calendar';
     }
+    // A parent's own picks shared with the family (?pick=<code>.<code>): shown the same way as a post's list.
+    const pick = (params.get('pick') || '').toLowerCase();
+    if (/^[a-z0-9]{4,8}(\.[a-z0-9]{4,8}){0,11}$/.test(pick)) {
+      state.pickCodes = pick.split('.');
+      if (!view) state.view = 'calendar';
+    }
     const q = params.get('q');
     if (q) {
       state.search = q;
@@ -1942,6 +1950,7 @@
     if (state.search.trim()) params.set('q', state.search.trim());
     if (state.activeEventId) params.set('event', state.activeEventId);
     if (state.listSlug) params.set('list', state.listSlug);
+    if (state.pickCodes.length) params.set('pick', state.pickCodes.join('.'));
     const qs = params.toString();
     const next = qs ? `?${qs}` : window.location.pathname;
     window.history.replaceState(window.history.state, '', next);
@@ -3342,11 +3351,69 @@
     } catch (_) {}
   }
 
-  function getPostListPicks() {
-    if (!state.listDef) return [];
+  // Short code for an event id, so a shared list of picks keeps its link short.
+  function shortCode(id) {
+    let h = 2166136261;
+    for (const ch of String(id)) {
+      h ^= ch.codePointAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36).padStart(6, '0');
+  }
+
+  let pickLandTracked = false;
+  function getActiveListDef() {
+    if (state.listDef) return state.listDef;
+    if (!state.pickCodes.length) return null;
+    const byCode = new Map(getAllEventsIncludingArchived().map((ev) => [shortCode(ev.id), ev.id]));
+    const ids = state.pickCodes.map((c) => byCode.get(c)).filter(Boolean);
+    if (!ids.length) return null;
+    if (!pickLandTracked) {
+      pickLandTracked = true;
+      trackFunnel('list_land', 'pick');
+    }
+    return { title: '屋企人揀咗呢幾個活動', sub: '睇下邊個啱；撳心心收藏你想去嗰個。', ids };
+  }
+
+  // 收藏 tab: send the live favourites to a partner or the family as one link.
+  async function shareSavedList() {
     const today = getTodayIso();
     const byId = new Map(getAllEventsIncludingArchived().map((ev) => [ev.id, ev]));
-    return state.listDef.ids
+    const events = Array.from(state.savedIds)
+      .map((id) => byId.get(id))
+      .filter((ev) => ev && !isEventExpired(ev, today) && !isVisited(ev.id) && !isOwnEvent(ev))
+      .slice(0, 12);
+    if (!events.length) {
+      showToast('未有可以 Share 嘅收藏活動');
+      return;
+    }
+    const url = `${getShareBaseUrl()}?pick=${events.map((ev) => shortCode(ev.id)).join('.')}`;
+    const lines = events.map((ev, i) => `${i + 1}. ${ev.title}${ev.district ? `（${ev.district}）` : ''}`);
+    const text = `我揀咗 ${events.length} 個親子活動，你睇下邊個啱：\n${lines.join('\n')}`;
+    trackFunnel('share_list', String(events.length));
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'GO KIDS HK 親子活動', text, url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      showToast('已複製活動清單同連結，可以貼畀屋企人');
+    } catch (_) {
+      showToast(url);
+    }
+  }
+
+  function getPostListPicks() {
+    const def = getActiveListDef();
+    state.activeListDef = def;
+    if (!def) return [];
+    const today = getTodayIso();
+    const byId = new Map(getAllEventsIncludingArchived().map((ev) => [ev.id, ev]));
+    return def.ids
       .map((id) => byId.get(id))
       .filter((ev) => ev && !isEventExpired(ev, today))
       .map((ev) => ({
@@ -3483,14 +3550,14 @@
       listShowcase.hidden = !listPicks.length;
       if (listPicks.length) {
         const listTitle = document.getElementById('listRailTitle');
-        if (listTitle) listTitle.textContent = state.listDef.title || '呢篇帖講嘅活動';
+        if (listTitle) listTitle.textContent = state.activeListDef.title || '呢篇帖講嘅活動';
         const listSub = document.getElementById('listRailSub');
         if (listSub) {
-          listSub.textContent = state.listDef.sub || '';
-          listSub.hidden = !state.listDef.sub;
+          listSub.textContent = state.activeListDef.sub || '';
+          listSub.hidden = !state.activeListDef.sub;
         }
         const listDates = document.getElementById('listRailDates');
-        if (listDates) listDates.innerHTML = `<span class="featured-wk-chip"><span>帖內 ${listPicks.length} 個活動</span></span><span class="featured-wk-chip"><span>撳心心收藏，唔使登入</span></span>`;
+        if (listDates) listDates.innerHTML = `<span class="featured-wk-chip"><span>${state.listDef ? '帖內' : '共'} ${listPicks.length} 個活動</span></span><span class="featured-wk-chip"><span>撳心心收藏，唔使登入</span></span>`;
       }
     }
 
@@ -4397,6 +4464,12 @@
     const host = document.getElementById('planCalendar');
     if (!host) return;
     const signedIn = Boolean(state.user);
+    // Guests see their saved list first; a locked calendar on top only pushed it off the screen.
+    host.hidden = !signedIn;
+    if (!signedIn) {
+      host.innerHTML = '';
+      return;
+    }
     const today = getTodayIso();
     const start = getPlanCalStart();
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
@@ -4761,6 +4834,10 @@
         openAuthModal('save');
         return;
       }
+      if (e.target.closest('[data-share-saved]')) {
+        shareSavedList();
+        return;
+      }
       if (e.target.closest('[data-sync-nudge-close]')) {
         restSyncNudge();
         return;
@@ -4928,6 +5005,7 @@
             <span class="plan-day-title"><span class="plan-saved-head-icon">${ICONS.heart}</span><span>已收藏心水活動</span></span>
             <span class="mono-stat">${liveEvents.length} 項收藏</span>
           </div>
+          ${liveEvents.length ? `<div class="saved-share-row"><span>夾屋企人去邊個？一條連結 send 晒你揀嘅活動。</span><button type="button" class="btn btn-sm btn-secondary" data-share-saved>${ICONS.share}<span>Share 畀屋企人</span></button></div>` : ''}
           ${savedRows}
         </div>
       `;

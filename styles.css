@@ -3387,8 +3387,26 @@ a:hover {
 }
 
 .decide-empty[hidden],
+.plan-calendar[hidden],
 .featured-banners[hidden] {
   display: none;
+}
+
+.saved-share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.saved-share-row .btn {
+  min-height: var(--touch-target);
 }
 
 .list-rail-sub {
