@@ -14,6 +14,8 @@ import imageio_ffmpeg
 import numpy as np
 from PIL import Image
 
+import living_poster_engine as lpe
+
 ROOT = Path(r"C:\Users\info\HKmisting Dropbox\lau gilbert\已傳送的檔案\kid event hk")
 OUT_BASE = ROOT / "marketing" / "ig-ready" / "v2-packs"
 CACHE_DIR = OUT_BASE / "_remote_cache"
@@ -1275,8 +1277,12 @@ def build_pack(pack: dict, logo_pil: Image.Image, big_poster_only: bool = False)
     with ThreadPoolExecutor(max_workers=6) as ex:
         list(ex.map(lambda j: render_html_to_png(j[0], j[1], j[2]), jobs))
 
-    # Save crisp JPG for Big Poster
-    Image.open(big_poster_png).convert("RGB").save(pack_dir / "00-big-poster.jpg", "JPEG", quality=93)
+    # Save crisp JPG for Big Poster + 3.0s seamless Living Big Poster MP4 (Spinning Ferris Wheel + Twinkling Lights + Snow, $0)
+    big_poster_rgb = np.array(Image.open(big_poster_png).convert("RGB"))
+    Image.fromarray(big_poster_rgb).save(pack_dir / "00-big-poster.jpg", "JPEG", quality=93)
+    living_poster_frames = lpe.render_living_big_poster_frames(big_poster_rgb, duration_sec=3.0, fps=FPS)
+    living_poster_mp4 = pack_dir / "00-big-poster-living.mp4"
+    lpe.save_mp4(living_poster_frames, living_poster_mp4, fps=FPS, crf=19)
 
     # Convert static PNGs to crisp JPGs & assemble 4x2 QA contact sheet
     sheet = Image.new("RGB", (4 * 540, 2 * 675), (18, 22, 29))
@@ -1289,46 +1295,42 @@ def build_pack(pack: dict, logo_pil: Image.Image, big_poster_only: bool = False)
         sheet.paste(thumb, ((idx % 4) * 540, (idx // 4) * 675))
     sheet.save(pack_dir / "qa-contact-sheet.jpg", "JPEG", quality=88)
 
-    # 4. Composite Full 8-Event Animated MP4 Video (ALL 8 events 01->08 + Outro, ~16.2s, 30fps)
+    # 4. Composite Full 8-Event Living MP4 Video:
+    #    Living Big Poster Intro (Spinning Ferris Wheel, 2.4s) -> ALL 8 events (01->08, theme-aware $0 effects, zero photo warp) -> Outro
     total_scenes = len(video_indices)
     mascot_cache = {k: load_rgba_resized(v, 150) for k, v in MASCOT_FILES.items()}
     video_mascots = [mascot_cache[MASCOT_CYCLE[item_idx % len(MASCOT_CYCLE)]] for item_idx in video_indices]
+    theme_renderers = []
     overlays = []
     photos_bgr = []
     for v_pos, item_idx in enumerate(video_indices):
+        item = pack["items"][item_idx]
         ov_p = pack_dir / f"_ov_{v_pos}.png"
         overlays.append(np.array(Image.open(ov_p).convert("RGBA")))
         ov_p.unlink(missing_ok=True)
         ph_rgb = np.array(Image.open(photo_paths[item_idx]).convert("RGB"))
         photos_bgr.append(cv2.cvtColor(ph_rgb, cv2.COLOR_RGB2BGR))
+        theme = lpe.detect_card_theme(item)
+        theme_renderers.append(lpe.create_theme_overlay_renderer(theme, seed=abs(hash(f"{slug}-{v_pos}")), photo_h=760))
 
     outro_p = pack_dir / "_outro.png"
     outro_rgb = np.array(Image.open(outro_p).convert("RGB"))
     outro_p.unlink(missing_ok=True)
 
-    scene_sec, outro_sec = 2.0, 1.8
-    scene_frames, outro_frames, xfade = int(scene_sec * FPS), int(outro_sec * FPS), 6
-    rng = np.random.default_rng(abs(hash(slug)) % 10000)
-    motes = [
-        (rng.uniform(40, W - 40), rng.uniform(40, 620), rng.uniform(2.0, 4.8), rng.uniform(18, 42), rng.uniform(0, 6.28))
-        for _ in range(24)
-    ]
+    intro_sec, scene_sec, outro_sec = 2.4, 2.0, 1.8
+    intro_frames, scene_frames, outro_frames, xfade = int(intro_sec * FPS), int(scene_sec * FPS), int(outro_sec * FPS), 6
 
     def render_sc(v_pos: int, lf: int, gt: float) -> np.ndarray:
         p = lf / max(1, scene_frames - 1)
         ep = ease_in_out_sine(p)
-        zm = 1.02 + 0.10 * ep
-        cy = 0.38 + 0.05 * ep
+        zm = 1.02 + 0.08 * ep
+        cy = 0.38 + 0.04 * ep
         canvas = np.full((H, W, 3), (18, 22, 29), dtype=np.uint8)
         hero = ken_burns_crop(photos_bgr[v_pos], W, 760, 0.50, cy, zm)
         canvas[:760] = cv2.cvtColor(hero, cv2.COLOR_BGR2RGB)
 
-        mote_layer = canvas[:700].copy()
-        for mx0, my0, r, spd, ph in motes:
-            mx = int((mx0 + math.sin(gt * 1.4 + ph) * 18.0) % W)
-            my = int((my0 + gt * spd) % 680)
-            cv2.circle(mote_layer, (mx, my), int(r), (255, 245, 220), -1, lineType=cv2.LINE_AA)
-        canvas[:700] = cv2.addWeighted(mote_layer, 0.28, canvas[:700], 0.72, 0)
+        # Theme-aware $0 living effects (maple leaves / starry glints / water sparkles / snow — ZERO photo jelly-warp!)
+        canvas = theme_renderers[v_pos](canvas, gt, p)
 
         enter_p = min(1.0, lf / 12.0)
         slide_dy = int((1.0 - ease_out_cubic(enter_p)) * 36)
@@ -1370,8 +1372,8 @@ def build_pack(pack: dict, logo_pil: Image.Image, big_poster_only: bool = False)
             opacity=ease_out_cubic(enter_p),
         )
 
-    clips = []
-    t_cur = 0.0
+    clips = [living_poster_frames[:intro_frames]]
+    t_cur = intro_sec
     for v_pos in range(total_scenes):
         clips.append([render_sc(v_pos, f, t_cur + f / FPS) for f in range(scene_frames)])
         t_cur += scene_sec
@@ -1385,21 +1387,12 @@ def build_pack(pack: dict, logo_pil: Image.Image, big_poster_only: bool = False)
         frames.extend(clip[xfade:])
 
     mp4_path = pack_dir / "00-motion-reel.mp4"
-    writer = imageio_ffmpeg.write_frames(
-        str(mp4_path),
-        size=(W, H),
-        fps=FPS,
-        codec="libx264",
-        pix_fmt_out="yuv420p",
-        macro_block_size=2,
-        output_params=["-crf", "20", "-preset", "medium", "-movflags", "+faststart"],
-    )
-    writer.send(None)
-    for fr in frames:
-        writer.send(fr.tobytes())
-    writer.close()
+    lpe.save_mp4(frames, mp4_path, fps=FPS, crf=20)
     dur_s = len(frames) / FPS
-    print(f"[{slug}] DONE! Big poster + 8 cards + QA sheet + {total_scenes}-scene MP4 ({dur_s:.1f}s, {mp4_path.stat().st_size / (1024*1024):.2f} MB)")
+    print(
+        f"[{slug}] DONE! Big poster + living-poster ({living_poster_mp4.stat().st_size / (1024*1024):.2f} MB) "
+        f"+ 8 cards + QA sheet + {total_scenes}-scene MP4 ({dur_s:.1f}s, {mp4_path.stat().st_size / (1024*1024):.2f} MB)"
+    )
 
 
 def main() -> None:

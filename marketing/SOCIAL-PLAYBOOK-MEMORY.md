@@ -100,7 +100,9 @@
 
 > **2026-12-10 自學調優結論**：
 > 1. **Buffer Queue 狀態與 IG Spam 警報**：今日（12/10 18:00）、明日（12/11 20:00 週六 Highlight）及星期六（12/12 20:00 週日 Highlight）三平台共 9 篇已全部排齊（FB 3/10、Threads 3/10、IG 4/10 含 1 則 12/9 失敗卡）；掃描 `events-data.json`（307 項）確認**無未提醒之 48 小時內截止／抽籤活動**，故今日不加帖免分流。
-> 2. **IG 防 Spam 避坑升級（12/13 起執行）**：為免再次觸發 IG `potential spam` 誤報，日後排程 **IG 改遲 15–20 分鐘發佈**（如 Threads/FB 18:00、IG 18:20）＋**IG Caption 首 2 行獨立改寫**＋主文用「Bio 連結」取代重複網址，並留意今日 18:00 IG 排程會否再被誤報。
+> 2. **IG 10 媒體混播假失敗（Meta Graph API 誤報）實測定案（2026-12-14 驗證）**：
+>    - 12/9、12/10、12/11、12/12、12/13 連續 5 篇 IG「10 媒體混播（1 MP4 + 9 JPG）」全數觸發 Buffer 電郵報錯 `Instagram flagged this post as potential spam`（即使 12/12、12/13 已錯開 20 分鐘及獨立改寫文案仍照報錯），**但實測直接查 `instagram.com/hkgokids/` 證實 5 篇全部已成功上架**（`/p/DguUqJUCIyL/`、`/p/Dgw5jRACIAC/`、`/p/DgzsbJ7lNEx/`、`/p/Dg2SsbEjRrG/`、`/p/Dg4pp0MDkRH/`，且每篇 17–28 Views 反勝純圖）。
+>    - **處理 SOP**：切勿按 `Retry Now`（會重覆出帖！）；先核對 IG 專頁已出街，再於 Buffer Queue 刪除假失敗卡（`Delete Post`）釋放 Free Plan 10 格名額。如日後想徹底杜絕 Buffer 假報錯電郵，可改為 IG 出「9 圖純相簿 Carousel ＋ 獨立 Reel」。
 > 3. **FB 外連降權 A/B 測試（12/13 起執行）**：下批 12/13（日）18:00 FB 主文移除 `https://` 可點擊連結，改寫「Google 搜尋 GoKids-hk.com」，實測能否重返 15–20+ Impressions。
 > 4. **順手提醒**：Buffer `Community` 顯示有 **1 則未回覆留言／提及**，建議 Gilbert 抽空回覆以拉高互動權重。
 
@@ -146,21 +148,38 @@
 > 2. **三平台差異化與 Hook 輪換**：FB（18:00・9 圖・**Hook #1 驚喜免費反差**・延續無 `https://` A/B 實測）；Threads（18:00・10 媒體・2 則串文・Hook #1・408 字無外連・2/2 補 12/17 西九早鳥＆12/20 $13 萬宜營截止提醒＋實測 `@airsidehk`、`@lifemarthk`）；IG（**18:20 錯開 20 分鐘**・10 媒體且 **Video 已拖至 Slide 1**・獨立 **Hook #3 香港爸爸私藏視角**・Bio 連結・5 Hashtags・實測 `@airsidehk` `@lifemarthk`）。
 > 3. **緊急提醒 Gilbert 清理 4 則 IG 失敗卡（切勿 Retry）**：`Dec 9 6:00 PM`、`Dec 10 6:00 PM`、`Dec 11 8:00 PM`、`Dec 12 8:20 PM` 四則 IG 失敗卡均已實發（15 / 19 / 11 / 11 Views），現 IG Queue 已佔 **7/10**，刪除該 4 張失敗卡可即時騰出 4 個排程名額；另 `Community` 仍有 1 則未回覆留言。
 
+### 2026-12-14 覆盤（近 3 日 12/11–12/13，Sent 51 篇｜Buffer Queue 冇失敗卡）
+| 貼文 | 平台 | 形式 | 實測表現（截至 12/14 16:00） | 結論 |
+|---|---|---|---|---|
+| 12/12 20:05 週日 12/13 Highlight（7/8 免費＋耿鬼） | Threads | 10 媒體＋2 則串文 | **325 Views・1 Reaction・1 Comment** | 近 3 日親子帖最高；高免費比例＋強 IP 仍然最穩 |
+| 12/13 18:03 新發現 8 大（5 免費） | Threads | 10 媒體＋2 則串文 | **240 Views・1 Comment** | 22 小時表現中等；清單帖留言仍然少 |
+| 12/11 20:07 週六 12/12 Highlight | Threads | 10 媒體＋2 則串文 | **199 Views・1 Comment・1 Quote** | 長尾緩升 |
+| 12/11、12/12、12/13 三帖 | IG | 10 媒體 | **18 / 19 / 15 Views，Reach 6 / 4 / 3**，全部 0 Reaction、0 Save | Buffer Sent 三篇都顯示 `Published via Instagram`；有人睇冇人互動 |
+| 12/13 18:02 首篇「無 `https://`」9 圖相簿 | FB Page | 9 圖 | **1 Imp・1 Reach・0 Click** | 拎走外連冇幫助；12/11、12/12 帶外連帖亦只得 3 / 1 Imp |
+| 12/13 21:34 Muse 邀請碼帖（唔係親子內容） | Threads | 文字 | 450 Views・18 Comments | 留言全屬誘因回覆，唔計家長對話 |
+
+> **2026-12-14 自學調優結論**：
+> 1. **FB 外連 A/B 暫時冇效**：樽頸係 Page 粉絲得 1 個，唔係外連。唔好再為外連改文。
+> 2. **改媒體格式要連文字一齊改**：12/14、12/15 五篇帖轉咗單條影片（Reel），文字仲寫「掃右邊睇 8 張圖」「首張大 Poster」；IG 仲有 5 個 hashtag、網址同「Save 低同 Share」（違反 Vault §11）。今日已喺 Buffer 改好 5 篇並核對（時間、影片冇變）。
+> 3. **Queue 現況**：12/14、12/15 三平台齊（18:00 FB／Threads、18:20 IG、21:15 Threads 對話帖）；12/17 21:15 IG Reel＋21:45 Threads、12/18 12:15 FB Reel 係 App 教學片。**12/16（三）空白**。
+> 4. **48 小時內截止**（塱原稻草環 12/15、塱原深度遊 12/14、曹公潭 12/15、YMCA 12/14）全部已提過，冇加帖免分流。
+> 5. **12/16 可用素材**（今朝 `726023d` 新上架 16 項，未出過帖）：免費有 美荷樓聖誕親子體驗營 12/19（須報名）、M+《畫畫不尋常》12/20、27（免預約）、CHAT 六廠併條機示範 12/19（須登記）；收費有 西沙 GO PARK 薄餅工作坊／滾軸溜冰 12/19、馬灣胡桃夾子手繪、PMQ 繪本展。
+
 ---
 
 ## 3. 爆 Post 自學準則（圖片 ＋ 文案 雙軌持續 Tune）
 
 ### A. 圖片視覺調優規則（Visual Tuning）
-1. **黃金 10 媒體公式（2026-12-11 Gilbert 修正定案鐵律）**：
-   - **Threads & Instagram（10 件媒體，Video 必放第 1 位！）**：
-     - **Slide 1（必放首位｜完整 8 活動動態短片）**：`00-motion-reel.mp4`（`1080×1350` 4:5 · 30fps · ~16.2 秒），**必須包含齊晒全部 8 個活動（`01` → `08` 一個都唔少）＋ 識郁 GO KIDS Smiley 公仔 ＋ 頂部 8 格進度條 ＋ 品牌結尾頁**！嚴禁只剪 3 個活動（唔齊會被家長問「其餘活動去咗邊」）。
-     - **Slide 2（零變形總覽大 Poster）**：`00-big-poster.jpg`（`1080×1350` 4:5 **一圖 8 格懶人包**），**必須使用已裁切好嘅真 4:5 無變形底圖 `marketing/ig-ready/xmas-guide-family-bg-4x5.png`（`1080×1350`）**，嚴禁將原本 2:3（`1024×1536`）嘅 `xmas-guide-family-bg-gpt.png` 直接拉闊壓扁成 4:5（會令 Smiley、摩天輪同人物橫向變形 20%！）；8 張縮圖一律用 `object-fit: cover` 零變形。
-     - **Slides 3–10（8 張雜誌風高清活動卡｜參考 `@gottago_hk` 2026-12-09 升級）**：按 **01→08 嚴格對齊**，採用 **上半 55% 全幅官方大圖（左上 `GO KIDS HK` 標誌）＋ 下半 45% 深色高對比雜誌資訊區**（亮色大編號 `01`–`08` ＋ 高對比日期膠囊 ＋ 白色大字標題 ＋ 2–3 行香港爸媽精煉亮點簡介 ＋ 底部地點/時間/收費三欄），確保連 Threads 細縮圖都字字清晰、拉高 Share 與停留時間！
-   - **Facebook Page（9 張相簿）**：因 Buffer / FB 單帖不支援混插影片＋相片，FB 用 `Slide 1 零變形大 Poster` ＋ `Slides 2–9 雜誌風活動卡（01→08）`。
-   - **Buffer 平台限制實測（2026-12-11）**：
-     - **Instagram**：喺 Buffer 上載完 10 件媒體後，將 Video 拖去第 1 格再按 Save，Buffer 會**正常保留 Video 喺 Slide 1**（留意：單獨先上載 MP4 會觸發 IG 自動切換做 Reel，要先切返 `Post` 模式先可以再加 9 張圖）。
-     - **Threads**：Buffer 嘅 Threads 後端會分開存 `images[]` 同 `video`，即使喺介面將 Video 拖去第 1 格，Save 後 Buffer 都會自動將 9 張圖排喺 Video 前面。如要在 Threads 強制 Video 放第 1 格，須將 **Video 單獨放主帖（1/3）**、9 張圖放回覆（2/3），或經 Threads 原生 API／App 發佈。
-   - **App Screenshot 限制**：唔好再用 4–9 張 App 截圖頂替活動圖！如需展示 App 功能，最多只加 **1 張**（或單獨開 App 介紹帖）。
+1. **全片公式 —「2秒+2秒+2秒無縫 Loop 純片實測」（2026-12-14 Gilbert 拍板 A/B Test）**：
+   - **三平台全面轉用單條 $0 Living 動態總片 `00-motion-reel.mp4`（唔再附 9 張靜態圖）**：
+     - **Instagram**：改用 **Reel**（單條 `00-motion-reel.mp4`，徹底消除 10 媒體混播 Buffer `potential spam` 假報錯＋衝 IG Reels 陌生人推薦流）。
+     - **Facebook Page**：改用 **Reel／單條影片**（單條 `00-motion-reel.mp4`，突破 FB 靜態相簿 0–3 Impressions 僵局）。
+     - **Threads**：**主帖（1/2）單獨放 `00-motion-reel.mp4`**（繞過 Buffer 強制排圖喺片前面嘅限制，100% 影片放第 1 格自動循環播放！）＋ **自覆留言（2/2）放 `GoKids-hk.com/go/...` 專屬短連結**。
+   - **影片規格（`1080×1350` 4:5 · 30fps · ~18.4 秒 · 附 $0 溫馨無版權合成 BGM 音軌，經 [living_poster_engine.py](file:///C:/Users/info/HKmisting%20Dropbox/lau%20gilbert/已傳送的檔案/kid%20event%20hk/marketing/ig-ready/v2-packs/living_poster_engine.py) 全自動生成）**：
+     - **開場 2.4 秒**：**動態總覽大 Poster**（摩天輪沿正中軸心順時針無縫轉動、遮罩喺 Smiley 聖誕帽／禮物盒／聖誕樹後面零穿崩 ＋ 金燈點閃爍 ＋ 雙層飄雪）；
+     - **主段（`01` → `08` 每格 2.0 秒，一個都唔少）**：**嚴禁對實相用波浪變形（會令樹葉攣）**，原相保持 100% 剛性平滑推鏡 ＋ 按活動主題自動配 $0 粒子動效（楓香紅葉飄落／星空閃芒／水面波光／冬日雪點）＋ 識郁 GO KIDS Smiley ＋ 頂部 8 格進度條 ＋ 品牌結尾頁（自動循環播放）。
+   - **A/B 覆盤指標**：連續實測 5 日（12/14–12/18），每日 16:00 巡檢對比全片版 vs 之前圖文混播版嘅 IG / FB / Threads Views、Saves 及點擊率。
+   - **靜態圖備用**：`build_all_v2_packs.py` 仍會同步生成 `00-big-poster.jpg` 及 `01–08-card.jpg` 作本機 QA 與日後如需加回靜態圖之用；底圖一律用零變形 `xmas-guide-family-bg-4x5.png`。
 2. **圖文順序 100% 嚴格對齊鐵律**：
    - **絕不可「文不對圖」**：貼文清單 #1–#8 嘅次序必須同大 Poster（01→08）以及第 2–9 張獨立活動 Poster 圖 **100% 一一對應**！出帖前必須逐項核對次序。
    - 如發佈後發現圖文錯配，**立即刪除錯帖並以正確 9 圖版替換（Replace）**。
