@@ -713,6 +713,23 @@
     ],
     "notes": []
   },
+  "中環-pmq-元創方繪本館-start-from-here-這樣看-那樣看-繪本展覽及小小音樂會": {
+    "hash": "c730862ca62a",
+    "title": "PMQ Picture Book Gallery \"START FROM HERE\", Central: \"Look This Way, Look That Way\" Picture Book Exhibition and Mini Concert",
+    "summary": "Curated by local picture book duo All Things Bright and Beautiful, the exhibition uses mirror images and multi-angle visual storytelling to help adults and children see how one story can feel different. The cosy indoor reading space is a good weekend spot to escape the cold, let kids burn off energy and build a love of reading.",
+    "location": "Room H501, 5/F, Block B (Hollywood), PMQ, 35 Aberdeen Street, Central (about 8–10 min walk from MTR Sheung Wan Station Exit E2 or Central Station Exit C)",
+    "dateText": "Now until 10 Jan 2027 (Wed–Sun 13:00–18:00); 20 Dec 2026 14:30–16:00",
+    "costAge": "Day ticket $20, exhibition pass $80 (plus the mini concert \"Where Should I Put My Sadness?\" on 20 Dec). For families and picture book lovers",
+    "costSummary": "$20–$80",
+    "parking": "PMQ car park (Aberdeen Street entrance, hourly spaces; MTR recommended on holidays)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "14:30–16:00"
+    ],
+    "linkLabels": [
+      "PMQ official exhibition page"
+    ]
+  },
   "中環-ywca-女青活學中心-clle-聖誕-nerf-gun-攻防戰-6-10-歲": {
     "hash": "c7891ab48455",
     "title": "Central YWCA CLLE: Christmas Nerf Gun Battle (Ages 6–10)",
@@ -1095,6 +1112,21 @@
       "Long Ping Strawberry & Grape Farm info page"
     ]
   },
+  "元朗屏山-香港女童軍總會-賽馬會元朗康樂中心-愛家人齊分享-親子節能小先鋒日營-連午餐": {
+    "hash": "827db23395ec",
+    "title": "Ping Shan, Yuen Long – Hong Kong Girl Guides Association Jockey Club Yuen Long Recreation Centre: \"Share with Your Loved Ones\" Family Little Energy Savers Day Camp (Lunch Included)",
+    "summary": "A low-cost, full-day NGO family day camp on an environmental theme. Through group games, eco crafts and a visit to the centre's solar power system, children learn about saving energy and sustainable living while they play. Registration closes 9 Jan 2027.",
+    "location": "Jockey Club Yuen Long Recreation Centre, Ping Shan Lane, Ping Shan, Yuen Long (walkable from MTR Tin Shui Wai Station Exit E or Light Rail Hang Mei Tsuen Stop)",
+    "dateText": "23 Jan 2027 09:30–17:00",
+    "costAge": "$100 per person (includes camp fee, boxed lunch, drinks and coaching fee; the public can register for a free OCRS account to sign up). For children aged 6–12 and parents",
+    "costSummary": "$100",
+    "parking": "No visitor parking at the camp. Families driving can use nearby hourly car parks at Tin Shing Shopping Centre or around Ping Shan",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Girl Guides Association Camps & Properties official website"
+    ]
+  },
   "元朗朗壹廣場-one-north-聖誕小鎮-壹-號車站-及聖誕小火車": {
     "hash": "48acdc206be5",
     "title": "One North, Yuen Long – \"Christmas Town Station No. 1\" & Christmas Mini Train",
@@ -1202,6 +1234,24 @@
     "parkingShort": "Car parks nearby (check yourself)",
     "notes": [],
     "linkLabels": []
+  },
+  "北區上水古洞-香港女童軍總會-賽馬會碧溪莊-愛家人齊分享-古洞水塘生態環保遊-2-日-1-夜雙人套房-燒烤宿營": {
+    "hash": "f79d50e613c8",
+    "title": "Kwu Tung, Sheung Shui, North District – Hong Kong Girl Guides Association Jockey Club Pik Kai Chong: \"Share with Your Loved Ones\" Kwu Tung Reservoir Eco Tour (2 Days 1 Night, Twin Room + BBQ Camp)",
+    "summary": "A great-value two-day, one-night family nature camp. Families stay in a twin room at the quiet Pik Kai Chong, with eco exploration tasks at Kwu Tung Reservoir, parent-child teamwork challenges and a BBQ evening. Registration closes 16 Jan 2027.",
+    "location": "Jockey Club Pik Kai Chong, 110 Hang Tau Road, Kwu Tung, Sheung Shui, North District (from MTR Sheung Shui Station, take green minibus 51B or a taxi; return coach to Sheung Shui Station included)",
+    "dateText": "30 Jan 2027–31 Jan 2027 (gather at camp 30 Jan 15:00; ends 31 Jan 12:00)",
+    "costAge": "$150 per person (includes twin-room accommodation, BBQ dinner, light breakfast, coaching fee and return coach to Sheung Shui Station; the public can register for a free OCRS account to sign up). For children aged 6–12 and parents",
+    "costSummary": "$150",
+    "parking": "No public parking at the camp. Take the MTR to Sheung Shui Station, then a minibus or taxi (return coach to Sheung Shui Station the next day is included)",
+    "parkingShort": "Depends on venue",
+    "notes": [
+      "…31 Jan 2027 (gather at camp 30 Jan 15:00; ends 31 Jan… / Kwu Tung, Sheung Shui, North District – Hong Kong Girl Guides Association…",
+      "Kwu Tung, Sheung Shui, North District – Hong Kong Girl Guides Association…"
+    ],
+    "linkLabels": [
+      "Hong Kong Girl Guides Association Camps & Properties official website"
+    ]
   },
   "北角匯-黑白配-美食市集": {
     "hash": "78c439354ebe",
@@ -1473,6 +1523,21 @@
     "notes": [],
     "linkLabels": [
       "Kadoorie Farm and Botanic Garden official event page"
+    ]
+  },
+  "大埔大美督-香港女童軍總會-梁省德海上活動訓練中心-愛家人齊分享-親子觀星營-黃昏營-1-月場": {
+    "hash": "5eee207c3067",
+    "title": "Tai Mei Tuk, Tai Po – Hong Kong Girl Guides Association Leung Sing Tak Sea Activities Training Centre: \"Share with Your Loved Ones\" Family Stargazing Camp (Evening Camp, January Session)",
+    "summary": "A public family evening camp in the Hong Kong Girl Guides Association's \"Share with Your Loved Ones 2026–2027\" series. Coaches guide parents and children as they make a star chart together and learn about astronomy and winter stargazing, under the night sky by the lake at Tai Mei Tuk. Registration closes 3 Jan 2027. No dinner is provided, so please bring a light snack.",
+    "location": "Leung Sing Tak Sea Activities Training Centre, beside Plover Cove Reservoir, Tai Mei Tuk, Tai Po (from MTR Tai Po Market Station, take KMB 75K or green minibus 20C to the Tai Mei Tuk terminus, then walk)",
+    "dateText": "17 Jan 2027 18:00–20:30",
+    "costAge": "$60 per person (includes camp fee and coaching fee; the public can register for a free OCRS account to sign up, max 6 people per booking). For children aged 4+ and parents",
+    "costSummary": "$60",
+    "parking": "No public parking at the camp. Families driving can park at the nearby Tai Mei Tuk public hourly car park and walk over",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Girl Guides Association Camps & Properties official website"
     ]
   },
   "大埔林村-messy-maker-hk-farm-to-table-pizza-workshop-農田摘菜自製薄餅親子工作坊": {
@@ -2765,6 +2830,21 @@
       "Walk With You HK Instagram"
     ]
   },
+  "深水埗-yha-美荷樓-美荷樓親子體驗營-聖誕限定場次-導賞-昔日家庭手工業聖誕手作": {
+    "hash": "92310d269fe3",
+    "title": "YHA Mei Ho House, Sham Shui Po: Mei Ho House Family Experience Camp – Christmas Special (Guided Tour + Old-Style Cottage-Industry Christmas Craft)",
+    "summary": "Organised by the Mei Ho House Hong Kong Spirit Learning Programme under The Hong Kong Jockey Club Community Project Grant. A guide leads families through the Heritage of Mei Ho House museum to learn about life in the resettlement estates from the 1950s to the 1970s. At the Christmas sessions, families then make reindeer and snowflake hanging ornaments. A refundable $20 deposit is paid on registration and returned automatically after you attend.",
+    "location": "Multi-purpose Room, YHA Mei Ho House Youth Hostel, Block 41, Shek Kip Mei Estate, 70 Berwick Street, Sham Shui Po / Cheung Sha Wan, Kowloon (about 8 minutes' walk from MTR Sham Shui Po Station Exit B2 or Shek Kip Mei Station Exit A)",
+    "dateText": "19 Dec 2026, 14:00–16:00; 19 Dec 2026, 16:30–18:30",
+    "costAge": "Free (register in advance as a family group via art-mate); children aged 5+ with parents or grandparents",
+    "costSummary": "Free",
+    "parking": "Shek Kip Mei Estate car park, or nearby Garden Centre / Sham Shui Po public car parks (about $20–$26/hr)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "art-mate official registration page"
+    ]
+  },
   "深水埗-yha-美荷樓青年旅舍開放日暨聖誕大派對-玩具時光機-toy-time-machine": {
     "hash": "eb7a5f655319",
     "title": "Sham Shui Po YHA Mei Ho House Youth Hostel Open Day & Christmas Party: Toy Time Machine",
@@ -2860,6 +2940,21 @@
       "AFCD \"Experience Nature\" workshops page"
     ]
   },
+  "灣仔-香港藝術中心-jingle-joy-聖誕奇藝營-中國書畫探索之旅-3-日英語水墨藝術營": {
+    "hash": "ea944df788ee",
+    "title": "Hong Kong Arts Centre, Wan Chai: Jingle Joy Christmas Art Camp – Exploring Chinese Calligraphy and Painting (3-Day Ink Art Camp in English)",
+    "summary": "A three-day Christmas art camp organised by the Hong Kong Arts Centre. Tutor Ho Wai Lam takes beginners step by step through oracle bone and seal script, freehand ink painting of local flowers using the 'five shades of ink', and creative free-style splash-ink painting. It's held indoors, so weather isn't a problem.",
+    "location": "15/F, Hong Kong Arts Centre, 2 Harbour Road, Wan Chai (about 7 minutes' walk from MTR Wan Chai Station Exit C or Exhibition Centre Station Exit B3)",
+    "dateText": "21 Dec 2026, 10:30–12:30; 22 Dec 2026, 10:30–12:30; 23 Dec 2026, 10:30–12:30",
+    "costAge": "$1,490 (3 classes, including a $100 materials fee; 5% off for 2 people booking together); ages 6+ (taught in English)",
+    "costSummary": "$1,490",
+    "parking": "No public car park on site. Park at nearby Shui On Centre, Hopewell Centre or the HKCEC basement car park",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "art-mate official registration page"
+    ]
+  },
   "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華": {
     "hash": "02905ae8a61e",
     "title": "Hopewell Mall, Wan Chai × WHIMSY \"Christmas Bouncy Carnival\"",
@@ -2924,6 +3019,21 @@
     "notes": [],
     "linkLabels": [
       "ChopChop Baby website & talk registration"
+    ]
+  },
+  "灣仔會展-荷花集團-2027-bb春季購物節-暨-兒童成長教育展-逾-500-攤位-bb-爬行暨搬餅餅大賽": {
+    "hash": "7c8b91552c1b",
+    "title": "HKCEC Wan Chai, Eugene Group: 2027 BB Spring Expo & Children's Development and Education Expo (500+ booths, Baby Crawling & Cake-Lifting Contest)",
+    "summary": "Hong Kong's biggest spring Eugene Baby Expo returns, with over 500 booths for babies, toddlers and children's development and education, loads of giveaways and a popular family main stage. The Baby Crawling & Cake-Lifting Contest and the 14th Hong Kong Junior Elite Team Competition also run at the expo. Tickets are expected to go on sale on 1 Feb.",
+    "location": "Hall 3, New Wing, Hong Kong Convention and Exhibition Centre, 1 Expo Drive, Wan Chai (about 8 min walk via footbridge from MTR Exhibition Centre Station Exit B3 / Wan Chai Station Exit A5)",
+    "dateText": "19 Feb 2027 10:00–20:00; 20 Feb 2027 10:00–20:00; 21 Feb 2027 10:00–19:00",
+    "costAge": "Evening discount ticket $15 (bought on-site, 19 & 20 Feb 17:00–20:00), child $20, adult $30 (free for children under 1 m tall). Suited to parents-to-be and families with children aged 0–6",
+    "costSummary": "$15–$30",
+    "parking": "HKCEC basement car park, or nearby Central Plaza / Great Eagle Centre car parks (spaces are tight during big expos; taking the MTR to Exhibition Centre Station is recommended)",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Eugene Group Baby Expo official site"
     ]
   },
   "灣仔香港藝術中心-hong-kong-players-pinocchio-the-panto-木偶奇遇記-聖誕合家歡英語音樂劇": {
@@ -3232,6 +3342,21 @@
       "Yoasis Studio Official Threads Post"
     ]
   },
+  "荃灣南豐紗廠-chat-六廠-櫻桃-併條機操作示範-退休紗廠女工親演香港紡紗工藝": {
+    "hash": "a2c5488547c2",
+    "title": "CHAT, The Mills, Tsuen Wan: \"Cherry\" Drawing Frame Demonstration (Retired Mill Worker Shows Hong Kong's Cotton-Spinning Craft)",
+    "summary": "Ms Yi, a retired worker who worked at the Nan Fung Cotton Mills in the 1980s and 90s, runs the giant \"Cherry\" drawing frame herself. The machine was donated by Hong Kong's last spinning mill. Children see it up close and learn about Hong Kong's cotton-spinning history. On weekend afternoons, the CHAT Lounge also runs drop-in \"Half-Hour Handicraft\" textile sessions (extra charge).",
+    "location": "D. H. Chen Foundation Gallery, CHAT, The Mills, 45 Pak Tin Par Street, Tsuen Wan (about 8 min walk from MTR Tsuen Wan Station Exit A3, or take the free shuttle bus; about 10 min walk from Tsuen Wan West Station Exit A2)",
+    "dateText": "19 Dec 2026 13:30–17:45; 16 Jan 2027 13:30–17:45; 20 Feb 2027 13:30–17:45",
+    "costAge": "Free admission (no booking needed; three demonstrations daily: 13:30–13:45, 15:30–15:45, 17:30–17:45). For the whole family",
+    "costSummary": "Free",
+    "parking": "The Mills car park, $25/hr (Octopus only). On weekends and public holidays, spend $300 for 1 hr or $500 for 2 hrs of free parking",
+    "parkingShort": "Car park ($25/hr)",
+    "notes": [],
+    "linkLabels": [
+      "CHAT official event page"
+    ]
+  },
   "荃灣南豐紗廠-chat-六廠-節日毛氈拼貼親子工作坊-設預約及即場參加時段": {
     "hash": "c45560a47011",
     "title": "The Mills, Tsuen Wan: CHAT \"Festive Felt Collage Family Workshop\" (Booked and Drop-in Sessions)",
@@ -3382,6 +3507,36 @@
       "Shatin Centre · Shatin Plaza official site"
     ]
   },
+  "西九-m-博物館-親子定格動畫工作坊-怪獸變變變生命力-黏土角色創作-平板拍短片-包博物館門票": {
+    "hash": "7688919335d8",
+    "title": "M+, West Kowloon: Family Stop-Motion Animation Workshop: Bringing Monsters to Life (Clay Characters + Tablet Short Films, M+ Admission Included)",
+    "summary": "A 2-hour family workshop linked to the special exhibition \"Myths and Monsters: Fantastical Realms of Asia\". M+ educators show families how to model their own little clay monsters. Tablets are provided free to shoot and edit a 20-second stop-motion film frame by frame, and the films are shown on a big screen at the end. Sessions on 24 Jan and 21 and 28 Feb are in Cantonese; the 31 Jan session is in English.",
+    "location": "Learning Hub Hall, M+, 38 Museum Drive, West Kowloon Cultural District (about 10 min walk from MTR Kowloon Station Exit E4/E5)",
+    "dateText": "24 Jan 2027 10:30–12:30; 31 Jan 2027 10:30–12:30; 21 Feb 2027 14:00–16:00; 28 Feb 2027 14:00–16:00",
+    "costAge": "M+ Members $340, standard $400 (each ticket admits 1 child and 1 adult and includes M+ admission for both). For children aged 6–11 and parents",
+    "costSummary": "$340–$400",
+    "parking": "Hourly car parks at Art Park, West Kowloon Cultural District, or in the M+ basement",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "M+ official event page"
+    ]
+  },
+  "西九-m-博物館-親子隨玩現場-奇幻創世記-免費無須預約-幾何光影拼貼幻想世界": {
+    "hash": "8b6eb2f694d1",
+    "title": "M+, West Kowloon: Family Drop-in: Fantastical Creations (Free, No Booking – Geometric Light-and-Shadow Collage Worlds)",
+    "summary": "A free, indoor, drop-in workshop designed for the exhibition \"Myths and Monsters: Fantastical Realms of Asia\". Guided by M+ educators, children use translucent geometric shapes to make collages of flying ships, shell houses and fantastical creatures, sparking their storytelling imagination. There are 5 sessions daily: 14:00, 14:30, 15:30, 16:00 and 16:30.",
+    "location": "Learning Hub, M+, 38 Museum Drive, West Kowloon Cultural District (about 10 min walk from MTR Kowloon Station Exit E4/E5)",
+    "dateText": "24 Jan 2027 14:00–16:55; 31 Jan 2027 14:00–16:55; 21 Feb 2027 14:00–16:55; 28 Feb 2027 14:00–16:55",
+    "costAge": "Free (no registration needed; sessions every half hour, join on the spot). For children of all ages with an accompanying adult",
+    "costSummary": "Free",
+    "parking": "Hourly car parks at Art Park, West Kowloon Cultural District, or in the M+ basement",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "M+ official event page"
+    ]
+  },
   "西九-m-博物館-親子隨玩現場-幻想遊樂園-免費無須預約-大型軟積木-free-play": {
     "hash": "5c70aa9c8163",
     "title": "M+, West Kowloon: Family Drop-in: Imagination Playground (Free, No Booking, Giant Foam Blocks Free Play)",
@@ -3406,6 +3561,21 @@
     "costAge": "Free (no booking, drop in; for families with toddlers and school-age kids)",
     "costSummary": "Free",
     "parking": "West Kowloon Art Park / M+ basement car park (about $28–$34/hr)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "M+ official event page"
+    ]
+  },
+  "西九-m-博物館-親子隨玩現場-畫畫不尋常-免費無須預約-日常物品創意畫筆巨畫創作": {
+    "hash": "bf44d3e3dd95",
+    "title": "M+, West Kowloon: Family Drop-in: Unusual Drawing (Free, No Booking – Giant Paintings with Everyday Objects as Brushes)",
+    "summary": "A free, indoor, drop-in family art activity linked to the exhibition \"Design Ah! The Wonder of Everyday Design\". M+ educators turn everyday objects such as brooms and toothbrushes into unusual \"brushes\", and adults and children paint together on giant sheets of paper. It's good fun even on a rainy day.",
+    "location": "Studio 2, M+, 38 Museum Drive, West Kowloon Cultural District (about 10 min walk from MTR Kowloon Station Exit E4/E5)",
+    "dateText": "20 Dec 2026 14:00–17:00; 27 Dec 2026 14:00–17:00",
+    "costAge": "Free (no registration needed; queue on the spot). For children of all ages with an accompanying adult",
+    "costSummary": "Free",
+    "parking": "Hourly car parks at Art Park, West Kowloon Cultural District, or in the M+ basement",
     "parkingShort": "Mall/venue car park",
     "notes": [],
     "linkLabels": [
@@ -3561,6 +3731,21 @@
       "GO PARK Sports official registration page"
     ]
   },
+  "西沙-go-park-aqua-深涌日營套餐-手作烘焙薄餅工作坊-連快艇接送及自製雞蛋仔": {
+    "hash": "c06caffb52e8",
+    "title": "GO PARK Aqua, Sai Sha: Sham Chung Day Camp Package – Handmade Pizza Baking Workshop (with Speedboat Transfer and DIY Egg Waffles)",
+    "summary": "A relaxed 3-hour half-day trip to the Sham Chung meadow by boat from GO PARK Aqua. Parents and kids knead the dough, choose toppings and put their own pizzas in the oven, then picnic on the meadow and make egg waffles (16 places; runs with at least 4 participants).",
+    "location": "Meet at GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po, then go to the Sham Chung meadow together (take a bus or minibus from MTR University or Wu Kai Sha Station to GO PARK Sai Sha)",
+    "dateText": "19 Dec 2026, 11:00–14:00",
+    "costAge": "$350 per person (includes return speedboat transfer, pizza ingredients and tools, instructor, day-camp tent with table and chairs for 6, and DIY egg waffles); ages 3+",
+    "costSummary": "$350",
+    "parking": "GO PARK Sai Sha car park: $20/hr on weekdays, $24/hr on weekends and public holidays. The Point members get 1 hr free parking on weekends with a $200 spend, or 2 hrs free with a $400 spend",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports official registration page"
+    ]
+  },
   "西沙-go-park-aqua-獨木舟跳島之旅-企嶺下老圍生態遊-8-歲或以上": {
     "hash": "0e43793751de",
     "title": "Sai Sha – GO PARK Aqua: \"Kayak Island-Hopping Trip: Kei Ling Ha Lo Wai Eco Tour\" (ages 8+)",
@@ -3686,6 +3871,21 @@
     "notes": [],
     "linkLabels": [
       "GO PARK Sports official booking page"
+    ]
+  },
+  "西沙-go-park-sports-滾軸溜冰單堂體驗班-免費借用溜冰鞋及全套護具": {
+    "hash": "2abde6c5d7bd",
+    "title": "GO PARK Sports, Sai Sha: Roller Skating Trial Class (Free Skate and Full Protective Gear Rental)",
+    "summary": "Professional coaches teach forward skating, braking and how to fall safely. The class builds children's balance, hand-eye coordination and focus. Classes are small and places are limited. To borrow gear, send your child's shoe size by WhatsApp after registering.",
+    "location": "Roller skating rink / balance bike area, GO PARK Sports, 9 Hoi Ying Road, Sai Sha, Tai Po (take a bus or minibus from MTR University or Wu Kai Sha Station)",
+    "dateText": "19 Dec 2026, 16:00–17:00",
+    "costAge": "$220 per person (free rental of roller skates, helmet and protective gear; register at least 48 hours before class); ages 5–12",
+    "costSummary": "$220",
+    "parking": "GO PARK Sai Sha car park: $20/hr on weekdays, $24/hr on weekends and public holidays. The Point members get 1 hr free parking on weekends with a $200 spend, or 2 hrs free with a $400 spend",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports official registration page"
     ]
   },
   "西營盤海濱公園-片片雲海-戶外白雲充氣彈床-鄰近中山紀念公園": {
@@ -3951,15 +4151,15 @@
     ]
   },
   "赤柱廣場-海濱節拍聖誕市集": {
-    "hash": "e9d0d9b7df34",
-    "title": "Stanley Plaza Waterfront Beats Christmas Market",
-    "summary": "Stanley's popular yearly waterfront Christmas market, with 100+ handmade craft and speciality food stalls, a 2.5m neon headphone arch and live music. Outdoor harbourfront venue, so check the weather.",
-    "location": "G/F, Amphitheatre and Murray House, Stanley Plaza, 23 Carmel Road, Stanley, Southern District (free shuttle bus to and from Admiralty on market days)",
-    "dateText": "18, 19, 20 Dec and 24, 25, 26, 27 Dec 2026, 12:00–21:00",
-    "costAge": "Free entry. Good for the whole family and pet-friendly.",
+    "hash": "87f12793c429",
+    "title": "Stanley Plaza Seaside Beats Christmas Market",
+    "summary": "Stanley's popular yearly seaside Christmas market, with over 100 handmade-goods and speciality food stalls, a 2.5 m neon headphone arch and live music. It's outdoors by the sea, so check the weather before you go.",
+    "location": "G/F, Canopy Plaza and Murray House, Stanley Plaza, 23 Carmel Road, Stanley, Southern District, Hong Kong Island (free shuttle bus on selected market days)",
+    "dateText": "18, 19, 20, 24, 25, 26 and 27 Dec 2026, 12:00–21:00",
+    "costAge": "Free admission; suitable for the whole family and pet-friendly",
     "costSummary": "Free",
     "parking": "Stanley Plaza car park (spaces are very tight on market days; we strongly recommend the free shuttle bus from Admiralty or a regular bus)",
-    "parkingShort": "Mall/venue car park available",
+    "parkingShort": "Mall/venue car park",
     "notes": [],
     "linkLabels": [
       "Stanley Plaza event info",
@@ -4252,6 +4452,24 @@
       "Smårtland! Official Threads Post"
     ]
   },
+  "長洲-明愛賽馬會明暉營-從日落到日出-長洲跨年親子家庭營-2-日-1-夜非遺平安包-倒數迎日出": {
+    "hash": "a00641d11263",
+    "title": "Caritas Jockey Club Ming Fai Camp, Cheung Chau: From Sunset to Sunrise – New Year's Eve Family Camp (2 Days 1 Night: Heritage Ping On Buns + Countdown to Sunrise)",
+    "summary": "A 2-day, 1-night New Year's Eve family camp on Cheung Chau. It includes a dusk orienteering puzzle trail, making LED starry-sky wish jars together, a Cheung Chau heritage ping on bun workshop (kneading and stamping), a camp countdown to 2027 and watching the New Year's Day sunrise together. There are 60 places, first come, first served. The 4th to 6th person costs an extra $575 each.",
+    "location": "Caritas Jockey Club Ming Fai Camp, 5 Ming Fai Road, Cheung Chau, Islands District (by Lantau / Cheung Chau ferry)",
+    "dateText": "31 Dec 2026 – 1 Jan 2027 (meet at the pier 14:15 on 31 Dec to enter camp; camp ends 12:45 on 1 Jan)",
+    "costAge": "3-person family package $1,860 (includes accommodation, meals, activity materials and instructor fees; see the official website for the 4th–6th person add-on fee); for primary pupils aged 7–12 and their parents",
+    "costSummary": "$1,860",
+    "parking": "Cheung Chau is a car-free island. Families meet at Central Pier 5 at 14:15 on 31 Dec and take the ferry to camp (pay your own ferry fare)",
+    "parkingShort": "Depends on venue",
+    "notes": [
+      "27 – 1 Jan (meet at the pier 14:15 on 31 Dec to enter camp until 1 Jan…／Caritas Jockey Club Ming Fai Camp, Cheung Chau: From Sunset to Sunrise – New Year's Eve Family Camp (2 Days…",
+      "Caritas Jockey Club Ming Fai Camp, Cheung Chau: From Sunset to Sunrise – New Year's Eve Family Camp (2 Days…"
+    ],
+    "linkLabels": [
+      "Caritas Camping Services official page"
+    ]
+  },
   "長洲西園-saiyuen-冬日大自然親子日營及豪華露營體驗-from-klook": {
     "hash": "4ae509f2f329",
     "title": "Saiyuen Cheung Chau: Winter Nature Family Day Camp & Glamping [from Klook]",
@@ -4266,6 +4484,21 @@
     "linkLabels": [
       "Saiyuen Official (Family Day Camp)",
       "Klook Saiyuen Cheung Chau Glamping (from Klook)"
+    ]
+  },
+  "長洲西園-帶著爸媽去求生-親子戶外求生-stem-工作坊-野外生火-diy-爆谷-s-more": {
+    "hash": "27e04ee46bc5",
+    "title": "Sai Yuen, Cheung Chau: Take Mum and Dad Surviving – Family Outdoor Survival STEM Workshop (Campfire Building + DIY Popcorn and S'mores)",
+    "summary": "Professional adventure coaches lead kids as desert-island explorers. With help from their parents, they collect natural fuel, try building a campfire and do outdoor STEM experiments. They also make their own outdoor tools and DIY outdoor snacks (popcorn and s'mores). Conducted in Cantonese.",
+    "location": "Sai Yuen Camping Adventure Park, DD CC Lot 12, Sai Wan, Lantau / Cheung Chau, Islands District (take a kaito from Cheung Chau Pier to Sai Wan Pier, then walk about 5 minutes; or walk about 25 minutes)",
+    "dateText": "27 Dec 2026, 14:30–17:00; 24 Jan 2027, 14:30–17:00; 21 Feb 2027, 14:30–17:00",
+    "costAge": "$560 (family of 2), $780 (family of 3); day admission is waived and you can explore freely outside the workshop; for children aged 4+ with parents",
+    "costSummary": "$560–$780",
+    "parking": "Cheung Chau is a car-free island; you can get there directly by ferry",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "Sai Yuen Camping Adventure Park official website"
     ]
   },
   "青協賽馬會有機農莊-元朗八鄉-智慧農業導賞及家庭自由行": {
@@ -4915,6 +5148,21 @@
     "linkLabels": [
       "Klook – Noah's Ark, Ma Wan Park tickets (from Klook)",
       "Noah's Ark official site – 2026 events"
+    ]
+  },
+  "馬灣1868-赤道光園-冬日童話胡桃夾子-木質人偶手繪聖誕工作坊": {
+    "hash": "25c1da558fb9",
+    "title": "Ma Wan 1868 · Equator Light Garden: Winter Fairy Tale Nutcracker – Wooden Figure Christmas Painting Workshop",
+    "summary": "In Ma Wan's island art community, parents and kids paint plain wooden nutcracker figures in festive colours and take their own fairy-tale guardian home. It goes well with a winter seaside day out at Ma Wan 1868.",
+    "location": "Equator Light Garden, Ma Wan 1868, Ma Wan Old Village, Tsuen Wan District (take the Park Island bus from MTR Tsing Yi, Tsuen Wan or Kwai Fong Station, or the ferry from Tsuen Wan Pier)",
+    "dateText": "Now until 27 Dec 2026 (Tue–Fri 12:00–17:00; Sat, Sun and public holidays 12:00–18:00; each session 1.5 hrs)",
+    "costAge": "$188 per person (includes wooden nutcracker figure and paints); for parents, kids and the whole family",
+    "costSummary": "$188",
+    "parking": "Private cars are restricted on Ma Wan. Families who drive can park at Maritime Square in Tsing Yi or Metroplaza in Kwai Fong and change to public transport, or take a ferry from a city pier",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "art-mate event details page"
     ]
   },
   "馬灣1868-點亮馬灣-冬日節慶企劃-水燈祈願-海邊天燈打卡-熊貓聖誕村及文創市集": {
