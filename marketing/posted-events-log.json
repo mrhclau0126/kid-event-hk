@@ -1,11 +1,15 @@
 {
-  "updatedAt": "2026-12-13T16:15:00+08:00",
+  "updatedAt": "2026-12-15T17:10:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
       "date": "2026-12-08",
       "theme": "⏰ 提早報名／抽籤截止提醒（12/9–12/15 必搶 8 大親子活動）",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "scheduledTime": "2026-12-08T20:30:00+08:00",
       "images": [
         "official-photos/20261201-lvnp-tour.jpg",
@@ -21,7 +25,10 @@
     {
       "date": "2026-12-08",
       "theme": "新搵到 8 大科學 × STEM × AI 親子活動",
-      "channels": ["threads", "facebook"],
+      "channels": [
+        "threads",
+        "facebook"
+      ],
       "images": [
         "official-photos/hkpl-tuenmun-stem-ai-robot-dog-2026.jpg",
         "official-photos/hkpl-tuenmun-stem-ai-daycamp-2026.jpg",
@@ -36,7 +43,11 @@
     {
       "date": "2026-12-09",
       "theme": "新搵到 8 大焦點特展 × 啟德聖誕攻略",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "images": [
         "official-photos/sogo-kaitak-disney-2026.jpg",
         "official-photos/the-twins-gundam-2026.jpg",
@@ -51,7 +62,11 @@
     {
       "date": "2026-12-10",
       "theme": "新搵到 8 大農莊 × 戶外歷奇 × 手作坊",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "images": [
         "official-photos/green-park-tsw-2026.jpg",
         "official-photos/produce-green-tour-2027.jpg",
@@ -66,7 +81,11 @@
     {
       "date": "2026-12-11",
       "theme": "Saturday Highlight — 12月12日（六）必去 8 大親子亮點",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "images": [
         "official-photos/hkjc-pre-hkir-carnival-2026.jpg",
         "official-photos/social-56aaca0c5d63.jpg",
@@ -81,7 +100,11 @@
     {
       "date": "2026-12-12",
       "theme": "Sunday Highlight — 12月13日（日）必去 8 大親子亮點",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "images": [
         "festivalwalk-pokemon",
         "official-photos/20261130-db-winter-wonderland.jpg",
@@ -96,7 +119,11 @@
     {
       "date": "2026-12-13",
       "theme": "新發現 8 大活動（5 個免費）× $13 萬宜地質營＆提早報名提醒",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "scheduledTime": "2026-12-13T18:00:00+08:00",
       "instagramScheduledTime": "2026-12-13T18:20:00+08:00",
       "images": [
@@ -113,7 +140,11 @@
     {
       "date": "2026-12-14",
       "theme": "下週末＋聖誕 8 大親子精選（5 個免費）× 西九充氣 12/17 截早鳥＆留位提醒",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "scheduledTime": "2026-12-14T18:00:00+08:00",
       "instagramScheduledTime": "2026-12-14T18:20:00+08:00",
       "images": [
@@ -130,7 +161,11 @@
     {
       "date": "2026-12-15",
       "theme": "聖誕前夕 8 大親子焦點（6 個免費）× 西營盤白雲彈床、太空館天台觀星＆12/18 新展預售提醒",
-      "channels": ["threads", "facebook", "instagram"],
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
       "scheduledTime": "2026-12-15T18:00:00+08:00",
       "instagramScheduledTime": "2026-12-15T18:20:00+08:00",
       "images": [
@@ -142,6 +177,28 @@
         "official-photos/afcd-laushuiheung-2026.jpg",
         "official-photos/kaitak-balloon-1.jpg",
         "official-photos/20261130-science-ocean.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "theme": "今個週末＋拆禮物日 8 個親子新發現（5 個免費）× 12/17 截止報名提醒（單條影片 dec16-weekend-new-finds）",
+      "channels": [
+        "threads",
+        "facebook",
+        "instagram"
+      ],
+      "scheduledTime": "2026-12-16T18:00:00+08:00",
+      "instagramScheduledTime": "2026-12-16T18:20:00+08:00",
+      "listKey": "1216-newfinds",
+      "images": [
+        "official-photos/meiho-xmas-family-camp-2026.jpg",
+        "official-photos/mplus-unusual-drawing-2026.jpg",
+        "official-photos/chat-cherry-machine-2026.jpg",
+        "official-photos/stanley-xmas-2.jpg",
+        "official-photos/sunlai-mawan-xmas-carnival-2026.jpg",
+        "official-photos/lcsd-skorc-green-in-the-garden-day-camp-2026.jpg",
+        "official-photos/pmq-picture-book-atbb-2026.jpg",
+        "official-photos/gopark-roller-skating-2026.jpg"
       ]
     }
   ]
