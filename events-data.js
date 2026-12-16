@@ -106,7 +106,7 @@ window.__KID_EVENTS_DATA__ = {
       {
         "name": "新增-2026-12-16.md",
         "updated": "2026年12月16日",
-        "count": 15
+        "count": 16
       },
       {
         "name": "活動清單.md",
@@ -114,7 +114,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-16T02:11:13.582Z"
+    "syncedAt": "2026-12-16T05:23:49.549Z"
   },
   "events": [
     {
@@ -20643,6 +20643,66 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/childlike-dpark-2026.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.childlikekid.com.hk/tc/"
+    },
+    {
+      "id": "紅磡新海濱-尖沙咀海濱-2-000-架維港聖誕無人機光影展演-damoda",
+      "title": "紅磡新海濱／尖沙咀海濱：2,000 架維港聖誕無人機光影展演（DAMODA）",
+      "tags": [
+        "免費",
+        "戶外",
+        "不限"
+      ],
+      "dateText": "2026年12月17日 20:00–20:15（聖誕特別主題）；2026年12月23日 20:00–20:15（聖誕特別主題）；2026年12月30日 20:00–20:15；2027年1月1日 20:00–20:15（每場約 15 分鐘）",
+      "location": "紅磡紅鸞道紅磡新海濱長廊（起飛及觀賞區）及尖沙咀海濱花園（觀賞區）（港鐵紅磡站 C2／D1 出口步行約 10–12 分鐘、黃埔站 C2 出口步行約 8 分鐘，或尖東站 P1／J 出口直達尖沙咀海濱）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "紅磡海濱鄰近黃埔天地、置富都會或香港嘉里酒店時租停車場；尖沙咀海濱可泊 K11 MUSEA 或星光行停車場（演出時段海旁車位緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費於海濱長廊公眾觀賞，毋須門票或預約，適合 0–12 歲小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "高達 2,000 架無人機編隊於紅磡新海濱上空點亮維港夜空！12 月 17 日及 23 日兩場聖誕特別主題將拼出聖誕老人、禮物盒、雪花、薑餅人及巨型聖誕樹等節日圖案，兩岸海濱視野開揚推 BB 車亦方便。戶外演出受天氣及空域管控影響，出發前請留意主辦方當日最新公佈。",
+      "links": [
+        {
+          "label": "紅磡新海濱 12 月無人機展演官方日曆",
+          "url": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
+        },
+        {
+          "label": "香港無人機表演時間表（Victoria Waters）",
+          "url": "https://victoriawaters.com/sc/blog/hong-kong-drone-show-schedule-2026"
+        },
+        {
+          "label": "DAMODA 香港官網",
+          "url": "https://www.damodahk.com/"
+        }
+      ],
+      "sourceLabel": "紅磡新海濱 12 月無人機展演官方日曆、香港無人機表演時間表（Victoria Waters）、DAMODA 香港官網",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-17",
+        "2026-12-23",
+        "2026-12-30",
+        "2027-01-01"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–20:15",
+      "imageUrl": "./official-photos/20261216-hunghom-drone-show.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
     }
   ]
 };
