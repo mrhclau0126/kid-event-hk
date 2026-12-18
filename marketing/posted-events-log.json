@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:10:00+08:00",
+  "updatedAt": "2026-12-18T16:30:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -199,6 +199,24 @@
         "official-photos/lcsd-skorc-green-in-the-garden-day-camp-2026.jpg",
         "official-photos/pmq-picture-book-atbb-2026.jpg",
         "official-photos/gopark-roller-skating-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "theme": "聽日星期六＋聖誕週 8 個親子新發現（7 個免費）× 12/22 恐龍悠藝日截止抽籤提醒（IG 9 圖純相 dec19-sat-xmas-week-new-finds）",
+      "channels": [
+        "instagram"
+      ],
+      "scheduledTime": "2026-12-18T20:00:00+08:00",
+      "images": [
+        "official-photos/20261218-allsaints-carnival.jpg",
+        "official-photos/20261218-tongsum-xmas-carnival.jpg",
+        "official-photos/20261218-npac-xmas-funday.jpg",
+        "official-photos/ifc-xmas-live-music-2026.jpg",
+        "official-photos/ymca-125-sports-market-2026.jpg",
+        "official-photos/20261218-hkp-begonia-exhibition.jpg",
+        "official-photos/20261216-hunghom-drone-show.jpg",
+        "official-photos/20261218-amo-dino-xmas.jpg"
       ]
     }
   ]
