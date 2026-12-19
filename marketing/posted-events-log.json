@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:30:00+08:00",
+  "updatedAt": "2026-12-19T16:45:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -217,6 +217,26 @@
         "official-photos/20261218-hkp-begonia-exhibition.jpg",
         "official-photos/20261216-hunghom-drone-show.jpg",
         "official-photos/20261218-amo-dino-xmas.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "theme": "Sunday Highlight — 12月20日（日）8 個親子好去處（5 個免費免預約）｜IG 9 圖純相＋FB Reel（dec20-sun-highlight）；測試週冇出 Threads",
+      "channels": [
+        "instagram",
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-19T20:00:00+08:00",
+      "instagramScheduledTime": "2026-12-19T20:20:00+08:00",
+      "images": [
+        "official-photos/20261201-mplus-storytime.jpg",
+        "official-photos/hkhm-childrens-discovery-2026.jpg",
+        "official-photos/kaitak-runway1331-cycling-2026.jpg",
+        "official-photos/20261201-union-carols.jpg",
+        "official-photos/mawan1868-light-up-2026.jpg",
+        "official-photos/20261201-hkpm-familyday.jpg",
+        "official-photos/20261201-lcsd-55434.jpg",
+        "official-photos/20261201-poptheatre-cinderella.jpg"
       ]
     }
   ]

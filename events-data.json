@@ -118,7 +118,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-19T05:11:43.473Z"
+    "syncedAt": "2026-12-19T11:00:14.067Z"
   },
   "events": [
     {
@@ -355,7 +355,13 @@
         ],
         "checked": "2026-12-13",
         "by": "parent"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "HK01｜朗豪坊 Hello Kitty 5 米聖誕樹 4 大打卡位＋限定店",
+          "url": "https://global.hk01.com/%E7%9F%A5%E6%80%A7%E5%A5%B3%E7%94%9F/60415767/%E5%9C%A3%E8%AF%9E%E5%A5%BD%E5%8E%BB%E5%A4%84-hello-kitty5%E7%B1%B3%E8%9D%B4%E8%9D%B6%E7%BB%93%E5%9C%A3%E8%AF%9E%E6%A0%91%E7%99%BB%E5%9C%BA-4%E5%A4%A7%E6%89%93%E5%8D%A1%E4%BD%8D-%E9%99%90%E5%AE%9A%E5%BA%97"
+        }
+      ]
     },
     {
       "id": "popcorn-姆明冬日暖心物語及飄雪",
@@ -1380,6 +1386,12 @@
         "./official-photos/gallery-1c2be9007ae6-44fd55b1.jpg",
         "./official-photos/gallery-1c2be9007ae6-232e04cf.jpg",
         "./official-photos/gallery-1c2be9007ae6-a1117410.jpg"
+      ],
+      "guideLinks": [
+        {
+          "label": "港生活｜灣仔利東街北歐市集＋飄雪匯演詳情",
+          "url": "https://hk.ulifestyle.com.hk/activity/detail/20120415/%E7%81%A3%E4%BB%94%E5%88%A9%E6%9D%B1%E8%A1%97%E8%81%96%E8%AA%95%E5%B7%A8%E5%9E%8B%E8%9D%B4%E8%9D%B6%E7%B5%90%E7%99%BB%E5%A0%B4-%E5%A0%B4%E9%A3%84%E9%9B%AA%E5%8C%AF%E6%BC%94-%E5%8C%97%E6%AD%90%E5%B8%82%E9%9B%86-%E5%85%8D%E8%B2%BB%E5%8D%B3%E5%BD%B1%E5%8D%B3%E6%9C%89"
+        }
       ]
     },
     {
@@ -2076,7 +2088,13 @@
         ],
         "checked": "2026-12-13",
         "by": "parent"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "港生活｜荃灣廣場零度冰雪樂園戶外玩雪＋極光打卡攻略",
+          "url": "https://hk.ulifestyle.com.hk/activity/detail/20117010/%E8%8D%83%E7%81%A3%E5%BB%A3%E5%A0%B4%E8%81%96%E8%AA%95%E5%86%B0%E9%9B%AA%E6%A8%82%E5%9C%92-%E6%88%B6%E5%A4%96%E7%8E%A9%E9%9B%AA%E6%BB%91%E6%A2%AF%E5%85%BC%E6%A5%B5%E5%85%89%E6%89%93%E5%8D%A1"
+        }
+      ]
     },
     {
       "id": "d-park-冬日飄雪小鎮",
@@ -2655,7 +2673,13 @@
         ],
         "checked": "2026-12-13",
         "by": "parent"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "ULifestyle｜海港城 LCX Pingu 聖誕小鎮實拍攻略",
+          "url": "https://www.ulifestyle.com.hk/community/detailpost/1eb59a04-799c-4b58-bdb1-92b28a28fd8e?within_web=1"
+        }
+      ]
     },
     {
       "id": "新城市廣場星願水晶殿",
@@ -2822,7 +2846,13 @@
         ],
         "checked": "2026-12-19",
         "by": "visitor"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "港生活｜中環 22 米全港最高聖誕樹＋冬日小鎮攻略",
+          "url": "https://hk.ulifestyle.com.hk/activity/detail/20123714/%E9%A6%99%E6%B8%AF%E8%81%96%E8%AA%95%E6%A8%B9-%E5%85%A8%E6%B8%AF%E9%80%BE-%E5%A4%A7%E8%81%96%E8%AA%95%E6%A8%B9%E6%89%93%E5%8D%A1%E4%BD%8D-%E4%B8%AD%E7%92%B0-%E7%B1%B3%E8%81%96%E8%AA%95%E6%A8%B9%E5%85%A8%E6%B8%AF%E6%9C%80%E9%AB%98-%E9%99%84%E6%97%A5%E6%9C%9F%E5%9C%B0%E9%BB%9E"
+        }
+      ]
     },
     {
       "id": "冬日小鎮-尖沙咀",
@@ -3116,6 +3146,12 @@
         "./official-photos/gallery-56aaca0c5d63-ec77e24f.jpg",
         "./official-photos/gallery-56aaca0c5d63-0288894b.jpg",
         "./official-photos/gallery-56aaca0c5d63-27399728.jpg"
+      ],
+      "guideLinks": [
+        {
+          "label": "東周網｜中港城車尾箱聖誕市集懶人包",
+          "url": "https://eastweek.stheadline.com/fun/23283/%E9%A6%99%E6%B8%AF%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%8620265%E5%A4%A7%E6%8E%A8%E4%BB%8B%E6%87%B6%E4%BA%BA%E5%8C%85%E6%84%89%E6%99%AF%E7%81%A3%E5%85%8D%E8%B2%BB%E6%B8%A1%E8%BC%AA%E4%B8%AD%E6%B8%AF%E5%9F%8E%E8%BB%8A%E5%B0%BE%E7%AE%B1%E5%B8%82%E9%9B%86%E5%95%9F%E5%BE%B7IP%E6%B0%A3%E7%90%83%E6%B4%BE%E5%B0%8D"
+        }
       ]
     },
     {
@@ -6011,7 +6047,17 @@
       "primaryTime": "12:00–21:00",
       "imageUrl": "./official-photos/stanley-xmas-2.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.linkhk.com/tc/promotion/"
+      "imageSourceUrl": "https://www.linkhk.com/tc/promotion/",
+      "guideLinks": [
+        {
+          "label": "UFood｜記者直擊逾100檔必食米芝蓮／雪米糍Gelato",
+          "url": "https://ufood.com.hk/restaurant/news/detail/20124961/%E8%A8%98%E8%80%85%E7%9B%B4%E6%93%8A-%E8%B5%A4%E6%9F%B1-%E6%B5%B7%E6%BF%B1%E7%AF%80%E6%8B%8D%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86-%E7%99%BB%E5%A0%B4-%E9%80%BE-%E6%AA%94%E5%BF%85%E9%A3%9F%E7%B1%B3%E8%8A%9D%E8%93%AE-%E9%9B%AA%E7%B1%B3%E7%B3%8Dgelato-mulled-wine-%E9%99%84%E5%85%8D%E8%B2%BB%E7%A9%BF%E6%A2%AD%E5%B7%B4%E5%A3%AB%E7%8F%AD%E6%AC%A1"
+        },
+        {
+          "label": "HK01｜逾百攤檔＋免費穿梭巴士攻略",
+          "url": "https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60423350/%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%862026-%E8%B5%A4%E6%9F%B1%E5%BB%A3%E5%A0%B4%E9%80%BE%E7%99%BE%E6%94%A4%E6%AA%94-%E5%B8%B6%E6%AF%9B%E5%AD%A9%E7%9D%87%E9%BB%91%E8%86%A0%E5%B1%95-%E5%85%8D%E8%B2%BB%E5%B7%B4%E5%A3%AB%E7%9B%B4%E9%81%94"
+        }
+      ]
     },
     {
       "id": "西九文化區-西九聖誕小鎮及聖誕市集-2026",
@@ -6172,7 +6218,13 @@
         ],
         "checked": "2026-12-13",
         "by": "parent"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "HK01｜西九聖誕小鎮 7 大打卡＋市集推介",
+          "url": "https://www.hk01.com/%E9%A3%9F%E7%8E%A9%E8%B2%B7/60305856/%E8%A5%BF%E4%B9%9D%E8%81%96%E8%AA%95%E5%B0%8F%E9%8E%AE7%E5%A4%A7%E6%8E%A8%E4%BB%8B-%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86-%E9%A3%84%E9%9B%AA%E8%81%96%E8%AA%95%E6%A8%B912%E7%B1%B3%E9%AB%98-%E8%81%96%E8%AA%95%E8%80%81%E4%BA%BA%E8%A6%8B%E9%9D%A2"
+        }
+      ]
     },
     {
       "id": "灣仔合和商場-whimsy-聖誕狂歡彈跳嘉年華",
@@ -6928,7 +6980,13 @@
       "primaryTime": "11:00–18:00",
       "imageUrl": "./official-photos/20261130-db-winter-wonderland.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.visitdiscoverybay.com/tc/whats-hot-event/191"
+      "imageSourceUrl": "https://www.visitdiscoverybay.com/tc/whats-hot-event/191",
+      "guideLinks": [
+        {
+          "label": "東周網｜愉景灣免費渡輪＋聖誕市集懶人包",
+          "url": "https://eastweek.stheadline.com/fun/23283/%E9%A6%99%E6%B8%AF%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%8620265%E5%A4%A7%E6%8E%A8%E4%BB%8B%E6%87%B6%E4%BA%BA%E5%8C%85%E6%84%89%E6%99%AF%E7%81%A3%E5%85%8D%E8%B2%BB%E6%B8%A1%E8%BC%AA%E4%B8%AD%E6%B8%AF%E5%9F%8E%E8%BB%8A%E5%B0%BE%E7%AE%B1%E5%B8%82%E9%9B%86%E5%95%9F%E5%BE%B7IP%E6%B0%A3%E7%90%83%E6%B4%BE%E5%B0%8D"
+        }
+      ]
     },
     {
       "id": "葵興-life-kcc-joy-kcc-萌羊抱抱過聖誕-及萌羊尋寶市集",
@@ -17519,7 +17577,13 @@
       "primaryTime": "10:00–22:00",
       "imageUrl": "./official-photos/harbourcity-cloverwood-2026.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/cloverwood-christmas-harbour-city/"
+      "imageSourceUrl": "https://www.harbourcity.com.hk/tc/article/cloverwood-christmas-harbour-city/",
+      "guideLinks": [
+        {
+          "label": "經濟通｜海港城 × b.wing 四葉草之森 4 大打卡亮點",
+          "url": "https://www.etnet.com.hk/www/tc/attraction/6364/%E5%B0%96%E6%B2%99%E5%92%80%E6%B5%B7%E6%B8%AF%E5%9F%8E%EF%BD%9C%E6%B5%B7%E6%B8%AF%E5%9F%8E+%C3%97+b.wing+%E6%89%93%E9%80%A0%E5%9B%9B%E8%91%89%E8%8D%89%E4%B9%8B%E6%A3%AE+%E6%85%B6%E7%A5%9D60%E5%91%A8%E5%B9%B4%E6%9A%A8%E8%88%87%E9%A6%99%E6%B8%AF%E8%A1%80%E7%99%8C%E5%9F%BA%E9%87%91%E5%90%8C%E8%A1%8C25%E8%BC%89%E3%80%80%E8%BF%915%E7%B1%B3%E9%AB%98%E8%81%96%E8%AA%95%E6%A8%B9%E3%80%811.7%E7%B1%B3A%E4%BB%94%E9%9B%95%E5%A1%91%E8%88%87%E9%A6%96%E5%BA%A6%E5%85%AC%E9%96%8B%E3%80%8C%E5%B0%8F%E5%B0%8F%E7%B4%85%E3%80%8D%E6%85%88%E5%96%84%E7%89%88%E8%A7%92%E8%89%B2"
+        }
+      ]
     },
     {
       "id": "奧海城-2-期戶外-oc-commons-暖笠笠可可市集-20-米星光聖誕樹",
@@ -17614,7 +17678,13 @@
         ],
         "checked": "2026-12-19",
         "by": "visitor"
-      }
+      },
+      "guideLinks": [
+        {
+          "label": "經濟日報｜奧海城戶外可可市集＋20 米聖誕樹打卡攻略",
+          "url": "https://ps.hket.com/article/4234052/%E8%81%96%E8%81%96%E8%AA%952026%EF%BD%9C%E5%A5%A7%E6%B5%B7%E5%9F%8E%20OC%20Commons%20%E8%BE%A6%E6%88%B6%E5%A4%96%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%2020%20%E7%B1%B3%E9%AB%98%E8%81%96%E8%AA%95%E6%A8%B9%E6%88%90%E4%B9%9D%E9%BE%8D%E5%8D%80%E6%89%93%E5%8D%A1%E7%84%A6%E9%BB%9E"
+        }
+      ]
     },
     {
       "id": "馬灣挪亞方舟-職趣童萌派對-小小見習聖誕老人-arktopia-10-大職感任務-星際樂園",
@@ -20999,7 +21069,13 @@
       "primaryTime": "10:00–23:00",
       "imageUrl": "./official-photos/20261218-leetung-starry.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.leetungavenue.com.hk/tc/whats-on/"
+      "imageSourceUrl": "https://www.leetungavenue.com.hk/tc/whats-on/",
+      "guideLinks": [
+        {
+          "label": "港生活｜灣仔利東街巨型蝴蝶結＋飄雪匯演＋北歐市集",
+          "url": "https://hk.ulifestyle.com.hk/activity/detail/20120415/%E7%81%A3%E4%BB%94%E5%88%A9%E6%9D%B1%E8%A1%97%E8%81%96%E8%AA%95%E5%B7%A8%E5%9E%8B%E8%9D%B4%E8%9D%B6%E7%B5%90%E7%99%BB%E5%A0%B4-%E5%A0%B4%E9%A3%84%E9%9B%AA%E5%8C%AF%E6%BC%94-%E5%8C%97%E6%AD%90%E5%B8%82%E9%9B%86-%E5%85%8D%E8%B2%BB%E5%8D%B3%E5%BD%B1%E5%8D%B3%E6%9C%89"
+        }
+      ]
     },
     {
       "id": "沙田-彭福公園-小馬大本營-浪琴香港國際馬術盛典-hobby-horse-玩具馬預選賽-馬房參觀導賞團",
