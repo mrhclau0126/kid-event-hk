@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="c6c5312035">
+  <meta name="gokids-build" content="f0eaba9c39">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=c6c5312035">
+  <link rel="stylesheet" href="./styles.css?v=f0eaba9c39">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1103,6 +1103,16 @@
   <div class="home-greeting-wrap" id="homeGreetingWrap">
     <div class="home-greeting" id="homeGreeting" role="region" aria-label="即時天氣問候">
       <div class="greeting-main">
+        <span class="greeting-mascot-stage" id="greetingMascotStage" aria-hidden="true">
+          <span class="greeting-umbrella" id="greetingUmbrella" hidden>
+            <svg viewBox="0 0 36 22" fill="none">
+              <path d="M3 16C5 6.5 11.5 2 18 2C24.5 2 31 6.5 33 16C29.5 14 26.5 14.2 23.5 16C20.5 14 15.5 14 12.5 16C9.5 14.2 6.5 14 3 16Z" fill="#d96b38" stroke="#6b2f14" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M18 15v6" stroke="#6b2f14" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <img class="greeting-mascot-img" src="./mascot-weekend.png?v=2" alt="" width="38" height="42">
+          <span class="greeting-mascot-shadow"></span>
+        </span>
         <span class="greeting-icon" id="greetingWeatherIcon" aria-hidden="true"></span>
         <span class="greeting-title" id="greetingTitle">早晨！</span>
         <span class="greeting-weather" id="greetingWeatherMeta" hidden></span>
@@ -2047,10 +2057,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=c6c5312035"></script>
-  <script src="./events-data.js?v=c6c5312035"></script>
-  <script src="./events-en.js?v=c6c5312035"></script>
-  <script src="./i18n.js?v=c6c5312035"></script>
-  <script src="./app.js?v=c6c5312035"></script>
+  <script src="./parser.js?v=f0eaba9c39"></script>
+  <script src="./events-data.js?v=f0eaba9c39"></script>
+  <script src="./events-en.js?v=f0eaba9c39"></script>
+  <script src="./i18n.js?v=f0eaba9c39"></script>
+  <script src="./app.js?v=f0eaba9c39"></script>
 </body>
 </html>

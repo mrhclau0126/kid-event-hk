@@ -3253,11 +3253,11 @@
   let hkWeatherState = null;
 
   const WEATHER_SVGS = {
-    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="#fde68a"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
-    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="#e0e7ff"/></svg>',
-    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.5a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.9 3.8 3.8 0 0 0 7.5 18.5Z" fill="#e2e8f0"/></svg>',
-    rain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5h9.8a3.6 3.6 0 0 0 .7-7.1A5 5 0 0 0 7.8 6 3.5 3.5 0 0 0 7 14.5Z" fill="#ccfbf1"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/></svg>',
-    sunRain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3" stroke="#d97706" fill="#fde68a"/><path d="M8.5 3.2v1.3M3.2 8.5h1.3M4.8 4.8l.9.9" stroke="#d97706"/><path d="M8.5 15h8.3a3.2 3.2 0 0 0 .6-6.3 4.3 4.3 0 0 0-8.3-1 3.1 3.1 0 0 0-.6 7.3Z" fill="#ccfbf1"/><path d="M10.5 17.8l-.9 2.7M14.5 17.8l-.9 2.7"/></svg>'
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="wx-sun-rays"><path d="M12 2.2v2.2M12 19.6v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.2 12h2.2M19.6 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g><circle class="wx-sun-core" cx="12" cy="12" r="4.6" fill="#fde68a"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wx-moon" d="M19.2 14.6A8 8 0 0 1 9.4 4.8a8 8 0 1 0 9.8 9.8Z" fill="#e0e7ff"/><circle class="wx-star" cx="17.5" cy="6.2" r="1.1" fill="#f59e0b" stroke="none"/><circle class="wx-star wx-star-2" cx="20.2" cy="9.5" r="0.85" fill="#f59e0b" stroke="none"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="wx-cloud" d="M7.2 18h9.6a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7 8.4 3.8 3.8 0 0 0 7.2 18Z" fill="#e2e8f0"/></svg>',
+    rain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="wx-cloud" d="M6.8 14.2h10a3.6 3.6 0 0 0 .7-7.1A5 5 0 0 0 7.6 5.8 3.5 3.5 0 0 0 6.8 14.2Z" fill="#ccfbf1"/><path class="wx-drop" d="M9 16.5l-0.8 2.6"/><path class="wx-drop wx-drop-2" d="M13 16.5l-0.8 2.6"/><path class="wx-drop wx-drop-3" d="M17 16.5l-0.8 2.6"/></svg>',
+    sunRain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="wx-sun-rays" style="transform-origin:8.5px 8.5px"><path d="M8.5 2.8v1.4M2.8 8.5h1.4M4.5 4.5l1 1" stroke="#d97706"/></g><circle class="wx-sun-core" style="transform-origin:8.5px 8.5px" cx="8.5" cy="8.5" r="3" stroke="#d97706" fill="#fde68a"/><path class="wx-cloud" d="M8.5 14.8h8.3a3.2 3.2 0 0 0 .6-6.3 4.3 4.3 0 0 0-8.3-1 3.1 3.1 0 0 0-.6 7.3Z" fill="#ccfbf1"/><path class="wx-drop" d="M10.8 17l-0.7 2.4"/><path class="wx-drop wx-drop-2" d="M14.8 17l-0.7 2.4"/></svg>'
   };
 
   function getHkHour() {
@@ -3314,7 +3314,17 @@
 
     const fallbackKind = hour >= 6 && hour < 18 ? 'sun' : 'moon';
     const w = hkWeatherState;
-    if (iconEl) iconEl.innerHTML = WEATHER_SVGS[(w && w.kind) || fallbackKind] || WEATHER_SVGS.sun;
+    const activeKind = (w && w.kind) || fallbackKind;
+    if (iconEl) iconEl.innerHTML = WEATHER_SVGS[activeKind] || WEATHER_SVGS.sun;
+
+    const stage = document.getElementById('greetingMascotStage');
+    const umb = document.getElementById('greetingUmbrella');
+    const isRainyNow = Boolean(w && w.isRainy);
+    if (stage) {
+      stage.classList.toggle('is-rainy', isRainyNow);
+      stage.classList.toggle('is-night', !isRainyNow && activeKind === 'moon');
+    }
+    if (umb) umb.hidden = !isRainyNow;
 
     if (metaEl) {
       if (w && (w.label || w.temp != null)) {
