@@ -4283,20 +4283,18 @@
         if (isSelected) classes.push('is-selected');
         if (isToday) classes.push('is-today');
 
-        const visibleDated = bucket.dated.slice(0, 5);
-        const overflowCount = bucket.dated.length - visibleDated.length;
-
-        const eventsHtml = visibleDated
+        const eventsHtml = bucket.dated
           .map((entry) => {
             const { event, highlight } = entry;
             const kind = entryKind(entry);
             const planned = isPlanned(event.id, iso);
             const cls = ['fortnight-ev-btn', `is-${kind}`];
             if (planned) cls.push('is-planned');
+            const timeDisp = getEventTimeDisplayForDate(event, iso, { specialOnly: kind === 'session' });
             const subText =
               kind === 'session'
-                ? highlight || event.primaryTime || ''
-                : [event.primaryTime, event.needsConfirm ? '待確認' : ''].filter(Boolean).join('｜') || event.district || '';
+                ? timeDisp || highlight || event.primaryTime || event.district || ''
+                : [timeDisp || event.primaryTime, event.needsConfirm ? '待確認' : ''].filter(Boolean).join('｜') || event.district || '';
             const ariaKind = kind === 'limited' ? `限定，${scarcityText(entry, iso)}` : `長駐展覽特別場次，${highlight || ''}`;
             return `
               <button type="button" class="${cls.join(' ')}" data-open-event="${esc(event.id)}" title="${esc(event.title)}" aria-label="${esc(`${ariaKind}：${event.title}`)}">
@@ -4304,34 +4302,48 @@
                 <span class="fortnight-ev-copy">
                   ${renderKindLabel(entry, iso)}
                   <span class="fortnight-ev-title">${esc(event.title)}</span>
-                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 18))}</span>` : ''}
+                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 22))}</span>` : ''}
                 </span>
               </button>
             `;
           })
           .join('');
 
-        const endingHtml = bucket.ending.length
-          ? `<div class="day-ending-line" title="${esc(bucket.ending.map((e) => e.title).join('、'))}">長駐最後一日 ${bucket.ending.length} 項</div>`
-          : '';
+        const endingSet = new Set(bucket.ending.map((e) => e.id));
+        const orderedOngoing = [
+          ...bucket.ending,
+          ...bucket.ongoing.filter((e) => !endingSet.has(e.id))
+        ];
+        const ongoingHtml = orderedOngoing
+          .map((ev) => {
+            const isEnding = endingSet.has(ev.id);
+            const planned = isPlanned(ev.id, iso);
+            const cls = ['fortnight-ev-btn', 'is-ongoing'];
+            if (isEnding) cls.push('is-ending');
+            if (planned) cls.push('is-planned');
+            const endNote = ev.ongoingRange && ev.ongoingRange.end ? `至 ${formatShortDate(ev.ongoingRange.end)}` : '';
+            const subText = [ev.district, endNote].filter(Boolean).join(' · ');
+            return `
+              <button type="button" class="${cls.join(' ')}" data-open-event="${esc(ev.id)}" title="${esc(ev.title)}" aria-label="${esc(`${isEnding ? '長駐最後一日' : '長駐展覽'}：${ev.title}`)}">
+                ${renderEventPhoto(ev, 'fortnight-ev-thumb') || renderThumbPlaceholder(ev, 'fortnight-ev-thumb')}
+                <span class="fortnight-ev-copy">
+                  ${isEnding ? '<span class="kind-line"><span class="kind-pill is-ending">今日最後</span></span>' : ''}
+                  <span class="fortnight-ev-title">${esc(ev.title)}</span>
+                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 22))}</span>` : ''}
+                </span>
+              </button>
+            `;
+          })
+          .join('');
 
         const upcomingHtml =
-          visibleDated.length < 5 && bucket.upcomingNotes.length > 0
+          bucket.upcomingNotes.length > 0
             ? `<div class="day-event-pill is-upcoming">提早留意 ${bucket.upcomingNotes.length} 項</div>`
             : '';
 
         const planBadge =
           bucket.plansForDay.length > 0
             ? `<span class="day-plan-badge">已排 ${bucket.plansForDay.length}</span>`
-            : '';
-
-        const footLeft =
-          overflowCount > 0
-            ? `<button type="button" class="day-foot-btn day-more" data-day-sheet="${iso}" data-day-tab="limited">其餘 +${overflowCount} 場</button>`
-            : '<span></span>';
-        const footRight =
-          bucket.ongoing.length > 0
-            ? `<button type="button" class="day-foot-btn" data-day-sheet="${iso}" data-day-tab="ongoing">長駐 ${bucket.ongoing.length} 項</button>`
             : '';
 
         const wkShort = WEEKDAYS_ZH[dow].replace('星期', '週');
@@ -4343,16 +4355,33 @@
                 <span class="day-num">${dt.getMonth() + 1}/${dt.getDate()}</span>
                 <span class="day-wk-tag">${wkShort}</span>
               </div>
-              ${planBadge}
+              <div class="day-top-right">
+                ${planBadge}
+                <button type="button" class="day-foot-btn" data-day-sheet="${iso}" data-day-tab="${bucket.dated.length ? 'limited' : 'ongoing'}">全頁篩選</button>
+              </div>
             </div>
-            <div class="day-events">
-              ${eventsHtml || '<span class="fortnight-ev-sub">冇限定活動，可睇長駐展覽</span>'}
-              ${endingHtml}
-              ${upcomingHtml}
-            </div>
-            <div class="day-foot">
-              ${footLeft}
-              ${footRight}
+            <div class="day-split-lists">
+              <div class="day-col is-limited-col">
+                <div class="day-col-head">
+                  <span class="kind-swatch is-limited" aria-hidden="true"></span>
+                  <span>限定</span>
+                  <span class="day-col-count">${bucket.dated.length}</span>
+                </div>
+                <div class="day-col-scroll">
+                  ${eventsHtml || '<span class="day-col-empty">冇限定活動</span>'}
+                  ${upcomingHtml}
+                </div>
+              </div>
+              <div class="day-col is-ongoing-col">
+                <div class="day-col-head">
+                  <span class="kind-swatch is-ongoing" aria-hidden="true"></span>
+                  <span>長駐</span>
+                  <span class="day-col-count">${orderedOngoing.length}</span>
+                </div>
+                <div class="day-col-scroll">
+                  ${ongoingHtml || '<span class="day-col-empty">冇長駐展覽</span>'}
+                </div>
+              </div>
             </div>
           </div>
         `);
