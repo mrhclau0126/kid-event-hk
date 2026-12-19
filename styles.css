@@ -7512,6 +7512,31 @@ body.is-plan-dragging {
   text-underline-offset: 2px;
 }
 
+.detail-ov-review {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-ov-review-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-ov-review-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
 /* 8. Calmer 7-day calendar cards + actual event counts on mobile month grid */
 .calendar-grid.is-fortnight .day-cell.is-selected {
   background-color: var(--surface);

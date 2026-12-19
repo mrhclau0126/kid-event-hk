@@ -4004,7 +4004,41 @@
     const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
     pills.push(`<a class="ov-source-pill" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Search guides' : '搜尋現場直擊／攻略'} ↗</a>`);
 
-    if (!leadText && !bullets.length && !pills.length) return '';
+    // Optional merged 家長口碑 inside the same overview card (eliminates two back-to-back summary boxes)
+    const r = ev.review;
+    const hasReview = Boolean(r && r.summary && Array.isArray(r.sources) && r.sources.length);
+    const reviewHtml = hasReview
+      ? (() => {
+          const list = (title, items) =>
+            Array.isArray(items) && items.length
+              ? `<div class="review-group"><span class="review-group-title">${title}</span><ul class="review-points">${items
+                  .map((p) => `<li>${esc(p)}</li>`)
+                  .join('')}</ul></div>`
+              : '';
+          return `
+            <div class="detail-ov-review">
+              <div class="detail-ov-review-head">
+                <span>${r.by === 'visitor' ? (isEn ? 'Visitor Notes' : '到訪者口碑') : (isEn ? 'Parent Reviews' : '家長口碑')}</span>
+                ${praiseTag(ev)}
+              </div>
+              <p class="detail-ov-review-summary">${esc(r.summary)}</p>
+              ${list(r.by === 'visitor' ? '到訪者讚' : '家長讚', r.pros)}
+              ${list('留意', r.cons)}
+              ${r.ages ? `<span class="dir-subtext">啱：${esc(r.ages)}</span>` : ''}
+              <div class="review-source-inline">
+                <span>${r.by === 'visitor' ? '綜合自到訪者公開帖文' : '綜合自家長公開帖文'}${r.checked ? `（${esc(r.checked)}）` : ''}：</span>
+                ${r.sources
+                  .map(
+                    (s, i) =>
+                      `<a class="review-inline-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-review-out="${esc(ev.id)}">原帖${r.sources.length > 1 ? ` ${i + 1}` : ''} ↗</a>`
+                  )
+                  .join('')}
+              </div>
+            </div>`;
+        })()
+      : '';
+
+    if (!leadText && !bullets.length && !hasReview && !pills.length) return '';
 
     return `
       <section class="detail-overview-card" aria-label="${isEn ? 'Highlights' : '活動亮點'}">
@@ -4022,6 +4056,7 @@
                </ul>`
             : ''
         }
+        ${reviewHtml}
         ${pills.length ? `<div class="detail-ov-sources">${pills.join('')}</div>` : ''}
       </section>
     `;
@@ -6490,7 +6525,6 @@
       ${buildEventOverviewHtml(ev)}
 
       <div class="detail-kv-list">
-        ${renderReviewRow(ev)}
         <div class="detail-kv">
           <div class="detail-k">費用與年齡</div>
           <div class="detail-v">
