@@ -1028,6 +1028,16 @@ a:hover {
   --category-paper: var(--green-soft);
 }
 
+.chip[data-filter="praise"] {
+  --category-ink: var(--accent-ink);
+  --category-paper: var(--accent-soft);
+}
+
+.chip[data-filter="indoor"] {
+  --category-ink: var(--teal);
+  --category-paper: var(--teal-soft);
+}
+
 .chip[data-filter="Klook"] {
   --category-ink: var(--accent-ink);
   --category-paper: var(--accent-soft);

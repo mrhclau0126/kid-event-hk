@@ -3937,10 +3937,13 @@
       }
     }
 
-    // No post list: the same spot asks 今個週末去邊. The rails below skip what it shows.
-    renderDecideBlock(filteredEvents, listIds).forEach((p) => listIds.add(p.ev.id));
+    // No post list: the weekend picks sit directly under the single unified toolbar.
+    const decideLanding = document.getElementById('decideLanding');
+    const decidePicks = renderDecideBlock(filteredEvents, listIds);
+    decidePicks.forEach((p) => listIds.add(p.ev.id));
     const listLanding = document.getElementById('listLanding');
-    if (listLanding) listLanding.hidden = false;
+    if (listLanding) listLanding.hidden = !listPicks.length;
+    if (decideLanding) decideLanding.hidden = Boolean(listPicks.length);
 
     // Top rail: what is on today. Falls back to the weekend picks on a day with nothing on.
     const todayPicks = pickTodayEvents(filteredEvents).filter((p) => !listIds.has(p.ev.id));
@@ -6897,6 +6900,8 @@
     renderHeaderAndStats(filtered);
     const listLandingEl = document.getElementById('listLanding');
     if (listLandingEl && state.view !== 'calendar') listLandingEl.hidden = true;
+    const decideLandingEl = document.getElementById('decideLanding');
+    if (decideLandingEl && state.view !== 'calendar') decideLandingEl.hidden = true;
     if (state.view === 'calendar') {
       renderWeekendTicket(filtered);
       renderCalendarGrid(filtered);
