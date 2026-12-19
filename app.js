@@ -4147,29 +4147,10 @@
     if (listLanding) listLanding.hidden = !listPicks.length;
     if (decideLanding) decideLanding.hidden = Boolean(listPicks.length);
 
-    // One event shows in one rail only: decide → this week → ongoing, each skips what an earlier rail already shows.
+    // One event shows in one rail only: decide → ongoing, each skips what an earlier rail already shows.
     const shownIds = new Set(listIds);
 
-    // Second rail: rest of this week — starting soon or about to end.
-    const weekShowcase = document.getElementById('weekShowcase');
-    const weekRail = document.getElementById('weekRail');
-    if (weekShowcase && weekRail) {
-      const weekPicks = pickWeekEvents(filteredEvents, shownIds);
-      weekPicks.forEach((p) => shownIds.add(p.ev.id));
-      weekRail.innerHTML = weekPicks.length ? buildFeaturedBannersHtml(filteredEvents, weekPicks) : '';
-      weekShowcase.hidden = !weekPicks.length;
-      const weekDates = document.getElementById('weekRailDates');
-      if (weekDates) {
-        const starting = weekPicks.filter((p) => p.kind === 'start').length;
-        const ending = weekPicks.length - starting;
-        weekDates.innerHTML = `
-          ${starting ? `<span class="featured-wk-chip"><span>即將舉行 ${starting} 項</span></span>` : ''}
-          ${ending ? `<span class="featured-wk-chip"><span>本週完結 ${ending} 項</span></span>` : ''}
-        `;
-      }
-    }
-
-    // Third rail: ongoing shows, soonest-ending first (fair rotation breaks same-end-date ties).
+    // Ongoing rail: ongoing shows, soonest-ending first (fair rotation breaks same-end-date ties).
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
