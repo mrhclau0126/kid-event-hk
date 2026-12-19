@@ -2371,6 +2371,28 @@
     return getFilterList().includes(value);
   }
 
+  const PRICE_FILTERS = ['free', '收費活動'];
+
+  function getTopicFilterList() {
+    return getFilterList().filter((f) => !PRICE_FILTERS.includes(f));
+  }
+
+  // Price segmented control: mutually exclusive (全部費用 / 免費 / 收費), keeps active topic tags.
+  function setPriceFilter(value) {
+    const rest = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
+    if (!value || value === 'all' || hasFilterValue(value)) {
+      state.filter = rest.length ? rest.join('+') : 'all';
+      return;
+    }
+    state.filter = [...rest, value].join('+');
+  }
+
+  // Topic tag strip "全部": clears topic tags while preserving any active price choice.
+  function clearTopicFilters() {
+    const price = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
+    state.filter = price.length ? price.join('+') : 'all';
+  }
+
   // Tap a chip: turn it on or off and keep the others. 全部 clears; 不感興趣 is a view of its own.
   function toggleFilterValue(value) {
     if (!value || value === 'all') {
@@ -2379,6 +2401,10 @@
     }
     if (value === 'hidden') {
       state.filter = state.filter === 'hidden' ? 'all' : 'hidden';
+      return;
+    }
+    if (PRICE_FILTERS.includes(value)) {
+      setPriceFilter(value);
       return;
     }
     const list = getFilterList().filter((f) => f !== 'hidden');
@@ -2584,9 +2610,10 @@
       done: false
     });
     state.plans.sort((a, b) => a.date.localeCompare(b.date));
+    const autoSaved = ensureEventSaved(eventId);
     savePlans();
     renderAll();
-    showToast(`已加入 ${formatShortDate(dateIso)} 家庭行程`);
+    showToast(`已加入 ${formatShortDate(dateIso)} 家庭行程${autoSaved ? '，並自動收藏' : ''}`);
     return true;
   }
 
@@ -2633,6 +2660,16 @@
         <button type="button" class="btn btn-primary" data-open-auth-save>免費同步</button>
       </div>
     `;
+  }
+
+  function ensureEventSaved(eventId) {
+    if (!eventId || state.savedIds.has(eventId)) return false;
+    state.savedIds.add(eventId);
+    pendingSaveEdits.set(eventId, true);
+    if (state.user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
+    saveBookmarks();
+    trackFunnel(state.user ? 'save_member' : 'save_guest', eventId);
+    return true;
   }
 
   async function toggleSaved(eventId) {
@@ -3203,21 +3240,37 @@
       if (el) el.hidden = state.view !== k;
     });
 
-    document.querySelectorAll('#filterStrip .chip:not(.chip-reset):not(.age-chip)').forEach((chip) => {
-      const active = chip.dataset.filter === 'all' ? state.filter === 'all' : hasFilterValue(chip.dataset.filter);
+    const activePrice = hasFilterValue('free') ? 'free' : hasFilterValue('收費活動') ? '收費活動' : 'all';
+    document.querySelectorAll('#priceFilter [data-price-filter]').forEach((btn) => {
+      const active = btn.dataset.priceFilter === activePrice;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    const hasTopicActive = getTopicFilterList().length > 0;
+    document.querySelectorAll('#filterStrip .chip[data-filter]').forEach((chip) => {
+      const active = chip.dataset.filter === 'all' ? !hasTopicActive : hasFilterValue(chip.dataset.filter);
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
     });
     updateChipCounts();
   }
 
-  // Each chip shows how many events it would list on its own, inside the current area, tab and search.
+  // Each control shows how many events it matches inside the current area, age, tab, search & companion group.
   function updateChipCounts() {
     const all = getAllEvents();
     const saved = state.filter;
+    const topicPart = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
+    const pricePart = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
     try {
+      document.querySelectorAll('#priceFilter [data-price-count]').forEach((el) => {
+        const pf = el.dataset.priceCount;
+        state.filter = [...topicPart, pf].join('+');
+        el.textContent = String(all.filter(matchesFilter).length);
+      });
       document.querySelectorAll('#filterStrip .chip[data-filter]:not(.chip-hidden)').forEach((chip) => {
-        state.filter = chip.dataset.filter;
+        const f = chip.dataset.filter;
+        state.filter = f === 'all' ? (pricePart.length ? pricePart.join('+') : 'all') : [...pricePart, f].join('+');
         const n = all.filter(matchesFilter).length;
         let badge = chip.querySelector('.chip-count');
         if (!badge) {
@@ -4860,11 +4913,12 @@
       });
     }
     state.plans.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+    const autoSaved = ensureEventSaved(scheduleCtx.eventId);
     savePlans();
     state.planCalAnchor = date;
     closeScheduleModal();
     renderAll();
-    showToast(`已排入 ${formatShortDate(date)}${time ? ` ${time}` : ''} 我的行程`);
+    showToast(`已排入 ${formatShortDate(date)}${time ? ` ${time}` : ''} 我的行程${autoSaved ? '，並自動收藏' : ''}`);
   }
 
   // Drag a 我的行程 item onto another day. Mouse: press and move. Touch: hold for a moment, then move
@@ -5912,13 +5966,19 @@
     // Same categories as the main filter row, so the day can be narrowed without closing the sheet.
     const filterBox = document.getElementById('daySheetFilters');
     if (filterBox) {
-      filterBox.innerHTML = [...document.querySelectorAll('#filterStrip .chip:not(.chip-reset):not([hidden])')]
+      const priceItems = [...document.querySelectorAll('#priceFilter [data-price-filter]:not([data-price-filter="all"])')]
+        .map((btn) => {
+          const value = btn.dataset.priceFilter;
+          const active = hasFilterValue(value);
+          return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${btn.innerHTML}</button>`;
+        });
+      const topicItems = [...document.querySelectorAll('#filterStrip .chip[data-filter]:not([hidden])')]
         .map((chip) => {
           const value = chip.dataset.filter;
           const active = value === 'all' ? state.filter === 'all' : hasFilterValue(value);
           return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${chip.innerHTML}</button>`;
-        })
-        .join('');
+        });
+      filterBox.innerHTML = [topicItems[0] || '', ...priceItems, ...topicItems.slice(1)].join('');
     }
 
     const group = (title, count, rows, cls = '') =>
@@ -6757,13 +6817,25 @@
         return;
       }
 
-      const filterChip = e.target.closest('#filterStrip .chip:not(.chip-reset)');
+      const priceBtn = e.target.closest('#priceFilter [data-price-filter]');
+      if (priceBtn) {
+        setPriceFilter(priceBtn.dataset.priceFilter);
+        state.showOngoingInAgenda = null;
+        renderAll();
+        return;
+      }
+
+      const filterChip = e.target.closest('#filterStrip .chip[data-filter]');
       if (filterChip) {
         if (filterChip.dataset.filter === 'hidden' && !(await ensureSignedInUser())) {
           openAuthModal('hide');
           return;
         }
-        toggleFilterValue(filterChip.dataset.filter);
+        if (filterChip.dataset.filter === 'all') {
+          clearTopicFilters();
+        } else {
+          toggleFilterValue(filterChip.dataset.filter);
+        }
         state.showOngoingInAgenda = null;
         renderAll();
         return;
