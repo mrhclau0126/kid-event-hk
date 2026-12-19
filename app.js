@@ -4002,54 +4002,47 @@
   function pickDecideEvents(filteredEvents, skipIds) {
     const today = getTodayIso();
     const days = getDecideDays();
-    const singleDay = state.decideDay && days.includes(state.decideDay) ? state.decideDay : '';
-    const activeDays = singleDay ? [singleDay] : days;
+    const activeDay = (state.decideDay && days.includes(state.decideDay)) ? state.decideDay : (days[0] || today);
     const seen = new Set(skipIds);
     const endingToday = [];
     const limited = [];
     const ongoing = [];
-    for (const d of activeDays) {
-      const bucket = getDayBucket(d, filteredEvents);
-      for (const entry of bucket.dated) {
-        const ev = entry.event;
-        if (ev.isAlert || seen.has(ev.id)) continue;
-        seen.add(ev.id);
-        const endsToday = d === today && getEventLastDate(ev) === today;
-        const pick = {
-          ev,
-          featureDate: d,
-          featureNote: entry.highlight || '',
-          stamp: endsToday ? '今日截止' : '',
-          tone: endsToday ? 'is-urgent' : '',
-          isSpecialOnOngoing: Boolean(entry.isSpecialOnOngoing)
-        };
-        if (endsToday) endingToday.push(pick);
-        else limited.push(pick);
-      }
-      for (const ev of bucket.ongoing) {
-        if (ev.isAlert || seen.has(ev.id)) continue;
-        seen.add(ev.id);
-        const endsToday = d === today && getEventLastDate(ev) === today;
-        const pick = {
-          ev,
-          key: (ev.ongoingRange && ev.ongoingRange.end) || '9999-12-31',
-          featureDate: d,
-          featureNote: '',
-          stamp: endsToday ? '今日截止' : `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`,
-          tone: endsToday ? 'is-urgent' : 'is-ongoing'
-        };
-        if (endsToday) endingToday.push(pick);
-        else ongoing.push(pick);
-      }
+    const d = activeDay;
+    const bucket = getDayBucket(d, filteredEvents);
+    for (const entry of bucket.dated) {
+      const ev = entry.event;
+      if (ev.isAlert || seen.has(ev.id)) continue;
+      seen.add(ev.id);
+      const endsToday = d === today && getEventLastDate(ev) === today;
+      const pick = {
+        ev,
+        featureDate: d,
+        featureNote: entry.highlight || '',
+        stamp: endsToday ? '今日截止' : '',
+        tone: endsToday ? 'is-urgent' : '',
+        isSpecialOnOngoing: Boolean(entry.isSpecialOnOngoing)
+      };
+      if (endsToday) endingToday.push(pick);
+      else limited.push(pick);
     }
-    // Nearest date & time first (with 今日截止 prioritised on today).
-    // When a specific day tag is clicked, show ALL matching events for that day so the card count matches the pill 1:1.
+    for (const ev of bucket.ongoing) {
+      if (ev.isAlert || seen.has(ev.id)) continue;
+      seen.add(ev.id);
+      const endsToday = d === today && getEventLastDate(ev) === today;
+      const pick = {
+        ev,
+        key: (ev.ongoingRange && ev.ongoingRange.end) || '9999-12-31',
+        featureDate: d,
+        featureNote: '',
+        stamp: endsToday ? '今日截止' : `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`,
+        tone: endsToday ? 'is-urgent' : 'is-ongoing'
+      };
+      if (endsToday) endingToday.push(pick);
+      else ongoing.push(pick);
+    }
+    // Nearest date & time first (with 今日截止 prioritised on today). Show ALL matching events for the selected day (1:1 with pill count).
     const allLimited = [...sortPicksNearestFirst(endingToday), ...sortPicksNearestFirst(limited)];
-    if (singleDay) {
-      return allLimited.length >= 4 ? allLimited : [...allLimited, ...sortPicksNearestFirst(ongoing).slice(0, Math.max(0, 8 - allLimited.length))];
-    }
-    const picks = allLimited.slice(0, 12);
-    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, 12 - picks.length)];
+    return allLimited.length >= 4 ? allLimited : [...allLimited, ...sortPicksNearestFirst(ongoing).slice(0, Math.max(0, 8 - allLimited.length))];
   }
 
   function renderDecideBlock(filteredEvents, skipIds) {
@@ -4063,18 +4056,15 @@
     }
     const today = getTodayIso();
     const days = getDecideDays();
-    if (state.decideDay && !days.includes(state.decideDay)) state.decideDay = '';
+    if (!state.decideDay || !days.includes(state.decideDay)) state.decideDay = days[0] || today;
+    const activeDay = state.decideDay;
     const picks = pickDecideEvents(filteredEvents, skipIds);
     block.hidden = false;
     const decideTitle = document.getElementById('decideTitle');
     if (decideTitle) decideTitle.textContent = isDecideNextWeekend() ? '下個週末，帶小朋友去邊？' : '今個週末，帶小朋友去邊？';
     const decideEmptyText = document.getElementById('decideEmptyText');
     if (decideEmptyText) {
-      decideEmptyText.textContent = state.decideDay
-        ? `呢個組合 ${formatShortDate(state.decideDay)} 未有活動，試下切換日子或放寬一個條件。`
-        : isDecideNextWeekend()
-          ? '呢個組合下個週末未有活動，放寬一個條件試下。'
-          : '呢個組合今個週末未有活動，放寬一個條件試下。';
+      decideEmptyText.textContent = `呢個組合 ${formatShortDate(activeDay)} 未有活動，試下切換日子或放寬一個條件。`;
     }
     rail.innerHTML = picks.length ? buildFeaturedBannersHtml(filteredEvents, picks) : '';
     rail.hidden = !picks.length;
@@ -4085,7 +4075,7 @@
       const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       dates.innerHTML = days.map((iso) => {
         const count = getDayBucket(iso, filteredEvents).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
-        const active = state.decideDay === iso;
+        const active = activeDay === iso;
         const isToday = iso === today;
         const wd = wdLabels[parseIso(iso).getDay()] || '';
         return `<button type="button" class="featured-wk-chip is-day-tag${active ? ' is-active' : ''}" data-decide-day="${iso}" aria-pressed="${active}">${isToday ? '<span class="wk-today-badge">今日</span>' : ''}<time datetime="${iso}">${formatShortDate(iso)}</time><span>${wd} ${count} 場</span></button>`;
@@ -7367,11 +7357,13 @@
       const decideDayBtn = e.target.closest('[data-decide-day]');
       if (decideDayBtn) {
         const iso = decideDayBtn.dataset.decideDay;
-        state.decideDay = state.decideDay === iso ? '' : iso;
-        trackFunnel('decide', state.decideDay ? 'day_filter' : 'day_clear');
-        renderAll();
-        const railEl = document.getElementById('decideRail');
-        if (railEl) railEl.scrollTo({ left: 0, behavior: 'auto' });
+        if (state.decideDay !== iso) {
+          state.decideDay = iso;
+          trackFunnel('decide', 'day_filter');
+          renderAll();
+          const railEl = document.getElementById('decideRail');
+          if (railEl) railEl.scrollTo({ left: 0, behavior: 'auto' });
+        }
         return;
       }
 
