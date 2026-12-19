@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="8c637873ab">
+  <meta name="gokids-build" content="22f8b6943a">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8c637873ab">
+  <link rel="stylesheet" href="./styles.css?v=22f8b6943a">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1152,7 +1152,7 @@
     <div class="toolbar-inner">
       <div id="kindFilterHome" hidden></div>
       <div class="kind-filter segmented" id="kindFilter" role="group" aria-label="活動類別（主要分類）">
-        <button type="button" class="seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span>全部</span><span class="kind-count" data-kind-count="all"></span></button>
+        <button type="button" class="seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span>全部類型</span><span class="kind-count" data-kind-count="all"></span></button>
         <button type="button" class="seg-btn" data-kind-filter="limited" aria-pressed="false"><span class="kind-swatch is-limited" aria-hidden="true"></span><span>限定活動</span><span class="kind-count" data-kind-count="limited"></span></button>
         <button type="button" class="seg-btn" data-kind-filter="ongoing" aria-pressed="false"><span class="kind-swatch is-ongoing" aria-hidden="true"></span><span>長駐展覽</span><span class="kind-count" data-kind-count="ongoing"></span></button>
       </div>
@@ -1205,14 +1205,7 @@
 
       <div class="filter-strip-wrap">
         <div class="filter-strip" id="filterStrip" role="group" aria-label="活動主題標籤">
-          <button type="button" class="chip is-active" data-filter="all"><span>全部</span></button>
-          <button type="button" class="chip" data-filter="praise">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-star"></use></svg>
-            <span>好評中</span>
-          </button>
-          <button type="button" class="chip" data-filter="indoor">
-            <span>落雨都去得</span>
-          </button>
+          <button type="button" class="chip is-active" data-filter="all"><span>全部主題</span></button>
           <button type="button" class="chip" data-filter="morning">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sunrise"></use></svg>
             <span>早上</span>
@@ -1224,6 +1217,13 @@
           <button type="button" class="chip" data-filter="night">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-moon"></use></svg>
             <span>晚上</span>
+          </button>
+          <button type="button" class="chip" data-filter="indoor">
+            <span>落雨都去得</span>
+          </button>
+          <button type="button" class="chip" data-filter="praise">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-star"></use></svg>
+            <span>好評中</span>
           </button>
           <button type="button" class="chip" data-filter="戶外">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outdoors"></use></svg>
@@ -2044,10 +2044,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=8c637873ab"></script>
-  <script src="./events-data.js?v=8c637873ab"></script>
-  <script src="./events-en.js?v=8c637873ab"></script>
-  <script src="./i18n.js?v=8c637873ab"></script>
-  <script src="./app.js?v=8c637873ab"></script>
+  <script src="./parser.js?v=22f8b6943a"></script>
+  <script src="./events-data.js?v=22f8b6943a"></script>
+  <script src="./events-en.js?v=22f8b6943a"></script>
+  <script src="./i18n.js?v=22f8b6943a"></script>
+  <script src="./app.js?v=22f8b6943a"></script>
 </body>
 </html>

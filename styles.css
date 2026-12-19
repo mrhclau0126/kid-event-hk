@@ -1118,13 +1118,44 @@ a:hover {
 .day-sheet-filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: 6px;
   padding: 0 var(--space-6) var(--space-3);
 }
 
 .day-sheet-filters .chip {
   min-width: 0;
-  padding-inline: var(--space-1);
+  min-height: 40px;
+  height: auto;
+  padding: 5px 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.day-sheet-filters .chip .chip-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.day-sheet-filters .chip.is-active .chip-count {
+  color: inherit;
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .day-sheet-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 var(--space-4) var(--space-3);
+  }
+
+  .day-sheet-filters .chip {
+    min-height: 44px;
+    padding: 4px 5px;
+    font-size: 12px;
+  }
 }
 
 /* Small reset pinned to the right end of the filter row, shown only while a filter is on */
@@ -7101,6 +7132,311 @@ body.is-plan-dragging {
 .age-select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* --- GPT-6.3-Astra Design & UX Polish (2026-12-19) --- */
+
+/* 1. Day sheet agenda titles get full row width so titles never crush into narrow columns */
+.agenda-item-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 6px;
+}
+
+@media (max-width: 560px) {
+  .agenda-item-top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    row-gap: 6px;
+  }
+
+  .agenda-item-top .item-title-btn {
+    grid-column: 1 / -1;
+  }
+
+  .agenda-item-top .hide-btn {
+    grid-column: 2;
+  }
+
+  .agenda-item-top .save-btn {
+    grid-column: 3;
+  }
+}
+
+/* 2. Cleaner mobile bottom nav (12px labels, quiet borderless unselected icons, brick-red pill only when active) */
+@media (max-width: 768px) {
+  .mobile-nav-btn {
+    font-size: 12px;
+  }
+
+  .mobile-nav-icon {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--ink-3);
+  }
+
+  .mobile-nav-btn.is-active .mobile-nav-icon {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+}
+
+/* 3. Lighter, trimmer above-the-fold header & form-free topbar + 16px search (zero iOS zoom) */
+.search-input {
+  font-size: 16px;
+}
+
+.toolbar-inner {
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: calc(6px + env(safe-area-inset-top)) var(--space-3) 6px;
+  }
+
+  .brand-mark {
+    width: 48px;
+    height: 52px;
+    margin-block: -2px;
+  }
+
+  .topbar-actions .install-btn {
+    background-color: var(--surface-raised);
+    border-color: transparent;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .topbar-actions .icon-btn {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .topbar-actions .icon-btn:hover {
+    background-color: var(--surface-raised);
+  }
+
+  .topbar-actions .lang-btn {
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+/* 4. Clear visual distinction: clickable day tags (solid tactile pills) vs non-clickable rail stats (quiet text) */
+.featured-wk-chip.is-day-tag {
+  min-height: 42px;
+  border-style: solid;
+  border-color: var(--ticket-line);
+  background-color: var(--surface-weekend);
+}
+
+#weekRailDates .featured-wk-chip {
+  background-color: transparent;
+  border: 0;
+  padding: 2px 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#weekRailDates {
+  gap: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .filter-strip .chip[data-filter] {
+    padding: 0 10px;
+  }
+}
+
+/* 5 & 6. Decision-first banner cards, smart portrait poster contain, clean CTA hierarchy */
+.banner-media-img.is-poster {
+  object-fit: contain;
+  background-color: var(--surface-raised);
+}
+
+.banner-time-chip {
+  font-size: 13px;
+}
+
+.banner-title-btn {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.banner-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.banner-highlight {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .banner-body {
+    padding: 12px 14px;
+    gap: 6px;
+  }
+}
+
+.btn-add-to-plan {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-color: var(--accent);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--accent-edge);
+  font-weight: 600;
+}
+
+.btn-add-to-plan:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  color: var(--ink-on-accent);
+}
+
+.btn-add-to-plan.btn-planned,
+.btn-add-to-plan.is-planned {
+  background-color: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+.banner-detail-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.banner-detail-btn:hover:not(:disabled) {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.banner-actions .hide-label-btn,
+.banner-actions .banner-icon-group .icon-btn {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--ink-2);
+}
+
+.banner-actions .hide-label-btn:hover,
+.banner-actions .banner-icon-group .icon-btn:hover {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+}
+
+/* 7. Detail schedule: bigger 40px jump tap target, highlighted selected date, collapsible past sessions */
+.detail-schedule-date.is-jump {
+  min-height: 40px;
+  padding: 6px 10px;
+}
+
+.detail-schedule-tr.is-selected-date {
+  background-color: var(--accent-soft);
+}
+
+.detail-schedule-tr.is-selected-date .detail-schedule-date {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.detail-schedule-tr.is-past-date {
+  opacity: 0.62;
+}
+
+.detail-past-sessions {
+  margin-top: 8px;
+}
+
+.detail-past-sessions summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 6px 0;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-past-sessions summary::-webkit-details-marker {
+  display: none;
+}
+
+.detail-past-sessions summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 140ms var(--ease);
+}
+
+.detail-past-sessions[open] summary::before {
+  transform: rotate(90deg);
+}
+
+/* 8. Calmer 7-day calendar cards + actual event counts on mobile month grid */
+.calendar-grid.is-fortnight .day-cell.is-selected {
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.fortnight-ev-btn.is-limited {
+  background-color: var(--surface);
+  border-color: var(--border);
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+
+.fortnight-ev-btn.is-limited::before {
+  display: none;
+}
+
+.day-cell.is-selected .fortnight-ev-btn.is-limited {
+  background-color: var(--surface);
+}
+
+.day-count {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .calendar-grid:not(.is-fortnight) .day-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2px auto 0;
+    padding: 0 5px;
+    min-width: 20px;
+    height: 17px;
+    border-radius: 999px;
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .calendar-grid:not(.is-fortnight) .day-cell.is-selected .day-count {
+    background-color: var(--accent);
+    color: var(--ink-on-accent);
+  }
+
+  .calendar-grid:not(.is-fortnight) .day-cell .day-events {
+    display: none;
+  }
 }
 
 /* The brand tagline wraps to a second line rather than being cut off on narrow screens */

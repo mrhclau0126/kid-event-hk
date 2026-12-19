@@ -3801,7 +3801,13 @@
     }
     railSeenObserver.disconnect();
     document.querySelectorAll('#decideRail .featured-banner, #weekRail .featured-banner, #ongoingRail .featured-banner')
-      .forEach((el) => railSeenObserver.observe(el));
+      .forEach((el) => {
+        if (railSeenObserver) railSeenObserver.observe(el);
+        const img = el.querySelector('.banner-media-img');
+        if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * 1.12) {
+          img.classList.add('is-poster');
+        }
+      });
   }
 
   function formatMinutesHHMM(mins) {
@@ -3856,22 +3862,22 @@
                 <span class="banner-date-stamp${tone ? ` ${tone}` : ''}">${esc(stampText)}</span>
                 ${timeDisplay ? `<span class="banner-time-chip">${esc(timeDisplay)}</span>` : ''}
               </div>
+              <button type="button" class="banner-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+              <div class="item-meta-strip banner-meta-row">
+                <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district || ev.location)}</span></span>
+                ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+                ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
+                ${ev.parkingShort ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
+              </div>
               <div class="item-badges">
                 ${eventCategoryTags(ev).slice(0, 2).join('')}
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
-                ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
-                ${ev.isPaid || (ev.tags || []).includes('收費活動') ? '<span class="tag tag-paid">收費活動</span>' : ''}
                 ${isKlookEvent(ev) ? '<span class="tag tag-klook">from Klook</span>' : ''}
               </div>
-              <button type="button" class="banner-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
-              <p class="banner-highlight">${esc(copy.slice(0, 52))}${copy.length > 52 ? '…' : ''}</p>
-              <div class="item-meta-strip">
-                <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.district || ev.location)}</span></span>
-                ${ev.parkingShort ? `<span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>` : ''}
-              </div>
+              <p class="banner-highlight">${esc(copy)}</p>
               <div class="banner-actions">
                 ${renderCalendarLink(ev, featureDate)}
-                <button type="button" class="btn btn-sm btn-quiet" data-open-event="${esc(ev.id)}">查看詳情</button>
+                <button type="button" class="btn btn-sm banner-detail-btn" data-open-event="${esc(ev.id)}">查看詳情</button>
                 <span class="banner-icon-actions">${renderHideLabelButton(ev)}<span class="banner-icon-group">${renderSaveIconButton(ev)}${renderShareIconButton(ev)}</span></span>
               </div>
             </div>
@@ -3998,7 +4004,6 @@
     const days = getDecideDays();
     const singleDay = state.decideDay && days.includes(state.decideDay) ? state.decideDay : '';
     const activeDays = singleDay ? [singleDay] : days;
-    const maxCards = singleDay ? 12 : 8;
     const seen = new Set(skipIds);
     const endingToday = [];
     const limited = [];
@@ -4037,9 +4042,14 @@
         else ongoing.push(pick);
       }
     }
-    // Nearest date & time first (with 今日截止 prioritised on today); ongoing fills when few limited events are on.
-    const picks = [...sortPicksNearestFirst(endingToday), ...sortPicksNearestFirst(limited)].slice(0, maxCards);
-    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, maxCards - picks.length)];
+    // Nearest date & time first (with 今日截止 prioritised on today).
+    // When a specific day tag is clicked, show ALL matching events for that day so the card count matches the pill 1:1.
+    const allLimited = [...sortPicksNearestFirst(endingToday), ...sortPicksNearestFirst(limited)];
+    if (singleDay) {
+      return allLimited.length >= 4 ? allLimited : [...allLimited, ...sortPicksNearestFirst(ongoing).slice(0, Math.max(0, 8 - allLimited.length))];
+    }
+    const picks = allLimited.slice(0, 12);
+    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, 12 - picks.length)];
   }
 
   function renderDecideBlock(filteredEvents, skipIds) {
@@ -4074,7 +4084,7 @@
     if (dates) {
       const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       dates.innerHTML = days.map((iso) => {
-        const count = getDayBucket(iso, filteredEvents).dated.length;
+        const count = getDayBucket(iso, filteredEvents).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
         const active = state.decideDay === iso;
         const isToday = iso === today;
         const wd = wdLabels[parseIso(iso).getDay()] || '';
@@ -4404,6 +4414,7 @@
             <span class="day-num">${dt.getDate()}</span>
             ${planBadge}
           </div>
+          ${bucket.dated.length > 0 ? `<span class="day-count" aria-hidden="true">${bucket.dated.length}</span>` : ''}
           <div class="day-events">
             ${pillsHtml}
             ${upcomingPill}
@@ -6071,6 +6082,7 @@
     const raw = (ev.dateText || '').trim();
     const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
     const jumpSet = new Set(jumpDates || []);
+    const todayIso = getTodayIso();
 
     if (!raw) {
       return `<span>${esc('請見官方頁')}</span>`;
@@ -6081,7 +6093,7 @@
       const PURE_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?$/;
       let shownYear = schedule.firstYear;
 
-      const rowsHtml = schedule.groups
+      const rowItems = schedule.groups
         .map((g) => {
           const showYr = schedule.multiYear && g.year !== shownYear;
           if (showYr) shownYear = g.year;
@@ -6110,20 +6122,32 @@
                 })
                 .join('');
 
-          return `
-            <tr class="detail-schedule-tr">
+          const isPast = g.iso && g.iso < todayIso;
+          const isSelectedRow = g.iso && g.iso === state.selectedDate;
+          const rowCls = ['detail-schedule-tr'];
+          if (isPast) rowCls.push('is-past-date');
+          if (isSelectedRow) rowCls.push('is-selected-date');
+          return {
+            isPast,
+            html: `
+            <tr class="${rowCls.join(' ')}">
               <td class="ds-col-key is-date">${dateEl}</td>
               <td class="ds-col-val"><div class="detail-schedule-slots${allPure ? '' : ' is-notes'}">${slotsHtml}</div></td>
             </tr>
-          `;
-        })
-        .join('');
+          `
+          };
+        });
 
+      const upcomingRows = rowItems.filter((r) => !r.isPast).map((r) => r.html).join('');
+      const pastRows = rowItems.filter((r) => r.isPast).map((r) => r.html);
       const footHtml = schedule.footnote
         ? renderDetailNoteBlock(schedule.footnote, isEn)
         : '';
 
-      return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${footHtml}`;
+      if (upcomingRows && pastRows.length) {
+        return `<table class="detail-schedule-table"><tbody>${upcomingRows}</tbody></table><details class="detail-past-sessions"><summary>查看已過場次（${pastRows.length} 場）</summary><table class="detail-schedule-table is-past-table"><tbody>${pastRows.join('')}</tbody></table></details>${footHtml}`;
+      }
+      return `<table class="detail-schedule-table"><tbody>${rowItems.map((r) => r.html).join('')}</tbody></table>${footHtml}`;
     }
 
     // Pattern 2: Multi-range date blocks with times (e.g. AIRSIDE market, winter camp blocks)
@@ -6152,21 +6176,33 @@
     const sharedList = parseSharedTimeDateList(raw, ev.dates, isEn);
     if (sharedList) {
       if (sharedList.sharedTime) {
-        const rowsHtml = sharedList.pills
-          .map((p) => {
-            const canJump = jumpSet.has(p.iso);
-            const dateEl = canJump
-              ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(p.iso)}">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></button>`
-              : `<span class="detail-schedule-date">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></span>`;
-            return `
-              <tr class="detail-schedule-tr">
+        const todayIso3 = getTodayIso();
+        const rowItems = sharedList.pills.map((p) => {
+          const canJump = jumpSet.has(p.iso);
+          const dateEl = canJump
+            ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(p.iso)}">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></button>`
+            : `<span class="detail-schedule-date">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></span>`;
+          const isPast = p.iso && p.iso < todayIso3;
+          const isSelectedRow = p.iso && p.iso === state.selectedDate;
+          const rowCls = ['detail-schedule-tr'];
+          if (isPast) rowCls.push('is-past-date');
+          if (isSelectedRow) rowCls.push('is-selected-date');
+          return {
+            isPast,
+            html: `
+              <tr class="${rowCls.join(' ')}">
                 <td class="ds-col-key is-date">${dateEl}</td>
                 <td class="ds-col-val"><div class="detail-schedule-slots"><span class="detail-time-chip">${esc(sharedList.sharedTime)}</span></div></td>
               </tr>
-            `;
-          })
-          .join('');
-        return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${renderDetailNoteBlock(sharedList.note, isEn)}`;
+            `
+          };
+        });
+        const upcomingRows = rowItems.filter((r) => !r.isPast).map((r) => r.html).join('');
+        const pastRows = rowItems.filter((r) => r.isPast).map((r) => r.html);
+        if (upcomingRows && pastRows.length) {
+          return `<table class="detail-schedule-table"><tbody>${upcomingRows}</tbody></table><details class="detail-past-sessions"><summary>查看已過場次（${pastRows.length} 場）</summary><table class="detail-schedule-table is-past-table"><tbody>${pastRows.join('')}</tbody></table></details>${renderDetailNoteBlock(sharedList.note, isEn)}`;
+        }
+        return `<table class="detail-schedule-table"><tbody>${rowItems.map((r) => r.html).join('')}</tbody></table>${renderDetailNoteBlock(sharedList.note, isEn)}`;
       }
       const pillsHtml = sharedList.pills
         .map((p) => {
@@ -6267,10 +6303,14 @@
     const expired = isEventExpired(ev);
     const origin = getActiveOrigin();
     const distLabel = formatDistanceLabel(ev);
+    const todayIso = getTodayIso();
+    const upcomingEvDates = (ev.dates || []).filter((d) => !isSessionExpiredOnDate(ev, d, { today: todayIso }));
     const defaultPlanDate =
-      ev.dates && ev.dates.includes(state.selectedDate)
+      upcomingEvDates.includes(state.selectedDate)
         ? state.selectedDate
-        : (ev.dates && ev.dates[0]) || state.selectedDate;
+        : upcomingEvDates[0] ||
+          (ev.dates && ev.dates.includes(state.selectedDate) ? state.selectedDate : null) ||
+          (state.selectedDate >= todayIso ? state.selectedDate : todayIso);
     const alreadyPlanned = isPlanned(ev.id, defaultPlanDate);
 
     topMeta.innerHTML = `
@@ -6313,6 +6353,13 @@
       <div class="detail-kv-list">
         ${renderReviewRow(ev)}
         <div class="detail-kv">
+          <div class="detail-k">費用與年齡</div>
+          <div class="detail-v">
+            <span>${esc(ev.costAge || ev.costSummary)}</span>
+          </div>
+        </div>
+
+        <div class="detail-kv">
           <div class="detail-k">日期時間</div>
           <div class="detail-v">
             ${renderDetailDateSection(ev, jumpDates)}
@@ -6333,13 +6380,6 @@
           <div class="detail-k">停車場</div>
           <div class="detail-v">
             <span>${esc(ev.parking || '未列停車場資料，出發前請自行查詢')}</span>
-          </div>
-        </div>
-
-        <div class="detail-kv">
-          <div class="detail-k">費用與年齡</div>
-          <div class="detail-v">
-            <span>${esc(ev.costAge || ev.costSummary)}</span>
           </div>
         </div>
 
@@ -6451,22 +6491,55 @@
     }
     body.setAttribute('aria-labelledby', tab === 'limited' ? 'dayTabLimited' : 'dayTabOngoing');
 
-    // Same categories as the main filter row, so the day can be narrowed without closing the sheet.
+    // Same categories as the main filter row, with counts calculated accurately for THIS day & tab.
     const filterBox = document.getElementById('daySheetFilters');
     if (filterBox) {
-      const priceItems = [...document.querySelectorAll('#priceFilter [data-price-filter]:not([data-price-filter="all"])')]
-        .map((btn) => {
-          const value = btn.dataset.priceFilter;
-          const active = hasFilterValue(value);
-          return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${btn.innerHTML}</button>`;
-        });
-      const topicItems = [...document.querySelectorAll('#filterStrip .chip[data-filter]:not([hidden])')]
-        .map((chip) => {
-          const value = chip.dataset.filter;
-          const active = value === 'all' ? state.filter === 'all' : hasFilterValue(value);
-          return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${chip.innerHTML}</button>`;
-        });
-      filterBox.innerHTML = [topicItems[0] || '', ...priceItems, ...topicItems.slice(1)].join('');
+      const savedFilter = state.filter;
+      const topicPart = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
+      const pricePart = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
+      let dayBasePool = [];
+      try {
+        state.filter = 'all';
+        const baseBucket = getDayBucket(date, getAllEvents().filter(matchesFilter));
+        const seenDay = new Set();
+        const rawPool = tab === 'limited'
+          ? baseBucket.dated.map((e) => e.event)
+          : [...baseBucket.ending, ...baseBucket.ongoing];
+        for (const ev of rawPool) {
+          if (ev && !seenDay.has(ev.id)) {
+            seenDay.add(ev.id);
+            dayBasePool.push(ev);
+          }
+        }
+        const countFor = (nextFilterStr) => {
+          state.filter = nextFilterStr;
+          return dayBasePool.filter(matchesFilter).length;
+        };
+        const stripLabelHtml = (el) => {
+          const clone = el.cloneNode(true);
+          clone.querySelectorAll('.chip-count, .price-count').forEach((n) => n.remove());
+          return clone.innerHTML;
+        };
+        const priceItems = [...document.querySelectorAll('#priceFilter [data-price-filter]:not([data-price-filter="all"])')]
+          .map((btn) => {
+            const value = btn.dataset.priceFilter;
+            const active = hasFilterValue(value);
+            const cnt = countFor([...topicPart, value].join('+'));
+            return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${stripLabelHtml(btn)}<span class="chip-count" aria-hidden="true">${cnt}</span></button>`;
+          });
+        const topicItems = [...document.querySelectorAll('#filterStrip .chip[data-filter]:not([hidden]):not(.chip-hidden)')]
+          .map((chip) => {
+            const value = chip.dataset.filter;
+            const active = value === 'all' ? topicPart.length === 0 : hasFilterValue(value);
+            const cnt = value === 'all'
+              ? countFor(pricePart.length ? pricePart.join('+') : 'all')
+              : countFor([...pricePart, value].join('+'));
+            return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${stripLabelHtml(chip)}<span class="chip-count" aria-hidden="true">${cnt}</span></button>`;
+          });
+        filterBox.innerHTML = [topicItems[0] || '', ...priceItems, ...topicItems.slice(1)].join('');
+      } finally {
+        state.filter = savedFilter;
+      }
     }
 
     const group = (title, count, rows, cls = '') =>
@@ -7151,6 +7224,16 @@
 
   // --- Event Listeners ---
   function bindEvents() {
+    // Portrait posters inside 16:9 banner slots switch to contain so text/graphics are never cropped off.
+    document.addEventListener('load', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.classList && img.classList.contains('banner-media-img')) {
+        if (img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * 1.12) {
+          img.classList.add('is-poster');
+        }
+      }
+    }, true);
+
     // Origin picker
     const originSelect = document.getElementById('originSelect');
     const originCustomInput = document.getElementById('originCustomInput');
@@ -7190,6 +7273,16 @@
         return;
       }
       renderAll();
+      if (nextView === 'calendar') {
+        const calPane = document.querySelector('.calendar-pane');
+        if (calPane) {
+          const topbar = document.querySelector('.topbar');
+          const offset = (topbar ? topbar.offsetHeight : 0) + 8;
+          const targetY = Math.max(0, calPane.getBoundingClientRect().top + window.scrollY - offset);
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
     }
 
     openEventHook = (id) => openEventDetail(id);
