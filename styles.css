@@ -7495,6 +7495,23 @@ body.is-plan-dragging {
   color: var(--accent-ink);
 }
 
+.review-source-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.review-inline-link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* 8. Calmer 7-day calendar cards + actual event counts on mobile month grid */
 .calendar-grid.is-fortnight .day-cell.is-selected {
   background-color: var(--surface);

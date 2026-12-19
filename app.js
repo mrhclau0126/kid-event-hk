@@ -3958,74 +3958,35 @@
     if (!ev) return '';
     const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
     const guide = getGuideEntryForEvent(ev);
-    const todayIso = getTodayIso();
 
-    // 1. Concise headline overview sentence
-    let overviewText = !isEn && guide.overview ? guide.overview : '';
-    if (!overviewText) {
-      const dateLead = (() => {
-        if (ev.ongoingRange && ev.ongoingRange.end) {
-          return isEn
-            ? `runs until ${formatShortDate(ev.ongoingRange.end)}`
-            : `由即日起至 ${formatShortDate(ev.ongoingRange.end)}`;
-        }
-        const upcoming = (ev.dates || []).filter((d) => d >= todayIso);
-        if (upcoming.length === 1) return isEn ? `on ${formatShortDate(upcoming[0])}` : `於 ${formatShortDate(upcoming[0])} 舉行`;
-        if (upcoming.length > 1) return isEn ? `across ${upcoming.length} upcoming dates (${formatShortDate(upcoming[0])}–${formatShortDate(upcoming[upcoming.length - 1])})` : `共 ${upcoming.length} 日場次（${formatShortDate(upcoming[0])} 至 ${formatShortDate(upcoming[upcoming.length - 1])}）`;
-        return (ev.dateText || '').split(/[。；]/)[0].slice(0, 48);
-      })();
-      const priceNote = ev.isFree && !ev.isPaid
-        ? (isEn ? 'free admission' : '免費入場')
-        : ev.isPaid
-          ? (isEn ? 'paid admission' : '收費活動')
-          : (ev.costSummary || '');
-      const bookNote = ev.needsBooking
-        ? (isEn ? 'advance booking required' : '須預先報名／預約')
-        : (isEn ? 'walk-in welcome' : '無須預約');
-      const placeNote = ev.district || (isEn ? 'Hong Kong' : '香港');
-      overviewText = isEn
-        ? `${ev.title} ${dateLead} in ${placeNote} (${[priceNote, bookNote].filter(Boolean).join(', ')}).`
-        : `${ev.title}${dateLead ? ` ${dateLead}` : ''}於${placeNote}舉行，${[priceNote, bookNote].filter(Boolean).join('、')}。`;
-    }
-
-    // 2. Structured bullet highlights (curated first, else auto-extracted from verified event fields)
+    // Only highlight WHAT to experience/see (never duplicate 費用與年齡, 日期時間, or 停車場 shown right below).
     const bullets = [];
-    if (!isEn && guide.highlights.length) {
-      for (const h of guide.highlights.slice(0, 5)) {
+    let leadText = '';
+
+    if (!isEn && (guide.overview || guide.highlights.length)) {
+      leadText = guide.overview || '';
+      for (const h of guide.highlights.slice(0, 4)) {
         if (h && h.title && h.text) bullets.push({ title: String(h.title), text: String(h.text) });
       }
     } else {
-      if (ev.summary) {
-        bullets.push({ title: isEn ? 'What to expect' : '主打體驗', text: ev.summary });
-      }
-      // Extract named sub-programmes from dateText (e.g. "市集：...；表演：...；見面會：...")
-      const rawDate = String(ev.dateText || '');
-      const subClauses = rawDate.split(/[。；;\n]+/).slice(1).map((s) => s.trim()).filter(Boolean);
-      let subAdded = 0;
-      for (const cl of subClauses) {
-        const m = cl.match(/^([^：:]{2,18})[：:]\s*(.+)$/);
-        if (m && !/^\d{1,2}$/.test(m[1]) && subAdded < 2) {
-          bullets.push({ title: m[1].trim(), text: m[2].trim() });
-          subAdded += 1;
+      const summary = String(ev.summary || '').trim();
+      if (summary) {
+        const sentences = summary
+          .split(isEn ? /(?<=[.!?])\s+/ : /[。；;]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (sentences.length >= 2) {
+          leadText = sentences[0] + (isEn ? '' : '。');
+          for (const s of sentences.slice(1, 4)) {
+            bullets.push({ title: '', text: s + (isEn || /[。！？!?.]$/.test(s) ? '' : '。') });
+          }
+        } else {
+          leadText = summary;
         }
-      }
-      if (ev.costAge || ev.costSummary) {
-        const bookHint = ev.needsBooking ? (isEn ? ' (booking required)' : '（須預約）') : '';
-        bullets.push({
-          title: isEn ? 'Price & booking' : '費用與名額',
-          text: `${ev.costAge || ev.costSummary}${bookHint}`
-        });
-      }
-      const tips = [];
-      if (ev.parking && !/未列/.test(ev.parking)) tips.push(ev.parking);
-      if (isIndoorEvent(ev)) tips.push(isEn ? 'Indoor venue (rain-proof).' : '室內場地，落雨都去得。');
-      else if (ev.isOutdoor || ev.weatherSensitive) tips.push(isEn ? 'Outdoor venue — check weather before heading out.' : '戶外活動，出發前留意天氣。');
-      if (tips.length) {
-        bullets.push({ title: isEn ? 'Parking & tips' : '泊車與貼士', text: tips.join(' ') });
       }
     }
 
-    // 3. Compact source pills (official + media guides)
+    // Compact source & guide chips (media reports + 1-tap search)
     const pills = [];
     const seenPill = new Set();
     const addPill = (label, url, cls = '') => {
@@ -4033,25 +3994,31 @@
       seenPill.add(url);
       pills.push(`<a class="ov-source-pill${cls ? ` ${cls}` : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`);
     };
+    if (Array.isArray(ev.guideLinks)) {
+      for (const g of ev.guideLinks.slice(0, 2)) addPill(String(g.label || '現場直擊'), g.url, 'is-media');
+    }
     for (const g of guide.links.slice(0, 2)) {
-      addPill(String(g.label || '').split('｜')[0] || '現場直擊', g.url, 'is-media');
+      addPill(String(g.label || '現場直擊'), g.url, 'is-media');
     }
-    for (const l of (ev.links || []).slice(0, 1)) {
-      addPill(l.label || (isEn ? 'Official page' : '官方專頁'), l.url);
-    }
+    const searchQuery = `${ev.title || ''} 香港 介紹 攻略`.trim();
+    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+    pills.push(`<a class="ov-source-pill" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Search guides' : '搜尋現場直擊／攻略'} ↗</a>`);
+
+    if (!leadText && !bullets.length && !pills.length) return '';
 
     return `
-      <section class="detail-overview-card" aria-label="${isEn ? 'Event Overview' : '活動概覽'}">
+      <section class="detail-overview-card" aria-label="${isEn ? 'Highlights' : '活動亮點'}">
         <div class="detail-ov-head">
           <span class="detail-ov-spark" aria-hidden="true">✦</span>
-          <span>${isEn ? 'Event Overview' : '活動概覽'}</span>
+          <span>${isEn ? 'Highlights' : '活動亮點'}</span>
         </div>
-        <p class="detail-ov-lead">${esc(overviewText)}</p>
+        ${leadText ? `<p class="detail-ov-lead">${esc(leadText)}</p>` : ''}
         ${
           bullets.length
-            ? `<h3 class="detail-ov-subhead">${isEn ? 'Highlights' : '活動亮點'}</h3>
-               <ul class="detail-hl-list">
-                 ${bullets.map((b) => `<li><strong>${esc(b.title)}：</strong>${esc(b.text)}</li>`).join('')}
+            ? `<ul class="detail-hl-list">
+                 ${bullets
+                   .map((b) => (b.title ? `<li><strong>${esc(b.title)}：</strong>${esc(b.text)}</li>` : `<li>${esc(b.text)}</li>`))
+                   .join('')}
                </ul>`
             : ''
         }
@@ -4614,13 +4581,15 @@
             ${list(r.by === 'visitor' ? '到訪者讚' : '家長讚', r.pros)}
             ${list('留意', r.cons)}
             ${r.ages ? `<span class="dir-subtext">啱：${esc(r.ages)}</span>` : ''}
-            <div class="link-list">${r.sources
-              .map(
-                (s) =>
-                  `<a class="ext-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-review-out="${esc(ev.id)}">${ICONS.ext}<span>${esc(s.label || reviewSourceLabel(s.url))}</span></a>`
-              )
-              .join('')}</div>
-            <span class="dir-subtext">${r.by === 'visitor' ? '綜合自到訪者公開帖文（發帖者未必係家長）' : '綜合自家長公開帖文'}${r.checked ? `，${esc(r.checked)} 整理` : ''}；意見屬發帖者，完整內容請睇原帖。</span>
+            <div class="review-source-inline">
+              <span>${r.by === 'visitor' ? '綜合自到訪者公開帖文' : '綜合自家長公開帖文'}${r.checked ? `（${esc(r.checked)}）` : ''}：</span>
+              ${r.sources
+                .map(
+                  (s, i) =>
+                    `<a class="review-inline-link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-review-out="${esc(ev.id)}">原帖${r.sources.length > 1 ? ` ${i + 1}` : ''} ↗</a>`
+                )
+                .join('')}
+            </div>
           </div>
         </div>`;
   }
@@ -6219,11 +6188,25 @@
         continue;
       }
 
-      // Case B: Short label + colon (e.g. "兒童探索遊戲區：平日 13:00–20:00…" or "見面會：12月19日…")
-      const labelM = clause.match(/^([^：:，,。；;]{2,18})[：:]\s*(.+)$/);
-      if (labelM && !/^\d{1,2}$/.test(labelM[1])) {
-        rows.push({ key: labelM[1].trim(), wk: '', iso: '', isDate: false, val: labelM[2].trim() });
-        continue;
+      // Case B: Short label + top-level colon (ignore colons inside parentheses or HH:MM times)
+      let topColonIdx = -1;
+      let pDepth = 0;
+      for (let ci = 0; ci < clause.length; ci++) {
+        const ch = clause[ci];
+        if (ch === '(' || ch === '（') pDepth += 1;
+        else if (ch === ')' || ch === '）') pDepth = Math.max(0, pDepth - 1);
+        else if (pDepth === 0 && (ch === '：' || (ch === ':' && !(/\d/.test(clause[ci - 1] || '') && /\d/.test(clause[ci + 1] || ''))))) {
+          topColonIdx = ci;
+          break;
+        }
+      }
+      if (topColonIdx >= 2 && topColonIdx <= 28) {
+        const keyPart = clause.slice(0, topColonIdx).trim();
+        const valPart = clause.slice(topColonIdx + 1).trim();
+        if (keyPart && valPart && !/^\d{1,2}$/.test(keyPart)) {
+          rows.push({ key: keyPart, wk: '', iso: '', isDate: false, val: valPart });
+          continue;
+        }
       }
 
       footnotes.push(clause);
@@ -6536,14 +6519,6 @@
           <div class="detail-k">停車場</div>
           <div class="detail-v">
             <span>${esc(ev.parking || '未列停車場資料，出發前請自行查詢')}</span>
-          </div>
-        </div>
-
-        <div class="detail-kv">
-          <div class="detail-k">活動內容</div>
-          <div class="detail-v">
-            <span>${esc(ev.summary || '暫無額外內容')}</span>
-            ${renderGuideLinksHtml(ev)}
           </div>
         </div>
 
