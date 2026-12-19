@@ -117,6 +117,7 @@
     f_save_member: '漏斗｜會員收藏',
     f_sync_nudge: '漏斗｜見到「免費同步」提示',
     f_auth_prompt: '漏斗｜打開登入／註冊窗',
+    f_oauth_click: '漏斗｜撳一鍵登入（Google）',
     f_auth_done: '漏斗｜完成登入／註冊',
     f_share: '漏斗｜撳分享',
     f_share_list: '漏斗｜Share 收藏清單畀屋企人',

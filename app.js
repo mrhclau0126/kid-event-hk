@@ -76,10 +76,24 @@
     } catch (_) {}
   }
 
+  // Detect Meta / social in-app WebViews where Google OAuth fails with 403 disallowed_useragent.
+  function isInAppBrowser() {
+    try {
+      const ua = navigator.userAgent || '';
+      if (/FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads|MicroMessenger|WeChat|Line\//i.test(ua)) return true;
+      if (/\b(iPhone|iPad|iPod)\b/i.test(ua) && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua)) {
+        return true;
+      }
+      if (/\bAndroid\b/i.test(ua) && /; wv\)/i.test(ua)) return true;
+    } catch (_) {}
+    return false;
+  }
+
   // Sign-in providers switched on in Supabase (Google etc. are hidden until enabled there).
   let enabledOAuth = null;
+  let oauthSettingsPromise = null;
   function applyOAuthAvailability() {
-    const enabled = enabledOAuth || {};
+    const enabled = enabledOAuth || (typeof state !== 'undefined' && state.authProviders) || {};
     let any = false;
     document.querySelectorAll('[data-oauth-provider]').forEach((btn) => {
       const on = Boolean(enabled[btn.dataset.oauthProvider]);
@@ -91,13 +105,29 @@
     });
   }
   function loadOAuthAvailability() {
-    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_ANON_KEY } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((cfg) => {
-        enabledOAuth = (cfg && cfg.external) || {};
-        applyOAuthAvailability();
-      })
-      .catch(() => {});
+    if (!oauthSettingsPromise) {
+      oauthSettingsPromise = fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_ANON_KEY } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((cfg) => {
+          const ext = (cfg && cfg.external) || {};
+          enabledOAuth = ext;
+          if (typeof state !== 'undefined' && state.authProviders) {
+            state.authProviders = {
+              google: Boolean(ext.google),
+              apple: Boolean(ext.apple),
+              azure: Boolean(ext.azure),
+              email: ext.email !== false
+            };
+          }
+          applyOAuthAvailability();
+          return ext;
+        })
+        .catch(() => {
+          oauthSettingsPromise = null;
+          return null;
+        });
+    }
+    return oauthSettingsPromise;
   }
 
   const STORAGE_KEYS = {
@@ -1515,20 +1545,7 @@
   }
 
   async function fetchAuthProviderSettings() {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
-        headers: { apikey: SUPABASE_ANON_KEY }
-      });
-      if (!res.ok) return;
-      const json = await res.json();
-      const ext = (json && json.external) || {};
-      state.authProviders = {
-        google: Boolean(ext.google),
-        apple: Boolean(ext.apple),
-        azure: Boolean(ext.azure),
-        email: ext.email !== false
-      };
-    } catch (_) {}
+    await loadOAuthAvailability();
   }
 
   function openAuthModal(reason = '') {
@@ -2991,6 +3008,11 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outlook"></use></svg>
           <span>使用 Outlook / Microsoft 繼續</span>
         </button>
+        ${
+          isInAppBrowser()
+            ? '<p class="auth-inapp-note">喺 Threads／IG 內置瀏覽器直接撳 Google 會被 Google 擋住：可撳右上角「⋯」用 Safari／Chrome 開啟，或直接喺下面填電郵即刻開通（唔使驗證信）。</p>'
+            : ''
+        }
       </div>
 
       <div class="auth-divider"><span>或用 Google / Apple / Outlook 電郵</span></div>
@@ -6955,7 +6977,8 @@
       if (oauthBtn) {
         const provider = oauthBtn.dataset.oauthProvider;
         const providerNames = { google: 'Google', apple: 'Apple', azure: 'Outlook / Microsoft' };
-        if (!state.authProviders[provider]) {
+        const providerEnabled = Boolean((enabledOAuth && enabledOAuth[provider]) || state.authProviders[provider]);
+        if (!providerEnabled) {
           state.authNotice = {
             kind: 'info',
             text: `${providerNames[provider] || provider} 一鍵登入尚待管理員於 Supabase 開通 OAuth。你而家可以直接用下方電郵（支援 Gmail、iCloud、Outlook）即時註冊或收免密碼登入連結！`
@@ -6964,6 +6987,17 @@
           document.getElementById('authEmail')?.focus();
           return;
         }
+        if (provider === 'google' && isInAppBrowser()) {
+          trackFunnel('oauth_click', 'google_inapp');
+          state.authNotice = {
+            kind: 'info',
+            text: 'Google 會擋住 Threads／IG 等 App 內置瀏覽器登入。請撳右上角「⋯」揀用 Safari／Chrome 開啟再用 Google，或者直接喺下面填電郵同密碼即刻開好帳號（唔使驗證信）。'
+          };
+          renderAuthModalBody();
+          document.getElementById('authEmail')?.focus();
+          return;
+        }
+        trackFunnel('oauth_click', provider);
         if (!sbClient) return;
         const rememberCb = document.getElementById('authRememberCheck');
         if (rememberCb) state.rememberLogin = rememberCb.checked;
