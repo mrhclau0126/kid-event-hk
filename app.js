@@ -3632,12 +3632,40 @@
       .forEach((el) => railSeenObserver.observe(el));
   }
 
+  function formatMinutesHHMM(mins) {
+    const m = ((mins % 1440) + 1440) % 1440;
+    return `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+  }
+
+  // Concise time label for a card on `dateIso` (e.g. "10:00–18:00" or remaining sessions today).
+  function getEventTimeDisplayForDate(ev, dateIso, opts = {}) {
+    const bounds = getEventTimeBoundsForDate(ev, dateIso, opts);
+    if (!bounds.ranges.length) return '';
+    const today = opts.today || getTodayIso();
+    let list = bounds.ranges;
+    if (dateIso === today) {
+      const nowMin = opts.nowMin != null ? opts.nowMin : getNowHkMinutes();
+      const active = list.filter((r) => r.end > nowMin);
+      if (active.length) list = active;
+    }
+    const seen = new Set();
+    const labels = [];
+    for (const r of list.slice().sort((a, b) => a.start - b.start || a.end - b.end)) {
+      const label = `${formatMinutesHHMM(r.start)}–${formatMinutesHHMM(r.end)}`;
+      if (seen.has(label)) continue;
+      seen.add(label);
+      labels.push(label);
+      if (labels.length >= 2) break;
+    }
+    return labels.join('・');
+  }
+
   function buildFeaturedBannersHtml(filteredEvents, picksOverride) {
     const picks = picksOverride || demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents))).slice(0, 8);
     if (!picks.length) return '';
 
     return picks
-      .map(({ ev, featureDate, featureNote, stamp, tone }) => {
+      .map(({ ev, featureDate, featureNote, stamp, tone, isSpecialOnOngoing }) => {
         const planned = isPlanned(ev.id, featureDate);
         const distLabel = formatDistanceLabel(ev);
         const nearNow = isNearActiveOrigin(ev);
@@ -3645,13 +3673,17 @@
         const stampText = stamp || (ev.scheduleType === 'dated' || featureNote
           ? `${formatShortDate(featureDate)} ${WEEKDAYS_ZH[parseIso(featureDate).getDay()].replace('星期', '週')}`
           : '聖誕檔期熱選');
+        const timeDisplay = getEventTimeDisplayForDate(ev, featureDate, { specialOnly: Boolean(isSpecialOnOngoing) });
         const copy = featureNote || ev.summary || ev.dateText || '';
 
         return `
           <article class="featured-banner">
             ${photo ? `<button type="button" class="banner-media-btn" data-open-event="${esc(ev.id)}" aria-label="查看 ${esc(ev.title)} 詳情">${photo}</button>` : ''}
             <div class="banner-body">
-              <span class="banner-date-stamp${tone ? ` ${tone}` : ''}">${esc(stampText)}</span>
+              <div class="banner-stamp-row">
+                <span class="banner-date-stamp${tone ? ` ${tone}` : ''}">${esc(stampText)}</span>
+                ${timeDisplay ? `<span class="banner-time-chip">${esc(timeDisplay)}</span>` : ''}
+              </div>
               <div class="item-badges">
                 ${eventCategoryTags(ev).slice(0, 2).join('')}
                 ${distLabel ? `<span class="tag ${nearNow ? 'tag-near' : ''}">${esc(distLabel)}</span>` : ''}
@@ -5762,6 +5794,100 @@
     return { groups, multiYear, firstYear, footnote, isEn };
   }
 
+  // Format a single clause's right-hand value into clean time-chip + text lines (handles multiple "、" time slots).
+  function renderAlignedSlotValue(text) {
+    const clean = String(text || '').trim().replace(/^[，,、：:\s]+/, '');
+    if (!clean) return '';
+    const PURE_TIME_RE = /^\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?$/;
+    if (PURE_TIME_RE.test(clean)) {
+      return `<div class="detail-schedule-slots"><span class="detail-time-chip">${esc(clean)}</span></div>`;
+    }
+    // Split multiple timed items separated by top-level "、" or "；" when each starts with a time range (e.g. "11:00–14:00 氣球展示、15:00–16:30 巡遊")
+    const parts = splitTopLevelText(clean, '、；;');
+    const timedParts = parts.filter((p) => /^\d{1,2}:\d{2}/.test(p));
+    if (parts.length >= 2 && timedParts.length >= 2) {
+      const itemsHtml = parts
+        .map((p) => {
+          const tm = p.match(/^(\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?)\s*[，,：:]?\s*(.*)$/);
+          if (tm) {
+            const desc = (tm[2] || '').replace(/^[（(]([^()（）]+)[）)]$/, '$1').trim();
+            return `<div class="detail-slot-note"><span class="detail-slot-time">${esc(tm[1])}</span>${desc ? `<span>${wrapAtomicDateTimeHtml(desc)}</span>` : ''}</div>`;
+          }
+          return `<div class="detail-slot-note">${wrapAtomicDateTimeHtml(p)}</div>`;
+        })
+        .join('');
+      return `<div class="detail-schedule-slots is-notes">${itemsHtml}</div>`;
+    }
+    const leadTm = clean.match(/^(\d{1,2}:\d{2}(?:\s*[–\-—~～]\s*\d{1,2}:\d{2})?)\s*[，,：:]?\s*(.*)$/);
+    if (leadTm) {
+      const desc = (leadTm[2] || '').replace(/^[（(]([^()（）]+)[）)]$/, '$1').trim();
+      return `<div class="detail-schedule-slots is-notes"><div class="detail-slot-note"><span class="detail-slot-time">${esc(leadTm[1])}</span>${desc ? `<span>${wrapAtomicDateTimeHtml(desc)}</span>` : ''}</div></div>`;
+    }
+    return `<div class="detail-schedule-slots is-notes"><div class="detail-slot-note">${wrapAtomicDateTimeHtml(clean)}</div></div>`;
+  }
+
+  // Parse multi-sentence dateText (e.g. "2026年12月18日至12月27日，10:00–20:00（Balloon Park）。12月27日 11:00–14:00 展示、15:00–16:30 巡遊")
+  // into aligned 2-column table rows + optional footnote lines.
+  function parseClauseScheduleTable(rawText, evDates, isEn) {
+    if (isEn) return null;
+    const text = String(rawText || '').trim();
+    if (!text) return null;
+    const clauses = splitTopLevelText(text, '。；;');
+    if (clauses.length < 2) return null;
+
+    const inferYear = (m) => {
+      if (Array.isArray(evDates)) {
+        const hit = evDates.find((iso) => Number(String(iso).slice(5, 7)) === m);
+        if (hit) return Number(hit.slice(0, 4));
+      }
+      return m <= 4 ? 2027 : 2026;
+    };
+
+    const rows = [];
+    const footnotes = [];
+
+    for (const rawClause of clauses) {
+      const clause = rawClause.replace(/^[\s•·]+/, '').trim();
+      if (!clause) continue;
+
+      // Case A: Leading date range (e.g. "2026年12月18日至12月27日，10:00–20:00（Balloon Park 氣球市集）" or "即日至2027年1月3日，10:00–22:00")
+      const rangeM = clause.match(
+        /^((?:即日起?至|由\s*)?(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日(?:\s*[至\-–—~～]\s*(?:\d{4}\s*年\s*)?(?:\d{1,2}\s*月\s*)?\d{1,2}\s*日)?|(?:即日起?至\s*(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日))\s*[，,：:\s]*(.*)$/
+      );
+      if (rangeM && rangeM[2]) {
+        const rawKey = rangeM[1].replace(/\s+/g, '');
+        // Check if it's a single exact date (M月D日) so we can add weekday + jump link
+        const singleM = rawKey.match(/^(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日$/);
+        if (singleM) {
+          const yr = singleM[1] ? Number(singleM[1]) : inferYear(Number(singleM[2]));
+          const mo = Number(singleM[2]);
+          const dy = Number(singleM[3]);
+          const iso = `${yr}-${pad2(mo)}-${pad2(dy)}`;
+          const wk = WEEKDAYS_ZH[parseIso(iso).getDay()].replace('星期', '');
+          rows.push({ key: `${mo}月${dy}日`, wk: `（${wk}）`, iso, isDate: true, val: rangeM[2].trim() });
+        } else {
+          // Compact redundant year / repeated month in range label (e.g. "2026年12月18日至12月27日" -> "12月18–27日")
+          let label = rawKey.replace(/^2026年/, '');
+          label = label.replace(/^(\d{1,2})月(\d{1,2})日至\1月(\d{1,2})日$/, '$1月$2–$3日');
+          rows.push({ key: label, wk: '', iso: '', isDate: true, val: rangeM[2].trim() });
+        }
+        continue;
+      }
+
+      // Case B: Short label + colon (e.g. "兒童探索遊戲區：平日 13:00–20:00…" or "見面會：12月19日…")
+      const labelM = clause.match(/^([^：:，,。；;]{2,18})[：:]\s*(.+)$/);
+      if (labelM && !/^\d{1,2}$/.test(labelM[1])) {
+        rows.push({ key: labelM[1].trim(), wk: '', iso: '', isDate: false, val: labelM[2].trim() });
+        continue;
+      }
+
+      footnotes.push(clause);
+    }
+
+    if (rows.length < 2 && !(rows.length === 1 && footnotes.length >= 1)) return null;
+    return { rows, footnotes };
+  }
+
   function renderDetailDateSection(ev, jumpDates) {
     const raw = (ev.dateText || '').trim();
     const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
@@ -5806,10 +5932,10 @@
                 .join('');
 
           return `
-            <div class="detail-schedule-row">
-              ${dateEl}
-              <div class="detail-schedule-slots${allPure ? '' : ' is-notes'}">${slotsHtml}</div>
-            </div>
+            <tr class="detail-schedule-tr">
+              <td class="ds-col-key is-date">${dateEl}</td>
+              <td class="ds-col-val"><div class="detail-schedule-slots${allPure ? '' : ' is-notes'}">${slotsHtml}</div></td>
+            </tr>
           `;
         })
         .join('');
@@ -5818,7 +5944,7 @@
         ? renderDetailNoteBlock(schedule.footnote, isEn)
         : '';
 
-      return `<div class="detail-schedule-list">${rowsHtml}</div>${footHtml}`;
+      return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${footHtml}`;
     }
 
     // Pattern 2: Multi-range date blocks with times (e.g. AIRSIDE market, winter camp blocks)
@@ -5829,23 +5955,40 @@
         .map((r) => {
           const slotHtml = r.rest
             ? (PURE_TIME_RE.test(r.rest)
-                ? `<span class="detail-time-chip">${esc(r.rest)}</span>`
-                : `<span class="detail-slot-note">${wrapAtomicDateTimeHtml(r.rest)}</span>`)
+                ? `<div class="detail-schedule-slots"><span class="detail-time-chip">${esc(r.rest)}</span></div>`
+                : renderAlignedSlotValue(r.rest))
             : '';
           return `
-            <div class="detail-schedule-row">
-              <span class="detail-schedule-date">${esc(r.rangeLabel)}</span>
-              ${slotHtml ? `<div class="detail-schedule-slots">${slotHtml}</div>` : ''}
-            </div>
+            <tr class="detail-schedule-tr">
+              <td class="ds-col-key is-date"><span class="detail-schedule-date">${esc(r.rangeLabel)}</span></td>
+              <td class="ds-col-val">${slotHtml}</td>
+            </tr>
           `;
         })
         .join('');
-      return `<div class="detail-schedule-list">${rowsHtml}</div>${renderDetailNoteBlock(multiRange.note, isEn)}`;
+      return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${renderDetailNoteBlock(multiRange.note, isEn)}`;
     }
 
     // Pattern 3: Shared-time / shared-note multi-date list (e.g. Stanley Plaza, Noah's Ark, Repulse Bay)
     const sharedList = parseSharedTimeDateList(raw, ev.dates, isEn);
     if (sharedList) {
+      if (sharedList.sharedTime) {
+        const rowsHtml = sharedList.pills
+          .map((p) => {
+            const canJump = jumpSet.has(p.iso);
+            const dateEl = canJump
+              ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(p.iso)}">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></button>`
+              : `<span class="detail-schedule-date">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></span>`;
+            return `
+              <tr class="detail-schedule-tr">
+                <td class="ds-col-key is-date">${dateEl}</td>
+                <td class="ds-col-val"><div class="detail-schedule-slots"><span class="detail-time-chip">${esc(sharedList.sharedTime)}</span></div></td>
+              </tr>
+            `;
+          })
+          .join('');
+        return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${renderDetailNoteBlock(sharedList.note, isEn)}`;
+      }
       const pillsHtml = sharedList.pills
         .map((p) => {
           const canJump = jumpSet.has(p.iso);
@@ -5854,22 +5997,42 @@
             : `<span class="detail-date-pill">${esc(p.label)}<span class="detail-schedule-wk">${esc(p.wk)}</span></span>`;
         })
         .join('');
-      const timeHtml = sharedList.sharedTime
-        ? `<div class="detail-shared-time"><span class="detail-time-chip">${esc(sharedList.sharedTime)}</span></div>`
-        : '';
-      return `<div class="detail-date-pills">${pillsHtml}</div>${timeHtml}${renderDetailNoteBlock(sharedList.note, isEn)}`;
+      return `<div class="detail-date-pills">${pillsHtml}</div>${renderDetailNoteBlock(sharedList.note, isEn)}`;
     }
 
     // Pattern 4: Headline date/range + parenthetical multi-clause details (museums, farms, malls)
     const headParen = parseHeadlineWithParenthetical(raw, isEn);
     if (headParen) {
-      const headHtml = `<div class="detail-date-head"><span>${wrapAtomicDateTimeHtml(headParen.headDate)}</span>${
-        headParen.headTime ? `<span class="detail-time-chip">${esc(headParen.headTime)}</span>` : ''
-      }</div>`;
+      const headHtml = headParen.headTime
+        ? `<table class="detail-schedule-table"><tbody><tr class="detail-schedule-tr"><td class="ds-col-key is-date"><span class="detail-schedule-date">${wrapAtomicDateTimeHtml(headParen.headDate)}</span></td><td class="ds-col-val"><div class="detail-schedule-slots"><span class="detail-time-chip">${esc(headParen.headTime)}</span></div></td></tr></tbody></table>`
+        : `<div class="detail-date-head"><span>${wrapAtomicDateTimeHtml(headParen.headDate)}</span></div>`;
       return `${headHtml}${renderDetailNoteBlock(headParen.inside, isEn)}`;
     }
 
-    // Pattern 5: Multi-clause fallback: break long run-on descriptions cleanly at top-level 。 / ； / ;
+    // Pattern 5: Structured multi-sentence table (main range + special dates / named sections, e.g. Merry Balloon)
+    const clauseTable = parseClauseScheduleTable(raw, ev.dates, isEn);
+    if (clauseTable) {
+      const rowsHtml = clauseTable.rows
+        .map((r) => {
+          const wkHtml = r.wk ? `<span class="detail-schedule-wk">${esc(r.wk)}</span>` : '';
+          const keyEl = r.iso && jumpSet.has(r.iso)
+            ? `<button type="button" class="detail-schedule-date is-jump" data-jump-date="${esc(r.iso)}">${esc(r.key)}${wkHtml}</button>`
+            : `<span class="detail-schedule-date">${esc(r.key)}${wkHtml}</span>`;
+          return `
+            <tr class="detail-schedule-tr">
+              <td class="ds-col-key${r.isDate ? ' is-date' : ''}">${keyEl}</td>
+              <td class="ds-col-val">${renderAlignedSlotValue(r.val)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+      const footHtml = clauseTable.footnotes.length
+        ? `<div class="detail-schedule-footnote">${clauseTable.footnotes.map((f) => wrapAtomicDateTimeHtml(f)).join('；')}</div>`
+        : '';
+      return `<table class="detail-schedule-table"><tbody>${rowsHtml}</tbody></table>${footHtml}`;
+    }
+
+    // Pattern 6: Multi-clause fallback: break long run-on descriptions cleanly at top-level 。 / ； / ;
     const clauses = splitTopLevelText(raw, isEn ? ';' : '。；;');
     if (clauses.length >= 2) {
       return `<div class="detail-date-lines">${clauses
@@ -5976,30 +6139,6 @@
             ${renderDetailDateSection(ev, jumpDates)}
           </div>
         </div>
-
-        ${
-          ev.specialDates && ev.specialDates.length > 0
-            ? `
-            <div class="detail-kv">
-              <div class="detail-k">特別場次</div>
-              <div class="detail-v">
-                <div class="special-list">
-                  ${ev.specialDates
-                    .map(
-                      (s) => `
-                      <div class="special-row">
-                        <span class="special-date">${esc(formatShortDate(s.date))}</span>
-                        <span>${esc(s.note)}</span>
-                      </div>
-                    `
-                    )
-                    .join('')}
-                </div>
-              </div>
-            </div>
-          `
-            : ''
-        }
 
         <div class="detail-kv">
           <div class="detail-k">地點與交通</div>

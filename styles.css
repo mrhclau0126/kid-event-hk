@@ -2982,6 +2982,78 @@ a:hover {
   white-space: nowrap;
 }
 
+.banner-stamp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.banner-time-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background-color: var(--surface-raised);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.detail-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.detail-schedule-tr {
+  border-bottom: 1px dashed var(--border);
+}
+
+.detail-schedule-tr:last-child {
+  border-bottom: 0;
+}
+
+.ds-col-key {
+  width: 1%;
+  max-width: 136px;
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+  text-align: left;
+}
+
+.ds-col-key.is-date {
+  white-space: nowrap;
+  max-width: none;
+}
+
+.ds-col-key:not(.is-date) .detail-schedule-date {
+  white-space: normal;
+  display: inline-block;
+}
+
+.ds-col-val {
+  width: auto;
+  padding: 8px 0;
+  vertical-align: top;
+  text-align: left;
+}
+
+.detail-schedule-tr:first-child .ds-col-key,
+.detail-schedule-tr:first-child .ds-col-val {
+  padding-top: 0;
+}
+
+.detail-schedule-tr:last-child .ds-col-key,
+.detail-schedule-tr:last-child .ds-col-val {
+  padding-bottom: 0;
+}
+
 .detail-schedule-list {
   display: flex;
   flex-direction: column;
