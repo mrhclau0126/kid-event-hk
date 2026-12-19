@@ -398,7 +398,7 @@
     ['地區「{}」', 'District “{0}”'], ['分類「{}」', 'Category “{0}”'], ['搜尋「{}」', 'Search “{0}”'], ['目前正套用篩選：{}（顯示 {} / {} 項活動）', 'Filters on: {0} (showing {1} / {2} events)'],
     ['{}，㩒一下重設', '{0} — tap to reset'], ['育兒活動集匯｜最後更新：{}', 'Family events | last updated {0}'], ['{#} 日後截止（{}）', 'Ends in {0} days ({1})'],
     ['長駐｜{} 開始', 'Ongoing | from {0}'], ['長駐｜至 {}', 'Ongoing | until {0}'], ['查看 {} 詳情', 'View {0} details'], 
-    ['今日截止 {} 項', '{0} end today'], ['今日有 {} 項', '{0} on today'], ['即將舉行 {} 項', '{0} starting'], ['本週完結 {} 項', '{0} ending this week'], ['限定｜今日・至 {}', 'Limited | today, until {0}'], ['長駐｜{} 截止', 'Ongoing | ends {0}'], ['7 日內完結 {} 項', '{0} end within 7 days'], ['{} 個長駐展覽，慢慢去都得；未睇過嘅排先', '{0} ongoing exhibitions — no rush; ones you have not seen come first'],
+    ['今日截止 {} 項', '{0} end today'], ['今日有 {} 項', '{0} on today'], ['即將舉行 {} 項', '{0} starting'], ['本週完結 {} 項', '{0} ending this week'], ['限定｜今日・至 {}', 'Limited | today, until {0}'], ['長駐｜{} 截止', 'Ongoing | ends {0}'], ['7 日內完結 {} 項', '{0} end within 7 days'], ['{} 個長駐展覽，慢慢去都得；未睇過嘅排先', '{0} ongoing exhibitions — no rush; ones you have not seen come first'], ['{} 個長駐展覽，最快完結排先', '{0} ongoing exhibitions — soonest-ending first'],
     ['{} 月 {} 日至 {} 月 {} 日', '{1}/{0} – {3}/{2}'], ['限定，{}', 'Limited, {0}'], ['長駐展覽特別場次，{}', 'Special session, {0}'], ['長駐最後一日 {} 項', '{0} ongoing end today'],
     ['提早留意 {} 項', '{0} heads-up'], ['已排 {}', 'Planned {0}'], ['其餘 +{#} 場', '+{0} more'], ['長駐 {} 項', '{0} ongoing'], ['+{} 場', '+{0}'], ['長駐 {}', 'Ongoing {0}'],
     ['限定活動 {}', 'Limited {0}'], ['特別場次 {}', 'Special {0}'], ['長駐開放 {}', 'Ongoing open {0}'], ['已排行程 {}', 'Planned {0}'], ['{#} 項', '{0} items'],

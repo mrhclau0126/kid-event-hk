@@ -2094,20 +2094,142 @@
     return [...state.customEvents, ...base];
   }
 
+  function getNowHkMinutes() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Hong_Kong',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const h = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+      const m = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+      return (h === 24 ? 0 : h) * 60 + m;
+    } catch (_) {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+  }
+
+  function extractTimeRangesFromText(text) {
+    const out = [];
+    if (!text) return out;
+    const re = /(\d{1,2})[:：](\d{2})\s*(?:–|-|—|－|至|to|~|～)\s*(\d{1,2})[:：](\d{2})/gi;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const sh = Number(m[1]);
+      const sm = Number(m[2]);
+      const eh = Number(m[3]);
+      const em = Number(m[4]);
+      if (sh > 24 || sm > 59 || eh > 25 || em > 59) continue;
+      const start = sh * 60 + sm;
+      let end = eh * 60 + em;
+      if (end <= start) end = eh <= 5 ? 1440 + end : start;
+      if (end > start) out.push({ start, end });
+    }
+    return out;
+  }
+
+  function getDateSpecificTextSegments(dateText, dateIso) {
+    if (!dateText || !dateIso) return [];
+    const parts = dateIso.split('-');
+    const month = Number(parts[1]);
+    const day = Number(parts[2]);
+    if (!month || !day) return [];
+    const segs = [];
+    const chunks = String(dateText).split(/[。；;\n]+/);
+    const exactRe = new RegExp(`(?:^|[^0-9])(?:0?${month}\\s*月\\s*0?${day}\\s*日|0?${month}\\/0?${day})(?![0-9])`);
+    const dateTokenRe = /(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日|\b\d{1,2}\/\d{1,2}\b/g;
+    for (const chunk of chunks) {
+      if (!exactRe.test(chunk)) continue;
+      const matches = [...chunk.matchAll(dateTokenRe)];
+      if (matches.length <= 1) {
+        segs.push(chunk);
+      } else {
+        for (let i = 0; i < matches.length; i++) {
+          const tok = matches[i][0];
+          if (!exactRe.test(tok)) continue;
+          const startIdx = matches[i].index;
+          const endIdx = i + 1 < matches.length ? matches[i + 1].index : chunk.length;
+          const slice = chunk.slice(startIdx, endIdx);
+          if (extractTimeRangesFromText(slice).length) {
+            segs.push(slice);
+          } else {
+            segs.push(chunk);
+            break;
+          }
+        }
+      }
+    }
+    return segs;
+  }
+
+  function getEventTimeBoundsForDate(ev, dateIso, opts = {}) {
+    if (!ev || !dateIso) return { earliestStart: null, latestEnd: null, ranges: [] };
+    const ranges = [];
+    const sp = (ev.specialDates || []).find((x) => x.date === dateIso);
+    const dateSegs = getDateSpecificTextSegments(ev.dateText, dateIso);
+
+    if (opts.specialOnly) {
+      for (const s of dateSegs) ranges.push(...extractTimeRangesFromText(s));
+      if (sp && sp.note) ranges.push(...extractTimeRangesFromText(sp.note));
+    } else {
+      for (const s of dateSegs) ranges.push(...extractTimeRangesFromText(s));
+      if (!ranges.length && sp && sp.note) ranges.push(...extractTimeRangesFromText(sp.note));
+      if (!ranges.length && ev.dateText) ranges.push(...extractTimeRangesFromText(ev.dateText));
+      if (!ranges.length && ev.primaryTime) ranges.push(...extractTimeRangesFromText(ev.primaryTime));
+    }
+    if (!ranges.length) return { earliestStart: null, latestEnd: null, ranges: [] };
+    let earliestStart = Infinity;
+    let latestEnd = -Infinity;
+    for (const r of ranges) {
+      if (r.start < earliestStart) earliestStart = r.start;
+      if (r.end > latestEnd) latestEnd = r.end;
+    }
+    return { earliestStart, latestEnd, ranges };
+  }
+
+  function isSessionExpiredOnDate(ev, dateIso, opts = {}) {
+    const today = opts.today || getTodayIso();
+    if (!dateIso) return false;
+    if (dateIso < today) return true;
+    if (dateIso > today) return false;
+    const bounds = getEventTimeBoundsForDate(ev, dateIso, opts);
+    if (bounds.latestEnd == null) return false;
+    const nowMin = opts.nowMin != null ? opts.nowMin : getNowHkMinutes();
+    return nowMin >= bounds.latestEnd;
+  }
+
+  function getTimeSortMinutesForDate(ev, dateIso, opts = {}) {
+    const bounds = getEventTimeBoundsForDate(ev, dateIso, opts);
+    if (!bounds.ranges.length) return 24 * 60 + 1;
+    const today = opts.today || getTodayIso();
+    if (dateIso === today) {
+      const nowMin = opts.nowMin != null ? opts.nowMin : getNowHkMinutes();
+      const active = bounds.ranges.filter((r) => r.end > nowMin);
+      if (active.length) return Math.min(...active.map((r) => r.start));
+    }
+    return bounds.earliestStart;
+  }
+
   function isEventExpired(ev, todayIso = getTodayIso()) {
     if (!ev) return false;
     if (ev.scheduleType === 'dated') {
       if (Array.isArray(ev.dates) && ev.dates.length > 0) {
-        return !ev.dates.some((d) => d >= todayIso);
+        return !ev.dates.some((d) => d > todayIso || (d === todayIso && !isSessionExpiredOnDate(ev, todayIso, { today: todayIso })));
       }
       if (ev.ongoingRange && ev.ongoingRange.end) {
-        return ev.ongoingRange.end < todayIso;
+        if (ev.ongoingRange.end < todayIso) return true;
+        if (ev.ongoingRange.end === todayIso) return isSessionExpiredOnDate(ev, todayIso, { today: todayIso });
       }
       return false;
     }
-    const hasActiveSpecial = Array.isArray(ev.specialDates) && ev.specialDates.some((s) => s.date && s.date >= todayIso);
+    const hasActiveSpecial = Array.isArray(ev.specialDates) && ev.specialDates.some(
+      (s) => s.date && (s.date > todayIso || (s.date === todayIso && !isSessionExpiredOnDate(ev, todayIso, { today: todayIso, specialOnly: true })))
+    );
     if (ev.ongoingRange && ev.ongoingRange.end) {
-      return ev.ongoingRange.end < todayIso && !hasActiveSpecial;
+      if (ev.ongoingRange.end < todayIso) return !hasActiveSpecial;
+      if (ev.ongoingRange.end === todayIso) return isSessionExpiredOnDate(ev, todayIso, { today: todayIso }) && !hasActiveSpecial;
     }
     return false;
   }
@@ -2527,18 +2649,27 @@
     const ongoing = [];
     const closed = [];
     const ending = [];
+    const today = getTodayIso();
+    const isToday = dateIso === today;
 
     for (const ev of filteredEvents) {
       if (ev.scheduleType === 'dated') {
         if (ev.dates && ev.dates.includes(dateIso)) {
+          if (isToday && isSessionExpiredOnDate(ev, dateIso, { today })) continue;
           const sp = (ev.specialDates || []).find((s) => s.date === dateIso);
           dated.push({ event: ev, highlight: sp ? sp.note : '' });
         }
       } else if (ev.scheduleType === 'ongoing') {
         const sp = (ev.specialDates || []).find((s) => s.date === dateIso);
         if (sp) {
-          dated.push({ event: ev, highlight: sp.note, isSpecialOnOngoing: true });
+          if (!isToday || !isSessionExpiredOnDate(ev, dateIso, { today, specialOnly: true })) {
+            dated.push({ event: ev, highlight: sp.note, isSpecialOnOngoing: true });
+          } else if (isOngoingOpenOnDate(ev, dateIso) && !isSessionExpiredOnDate(ev, dateIso, { today })) {
+            ongoing.push(ev);
+            if (ev.ongoingRange.end === dateIso) ending.push(ev);
+          }
         } else if (isOngoingOpenOnDate(ev, dateIso)) {
+          if (isToday && isSessionExpiredOnDate(ev, dateIso, { today })) continue;
           ongoing.push(ev);
           if (ev.ongoingRange.end === dateIso) ending.push(ev);
         } else if (isClosedNoticeOnDate(ev, dateIso)) {
@@ -2547,8 +2678,12 @@
       }
     }
 
-    // Limited events first: they disappear after their dates, special sessions of ongoing shows come after.
-    dated.sort((a, b) => KIND_ORDER[entryKind(a)] - KIND_ORDER[entryKind(b)]);
+    // Nearest time first within the day; limited events before special sessions on ties.
+    dated.sort((a, b) => {
+      const ta = getTimeSortMinutesForDate(a.event, dateIso, { today, specialOnly: Boolean(a.isSpecialOnOngoing) });
+      const tb = getTimeSortMinutesForDate(b.event, dateIso, { today, specialOnly: Boolean(b.isSpecialOnOngoing) });
+      return ta - tb || KIND_ORDER[entryKind(a)] - KIND_ORDER[entryKind(b)];
+    });
 
     const plansForDay = state.plans.filter((p) => p.date === dateIso);
     const upcomingNotes = ((state.dataset && state.dataset.meta && state.dataset.meta.upcoming) || []).filter(
@@ -3305,13 +3440,13 @@
         for (let i = 0; i < priorityDates.length; i++) {
           const d = priorityDates[i];
           const sp = (ev.specialDates || []).find((s) => s.date === d);
-          if (sp) {
+          if (sp && !isSessionExpiredOnDate(ev, d, { today, specialOnly: true })) {
             score += i < 2 ? 35 : 22;
             if (!featureDate) {
               featureDate = d;
               featureNote = sp.note;
             }
-          } else if (ev.dates && ev.dates.includes(d)) {
+          } else if (ev.dates && ev.dates.includes(d) && !isSessionExpiredOnDate(ev, d, { today })) {
             score += i < 2 ? 28 : 18;
             if (!featureDate) featureDate = d;
           }
@@ -3320,13 +3455,13 @@
         if (isNearActiveOrigin(ev)) score += 10;
         if (ev.parkingLevel === 'confirmed') score += 6;
         if (!featureDate) {
-          const nextEvDate = (ev.dates || []).find((d) => d >= today);
-          const nextSpecial = (ev.specialDates || []).find((s) => s.date && s.date >= today);
+          const nextEvDate = (ev.dates || []).find((d) => d > today || (d === today && !isSessionExpiredOnDate(ev, today, { today })));
+          const nextSpecial = (ev.specialDates || []).find((s) => s.date && (s.date > today || (s.date === today && !isSessionExpiredOnDate(ev, today, { today, specialOnly: true }))));
           featureDate = nextEvDate || (nextSpecial && nextSpecial.date) || fallbackDate;
         }
         return { ev, score, featureDate, featureNote };
       })
-      .sort((a, b) => b.score - a.score);
+      .sort((a, b) => (a.featureDate || '9999-12-31').localeCompare(b.featureDate || '9999-12-31') || b.score - a.score);
 
     // A wider pool than the 8 shown, so fair rotation can bring different weekend picks forward.
     return scored.filter((x) => x.score > 0).slice(0, 24);
@@ -3335,7 +3470,7 @@
   // Last day an event can still be visited (from today on), or null if it is already over.
   function getLastOpenDate(ev, today) {
     if (ev.scheduleType === 'dated') {
-      const future = (ev.dates || []).filter((d) => d >= today).sort();
+      const future = (ev.dates || []).filter((d) => d > today || (d === today && !isSessionExpiredOnDate(ev, today, { today }))).sort();
       return future.length ? future[future.length - 1] : null;
     }
     if (ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end >= today) return ev.ongoingRange.end;
@@ -3343,12 +3478,33 @@
   }
 
   function getNextOpenDate(ev, today) {
-    if (ev.scheduleType === 'dated') return (ev.dates || []).filter((d) => d >= today).sort()[0] || null;
-    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) return ev.ongoingRange.start > today ? ev.ongoingRange.start : today;
+    if (ev.scheduleType === 'dated') {
+      return (ev.dates || []).filter((d) => d > today || (d === today && !isSessionExpiredOnDate(ev, today, { today }))).sort()[0] || null;
+    }
+    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) {
+      if (ev.ongoingRange.start > today) return ev.ongoingRange.start;
+      if (isSessionExpiredOnDate(ev, today, { today })) {
+        const tomorrow = addDays(today, 1);
+        return ev.ongoingRange.end >= tomorrow ? tomorrow : null;
+      }
+      return today;
+    }
     return null;
   }
 
-  // Top rail: only what is on today. 今日截止 first, then the newest additions.
+  function sortPicksNearestFirst(picks) {
+    const today = getTodayIso();
+    return demoteWidelyHidden(fairOrder(picks)).sort((a, b) => {
+      const da = a.key || a.featureDate || '9999-12-31';
+      const db = b.key || b.featureDate || '9999-12-31';
+      if (da !== db) return da.localeCompare(db);
+      const ta = getTimeSortMinutesForDate(a.ev, da, { today, specialOnly: Boolean(a.isSpecialOnOngoing) });
+      const tb = getTimeSortMinutesForDate(b.ev, db, { today, specialOnly: Boolean(b.isSpecialOnOngoing) });
+      return ta - tb;
+    });
+  }
+
+  // Top rail: only what is on today (excluding sessions already ended). Nearest time first.
   function pickTodayEvents(filteredEvents) {
     const today = getTodayIso();
     const bucket = getDayBucket(today, filteredEvents);
@@ -3356,7 +3512,7 @@
     for (const entry of bucket.dated) {
       const ev = entry.event;
       if (entry.isSpecialOnOngoing) {
-        picks.push({ ev, featureDate: today, featureNote: entry.highlight || '', stamp: '長駐｜今日特別場次', tone: 'is-soon', endsToday: false });
+        picks.push({ ev, featureDate: today, featureNote: entry.highlight || '', stamp: '長駐｜今日特別場次', tone: 'is-soon', endsToday: false, isSpecialOnOngoing: true });
         continue;
       }
       const last = getLastOpenDate(ev, today);
@@ -3368,10 +3524,10 @@
       if (picks.some((p) => p.ev.id === ev.id)) continue;
       picks.push({ ev, featureDate: today, featureNote: '', stamp: '長駐｜今日截止', tone: 'is-urgent', endsToday: true });
     }
-    return demoteWidelyHidden(fairOrder(picks)).sort((a, b) => Number(b.endsToday) - Number(a.endsToday));
+    return sortPicksNearestFirst(picks);
   }
 
-  // Second rail: the rest of the week (tomorrow to 6 days on) — events starting and events ending, by date.
+  // Second rail: the rest of the week (tomorrow to 6 days on) — strictly nearest date & time first.
   function pickWeekEvents(filteredEvents, todayIds) {
     const today = getTodayIso();
     const from = addDays(today, 1);
@@ -3391,13 +3547,11 @@
         } else if (start <= today && end >= from && end <= to) {
           const daysLeft = Math.round((parseIso(end) - parseIso(today)) / 86400000);
           const stamp = daysLeft === 1 ? '長駐｜聽日截止' : `長駐｜${formatShortDate(end)} 截止`;
-          picks.push({ ev, key: end, kind: 'end', featureDate: getNextOpenDate(ev, today), featureNote: '', stamp, tone: 'is-soon' });
+          picks.push({ ev, key: end, kind: 'end', featureDate: getNextOpenDate(ev, today) || end, featureNote: '', stamp, tone: 'is-soon' });
         }
       }
     }
-    // Ends tomorrow goes first; everything else takes turns so no event is always buried at the back.
-    const lastCall = addDays(today, 1);
-    return demoteWidelyHidden(fairOrder(picks)).sort((a, b) => Number(b.kind === 'end' && b.key === lastCall) - Number(a.kind === 'end' && a.key === lastCall));
+    return sortPicksNearestFirst(picks);
   }
 
   function pickOngoingEvents(filteredEvents) {
@@ -3645,17 +3799,17 @@
         const ev = entry.event;
         if (ev.isAlert || seen.has(ev.id)) continue;
         seen.add(ev.id);
-        limited.push({ ev, featureDate: d, featureNote: entry.highlight || '', stamp: '', tone: '' });
+        limited.push({ ev, featureDate: d, featureNote: entry.highlight || '', stamp: '', tone: '', isSpecialOnOngoing: Boolean(entry.isSpecialOnOngoing) });
       }
       for (const ev of bucket.ongoing) {
         if (ev.isAlert || seen.has(ev.id)) continue;
         seen.add(ev.id);
-        ongoing.push({ ev, featureDate: d, featureNote: '', stamp: `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`, tone: 'is-ongoing' });
+        ongoing.push({ ev, key: (ev.ongoingRange && ev.ongoingRange.end) || '9999-12-31', featureDate: d, featureNote: '', stamp: `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`, tone: 'is-ongoing' });
       }
     }
-    // Events that only run this weekend come first; ongoing shows fill the rail when few are on.
-    const picks = demoteWidelyHidden(fairOrder(limited)).slice(0, 8);
-    return picks.length >= 4 ? picks : [...picks, ...demoteWidelyHidden(fairOrder(ongoing)).slice(0, 8 - picks.length)];
+    // Nearest date & time first (e.g. today's remaining sessions before tomorrow's); ongoing fills when few are on.
+    const picks = sortPicksNearestFirst(limited).slice(0, 8);
+    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, 8 - picks.length)];
   }
 
   function renderDecideBlock(filteredEvents, skipIds) {
@@ -3770,7 +3924,7 @@
       title.textContent = '週末親子精選';
     }
     // One event shows in one rail only: today → this week → ongoing, each skips what an earlier rail already shows.
-    const topPicks = todayPicks.length ? todayPicks : demoteWidelyHidden(fairOrder(pickFeaturedBannerEvents(filteredEvents.filter((ev) => !listIds.has(ev.id))))).slice(0, 8);
+    const topPicks = todayPicks.length ? todayPicks : sortPicksNearestFirst(pickFeaturedBannerEvents(filteredEvents.filter((ev) => !listIds.has(ev.id)))).slice(0, 8);
     const shownIds = new Set([...listIds, ...topPicks.map((p) => p.ev.id)]);
     const html = buildFeaturedBannersHtml(filteredEvents, topPicks);
     rail.innerHTML = html;
@@ -3795,15 +3949,18 @@
       }
     }
 
-    // Third rail: ongoing shows, newest additions first, then soonest-ending.
+    // Third rail: ongoing shows, soonest-ending first (fair rotation breaks same-end-date ties).
     const ongoingShowcase = document.getElementById('ongoingShowcase');
     const ongoingRail = document.getElementById('ongoingRail');
     if (ongoingShowcase && ongoingRail) {
-      const ongoing = state.kindFilter === 'limited' ? [] : demoteWidelyHidden(fairOrder(pickOngoingEvents(filteredEvents.filter((ev) => !shownIds.has(ev.id)))));
+      const ongoing = state.kindFilter === 'limited'
+        ? []
+        : demoteWidelyHidden(fairOrder(pickOngoingEvents(filteredEvents.filter((ev) => !shownIds.has(ev.id)))))
+            .sort((a, b) => ((a.ev.ongoingRange && a.ev.ongoingRange.end) || '9999-12-31').localeCompare((b.ev.ongoingRange && b.ev.ongoingRange.end) || '9999-12-31'));
       ongoingRail.innerHTML = ongoing.length ? buildFeaturedBannersHtml(filteredEvents, ongoing) : '';
       ongoingShowcase.hidden = !ongoing.length;
       const sub = document.getElementById('ongoingRailSub');
-      if (sub) sub.textContent = `${ongoing.length} 個長駐展覽，慢慢去都得；未睇過嘅排先`;
+      if (sub) sub.textContent = `${ongoing.length} 個長駐展覽，最快完結排先`;
     }
     observeRailSeen();
   }
@@ -4442,15 +4599,28 @@
   // When an event next happens. One-off dates and special sessions count on their day; a long run that
   // is already open counts as a week out, so it does not crowd out this week's one-off events.
   function getSoonKey(ev, today) {
-    if (ev.scheduleType === 'dated') return getNextOpenDate(ev, today) || '9999-12-31';
-    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) {
-      if (ev.ongoingRange.end && ev.ongoingRange.end < today) return '9999-12-31';
-      if (ev.ongoingRange.start > today) return ev.ongoingRange.start;
-      const special = (ev.specialDates || []).map((x) => x.date).filter((d) => d && d >= today).sort()[0];
-      const weekOut = addDays(today, 7);
-      return special && special < weekOut ? special : weekOut;
+    const padMin = (m) => String(Math.max(0, Math.min(9999, m))).padStart(4, '0');
+    if (ev.scheduleType === 'dated') {
+      const next = getNextOpenDate(ev, today);
+      if (!next) return '9999-12-31 9999';
+      return `${next} ${padMin(getTimeSortMinutesForDate(ev, next, { today }))}`;
     }
-    return '9999-12-31';
+    if (ev.scheduleType === 'ongoing' && ev.ongoingRange) {
+      if (ev.ongoingRange.end && ev.ongoingRange.end < today) return '9999-12-31 9999';
+      if (ev.ongoingRange.start > today) {
+        return `${ev.ongoingRange.start} ${padMin(getTimeSortMinutesForDate(ev, ev.ongoingRange.start, { today }))}`;
+      }
+      const special = (ev.specialDates || [])
+        .map((x) => x.date)
+        .filter((d) => d && (d > today || (d === today && !isSessionExpiredOnDate(ev, today, { today, specialOnly: true }))))
+        .sort()[0];
+      const weekOut = addDays(today, 7);
+      if (special && special < weekOut) {
+        return `${special} ${padMin(getTimeSortMinutesForDate(ev, special, { today, specialOnly: true }))}`;
+      }
+      return `${weekOut} 9999`;
+    }
+    return '9999-12-31 9999';
   }
 
   function sortBySoonest(rows) {
