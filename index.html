@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="f0eaba9c39">
+  <meta name="gokids-build" content="cc485b1d4c">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=f0eaba9c39">
+  <link rel="stylesheet" href="./styles.css?v=cc485b1d4c">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1047,6 +1047,15 @@
     <symbol id="glyph-zoom-out" viewBox="0 0 24 24">
       <circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.2-4.2M8 11h6"></path>
     </symbol>
+    <symbol id="glyph-sunrise" viewBox="0 0 24 24">
+      <path d="M12 3v3M5.6 7.6l2.1 2.1M18.4 7.6l-2.1 2.1M3 16h18M7 16a5 5 0 0 1 10 0M5 20h14"></path>
+    </symbol>
+    <symbol id="glyph-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+    </symbol>
+    <symbol id="glyph-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.8A8.2 8.2 0 1 1 9.2 3.8a6.8 6.8 0 0 0 11 11Z"></path>
+    </symbol>
   </svg>
 
   <a href="#mainContent" class="skip-link">跳到主要內容</a>
@@ -1103,16 +1112,6 @@
   <div class="home-greeting-wrap" id="homeGreetingWrap">
     <div class="home-greeting" id="homeGreeting" role="region" aria-label="即時天氣問候">
       <div class="greeting-main">
-        <span class="greeting-mascot-stage" id="greetingMascotStage" aria-hidden="true">
-          <span class="greeting-umbrella" id="greetingUmbrella" hidden>
-            <svg viewBox="0 0 36 22" fill="none">
-              <path d="M3 16C5 6.5 11.5 2 18 2C24.5 2 31 6.5 33 16C29.5 14 26.5 14.2 23.5 16C20.5 14 15.5 14 12.5 16C9.5 14.2 6.5 14 3 16Z" fill="#d96b38" stroke="#6b2f14" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M18 15v6" stroke="#6b2f14" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <img class="greeting-mascot-img" src="./mascot-weekend.png?v=2" alt="" width="38" height="42">
-          <span class="greeting-mascot-shadow"></span>
-        </span>
         <span class="greeting-icon" id="greetingWeatherIcon" aria-hidden="true"></span>
         <span class="greeting-title" id="greetingTitle">早晨！</span>
         <span class="greeting-weather" id="greetingWeatherMeta" hidden></span>
@@ -1213,6 +1212,18 @@
           </button>
           <button type="button" class="chip" data-filter="indoor">
             <span>落雨都去得</span>
+          </button>
+          <button type="button" class="chip" data-filter="morning">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sunrise"></use></svg>
+            <span>早上</span>
+          </button>
+          <button type="button" class="chip" data-filter="afternoon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sun"></use></svg>
+            <span>下午</span>
+          </button>
+          <button type="button" class="chip" data-filter="night">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-moon"></use></svg>
+            <span>晚上</span>
           </button>
           <button type="button" class="chip" data-filter="戶外">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outdoors"></use></svg>
@@ -2057,10 +2068,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=f0eaba9c39"></script>
-  <script src="./events-data.js?v=f0eaba9c39"></script>
-  <script src="./events-en.js?v=f0eaba9c39"></script>
-  <script src="./i18n.js?v=f0eaba9c39"></script>
-  <script src="./app.js?v=f0eaba9c39"></script>
+  <script src="./parser.js?v=cc485b1d4c"></script>
+  <script src="./events-data.js?v=cc485b1d4c"></script>
+  <script src="./events-en.js?v=cc485b1d4c"></script>
+  <script src="./i18n.js?v=cc485b1d4c"></script>
+  <script src="./app.js?v=cc485b1d4c"></script>
 </body>
 </html>

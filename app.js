@@ -2468,9 +2468,52 @@
     return true;
   }
 
-  const FILTER_GROUPS = { free: 'price', 收費活動: 'price', 見面會: 'type', 市集: 'type', 工作坊: 'type', 文藝: 'type', 人文: 'type', 教會: 'type' };
+  const FILTER_GROUPS = {
+    free: 'price',
+    收費活動: 'price',
+    morning: 'time',
+    afternoon: 'time',
+    night: 'time',
+    見面會: 'type',
+    市集: 'type',
+    工作坊: 'type',
+    文藝: 'type',
+    人文: 'type',
+    教會: 'type'
+  };
   // Older listings were tagged before 文藝／人文 existed; these tags count towards them too.
   const FILTER_ALIASES = { 文藝: ['展覽', '博物館', '音樂會', '劇場'], 人文: ['NGO／社區', '教會', '歷史'] };
+
+  const MORNING_KW_RE = /上午|早上|清晨|朝早/;
+  const AFTERNOON_KW_RE = /下午|午後/;
+  const NIGHT_KW_RE = /晚上|夜間|夜晚|亮燈|燈飾|夜市|觀星|星光|煙花|無人機|除夕|倒數|平安夜|晚會|夜場|夜遊|夜行|宿營|跨年/;
+  const SINGLE_CLOCK_RE = /(?:^|[^0-9:：])(\d{1,2})[:：](\d{2})(?![0-9:：])/g;
+
+  function getEventTimeSlots(ev) {
+    if (!ev) return { morning: false, afternoon: false, night: false, isNightFeatured: false };
+    if (ev._timeSlots) return ev._timeSlots;
+    const spNotes = Array.isArray(ev.specialDates) ? ev.specialDates.map((s) => s && s.note).filter(Boolean) : [];
+    const timeText = [ev.dateText || '', ev.primaryTime || '', ...spNotes].join(' ');
+    const fullText = `${ev.title || ''} ${ev.summary || ''} ${timeText}`;
+    const ranges = extractTimeRangesFromText(timeText);
+    if (!ranges.length && timeText) {
+      let m;
+      SINGLE_CLOCK_RE.lastIndex = 0;
+      while ((m = SINGLE_CLOCK_RE.exec(timeText)) !== null) {
+        const hh = Number(m[1]);
+        const mm = Number(m[2]);
+        if (hh > 24 || mm > 59) continue;
+        const start = hh * 60 + mm;
+        ranges.push({ start, end: start + 90 });
+      }
+    }
+    const morning = ranges.some((r) => r.start < 720) || (!ranges.length && MORNING_KW_RE.test(timeText));
+    const afternoon = ranges.some((r) => r.start < 1080 && r.end > 720) || (!ranges.length && AFTERNOON_KW_RE.test(timeText));
+    const night = ranges.some((r) => r.start >= 1080 || r.end >= 1140) || NIGHT_KW_RE.test(fullText);
+    const isNightFeatured = ranges.some((r) => r.start >= 1020) || NIGHT_KW_RE.test(`${ev.title || ''} ${timeText}`);
+    ev._timeSlots = { morning, afternoon, night, isNightFeatured };
+    return ev._timeSlots;
+  }
 
   // 落雨都去得: same rule as the /indoor page (api/_seo-shared.js). Tagged indoor, or held in a mall,
   // museum, theatre or similar; hiking, farms, beaches and open-air outings are left out.
@@ -2540,6 +2583,9 @@
     if (f === 'free') return Boolean(ev.isFree);
     if (f === 'saved') return state.savedIds.has(ev.id);
     if (f === 'indoor') return isIndoorEvent(ev);
+    if (f === 'morning') return getEventTimeSlots(ev).morning;
+    if (f === 'afternoon') return getEventTimeSlots(ev).afternoon;
+    if (f === 'night') return getEventTimeSlots(ev).night;
     if (f === 'praise') return Boolean(ev.review && ev.review.verdict === 'good');
     if ((ev.tags || []).includes(f)) return true;
     if (FILTER_ALIASES[f] && FILTER_ALIASES[f].some((t) => (ev.tags || []).includes(t))) return true;
@@ -3317,15 +3363,6 @@
     const activeKind = (w && w.kind) || fallbackKind;
     if (iconEl) iconEl.innerHTML = WEATHER_SVGS[activeKind] || WEATHER_SVGS.sun;
 
-    const stage = document.getElementById('greetingMascotStage');
-    const umb = document.getElementById('greetingUmbrella');
-    const isRainyNow = Boolean(w && w.isRainy);
-    if (stage) {
-      stage.classList.toggle('is-rainy', isRainyNow);
-      stage.classList.toggle('is-night', !isRainyNow && activeKind === 'moon');
-    }
-    if (umb) umb.hidden = !isRainyNow;
-
     if (metaEl) {
       if (w && (w.label || w.temp != null)) {
         const enMap = { '間有驟雨': 'Showers', '微雨': 'Light rain', '雷暴': 'Thunderstorm', '有雨': 'Rainy', '陽光充沛': 'Sunny', '間有陽光': 'Bright', '天色良好': 'Clear', '天氣寒冷': 'Cold', '清涼': 'Cool', '多雲': 'Cloudy' };
@@ -3456,6 +3493,9 @@
           parking: '明確泊車',
           saved: '已收藏',
           indoor: '落雨都去得',
+          morning: '早上',
+          afternoon: '下午',
+          night: '晚上',
           praise: '好評中',
           hidden: '我不感興趣'
         };
@@ -4419,6 +4459,7 @@
     const tags = ['見面會', '市集', '戶外', '工作坊', '文藝', '人文', '教會']
       .filter((category) => (ev.tags || []).includes(category))
       .map((category) => `<span class="tag" data-category="${category}">${category}</span>`);
+    if (getEventTimeSlots(ev).isNightFeatured) tags.unshift('<span class="tag tag-night">夜間活動</span>');
     if (praiseTag(ev)) tags.unshift(praiseTag(ev));
     return tags;
   }

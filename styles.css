@@ -38,6 +38,8 @@
   --teal-soft: #e0efed;
   --wine: #7a2f3a;
   --wine-soft: #f6e5e7;
+  --indigo: #39407a;
+  --indigo-soft: #e8eaf8;
   --danger: #a62c2b;
   --danger-soft: #f7e4e4;
 
@@ -117,6 +119,8 @@
   --teal-soft: #19302d;
   --wine: #eaa9b2;
   --wine-soft: #33191d;
+  --indigo: #b5bdf5;
+  --indigo-soft: #22253e;
   --danger: #ee7d7c;
   --danger-soft: #341d1d;
 
@@ -683,69 +687,6 @@ a:hover {
   min-width: 0;
 }
 
-/* TVB 天氣先生 style animated GO KIDS Smiley + live weather icon */
-.greeting-mascot-stage {
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 42px;
-  height: 46px;
-  flex-shrink: 0;
-}
-
-.greeting-mascot-img {
-  width: 36px;
-  height: auto;
-  display: block;
-  transform-origin: 50% 92%;
-  animation: gkMrWeatherHop 2.2s ease-in-out infinite;
-  position: relative;
-  z-index: 1;
-}
-
-.greeting-mascot-stage.is-rainy .greeting-mascot-img {
-  animation: gkMrWeatherRainBob 2.4s ease-in-out infinite;
-}
-
-.greeting-mascot-stage.is-night .greeting-mascot-img {
-  animation: gkMrWeatherSway 3.4s ease-in-out infinite;
-}
-
-.greeting-umbrella {
-  position: absolute;
-  top: -7px;
-  left: 3px;
-  width: 36px;
-  height: 22px;
-  z-index: 2;
-  pointer-events: none;
-  transform-origin: 50% 100%;
-  animation: gkUmbrellaBob 2.4s ease-in-out infinite;
-}
-
-.greeting-umbrella[hidden] {
-  display: none;
-}
-
-.greeting-umbrella svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.greeting-mascot-shadow {
-  position: absolute;
-  bottom: 1px;
-  left: 50%;
-  width: 24px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(28, 25, 23, 0.14);
-  transform: translateX(-50%);
-  animation: gkShadowPulse 2.2s ease-in-out infinite;
-}
-
 .greeting-icon {
   display: inline-flex;
   align-items: center;
@@ -802,34 +743,6 @@ a:hover {
   animation-delay: 0.9s;
 }
 
-@keyframes gkMrWeatherHop {
-  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1, 1); }
-  25% { transform: translateY(-5px) rotate(4deg) scale(0.97, 1.04); }
-  50% { transform: translateY(0) rotate(2deg) scale(1.03, 0.96); }
-  75% { transform: translateY(-4px) rotate(-4deg) scale(0.98, 1.03); }
-}
-
-@keyframes gkMrWeatherRainBob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-3px) rotate(3deg); }
-}
-
-@keyframes gkMrWeatherSway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
-}
-
-@keyframes gkUmbrellaBob {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-3px) rotate(4deg); }
-}
-
-@keyframes gkShadowPulse {
-  0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 0.22; }
-  25%, 75% { transform: translateX(-50%) scaleX(0.76); opacity: 0.12; }
-  50% { transform: translateX(-50%) scaleX(1.05); opacity: 0.24; }
-}
-
 @keyframes gkSunSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -863,9 +776,6 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .greeting-mascot-img,
-  .greeting-umbrella,
-  .greeting-mascot-shadow,
   .wx-sun-rays,
   .wx-sun-core,
   .wx-cloud,
@@ -1321,6 +1231,27 @@ a:hover {
 .chip[data-filter="indoor"] {
   --category-ink: var(--teal);
   --category-paper: var(--teal-soft);
+}
+
+.chip[data-filter="morning"] {
+  --category-ink: var(--amber);
+  --category-paper: var(--amber-soft);
+}
+
+.chip[data-filter="afternoon"] {
+  --category-ink: var(--accent-ink);
+  --category-paper: var(--accent-soft);
+}
+
+.chip[data-filter="night"],
+.tag-night {
+  --category-ink: var(--indigo);
+  --category-paper: var(--indigo-soft);
+}
+
+.tag-night {
+  color: var(--indigo);
+  background-color: var(--indigo-soft);
 }
 
 .chip[data-filter="Klook"] {
