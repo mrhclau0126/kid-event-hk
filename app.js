@@ -3247,7 +3247,128 @@
     }
   }
 
+  // --- Live HK Observatory weather greeting (早晨／午安／晚安 + real weather + 落雨好去處 tag) ---
+  const WEATHER_CACHE_KEY = 'kidEventHk.hkoWeather.v1';
+  const WEATHER_CACHE_TTL_MS = 15 * 60 * 1000;
+  let hkWeatherState = null;
+
+  const WEATHER_SVGS = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="#fde68a"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="#e0e7ff"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.5a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.9 3.8 3.8 0 0 0 7.5 18.5Z" fill="#e2e8f0"/></svg>',
+    rain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14.5h9.8a3.6 3.6 0 0 0 .7-7.1A5 5 0 0 0 7.8 6 3.5 3.5 0 0 0 7 14.5Z" fill="#ccfbf1"/><path d="M9 17.5l-1 3M13 17.5l-1 3M17 17.5l-1 3"/></svg>',
+    sunRain: '<svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3" stroke="#d97706" fill="#fde68a"/><path d="M8.5 3.2v1.3M3.2 8.5h1.3M4.8 4.8l.9.9" stroke="#d97706"/><path d="M8.5 15h8.3a3.2 3.2 0 0 0 .6-6.3 4.3 4.3 0 0 0-8.3-1 3.1 3.1 0 0 0-.6 7.3Z" fill="#ccfbf1"/><path d="M10.5 17.8l-.9 2.7M14.5 17.8l-.9 2.7"/></svg>'
+  };
+
+  function getHkHour() {
+    try {
+      const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', hour12: false }).format(new Date()));
+      return h === 24 ? 0 : h;
+    } catch (_) {
+      return new Date().getHours();
+    }
+  }
+
+  function classifyHkoWeather(data) {
+    const icon = Array.isArray(data && data.icon) ? Number(data.icon[0]) : 0;
+    const temps = (data && data.temperature && data.temperature.data) || [];
+    const hkoTemp = temps.find((t) => t.place === '香港天文台') || temps[0];
+    const temp = hkoTemp && typeof hkoTemp.value === 'number' ? hkoTemp.value : null;
+    const rainData = (data && data.rainfall && data.rainfall.data) || [];
+    const maxRain = rainData.reduce((mx, r) => Math.max(mx, Number(r.max || 0)), 0);
+    const warnings = Array.isArray(data && data.warningMessage) ? data.warningMessage.join(' ') : '';
+    const isRainy = [53, 54, 62, 63, 64, 65].includes(icon) || maxRain >= 1 || /暴雨|雷暴/.test(warnings);
+
+    let kind = getHkHour() >= 18 || getHkHour() < 6 ? 'moon' : 'sun';
+    let label = '';
+    if ([53, 54].includes(icon)) { kind = 'sunRain'; label = '間有驟雨'; }
+    else if ([62, 63, 64, 65].includes(icon) || isRainy) { kind = 'rain'; label = icon === 62 ? '微雨' : icon === 65 ? '雷暴' : '有雨'; }
+    else if ([50, 51, 52, 90].includes(icon)) { kind = 'sun'; label = icon === 50 ? '陽光充沛' : '間有陽光'; }
+    else if ([70, 71, 72, 73, 74, 75, 76, 77].includes(icon)) { kind = 'moon'; label = '天色良好'; }
+    else if ([60, 61, 80, 81, 82, 83, 84, 85, 91, 92, 93].includes(icon)) {
+      kind = 'cloud';
+      label = icon === 93 ? '天氣寒冷' : icon === 92 ? '清涼' : '多雲';
+    }
+    return { icon, kind, label, temp, isRainy };
+  }
+
+  function renderHomeGreeting() {
+    const wrap = document.getElementById('homeGreetingWrap');
+    if (!wrap) return;
+    wrap.hidden = state.view !== 'calendar';
+    if (wrap.hidden) return;
+
+    const hour = getHkHour();
+    const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
+    const titleEl = document.getElementById('greetingTitle');
+    const iconEl = document.getElementById('greetingWeatherIcon');
+    const metaEl = document.getElementById('greetingWeatherMeta');
+    const rainBtn = document.getElementById('greetingRainTag');
+
+    const greetingText = hour >= 5 && hour < 12
+      ? (isEn ? 'Good morning!' : '早晨！')
+      : hour >= 12 && hour < 18
+        ? (isEn ? 'Good afternoon!' : '午安！')
+        : (isEn ? 'Good evening!' : '晚安！');
+    if (titleEl) titleEl.textContent = greetingText;
+
+    const fallbackKind = hour >= 6 && hour < 18 ? 'sun' : 'moon';
+    const w = hkWeatherState;
+    if (iconEl) iconEl.innerHTML = WEATHER_SVGS[(w && w.kind) || fallbackKind] || WEATHER_SVGS.sun;
+
+    if (metaEl) {
+      if (w && (w.label || w.temp != null)) {
+        const enMap = { '間有驟雨': 'Showers', '微雨': 'Light rain', '雷暴': 'Thunderstorm', '有雨': 'Rainy', '陽光充沛': 'Sunny', '間有陽光': 'Bright', '天色良好': 'Clear', '天氣寒冷': 'Cold', '清涼': 'Cool', '多雲': 'Cloudy' };
+        const txt = isEn ? (enMap[w.label] || w.label) : w.label;
+        const parts = [txt, w.temp != null ? `${w.temp}°C` : ''].filter(Boolean);
+        metaEl.textContent = parts.join(' ');
+        metaEl.hidden = false;
+      } else {
+        metaEl.hidden = true;
+      }
+    }
+
+    if (rainBtn) {
+      const showRain = Boolean(w && w.isRainy);
+      rainBtn.hidden = !showRain;
+      if (showRain) {
+        const active = hasFilterValue('indoor');
+        rainBtn.classList.toggle('is-active', active);
+        rainBtn.setAttribute('aria-pressed', String(active));
+        const span = rainBtn.querySelector('span');
+        if (span) {
+          span.textContent = active
+            ? (isEn ? 'Rainy-day picks on' : '已篩選落雨好去處')
+            : (isEn ? 'Rainy-day picks' : '落雨好去處');
+        }
+      }
+    }
+  }
+
+  function loadHkWeather() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+      if (cached && cached.ts && Date.now() - cached.ts < WEATHER_CACHE_TTL_MS && cached.state) {
+        hkWeatherState = cached.state;
+        renderHomeGreeting();
+        return;
+      }
+    } catch (_) {}
+    fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        hkWeatherState = classifyHkoWeather(data);
+        try {
+          sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), state: hkWeatherState }));
+        } catch (_) {}
+        renderHomeGreeting();
+      })
+      .catch(() => {});
+  }
+
   function renderHeaderAndStats(filteredEvents) {
+    renderHomeGreeting();
     const meta = (state.dataset && state.dataset.meta) || {};
     const origin = getActiveOrigin();
     const brandMeta = document.getElementById('brandMeta');
@@ -7105,6 +7226,15 @@
         return;
       }
 
+      const rainBtn = e.target.closest('[data-weather-indoor]');
+      if (rainBtn) {
+        toggleFilterValue('indoor');
+        state.showOngoingInAgenda = null;
+        trackFunnel('decide', 'weather_indoor');
+        renderAll();
+        return;
+      }
+
       const decideFilter = e.target.closest('[data-decide-filter]');
       if (decideFilter) {
         toggleFilterValue(decideFilter.dataset.decideFilter);
@@ -7990,6 +8120,7 @@
     initEventTips();
     initPlanCalendar();
     loadOAuthAvailability();
+    loadHkWeather();
     trackView('open');
     renderAll();
     if (!hasPendingAuthCallbackInUrl()) {

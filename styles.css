@@ -657,6 +657,113 @@ a:hover {
   display: none;
 }
 
+/* Home page time-of-day + live HKO weather greeting strip */
+.home-greeting-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-6) 0;
+}
+
+.home-greeting-wrap[hidden] {
+  display: none;
+}
+
+.home-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.greeting-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.greeting-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.greeting-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.greeting-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.greeting-weather {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.greeting-rain-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--teal);
+  background-color: var(--teal-soft);
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
+}
+
+.greeting-rain-tag:hover {
+  filter: brightness(0.97);
+}
+
+.greeting-rain-tag:active {
+  transform: scale(0.97);
+}
+
+.greeting-rain-tag.is-active {
+  background-color: var(--teal);
+  color: #ffffff;
+}
+
+.greeting-rain-tag[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .home-greeting-wrap {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .greeting-title {
+    font-size: 17px;
+  }
+}
+
 /* Filter Toolbar */
 .toolbar {
   background-color: var(--bg);
