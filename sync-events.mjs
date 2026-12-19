@@ -108,6 +108,7 @@ function run() {
           ages: hit.ages ? String(hit.ages) : '',
           sources: sources.map((s) => ({ url: String(s.url), label: s.label ? String(s.label) : '' })),
           checked: hit.checked ? String(hit.checked) : '',
+          by: hit.by === 'visitor' ? 'visitor' : 'parent',
         };
       }
     } catch (_) {}

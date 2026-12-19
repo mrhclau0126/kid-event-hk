@@ -4025,7 +4025,7 @@
           <div class="detail-v review-body">
             ${praiseTag(ev) ? `<div class="item-badges">${praiseTag(ev)}</div>` : ''}
             <span>${esc(r.summary)}</span>
-            ${list('家長讚', r.pros)}
+            ${list(r.by === 'visitor' ? '到訪者讚' : '家長讚', r.pros)}
             ${list('留意', r.cons)}
             ${r.ages ? `<span class="dir-subtext">啱：${esc(r.ages)}</span>` : ''}
             <div class="link-list">${r.sources
@@ -4034,7 +4034,7 @@
                   `<a class="ext-link-btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" data-review-out="${esc(ev.id)}">${ICONS.ext}<span>${esc(s.label || reviewSourceLabel(s.url))}</span></a>`
               )
               .join('')}</div>
-            <span class="dir-subtext">綜合自家長公開帖文${r.checked ? `，${esc(r.checked)} 整理` : ''}；意見屬發帖者，完整內容請睇原帖。</span>
+            <span class="dir-subtext">${r.by === 'visitor' ? '綜合自到訪者公開帖文（發帖者未必係家長）' : '綜合自家長公開帖文'}${r.checked ? `，${esc(r.checked)} 整理` : ''}；意見屬發帖者，完整內容請睇原帖。</span>
           </div>
         </div>`;
   }

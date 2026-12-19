@@ -118,7 +118,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-19T04:51:06.559Z"
+    "syncedAt": "2026-12-19T05:11:43.473Z"
   },
   "events": [
     {
@@ -268,7 +268,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -352,7 +353,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2072,7 +2074,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2314,7 +2317,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2451,7 +2455,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2648,7 +2653,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2725,7 +2731,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -2786,7 +2793,36 @@
         "./official-photos/gallery-6b56421a4a57-1fc5c5d7.jpg",
         "./official-photos/gallery-6b56421a4a57-00e65286.jpg",
         "./official-photos/gallery-6b56421a4a57-ddf41a97.jpg"
-      ]
+      ],
+      "review": {
+        "verdict": "mixed",
+        "summary": "到訪者普遍話亮燈之後好靚、免費入場，有人覺得係今年最值得去嘅聖誕佈置；但幾個帖都提到人多。暫時搵到嘅帖都係一般到訪者。",
+        "pros": [
+          "夜晚亮燈靚，免費入場",
+          "有帖提到工作人員會幫手影相、教企位"
+        ],
+        "cons": [
+          "幾個帖都提到人多，平日放工時間都一樣；帶小朋友可以揀早啲嘅時段",
+          "有帖提到同聖誕樹影相要等位"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@cocc_diary/post/DhAtsK5GOlp",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@miumiu.hkdiary/post/DghyOP0ExQk",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@may.zi.1202/post/Dg43DsMlKgU",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-19",
+        "by": "visitor"
+      }
     },
     {
       "id": "冬日小鎮-尖沙咀",
@@ -5845,7 +5881,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -6133,7 +6170,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -6470,7 +6508,36 @@
       "primaryTime": "10:00–21:00",
       "imageUrl": "./official-photos/disney-xmas-1.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.hongkongdisneyland.com/zh-hk/"
+      "imageSourceUrl": "https://www.hongkongdisneyland.com/zh-hk/",
+      "review": {
+        "verdict": "mixed",
+        "summary": "到訪者話今年聖誕佈置比舊年靚，巡遊、飄雪亮燈同聖誕版城堡煙花都值得留低睇；排隊時間就要睇日子。暫時搵到嘅帖都係一般到訪者同旅遊分享。",
+        "pros": [
+          "聖誕佈置、巡遊、飄雪亮燈同夜晚城堡煙花",
+          "有帖建議開園先去魔雪奇緣園區"
+        ],
+        "cons": [
+          "有帖提到魔雪奇緣排隊時間日子之間差好遠（同一個人試過 150 分鐘同 10 分鐘），可以用官方 App 睇即時輪候",
+          "有帖建議帶充電器同水樽，行程會幾長"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@tywin10chuu.7/post/DgtVaMcE37f",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@t.a.k.a.life/post/DgbOCxjE33a",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@kuro9687gi/post/DhDTEQNE9jN",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-19",
+        "by": "visitor"
+      }
     },
     {
       "id": "香港海洋公園-聖誕全城-ho-ho-ho-冬日慶典-from-klook",
@@ -6554,7 +6621,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -7014,7 +7082,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -7093,7 +7162,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -11023,7 +11093,8 @@
             "label": ""
           }
         ],
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "by": "parent"
       }
     },
     {
@@ -17513,7 +17584,37 @@
       "primaryTime": "16:00–21:00",
       "imageUrl": "./official-photos/olympiancity-cocoa-market-2026.jpg",
       "imageKind": "official",
-      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/6200/%E5%A5%A7%E6%B5%B7%E5%9F%8E2%E6%9C%9F%EF%BD%9C%E5%A5%A7%E6%B5%B7%E5%9F%8E%E6%88%B6%E5%A4%96%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%E6%9A%96%E5%BF%83%E5%9B%9E%E6%AD%B8+%E5%8D%B3%E5%B0%87%E7%99%BB%E9%99%B8%E8%BF%91+11+%E8%90%AC%E5%B9%B3%E6%96%B9%E5%91%8EOC+Commons+%E3%80%8C%E6%9A%96%E7%AC%A0%E7%AC%A0%E5%8F%AF%E5%8F%AF%E5%B8%82%E9%9B%86%E3%80%8D%E8%BF%91120+%E5%80%8B%E7%89%B9%E8%89%B2%E5%93%81%E7%89%8C%E9%80%B2%E9%A7%90+%E9%99%90%E5%AE%9A%E5%8F%AF%E5%8F%AF%E7%BE%8E%E9%A3%9F%E5%8F%8A%E8%81%96%E8%AA%95%E6%89%8B%E4%BD%9C%E7%A6%AE%E7%89%A9"
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/attraction/6200/%E5%A5%A7%E6%B5%B7%E5%9F%8E2%E6%9C%9F%EF%BD%9C%E5%A5%A7%E6%B5%B7%E5%9F%8E%E6%88%B6%E5%A4%96%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86%E6%9A%96%E5%BF%83%E5%9B%9E%E6%AD%B8+%E5%8D%B3%E5%B0%87%E7%99%BB%E9%99%B8%E8%BF%91+11+%E8%90%AC%E5%B9%B3%E6%96%B9%E5%91%8EOC+Commons+%E3%80%8C%E6%9A%96%E7%AC%A0%E7%AC%A0%E5%8F%AF%E5%8F%AF%E5%B8%82%E9%9B%86%E3%80%8D%E8%BF%91120+%E5%80%8B%E7%89%B9%E8%89%B2%E5%93%81%E7%89%8C%E9%80%B2%E9%A7%90+%E9%99%90%E5%AE%9A%E5%8F%AF%E5%8F%AF%E7%BE%8E%E9%A3%9F%E5%8F%8A%E8%81%96%E8%AA%95%E6%89%8B%E4%BD%9C%E7%A6%AE%E7%89%A9",
+      "review": {
+        "verdict": "good",
+        "summary": "去過嘅人都話棵 20 米聖誕樹靚、氣氛好，住附近唔使走遠；市集就唔算大。暫時搵到嘅帖都係一般到訪者，未見專講帶小朋友嘅分享。",
+        "pros": [
+          "20 米聖誕樹夜晚靚，影相效果好",
+          "有市集，節日氣氛足",
+          "戶外地方，行過順路睇都得"
+        ],
+        "cons": [
+          "有帖提到市集規模唔大，專登去嘅話預咗主要係睇樹同影相",
+          "有帖提到樹邊圍欄圍得比較開，影近鏡有限制"
+        ],
+        "ages": "",
+        "sources": [
+          {
+            "url": "https://www.threads.com/@a27710071/post/DhF2HFxEwPI",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@joanne.swy/post/DhEuaUdFlNf",
+            "label": ""
+          },
+          {
+            "url": "https://www.threads.com/@chankityo/post/DgmzVX8GtFr",
+            "label": ""
+          }
+        ],
+        "checked": "2026-12-19",
+        "by": "visitor"
+      }
     },
     {
       "id": "馬灣挪亞方舟-職趣童萌派對-小小見習聖誕老人-arktopia-10-大職感任務-星際樂園",
