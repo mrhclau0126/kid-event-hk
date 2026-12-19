@@ -7402,6 +7402,99 @@ body.is-plan-dragging {
   color: var(--ink-2);
 }
 
+/* AI-Overview style Event Summary & Highlights Card */
+.detail-overview-card {
+  margin: var(--space-3) 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-ov-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.detail-ov-spark {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.detail-ov-lead {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.detail-ov-subhead {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-hl-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.detail-hl-list li strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.detail-ov-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.ov-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.ov-source-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background-color: var(--accent-soft);
+}
+
+.ov-source-pill.is-media {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
 /* 8. Calmer 7-day calendar cards + actual event counts on mobile month grid */
 .calendar-grid.is-fortnight .day-cell.is-selected {
   background-color: var(--surface);

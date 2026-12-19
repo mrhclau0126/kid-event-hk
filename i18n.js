@@ -53,6 +53,7 @@
     '全部主題': 'All topics', '全部類型': 'All types', '查看已過場次': 'Past sessions',
     '搜尋現場直擊／攻略': 'Search field reports & guides',
     '全頁篩選': 'Full filter view', '冇限定活動': 'No limited events', '冇長駐展覽': 'No ongoing shows', '今日最後': 'Last day',
+    '活動概覽': 'Event Overview', '活動亮點': 'Highlights', '主打體驗': 'What to expect', '費用與名額': 'Price & booking', '泊車與貼士': 'Parking & tips',
     // Kinds
     '限定': 'Limited', '特別場次': 'Special session', '長駐': 'Ongoing', '限定活動': 'Limited', '長駐展覽': 'Ongoing',
     '限定日期': 'Limited dates', '長駐檔期': 'Ongoing run', '只此一日': 'One day only', '最後一日': 'Last day', '長駐展覽特別場次': 'Special sessions at ongoing exhibitions',

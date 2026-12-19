@@ -1,6 +1,8 @@
 // Server-rendered SEO event detail page: /event/:id -> /api/event-page?id=:id
 // Gives Googlebot (and social link previews) clean semantic HTML, Event JSON-LD,
 // unique title/description, official organizer photos, and internal district links.
+const fs = require('fs');
+const path = require('path');
 const {
   SITE,
   data,
@@ -143,10 +145,84 @@ module.exports = (req, res) => {
     ]
   };
 
+  let guidesData = {};
+  try {
+    guidesData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'events-guides.json'), 'utf8'));
+  } catch (_) {}
+  const rawGuide = guidesData[rawEv.id];
+  const guideObj = !rawGuide
+    ? { overview: '', highlights: [], links: [] }
+    : Array.isArray(rawGuide)
+      ? { overview: '', highlights: [], links: rawGuide }
+      : {
+          overview: rawGuide.overview || '',
+          highlights: Array.isArray(rawGuide.highlights) ? rawGuide.highlights : [],
+          links: Array.isArray(rawGuide.links) ? rawGuide.links : []
+        };
+
+  const faqEntries = isEn
+    ? [
+        { q: `When is ${ev.title}?`, a: ev.dateText || `${startIso} to ${endIso}` },
+        {
+          q: `Is ${ev.title} free or is booking required?`,
+          a: `${ev.costAge || ev.costSummary || (rawEv.isFree ? 'Free admission' : 'See official page')}${rawEv.needsBooking ? ' (advance booking required)' : ''}.`
+        },
+        {
+          q: `Where is ${ev.title} and is parking available?`,
+          a: `${ev.location || ev.district || 'Hong Kong'}. ${ev.parking || 'Please check nearby parking before heading out.'}`
+        }
+      ]
+    : [
+        { q: `${ev.title}幾時舉行？`, a: ev.dateText || `${startIso} 至 ${endIso}` },
+        {
+          q: `${ev.title}係咪免費？要唔要預約？`,
+          a: `${ev.costAge || ev.costSummary || (rawEv.isFree ? '免費入場' : '詳見官方頁')}（${rawEv.needsBooking ? '須預先報名／預約' : '無須預約'}）。`
+        },
+        {
+          q: `${ev.title}喺邊度舉行？有冇停車場？`,
+          a: `地點：${ev.location || ev.district || '香港'}。泊車：${ev.parking || '出發前請查閱附近商場或公眾停車場。'}`
+        }
+      ];
+
+  const faqSchema = {
+    '@type': 'FAQPage',
+    mainEntity: faqEntries.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  };
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [eventSchema, breadcrumbSchema]
+    '@graph': [eventSchema, breadcrumbSchema, faqSchema]
   };
+
+  const autoHighlights = [];
+  if (!isEn && guideObj.highlights.length) {
+    guideObj.highlights.forEach((h) => {
+      if (h && h.title && h.text) autoHighlights.push({ title: String(h.title), text: String(h.text) });
+    });
+  } else {
+    if (ev.summary) autoHighlights.push({ title: isEn ? 'What to expect' : '主打體驗', text: ev.summary });
+    if (ev.costAge || ev.costSummary) {
+      autoHighlights.push({
+        title: isEn ? 'Fee & booking' : '費用與預約',
+        text: `${ev.costAge || ev.costSummary}${rawEv.needsBooking ? (isEn ? ' (booking required)' : '（須預約）') : (isEn ? ' (walk-in)' : '（免預約）')}`
+      });
+    }
+    if (ev.parking) autoHighlights.push({ title: isEn ? 'Parking' : '泊車資訊', text: ev.parking });
+  }
+  const overviewLead = !isEn && guideObj.overview
+    ? guideObj.overview
+    : isEn
+      ? `${ev.title} takes place in ${ev.district || 'Hong Kong'} (${ev.dateText || `${startIso}–${endIso}`}).`
+      : `${ev.title}於${ev.district || '香港'}舉行（${ev.dateText ? String(ev.dateText).split(/[。；]/)[0] : `${startIso} 至 ${endIso}`}），${rawEv.isFree && !rawEv.isPaid ? '免費入場' : ev.costSummary || '詳見活動資料'}。`;
+
+  const mediaLinksHtml = (guideObj.links || [])
+    .filter((l) => l && /^https?:\/\//i.test(l.url || ''))
+    .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.url)}</a></li>`)
+    .join('');
 
   // Related active events (prefer same district, then same scheduleType)
   const related = (data.events || [])
@@ -287,18 +363,37 @@ ${safeJsonLd(jsonLd)}
         </a>
       </div>
 
+      <section class="ai-overview-box" aria-labelledby="ovHeading" style="margin:18px 0;padding:16px 18px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg)">
+        <h2 id="ovHeading" style="margin:0 0 8px;font-size:15px;color:var(--accent-ink)">✦ ${isEn ? 'Event Overview & Highlights' : '活動概覽與亮點'}</h2>
+        <p style="margin:0 0 10px;line-height:1.65">${copyEsc(overviewLead)}</p>
+        ${
+          autoHighlights.length
+            ? `<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;line-height:1.55">${autoHighlights
+                .map((h) => `<li><strong>${copyEsc(h.title)}：</strong>${copyEsc(h.text)}</li>`)
+                .join('')}</ul>`
+            : ''
+        }
+      </section>
+
       <dl class="meta-list">
+        ${ev.costAge || ev.costSummary ? `<div class="meta-row"><dt>${isEn ? 'Fee & Age' : '費用與適合年齡'}</dt><dd>${copyEsc(ev.costAge || ev.costSummary)}</dd></div>` : ''}
         ${ev.dateText ? `<div class="meta-row"><dt>${isEn ? 'Date & Time' : '日期時間'}</dt><dd>${copyEsc(ev.dateText)}</dd></div>` : ''}
         ${ev.location ? `<div class="meta-row"><dt>${isEn ? 'Location' : '地點'}</dt><dd>${copyEsc(ev.location)}</dd></div>` : ''}
         ${ev.parking ? `<div class="meta-row"><dt>${isEn ? 'Parking' : '停車場及泊車資訊'}</dt><dd>${copyEsc(ev.parking)}</dd></div>` : ''}
-        ${ev.costAge || ev.costSummary ? `<div class="meta-row"><dt>${isEn ? 'Fee & Age' : '費用與適合年齡'}</dt><dd>${copyEsc(ev.costAge || ev.costSummary)}</dd></div>` : ''}
         ${ev.summary ? `<div class="meta-row"><dt>${isEn ? 'About this event' : '活動介紹'}</dt><dd>${copyEsc(ev.summary)}</dd></div>` : ''}
         ${
-          linksHtml
-            ? `<div class="meta-row"><dt>${isEn ? 'Official Links' : '官方來源連結'}</dt><dd><ul class="source-list">${linksHtml}</ul></dd></div>`
+          linksHtml || mediaLinksHtml
+            ? `<div class="meta-row"><dt>${isEn ? 'Official & Guide Links' : '官方及介紹攻略連結'}</dt><dd><ul class="source-list">${linksHtml}${mediaLinksHtml}</ul></dd></div>`
             : ''
         }
       </dl>
+
+      <section aria-labelledby="evFaqHeading" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+        <h2 id="evFaqHeading" style="margin:0 0 10px;font-size:16px">${isEn ? 'Quick Q&A' : '常見問題'}</h2>
+        <ul class="faq-list">
+          ${faqEntries.map((f) => `<li class="faq-item"><h3 class="faq-q">${copyEsc(f.q)}</h3><p class="faq-a">${copyEsc(f.a)}</p></li>`).join('')}
+        </ul>
+      </section>
     </article>
 
     ${

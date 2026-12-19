@@ -3920,6 +3920,17 @@
     } catch (_) {}
   }
 
+  function getGuideEntryForEvent(ev) {
+    const raw = state.guidesMap && state.guidesMap[ev.id];
+    if (!raw) return { overview: '', highlights: [], links: [] };
+    if (Array.isArray(raw)) return { overview: '', highlights: [], links: raw };
+    return {
+      overview: typeof raw.overview === 'string' ? raw.overview : '',
+      highlights: Array.isArray(raw.highlights) ? raw.highlights : [],
+      links: Array.isArray(raw.links) ? raw.links : []
+    };
+  }
+
   function renderGuideLinksHtml(ev) {
     const merged = [];
     const seen = new Set();
@@ -3929,8 +3940,7 @@
       merged.push({ label: String(item.label || '活動介紹'), url: String(item.url) });
     };
     if (Array.isArray(ev.guideLinks)) ev.guideLinks.forEach(pushLink);
-    const extra = state.guidesMap && state.guidesMap[ev.id];
-    if (Array.isArray(extra)) extra.forEach(pushLink);
+    getGuideEntryForEvent(ev).links.forEach(pushLink);
 
     const searchQuery = `${ev.title || ''} 香港 介紹 攻略`.trim();
     const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
@@ -3942,6 +3952,112 @@
       .join('');
     const searchHtml = `<a class="ext-link-btn is-guide-search" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.search}<span>搜尋現場直擊／攻略</span></a>`;
     return `<div class="detail-guide-box"><div class="link-list">${curatedHtml}${searchHtml}</div></div>`;
+  }
+
+  function buildEventOverviewHtml(ev) {
+    if (!ev) return '';
+    const isEn = Boolean(window.GK_I18N && window.GK_I18N.lang === 'en');
+    const guide = getGuideEntryForEvent(ev);
+    const todayIso = getTodayIso();
+
+    // 1. Concise headline overview sentence
+    let overviewText = !isEn && guide.overview ? guide.overview : '';
+    if (!overviewText) {
+      const dateLead = (() => {
+        if (ev.ongoingRange && ev.ongoingRange.end) {
+          return isEn
+            ? `runs until ${formatShortDate(ev.ongoingRange.end)}`
+            : `由即日起至 ${formatShortDate(ev.ongoingRange.end)}`;
+        }
+        const upcoming = (ev.dates || []).filter((d) => d >= todayIso);
+        if (upcoming.length === 1) return isEn ? `on ${formatShortDate(upcoming[0])}` : `於 ${formatShortDate(upcoming[0])} 舉行`;
+        if (upcoming.length > 1) return isEn ? `across ${upcoming.length} upcoming dates (${formatShortDate(upcoming[0])}–${formatShortDate(upcoming[upcoming.length - 1])})` : `共 ${upcoming.length} 日場次（${formatShortDate(upcoming[0])} 至 ${formatShortDate(upcoming[upcoming.length - 1])}）`;
+        return (ev.dateText || '').split(/[。；]/)[0].slice(0, 48);
+      })();
+      const priceNote = ev.isFree && !ev.isPaid
+        ? (isEn ? 'free admission' : '免費入場')
+        : ev.isPaid
+          ? (isEn ? 'paid admission' : '收費活動')
+          : (ev.costSummary || '');
+      const bookNote = ev.needsBooking
+        ? (isEn ? 'advance booking required' : '須預先報名／預約')
+        : (isEn ? 'walk-in welcome' : '無須預約');
+      const placeNote = ev.district || (isEn ? 'Hong Kong' : '香港');
+      overviewText = isEn
+        ? `${ev.title} ${dateLead} in ${placeNote} (${[priceNote, bookNote].filter(Boolean).join(', ')}).`
+        : `${ev.title}${dateLead ? ` ${dateLead}` : ''}於${placeNote}舉行，${[priceNote, bookNote].filter(Boolean).join('、')}。`;
+    }
+
+    // 2. Structured bullet highlights (curated first, else auto-extracted from verified event fields)
+    const bullets = [];
+    if (!isEn && guide.highlights.length) {
+      for (const h of guide.highlights.slice(0, 5)) {
+        if (h && h.title && h.text) bullets.push({ title: String(h.title), text: String(h.text) });
+      }
+    } else {
+      if (ev.summary) {
+        bullets.push({ title: isEn ? 'What to expect' : '主打體驗', text: ev.summary });
+      }
+      // Extract named sub-programmes from dateText (e.g. "市集：...；表演：...；見面會：...")
+      const rawDate = String(ev.dateText || '');
+      const subClauses = rawDate.split(/[。；;\n]+/).slice(1).map((s) => s.trim()).filter(Boolean);
+      let subAdded = 0;
+      for (const cl of subClauses) {
+        const m = cl.match(/^([^：:]{2,18})[：:]\s*(.+)$/);
+        if (m && !/^\d{1,2}$/.test(m[1]) && subAdded < 2) {
+          bullets.push({ title: m[1].trim(), text: m[2].trim() });
+          subAdded += 1;
+        }
+      }
+      if (ev.costAge || ev.costSummary) {
+        const bookHint = ev.needsBooking ? (isEn ? ' (booking required)' : '（須預約）') : '';
+        bullets.push({
+          title: isEn ? 'Price & booking' : '費用與名額',
+          text: `${ev.costAge || ev.costSummary}${bookHint}`
+        });
+      }
+      const tips = [];
+      if (ev.parking && !/未列/.test(ev.parking)) tips.push(ev.parking);
+      if (isIndoorEvent(ev)) tips.push(isEn ? 'Indoor venue (rain-proof).' : '室內場地，落雨都去得。');
+      else if (ev.isOutdoor || ev.weatherSensitive) tips.push(isEn ? 'Outdoor venue — check weather before heading out.' : '戶外活動，出發前留意天氣。');
+      if (tips.length) {
+        bullets.push({ title: isEn ? 'Parking & tips' : '泊車與貼士', text: tips.join(' ') });
+      }
+    }
+
+    // 3. Compact source pills (official + media guides)
+    const pills = [];
+    const seenPill = new Set();
+    const addPill = (label, url, cls = '') => {
+      if (!url || !isHttpsUrl(url) || seenPill.has(url)) return;
+      seenPill.add(url);
+      pills.push(`<a class="ov-source-pill${cls ? ` ${cls}` : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`);
+    };
+    for (const g of guide.links.slice(0, 2)) {
+      addPill(String(g.label || '').split('｜')[0] || '現場直擊', g.url, 'is-media');
+    }
+    for (const l of (ev.links || []).slice(0, 1)) {
+      addPill(l.label || (isEn ? 'Official page' : '官方專頁'), l.url);
+    }
+
+    return `
+      <section class="detail-overview-card" aria-label="${isEn ? 'Event Overview' : '活動概覽'}">
+        <div class="detail-ov-head">
+          <span class="detail-ov-spark" aria-hidden="true">✦</span>
+          <span>${isEn ? 'Event Overview' : '活動概覽'}</span>
+        </div>
+        <p class="detail-ov-lead">${esc(overviewText)}</p>
+        ${
+          bullets.length
+            ? `<h3 class="detail-ov-subhead">${isEn ? 'Highlights' : '活動亮點'}</h3>
+               <ul class="detail-hl-list">
+                 ${bullets.map((b) => `<li><strong>${esc(b.title)}：</strong>${esc(b.text)}</li>`).join('')}
+               </ul>`
+            : ''
+        }
+        ${pills.length ? `<div class="detail-ov-sources">${pills.join('')}</div>` : ''}
+      </section>
+    `;
   }
 
   // Short code for an event id, so a shared list of picks keeps its link short.
@@ -6388,6 +6504,7 @@
         <button type="button" class="btn btn-secondary hide-btn" data-toggle-hide="${esc(ev.id)}" aria-pressed="${Boolean(state.user) && state.hiddenIds.has(ev.id)}" aria-label="${state.user ? (state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣') : '我不感興趣（會員功能，登入後可用）'}">${ICONS.eyeOff}<span>${state.user && state.hiddenIds.has(ev.id) ? '已收埋' : '不感興趣'}</span>${ICONS.memberLock}</button>
       </div>
       ${banners.map((b) => `<div class="detail-banner">${esc(b)}</div>`).join('')}
+      ${buildEventOverviewHtml(ev)}
 
       <div class="detail-kv-list">
         ${renderReviewRow(ev)}

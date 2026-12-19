@@ -121,8 +121,9 @@ function run() {
       const guides = JSON.parse(fs.readFileSync(guidePath, 'utf8'));
       const isHttps = (url) => /^https:\/\/\S+/.test(String(url || ''));
       for (const ev of merged.events) {
-        const list = guides[ev.id];
-        if (!Array.isArray(list)) continue;
+        const entry = guides[ev.id];
+        if (!entry) continue;
+        const list = Array.isArray(entry) ? entry : Array.isArray(entry.links) ? entry.links : [];
         const valid = list
           .filter((g) => g && g.label && isHttps(g.url))
           .slice(0, 3)
@@ -168,6 +169,34 @@ function run() {
     ...activeLines
   ].join('\n') + '\n';
   fs.writeFileSync(indexPath, indexContent, 'utf8');
+
+  // Write llms-full.txt for AI search engines (ChatGPT, Perplexity, Google AI, Claude)
+  const activeEvents = merged.events.filter((ev) => {
+    const endDate =
+      (ev.ongoingRange && ev.ongoingRange.end) ||
+      (ev.dates && ev.dates.length ? ev.dates[ev.dates.length - 1] : '2099-12-31');
+    return endDate >= todayIso;
+  });
+  const llmsFullLines = [
+    '# GO KIDS HK — Complete Active Hong Kong Family & Kids Events Index',
+    '',
+    `> Updated: ${merged.meta.syncedAt} | Active events: ${activeEvents.length} (Total indexed: ${merged.events.length})`,
+    '> Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.',
+    ''
+  ];
+  for (const ev of activeEvents) {
+    const url = `https://gokids-hk.com/event/${encodeURIComponent(ev.id)}`;
+    const price = ev.isFree && !ev.isPaid ? '免費' : ev.costSummary || '見詳情';
+    llmsFullLines.push(`## ${ev.title}`);
+    llmsFullLines.push(`- URL: ${url}`);
+    llmsFullLines.push(`- District: ${ev.district || '香港'} (${ev.region || ''}) | Fee: ${price}${ev.needsBooking ? ' | Booking required' : ''}`);
+    if (ev.dateText) llmsFullLines.push(`- Dates & Times: ${ev.dateText}`);
+    if (ev.location) llmsFullLines.push(`- Location: ${ev.location}`);
+    if (ev.parking) llmsFullLines.push(`- Parking: ${ev.parking}`);
+    if (ev.summary) llmsFullLines.push(`- Highlights: ${ev.summary}`);
+    llmsFullLines.push('');
+  }
+  fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
 
   console.log(
     `Synced ${parsedList.length} markdown file(s) -> ${merged.events.length} unique events (${merged.events.filter((e) => e.scheduleType === 'dated').length} dated, ${merged.events.filter((e) => e.scheduleType === 'ongoing').length} ongoing).`
