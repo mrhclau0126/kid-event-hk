@@ -51,6 +51,7 @@
     '大自然': 'Nature', '行山': 'Hiking', '收費活動': 'Paid', '收費': 'Paid', '全部費用': 'Any price', '費用篩選': 'Filter by price', '活動主題標籤': 'Event tags', '搜尋活動、地點、商場…': 'Search events, venues, malls…', '新加入': 'New', '明確泊車': 'Confirmed parking', '已收藏': 'Saved',
     '早上': 'Morning', '下午': 'Afternoon', '晚上': 'Night event', '夜間活動': 'Night event',
     '全部主題': 'All topics', '全部類型': 'All types', '查看已過場次': 'Past sessions',
+    '搜尋現場直擊／攻略': 'Search field reports & guides',
     // Kinds
     '限定': 'Limited', '特別場次': 'Special session', '長駐': 'Ongoing', '限定活動': 'Limited', '長駐展覽': 'Ongoing',
     '限定日期': 'Limited dates', '長駐檔期': 'Ongoing run', '只此一日': 'One day only', '最後一日': 'Last day', '長駐展覽特別場次': 'Special sessions at ongoing exhibitions',

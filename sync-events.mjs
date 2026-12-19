@@ -114,6 +114,24 @@ function run() {
     } catch (_) {}
   }
 
+  // 介紹／攻略連結: curated HK media field reports & guides (UFood / HK01 / ULifestyle / etc.).
+  const guidePath = path.join(__dirname, 'events-guides.json');
+  if (fs.existsSync(guidePath)) {
+    try {
+      const guides = JSON.parse(fs.readFileSync(guidePath, 'utf8'));
+      const isHttps = (url) => /^https:\/\/\S+/.test(String(url || ''));
+      for (const ev of merged.events) {
+        const list = guides[ev.id];
+        if (!Array.isArray(list)) continue;
+        const valid = list
+          .filter((g) => g && g.label && isHttps(g.url))
+          .slice(0, 3)
+          .map((g) => ({ label: String(g.label), url: String(g.url) }));
+        if (valid.length) ev.guideLinks = valid;
+      }
+    } catch (_) {}
+  }
+
   const jsonPath = path.join(__dirname, 'events-data.json');
   const jsPath = path.join(__dirname, 'events-data.js');
   const indexPath = path.join(__dirname, '已知活動索引.txt');

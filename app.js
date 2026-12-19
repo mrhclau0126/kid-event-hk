@@ -180,6 +180,7 @@
     savedIds: new Set(),
     listSlug: '',
     listDef: null,
+    guidesMap: {},
     pickCodes: [],
     hiddenIds: new Set(), // 我不感興趣 (signed-in only)
     originKey: 'none',
@@ -642,6 +643,7 @@
     chevronUp: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>',
     memberLock: '<svg class="member-lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-lock"></use></svg>',
     plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-plus"></use></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"></use></svg>',
     trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>'
   };
 
@@ -3905,6 +3907,43 @@
     } catch (_) {}
   }
 
+  async function loadEventGuides() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      const res = await fetch('./events-guides.json', { cache: 'no-cache' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        state.guidesMap = data;
+        if (state.activeEventId) renderDetailDrawer();
+      }
+    } catch (_) {}
+  }
+
+  function renderGuideLinksHtml(ev) {
+    const merged = [];
+    const seen = new Set();
+    const pushLink = (item) => {
+      if (!item || !item.url || !isHttpsUrl(item.url) || seen.has(item.url)) return;
+      seen.add(item.url);
+      merged.push({ label: String(item.label || '活動介紹'), url: String(item.url) });
+    };
+    if (Array.isArray(ev.guideLinks)) ev.guideLinks.forEach(pushLink);
+    const extra = state.guidesMap && state.guidesMap[ev.id];
+    if (Array.isArray(extra)) extra.forEach(pushLink);
+
+    const searchQuery = `${ev.title || ''} 香港 介紹 攻略`.trim();
+    const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+    const curatedHtml = merged
+      .map(
+        (g) =>
+          `<a class="ext-link-btn is-guide-link" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>${esc(g.label)}</span></a>`
+      )
+      .join('');
+    const searchHtml = `<a class="ext-link-btn is-guide-search" href="${esc(searchUrl)}" target="_blank" rel="noopener noreferrer">${ICONS.search}<span>搜尋現場直擊／攻略</span></a>`;
+    return `<div class="detail-guide-box"><div class="link-list">${curatedHtml}${searchHtml}</div></div>`;
+  }
+
   // Short code for an event id, so a shared list of picks keeps its link short.
   function shortCode(id) {
     let h = 2166136261;
@@ -6358,6 +6397,7 @@
           <div class="detail-k">活動內容</div>
           <div class="detail-v">
             <span>${esc(ev.summary || '暫無額外內容')}</span>
+            ${renderGuideLinksHtml(ev)}
           </div>
         </div>
 
@@ -8260,7 +8300,7 @@
     if (!hasPendingAuthCallbackInUrl()) {
       initAppHistoryGuard();
     }
-    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList()]);
+    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList(), loadEventGuides()]);
   }
 
   if (document.readyState === 'loading') {
