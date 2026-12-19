@@ -191,6 +191,7 @@
     filter: 'all',
     district: 'all',
     ageStage: 'all', // 'all' | '學前' | '幼稚園' | '小學'; members keep theirs in user_metadata.age_stage
+    decideDay: '', // '' (all shown days) | 'YYYY-MM-DD' clicked day filter tag in #decideDates
     ageAppliedFor: '',
     search: '',
     dirType: 'all',
@@ -3799,7 +3800,7 @@
       }, { threshold: 0.6 });
     }
     railSeenObserver.disconnect();
-    document.querySelectorAll('#featuredBanners .featured-banner, #weekRail .featured-banner, #ongoingRail .featured-banner')
+    document.querySelectorAll('#decideRail .featured-banner, #weekRail .featured-banner, #ongoingRail .featured-banner')
       .forEach((el) => railSeenObserver.observe(el));
   }
 
@@ -3987,32 +3988,58 @@
   function getDecideDays() {
     const today = getTodayIso();
     const { sat, sun } = getCurrentWeekend();
-    if (isDecideNextWeekend()) return [addDays(sat, 7), addDays(sun, 7)];
-    return [sat, sun].filter((d) => d >= today);
+    const weekendDays = isDecideNextWeekend() ? [addDays(sat, 7), addDays(sun, 7)] : [sat, sun].filter((d) => d >= today);
+    if (!weekendDays.includes(today)) return [today, ...weekendDays];
+    return weekendDays;
   }
 
   function pickDecideEvents(filteredEvents, skipIds) {
+    const today = getTodayIso();
     const days = getDecideDays();
+    const singleDay = state.decideDay && days.includes(state.decideDay) ? state.decideDay : '';
+    const activeDays = singleDay ? [singleDay] : days;
+    const maxCards = singleDay ? 12 : 8;
     const seen = new Set(skipIds);
+    const endingToday = [];
     const limited = [];
     const ongoing = [];
-    for (const d of days) {
+    for (const d of activeDays) {
       const bucket = getDayBucket(d, filteredEvents);
       for (const entry of bucket.dated) {
         const ev = entry.event;
         if (ev.isAlert || seen.has(ev.id)) continue;
         seen.add(ev.id);
-        limited.push({ ev, featureDate: d, featureNote: entry.highlight || '', stamp: '', tone: '', isSpecialOnOngoing: Boolean(entry.isSpecialOnOngoing) });
+        const endsToday = d === today && getEventLastDate(ev) === today;
+        const pick = {
+          ev,
+          featureDate: d,
+          featureNote: entry.highlight || '',
+          stamp: endsToday ? '今日截止' : '',
+          tone: endsToday ? 'is-urgent' : '',
+          isSpecialOnOngoing: Boolean(entry.isSpecialOnOngoing)
+        };
+        if (endsToday) endingToday.push(pick);
+        else limited.push(pick);
       }
       for (const ev of bucket.ongoing) {
         if (ev.isAlert || seen.has(ev.id)) continue;
         seen.add(ev.id);
-        ongoing.push({ ev, key: (ev.ongoingRange && ev.ongoingRange.end) || '9999-12-31', featureDate: d, featureNote: '', stamp: `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`, tone: 'is-ongoing' });
+        const endsToday = d === today && getEventLastDate(ev) === today;
+        const pick = {
+          ev,
+          key: (ev.ongoingRange && ev.ongoingRange.end) || '9999-12-31',
+          featureDate: d,
+          featureNote: '',
+          stamp: endsToday ? '今日截止' : `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`,
+          tone: endsToday ? 'is-urgent' : 'is-ongoing'
+        };
+        if (endsToday) endingToday.push(pick);
+        else ongoing.push(pick);
       }
     }
-    // Nearest date & time first (e.g. today's remaining sessions before tomorrow's); ongoing fills when few are on.
-    const picks = sortPicksNearestFirst(limited).slice(0, 8);
-    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, 8 - picks.length)];
+    // Nearest date & time first (with 今日截止 prioritised on today); ongoing fills when few limited events are on.
+    const picks = [...sortPicksNearestFirst(endingToday), ...sortPicksNearestFirst(limited)].slice(0, maxCards);
+    return picks.length >= 4 ? picks : [...picks, ...sortPicksNearestFirst(ongoing).slice(0, maxCards - picks.length)];
   }
 
   function renderDecideBlock(filteredEvents, skipIds) {
@@ -4024,22 +4051,34 @@
       block.hidden = true;
       return [];
     }
+    const today = getTodayIso();
     const days = getDecideDays();
+    if (state.decideDay && !days.includes(state.decideDay)) state.decideDay = '';
     const picks = pickDecideEvents(filteredEvents, skipIds);
     block.hidden = false;
     const decideTitle = document.getElementById('decideTitle');
     if (decideTitle) decideTitle.textContent = isDecideNextWeekend() ? '下個週末，帶小朋友去邊？' : '今個週末，帶小朋友去邊？';
     const decideEmptyText = document.getElementById('decideEmptyText');
-    if (decideEmptyText) decideEmptyText.textContent = isDecideNextWeekend() ? '呢個組合下個週末未有活動，放寬一個條件試下。' : '呢個組合今個週末未有活動，放寬一個條件試下。';
+    if (decideEmptyText) {
+      decideEmptyText.textContent = state.decideDay
+        ? `呢個組合 ${formatShortDate(state.decideDay)} 未有活動，試下切換日子或放寬一個條件。`
+        : isDecideNextWeekend()
+          ? '呢個組合下個週末未有活動，放寬一個條件試下。'
+          : '呢個組合今個週末未有活動，放寬一個條件試下。';
+    }
     rail.innerHTML = picks.length ? buildFeaturedBannersHtml(filteredEvents, picks) : '';
     rail.hidden = !picks.length;
     const empty = document.getElementById('decideEmpty');
     if (empty) empty.hidden = Boolean(picks.length);
     const dates = document.getElementById('decideDates');
     if (dates) {
+      const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
       dates.innerHTML = days.map((iso) => {
         const count = getDayBucket(iso, filteredEvents).dated.length;
-        return `<span class="featured-wk-chip"><time datetime="${iso}">${formatShortDate(iso)}</time><span>${parseIso(iso).getDay() === 6 ? '週六' : '週日'} ${count} 場</span></span>`;
+        const active = state.decideDay === iso;
+        const isToday = iso === today;
+        const wd = wdLabels[parseIso(iso).getDay()] || '';
+        return `<button type="button" class="featured-wk-chip is-day-tag${active ? ' is-active' : ''}" data-decide-day="${iso}" aria-pressed="${active}">${isToday ? '<span class="wk-today-badge">今日</span>' : ''}<time datetime="${iso}">${formatShortDate(iso)}</time><span>${wd} ${count} 場</span></button>`;
       }).join('');
     }
     const from = document.getElementById('districtSelect');
@@ -4068,24 +4107,6 @@
 
   function renderWeekendTicket(allFiltered) {
     const filteredEvents = allFiltered.filter((ev) => !state.hiddenIds.has(ev.id));
-    const showcase = document.getElementById('featuredShowcase');
-    const dates = document.getElementById('weekendTicketDates');
-    const rail = document.getElementById('featuredBanners');
-    if (!showcase || !dates || !rail) return;
-
-    const today = getTodayIso();
-    const { sat, sun } = getCurrentWeekend();
-    const upcomingWkDays = [[sat, '週六'], [sun, '週日']].filter(([iso]) => iso >= today);
-    const chipsDays = upcomingWkDays.length ? upcomingWkDays : [[addDays(sat, 7), '週六'], [addDays(sun, 7), '週日']];
-    dates.innerHTML = chipsDays.map(([iso, label]) => {
-      const count = getDayBucket(iso, filteredEvents).dated.length;
-      return `
-        <span class="featured-wk-chip">
-          <time datetime="${iso}">${formatShortDate(iso)}</time>
-          <span>${label} ${count} 場</span>
-        </span>
-      `;
-    }).join('');
 
     // A post's own list sits above everything, whatever filters are on; the rails below skip its events.
     const listPicks = getPostListPicks();
@@ -4108,7 +4129,7 @@
       }
     }
 
-    // No post list: the weekend picks sit directly under the single unified toolbar.
+    // Top home rail: clickable day-tag showcase directly under the single unified toolbar (replaces the old 今日進行中 duplicate rail).
     const decideLanding = document.getElementById('decideLanding');
     const decidePicks = renderDecideBlock(filteredEvents, listIds);
     decidePicks.forEach((p) => listIds.add(p.ev.id));
@@ -4116,25 +4137,8 @@
     if (listLanding) listLanding.hidden = !listPicks.length;
     if (decideLanding) decideLanding.hidden = Boolean(listPicks.length);
 
-    // Top rail: what is on today. Falls back to the weekend picks on a day with nothing on.
-    const todayPicks = pickTodayEvents(filteredEvents).filter((p) => !listIds.has(p.ev.id));
-    const title = document.getElementById('featuredBannerTitle');
-    if (todayPicks.length) {
-      const endingCount = todayPicks.filter((p) => p.endsToday).length;
-      if (title) title.textContent = '今日進行中';
-      dates.innerHTML = `
-        ${endingCount ? `<span class="featured-wk-chip is-urgent"><span>今日截止 ${endingCount} 項</span></span>` : ''}
-        <span class="featured-wk-chip"><span>今日有 ${todayPicks.length} 項</span></span>
-      `;
-    } else if (title) {
-      title.textContent = '週末親子精選';
-    }
-    // One event shows in one rail only: today → this week → ongoing, each skips what an earlier rail already shows.
-    const topPicks = todayPicks.length ? todayPicks : sortPicksNearestFirst(pickFeaturedBannerEvents(filteredEvents.filter((ev) => !listIds.has(ev.id)))).slice(0, 8);
-    const shownIds = new Set([...listIds, ...topPicks.map((p) => p.ev.id)]);
-    const html = buildFeaturedBannersHtml(filteredEvents, topPicks);
-    rail.innerHTML = html;
-    showcase.hidden = !html;
+    // One event shows in one rail only: decide → this week → ongoing, each skips what an earlier rail already shows.
+    const shownIds = new Set(listIds);
 
     // Second rail: rest of this week — starting soon or about to end.
     const weekShowcase = document.getElementById('weekShowcase');
@@ -7286,6 +7290,17 @@
         return;
       }
 
+      const decideDayBtn = e.target.closest('[data-decide-day]');
+      if (decideDayBtn) {
+        const iso = decideDayBtn.dataset.decideDay;
+        state.decideDay = state.decideDay === iso ? '' : iso;
+        trackFunnel('decide', state.decideDay ? 'day_filter' : 'day_clear');
+        renderAll();
+        const railEl = document.getElementById('decideRail');
+        if (railEl) railEl.scrollTo({ left: 0, behavior: 'auto' });
+        return;
+      }
+
       const decideFilter = e.target.closest('[data-decide-filter]');
       if (decideFilter) {
         toggleFilterValue(decideFilter.dataset.decideFilter);
@@ -7307,6 +7322,7 @@
         state.filter = 'all';
         state.district = 'all';
         state.ageStage = 'all';
+        state.decideDay = '';
         state.showOngoingInAgenda = null;
         renderAll();
         return;
@@ -7785,6 +7801,7 @@
       state.kindFilter = 'all';
       state.district = 'all';
       state.ageStage = 'all';
+      state.decideDay = '';
       state.search = '';
       state.dirType = 'all';
       state.mapLimitedOnly = false;

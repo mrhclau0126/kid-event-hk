@@ -1489,6 +1489,52 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+.featured-wk-chip.is-day-tag {
+  cursor: pointer;
+  min-height: 38px;
+  font-family: inherit;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease), transform 120ms var(--ease);
+}
+
+.featured-wk-chip.is-day-tag:hover {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.featured-wk-chip.is-day-tag:active {
+  transform: scale(0.97);
+}
+
+.featured-wk-chip.is-day-tag.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+  color: var(--ink-on-accent);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.featured-wk-chip.is-day-tag.is-active time {
+  color: var(--ink-on-accent);
+}
+
+.wk-today-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: rgba(157, 60, 38, 0.14);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.featured-wk-chip.is-day-tag.is-active .wk-today-badge {
+  background-color: rgba(255, 253, 247, 0.24);
+  color: var(--ink-on-accent);
+}
+
 .featured-head-actions {
   display: flex;
   align-items: center;
