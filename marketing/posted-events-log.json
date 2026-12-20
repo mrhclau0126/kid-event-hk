@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:45:00+08:00",
+  "updatedAt": "2026-12-20T16:20:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -237,6 +237,24 @@
         "official-photos/20261201-hkpm-familyday.jpg",
         "official-photos/20261201-lcsd-55434.jpg",
         "official-photos/20261201-poptheatre-cinderella.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "theme": "聖誕週 12/21–27：8 個免費打卡位，免預約、按區揀（FB Reel dec21-xmas-week-free-by-district）；測試週冇出 Threads，星期日冇出 IG",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-20T18:00:00+08:00",
+      "images": [
+        "official-photos/landmarknorth-snoopy-1.jpg",
+        "official-photos/goldcoast-xmas-1.jpg",
+        "official-photos/social-05c055cab402.jpg",
+        "official-photos/thewai-avengers-1.jpg",
+        "official-photos/onenorth-xmas-1.jpg",
+        "official-photos/20261130-timessquare-santa.jpg",
+        "official-photos/gallery-6b56421a4a57-d346af5a.jpg",
+        "official-photos/miffy-hysan-1.jpg"
       ]
     }
   ]
