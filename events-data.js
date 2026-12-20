@@ -119,7 +119,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-20T05:02:07.338Z"
+    "syncedAt": "2026-12-20T05:06:00.080Z"
   },
   "events": [
     {
@@ -182,7 +182,7 @@ window.__KID_EVENTS_DATA__ = {
         "免費",
         "不限"
       ],
-      "dateText": "裝置 10:00–22:00，至 2027 年 1 月 3 日。兒童探索遊戲區：平日 13:00–20:00，週末及公眾假期 12:00–20:00。12 月 5–6 日及 12–13 日改為須網上報名的「寶寶聖誕同樂日」，不設即場報名（由 GoStudy.hk 統籌；這兩個週末常規遊戲區會暫停）",
+      "dateText": "聖誕裝置及 Elmo 奇趣波波池至 2027 年 1 月 3 日（裝置 10:00–22:00；原免費「兒童探索遊戲區」已於 2026 年 12 月 16 日結束）",
       "location": "屯門市廣場 1 樓中央廣場",
       "district": "屯門",
       "region": "新界西",
@@ -191,9 +191,9 @@ window.__KID_EVENTS_DATA__ = {
       "parking": "屯門市廣場 1 期及 3 期停車場（官方有收費及會員消費換免費時數）",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
-      "costAge": "兒童探索遊戲區免費，限 1–6 歲及身高 120 厘米或以下，須家長陪同並穿襪。約 102 厘米、3 歲小朋友正好合資格",
-      "costSummary": "免費",
-      "summary": "芝麻街聖誕裝置及兒童探索遊戲區。由青衣沿屯門公路相對方便。",
+      "costAge": "免費入場參觀 6 米高芝麻街聖誕樹打卡；Elmo 奇趣波波池須 S+ REWARDS 會員即日電子消費滿 $300 或憑 5 點數換領遊戲證（免費兒童探索遊戲區已於 12 月 16 日結束）",
+      "costSummary": "免費入場（部分項目 $300 起）",
+      "summary": "6 米高芝麻街聖誕樹、角色裝置打卡及美食市集；現場另設 Elmo 奇趣波波池（須 S+ REWARDS 消費滿 $300 或 5 點數換證）。留意原免費「兒童探索遊戲區」已於 12 月 16 日完結。",
       "links": [
         {
           "label": "屯門市廣場《芝麻街》寶貝聖誕派對",
@@ -203,10 +203,10 @@ window.__KID_EVENTS_DATA__ = {
       "sourceLabel": "屯門市廣場《芝麻街》寶貝聖誕派對",
       "sourceFile": "活動清單.md",
       "isAlert": false,
-      "nearHome": true,
+      "nearHome": false,
       "isFree": true,
       "isPaid": false,
-      "needsBooking": true,
+      "needsBooking": false,
       "isOutdoor": false,
       "weatherSensitive": false,
       "scheduleType": "ongoing",
@@ -217,20 +217,8 @@ window.__KID_EVENTS_DATA__ = {
       },
       "specialDates": [
         {
-          "date": "2026-12-05",
-          "note": "寶寶聖誕同樂日（須網上報名）"
-        },
-        {
-          "date": "2026-12-06",
-          "note": "寶寶聖誕同樂日（須網上報名）"
-        },
-        {
-          "date": "2026-12-12",
-          "note": "寶寶聖誕同樂日（須網上報名）"
-        },
-        {
-          "date": "2026-12-13",
-          "note": "寶寶聖誕同樂日（須網上報名）"
+          "date": "2026-12-16",
+          "note": "原免費「兒童探索遊戲區」已於 2026 年 12 月 16 日結束）"
         }
       ],
       "closedWeekdays": [],
@@ -248,15 +236,15 @@ window.__KID_EVENTS_DATA__ = {
         "./official-photos/gallery-a3f1da50e25f-b63cb23a.jpg"
       ],
       "review": {
-        "verdict": "good",
-        "summary": "去過嘅親子帖都話呢度唔止得打卡，係少有真係可以畀小朋友放足電嘅商場聖誕場。",
+        "verdict": "mixed",
+        "summary": "6 米高芝麻街聖誕樹打卡依然靚；但原本家長大讚嘅免費「兒童探索遊戲區」已於 12 月 16 日結束，現時落場放電只剩須消費或會員點數換票嘅 Elmo 波波池。",
         "pros": [
-          "有投擲、滾筒過三關等遊戲區，小朋友有嘢玩",
           "6 米高芝麻街聖誕樹掛滿角色公仔，影相靚",
-          "打卡、玩樂、食嘢一次過，大細都啱"
+          "打卡、市集、食嘢一次過，商場室內落雨都行得"
         ],
         "cons": [
-          "部分禮品要消費或玩遊戲換領，去之前可以睇定換領方法"
+          "免費「兒童探索遊戲區」已於 12 月 16 日結束，而家去唔再有免費放電區",
+          "現餘 Elmo 奇趣波波池須 S+ REWARDS 會員即日電子消費滿 $300 或憑 5 點數換領遊戲證"
         ],
         "ages": "幼兒至小學初班",
         "sources": [
@@ -269,7 +257,7 @@ window.__KID_EVENTS_DATA__ = {
             "label": ""
           }
         ],
-        "checked": "2026-12-13",
+        "checked": "2026-12-20",
         "by": "parent"
       }
     },
@@ -11160,7 +11148,7 @@ window.__KID_EVENTS_DATA__ = {
       "id": "將軍澳中心-kiztopia-聖誕叢林大冒險-逾-50-米充氣障礙賽道",
       "title": "將軍澳中心 × Kiztopia「聖誕叢林大冒險」逾 50 米充氣障礙賽道",
       "tags": [
-        "免費",
+        "收費活動",
         "商場活動",
         "不限"
       ],
@@ -11173,9 +11161,9 @@ window.__KID_EVENTS_DATA__ = {
       "parking": "將軍澳中心停車場，設時租及 The Point 會員電子消費免費泊車優惠",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
-      "costAge": "免費打卡參觀，適合小朋友及一家大小（充氣障礙賽道須以商場電子消費換領門票，每日名額 200 位先到先得）",
-      "costSummary": "免費",
-      "summary": "全港首個商場障礙訓練主題逾 50 米長 U 型充氣賽道，設雪地車軚陣、胡桃夾子極速狂奔、積雪迷宮、彩色糖果小徑、近 4 米高雙軌滑梯及雪橇獨木橋 6 大體適能關卡！The Point 會員即日電子消費滿 $800 可換 10 分鐘入場票 1 張（消費滿 $100 可報名指定日子挑戰賽），室內商場落雨照放電。",
+      "costAge": "裝置免費打卡參觀；逾 50 米充氣障礙賽道須 The Point 會員即日電子消費滿 $800 換領 10 分鐘入場票 1 張（每日名額 200 位先到先得）",
+      "costSummary": "$800",
+      "summary": "全港首個商場障礙訓練主題逾 50 米長 U 型充氣賽道，設雪地車軚陣、胡桃夾子極速狂奔、積雪迷宮、彩色糖果小徑、近 4 米高雙軌滑梯及雪橇獨木橋 6 大體適能關卡！外圍可免費打卡，落場玩充氣賽道須 The Point 會員即日電子消費滿 $800 換票（消費滿 $100 可報名指定日子挑戰賽），室內商場落雨照玩。",
       "links": [
         {
           "label": "香港經濟日報地產站（將軍澳中心 × Kiztopia）",
@@ -11186,8 +11174,8 @@ window.__KID_EVENTS_DATA__ = {
       "sourceFile": "新增-2026-12-02.md",
       "isAlert": false,
       "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
+      "isFree": false,
+      "isPaid": true,
       "needsBooking": false,
       "isOutdoor": false,
       "weatherSensitive": false,

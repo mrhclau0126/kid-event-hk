@@ -1,15 +1,15 @@
 # GO KIDS HK — Complete Active Hong Kong Family & Kids Events Index
 
-> Updated: 2026-12-20T05:02:07.338Z | Active events: 283 (Total indexed: 364)
+> Updated: 2026-12-20T05:06:00.080Z | Active events: 283 (Total indexed: 364)
 > Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.
 
 ## 屯門市廣場《芝麻街》寶貝聖誕派對
 - URL: https://gokids-hk.com/event/%E5%B1%AF%E9%96%80%E5%B8%82%E5%BB%A3%E5%A0%B4-%E8%8A%9D%E9%BA%BB%E8%A1%97-%E5%AF%B6%E8%B2%9D%E8%81%96%E8%AA%95%E6%B4%BE%E5%B0%8D
-- District: 屯門 (新界西) | Fee: 免費 | Booking required
-- Dates & Times: 裝置 10:00–22:00，至 2027 年 1 月 3 日。兒童探索遊戲區：平日 13:00–20:00，週末及公眾假期 12:00–20:00。12 月 5–6 日及 12–13 日改為須網上報名的「寶寶聖誕同樂日」，不設即場報名（由 GoStudy.hk 統籌；這兩個週末常規遊戲區會暫停）
+- District: 屯門 (新界西) | Fee: 免費
+- Dates & Times: 聖誕裝置及 Elmo 奇趣波波池至 2027 年 1 月 3 日（裝置 10:00–22:00；原免費「兒童探索遊戲區」已於 2026 年 12 月 16 日結束）
 - Location: 屯門市廣場 1 樓中央廣場
 - Parking: 屯門市廣場 1 期及 3 期停車場（官方有收費及會員消費換免費時數）
-- Highlights: 芝麻街聖誕裝置及兒童探索遊戲區。由青衣沿屯門公路相對方便。
+- Highlights: 6 米高芝麻街聖誕樹、角色裝置打卡及美食市集；現場另設 Elmo 奇趣波波池（須 S+ REWARDS 消費滿 $300 或 5 點數換證）。留意原免費「兒童探索遊戲區」已於 12 月 16 日完結。
 
 ## 朗豪坊 Hello Kitty Bowtiful Christmas
 - URL: https://gokids-hk.com/event/%E6%9C%97%E8%B1%AA%E5%9D%8A-hello-kitty-bowtiful-christmas
@@ -1085,11 +1085,11 @@
 
 ## 將軍澳中心 × Kiztopia「聖誕叢林大冒險」逾 50 米充氣障礙賽道
 - URL: https://gokids-hk.com/event/%E5%B0%87%E8%BB%8D%E6%BE%B3%E4%B8%AD%E5%BF%83-kiztopia-%E8%81%96%E8%AA%95%E5%8F%A2%E6%9E%97%E5%A4%A7%E5%86%92%E9%9A%AA-%E9%80%BE-50-%E7%B1%B3%E5%85%85%E6%B0%A3%E9%9A%9C%E7%A4%99%E8%B3%BD%E9%81%93
-- District: 將軍澳 (新界東) | Fee: 免費
+- District: 將軍澳 (新界東) | Fee: $800
 - Dates & Times: 即日至2027年1月3日 12:00–20:00
 - Location: 將軍澳唐德街 9 號將軍澳中心 G/F 中庭（港鐵將軍澳站 B2 出口直達）
 - Parking: 將軍澳中心停車場，設時租及 The Point 會員電子消費免費泊車優惠
-- Highlights: 全港首個商場障礙訓練主題逾 50 米長 U 型充氣賽道，設雪地車軚陣、胡桃夾子極速狂奔、積雪迷宮、彩色糖果小徑、近 4 米高雙軌滑梯及雪橇獨木橋 6 大體適能關卡！The Point 會員即日電子消費滿 $800 可換 10 分鐘入場票 1 張（消費滿 $100 可報名指定日子挑戰賽），室內商場落雨照放電。
+- Highlights: 全港首個商場障礙訓練主題逾 50 米長 U 型充氣賽道，設雪地車軚陣、胡桃夾子極速狂奔、積雪迷宮、彩色糖果小徑、近 4 米高雙軌滑梯及雪橇獨木橋 6 大體適能關卡！外圍可免費打卡，落場玩充氣賽道須 The Point 會員即日電子消費滿 $800 換票（消費滿 $100 可報名指定日子挑戰賽），室內商場落雨照玩。
 
 ## 啟德 AIRSIDE × SOHO MARKET「抱緊暖烘烘 2026」聖誕跨年手作市集
 - URL: https://gokids-hk.com/event/%E5%95%9F%E5%BE%B7-airside-soho-market-%E6%8A%B1%E7%B7%8A%E6%9A%96%E7%83%98%E7%83%98-2026-%E8%81%96%E8%AA%95%E8%B7%A8%E5%B9%B4%E6%89%8B%E4%BD%9C%E5%B8%82%E9%9B%86
