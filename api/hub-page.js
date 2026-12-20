@@ -16,6 +16,7 @@ const {
   trimDesc,
   ALL_HUBS,
   renderHubNav,
+  renderInstallBar,
   SHARED_CSS
 } = require('./_seo-shared');
 
@@ -252,6 +253,7 @@ ${safeJsonLd(jsonLd)}
     <span class="footer-links"><a href="/">主頁月曆</a><a href="/weekend">今個週末</a><a href="/free">免費活動</a><a href="/events">全部活動目錄</a></span>
     <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
   </footer>
+  ${renderInstallBar(isEn)}
 </body>
 </html>`;
 

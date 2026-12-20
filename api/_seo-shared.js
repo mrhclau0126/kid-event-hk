@@ -777,10 +777,100 @@ h1 {
   flex-wrap: wrap;
   gap: var(--space-4);
 }
+.seo-install-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 90;
+  max-width: 440px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(42, 31, 22, 0.14);
+}
+.seo-install-bar[hidden] { display: none; }
+.seo-install-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+.seo-install-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+.seo-install-copy strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seo-install-copy span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seo-install-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.seo-install-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
 @media (max-width: 640px) {
   .card { padding: var(--space-4); }
   .topbar-inner { flex-wrap: wrap; }
+  .site-footer { padding-bottom: 88px; }
 }`;
+
+function renderInstallBar(isEn) {
+  const href = isEn ? '/?install=1&from=seo&lang=en' : '/?install=1&from=seo';
+  const title = isEn ? 'Add GO KIDS HK to Home Screen' : '裝 GO KIDS HK 落手機主畫面';
+  const sub = isEn ? 'Free Web App · Daily HK family events' : '免費免 App Store・隨時睇全港親子活動';
+  const cta = isEn ? 'Install' : '立即安裝';
+  const closeLabel = isEn ? 'Dismiss' : '暫時唔使';
+  return `<div class="seo-install-bar" id="seoInstallBar" role="region" aria-label="${esc(title)}" hidden>
+    <img class="seo-install-icon" src="/icon-192.png?v=3" alt="" width="38" height="38" aria-hidden="true">
+    <div class="seo-install-copy"><strong>${esc(title)}</strong><span>${esc(sub)}</span></div>
+    <a class="seo-install-cta" href="${href}">${esc(cta)}</a>
+    <button type="button" class="seo-install-close" id="seoInstallClose" aria-label="${esc(closeLabel)}">&times;</button>
+  </div>
+  <script>(function(){try{var k='kidEventHk.installBannerDismissed.v1';var app=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;var mob=window.matchMedia&&window.matchMedia('(max-width: 768px)').matches;var d=Number(localStorage.getItem(k)||0);if(app||!mob||(d&&Date.now()-d<7*86400000))return;var bar=document.getElementById('seoInstallBar');var btn=document.getElementById('seoInstallClose');if(!bar)return;setTimeout(function(){bar.hidden=false;},2000);if(btn)btn.addEventListener('click',function(){bar.hidden=true;try{localStorage.setItem(k,String(Date.now()));}catch(_){}});}catch(_){}})();</script>`;
+}
 
 module.exports = {
   SITE,
@@ -806,5 +896,6 @@ module.exports = {
   AREA_HUBS,
   ALL_HUBS,
   renderHubNav,
+  renderInstallBar,
   SHARED_CSS
 };

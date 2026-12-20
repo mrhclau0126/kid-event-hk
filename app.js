@@ -861,6 +861,9 @@
 
   // --- Install as app (home-screen PWA) ---
   let installPromptEvent = null;
+  let installTrackedThisSession = false;
+  const INSTALL_BANNER_DISMISS_KEY = 'kidEventHk.installBannerDismissed.v1';
+  const PWA_LAUNCH_SESSION_KEY = 'kidEventHk.pwaLaunchTracked.v1';
   const UA = navigator.userAgent || '';
   const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   const IS_ANDROID = /Android/i.test(UA);
@@ -873,13 +876,107 @@
     : /WhatsApp/i.test(UA) ? 'WhatsApp'
     : '';
 
+  function getInstallPlatformTag() {
+    if (IN_APP_NAME) return `inapp_${IN_APP_NAME.toLowerCase()}`;
+    if (installPromptEvent) return IS_ANDROID ? 'android_native' : 'desktop_native';
+    if (IS_IOS) return 'ios_safari';
+    if (IS_ANDROID) return 'android_web';
+    return 'desktop_web';
+  }
+
   function isRunningAsApp() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
+  function recordInstallConversion(via) {
+    if (installTrackedThisSession) return;
+    installTrackedThisSession = true;
+    trackView('install', `${via || 'prompt'}:${getInstallPlatformTag()}`);
+  }
+
+  function isInstallBannerDismissed() {
+    try {
+      const ts = Number(localStorage.getItem(INSTALL_BANNER_DISMISS_KEY) || 0);
+      return Boolean(ts && Date.now() - ts < 7 * 86400000);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function hideInstallBanner() {
+    const bar = document.getElementById('installBanner');
+    if (bar) bar.hidden = true;
+  }
+
+  function dismissInstallBanner() {
+    hideInstallBanner();
+    try {
+      localStorage.setItem(INSTALL_BANNER_DISMISS_KEY, String(Date.now()));
+    } catch (_) {}
+    trackFunnel('install_bar_dismiss', getInstallPlatformTag());
+  }
+
+  function updateInstallBannerCopy(reason) {
+    const titleEl = document.getElementById('installBannerTitle');
+    const subEl = document.getElementById('installBannerSub');
+    const btnEl = document.getElementById('installBannerBtn');
+    if (!titleEl || !subEl || !btnEl) return;
+    if (reason === 'after_save') {
+      titleEl.textContent = '裝落手機主畫面，隨時睇收藏';
+      subEl.textContent = installPromptEvent
+        ? '一撳即裝・免 App Store 隨時打開行程'
+        : IN_APP_NAME
+          ? `轉去 ${IS_IOS ? 'Safari' : 'Chrome'} 即可裝成手機 App`
+          : '加到主畫面，下次一撳即睇收藏活動';
+      btnEl.textContent = installPromptEvent ? '立即安裝' : IN_APP_NAME ? '去安裝' : '教學安裝';
+      return;
+    }
+    if (installPromptEvent) {
+      titleEl.textContent = '裝落手機主畫面，一撳即開';
+      subEl.textContent = '免費免 App Store・每日更新親子活動';
+      btnEl.textContent = '立即安裝';
+    } else if (IN_APP_NAME) {
+      titleEl.textContent = '裝落手機主畫面，下次唔使再搵';
+      subEl.textContent = IS_IOS
+        ? `用 ${IN_APP_NAME} 開裝唔到，一撳轉去 Safari`
+        : `用 ${IN_APP_NAME} 開裝唔到，一撳轉去 Chrome`;
+      btnEl.textContent = '去安裝';
+    } else if (IS_IOS) {
+      titleEl.textContent = '加 GO KIDS HK 到主畫面';
+      subEl.textContent = '免費 Web App・全螢幕隨時睇週末活動';
+      btnEl.textContent = '教學安裝';
+    } else {
+      titleEl.textContent = '裝落手機主畫面，一撳即開';
+      subEl.textContent = '免費免 App Store・每日更新親子活動';
+      btnEl.textContent = '立即安裝';
+    }
+  }
+
+  let installBannerTrackedThisSession = false;
+  function maybeShowInstallBanner(reason) {
+    const bar = document.getElementById('installBanner');
+    if (!bar || isRunningAsApp() || isInstallBannerDismissed()) return;
+    // Do not overlap with syncNudge or open modals.
+    const syncNudge = document.getElementById('syncNudge');
+    if (syncNudge && !syncNudge.hidden) return;
+    const installModal = document.getElementById('installBackdrop');
+    if (installModal && !installModal.hidden) return;
+    const isMobileDevice = IS_IOS || IS_ANDROID || Boolean(IN_APP_NAME);
+    if (!isMobileDevice && !installPromptEvent) return;
+    updateInstallBannerCopy(reason);
+    const wasHidden = bar.hidden;
+    bar.hidden = false;
+    if (wasHidden && !installBannerTrackedThisSession) {
+      installBannerTrackedThisSession = true;
+      trackFunnel('install_bar_show', `${reason || 'landing'}:${getInstallPlatformTag()}`);
+    }
+  }
+
   function updateInstallButton() {
     const btn = document.getElementById('installAppBtn');
-    if (btn) btn.hidden = isRunningAsApp();
+    const running = isRunningAsApp();
+    if (btn) btn.hidden = running;
+    if (running) hideInstallBanner();
   }
 
   function installSteps(steps) {
@@ -1001,10 +1098,12 @@
     body.innerHTML = html;
   }
 
-  function openInstallModal() {
+  function openInstallModal(source) {
     renderInstallModalBody();
+    hideInstallBanner();
     const b = document.getElementById('installBackdrop');
     if (b) b.hidden = false;
+    trackFunnel('install_modal', `${source || 'topbar'}:${getInstallPlatformTag()}`);
   }
 
   function closeInstallModal() {
@@ -1014,7 +1113,7 @@
     return true;
   }
 
-  async function runInstallPrompt() {
+  async function runInstallPrompt(source) {
     const ev = installPromptEvent;
     if (!ev) return;
     installPromptEvent = null;
@@ -1023,8 +1122,9 @@
       const choice = await ev.userChoice;
       if (choice && choice.outcome === 'accepted') {
         closeInstallModal();
+        hideInstallBanner();
         showToast('裝好喇，喺主畫面搵 GO KIDS HK');
-        trackView('install');
+        recordInstallConversion(source || 'prompt');
       } else {
         renderInstallModalBody();
       }
@@ -1033,20 +1133,43 @@
 
   function initInstallApp() {
     updateInstallButton();
+    if (isRunningAsApp()) {
+      try {
+        if (!sessionStorage.getItem(PWA_LAUNCH_SESSION_KEY)) {
+          sessionStorage.setItem(PWA_LAUNCH_SESSION_KEY, '1');
+          trackView('pwa_launch', IS_IOS ? 'ios' : IS_ANDROID ? 'android' : 'desktop');
+        }
+      } catch (_) {}
+    }
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       installPromptEvent = e;
       const b = document.getElementById('installBackdrop');
       if (b && !b.hidden) renderInstallModalBody();
+      const bar = document.getElementById('installBanner');
+      if (bar && !bar.hidden) {
+        updateInstallBannerCopy('native_ready');
+      } else if (!isRunningAsApp() && !isInstallBannerDismissed()) {
+        clearTimeout(initInstallApp._barTimer);
+        initInstallApp._barTimer = setTimeout(() => maybeShowInstallBanner('native_ready'), 2500);
+      }
     });
     window.addEventListener('appinstalled', () => {
       installPromptEvent = null;
       updateInstallButton();
+      hideInstallBanner();
+      recordInstallConversion('appinstalled');
     });
     document.getElementById('installAppBtn')?.addEventListener('click', () => {
-      if (installPromptEvent) runInstallPrompt();
-      else openInstallModal();
+      if (installPromptEvent) runInstallPrompt('topbar');
+      else openInstallModal('topbar');
     });
+    document.getElementById('installBannerBtn')?.addEventListener('click', () => {
+      trackFunnel('install_bar_click', getInstallPlatformTag());
+      if (installPromptEvent) runInstallPrompt('bar');
+      else openInstallModal('bar');
+    });
+    document.getElementById('installBannerClose')?.addEventListener('click', dismissInstallBanner);
     document.getElementById('closeInstallBtn')?.addEventListener('click', closeInstallModal);
     const backdrop = document.getElementById('installBackdrop');
     backdrop?.addEventListener('click', async (e) => {
@@ -1055,7 +1178,7 @@
         return;
       }
       if (e.target.closest('[data-install-now]')) {
-        runInstallPrompt();
+        runInstallPrompt('modal');
         return;
       }
       if (e.target.closest('[data-install-copy]')) {
@@ -1070,15 +1193,24 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeInstallModal();
     });
-    // Arrived from the "open in Chrome" link: show the guide again (installing still needs a tap).
+    // Arrived from the "open in Chrome" link or SEO install strip: open guide / prompt directly.
+    let explicitInstallParam = false;
     try {
       const url = new URL(window.location.href);
       if (url.searchParams.get('install') === '1' && !isRunningAsApp()) {
+        explicitInstallParam = true;
+        const fromSrc = url.searchParams.get('from') || 'link';
         url.searchParams.delete('install');
+        url.searchParams.delete('from');
         history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-        setTimeout(openInstallModal, 1200);
+        trackFunnel('install_entry', `${fromSrc}:${getInstallPlatformTag()}`);
+        setTimeout(() => openInstallModal(fromSrc), 900);
       }
     } catch (_) {}
+    // Mobile web visitors (not yet installed, not recently dismissed): show quiet bottom install bar after 2.5s.
+    if (!explicitInstallParam && !isRunningAsApp() && !isInstallBannerDismissed() && (IS_IOS || IS_ANDROID || IN_APP_NAME)) {
+      initInstallApp._barTimer = setTimeout(() => maybeShowInstallBanner('landing'), 2500);
+    }
   }
 
   function showToast(msg) {
@@ -2826,6 +2958,7 @@
     clearTimeout(maybeShowSyncNudge._t);
     maybeShowSyncNudge._t = setTimeout(() => {
       if (state.user || state.savedIds.size < 2) return;
+      hideInstallBanner();
       trackFunnel('sync_nudge', String(state.savedIds.size));
       bar.hidden = false;
     }, 3000);
@@ -2878,6 +3011,9 @@
       }
       saveBookmarks();
       renderAll();
+      if (state.savedIds.has(eventId) && state.savedIds.size === 1) {
+        setTimeout(() => maybeShowInstallBanner('after_save'), 3100);
+      }
       if (!user) maybeShowSyncNudge();
     } finally {
       savesInFlight.delete(eventId);
