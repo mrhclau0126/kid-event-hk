@@ -119,7 +119,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-20T05:06:00.080Z"
+    "syncedAt": "2026-12-20T08:33:54.256Z"
   },
   "events": [
     {
@@ -15199,7 +15199,7 @@ window.__KID_EVENTS_DATA__ = {
       "parking": "東九文化中心不設公眾停車場，駕車可泊鄰近德福廣場、淘大商場或牛頭角下邨時租停車場",
       "parkingLevel": "confirmed",
       "parkingShort": "設商場／場地停車場",
-      "costAge": "免費（須預先於 art-mate 網上登記免費門票）；適合 3 歲或以上人士",
+      "costAge": "免費（2026/12/20 實測：art-mate 普通座位已滿額，僅餘 1 個輪椅席）；適合 3 歲或以上人士",
       "costSummary": "免費",
       "summary": "由東涌天主教學校室樂合唱團、手鈴隊及手鐘隊於全新東九文化中心樂館獻藝，帶來充滿聖誕氣息的合家歡合唱及手鈴演奏會，免費入場且交通便利",
       "links": [
