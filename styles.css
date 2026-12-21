@@ -8081,8 +8081,15 @@ body.is-plan-dragging {
 }
 
 .mini-cal-modal {
-  max-width: 390px;
+  max-width: 400px;
   width: calc(100vw - 24px);
+  background-color: var(--surface);
+}
+
+.mini-cal-day.is-past {
+  opacity: 0.34;
+  cursor: default;
+  pointer-events: none;
 }
 
 .mini-cal-body {

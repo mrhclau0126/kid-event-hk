@@ -7644,15 +7644,17 @@
       const dow = dt.getDay();
       const isWk = dow === 0 || dow === 6;
       const isToday = iso === todayIso;
+      const isPast = iso < todayIso;
       const isSelected = iso === activeIso;
-      const datedCount = getDayBucket(iso, baseEvents).dated.filter((e) => !e.event.isAlert).length;
+      const datedCount = isPast ? 0 : getDayBucket(iso, baseEvents).dated.filter((e) => !e.event.isAlert).length;
       const cls = ['mini-cal-day'];
       if (!inMonth) cls.push('is-out');
+      if (isPast) cls.push('is-past');
       if (isWk) cls.push('is-wk');
       if (isToday) cls.push('is-today');
       if (isSelected) cls.push('is-selected');
       cells.push(
-        `<button type="button" class="${cls.join(' ')}" data-mini-cal-day="${iso}" aria-pressed="${isSelected}" aria-label="${esc(`${dt.getMonth() + 1}月${dt.getDate()}日，${datedCount} 項限定活動`)}">` +
+        `<button type="button" class="${cls.join(' ')}" data-mini-cal-day="${iso}"${isPast ? ' disabled' : ''} aria-pressed="${isSelected}" aria-label="${esc(`${dt.getMonth() + 1}月${dt.getDate()}日，${datedCount} 項限定活動`)}">` +
           `<span class="mini-cal-num">${dt.getDate()}</span>` +
           (datedCount > 0 ? `<span class="mini-cal-badge"><span class="mini-cal-dot" aria-hidden="true"></span>${datedCount}</span>` : '') +
         `</button>`
