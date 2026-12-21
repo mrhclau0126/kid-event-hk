@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:20:00+08:00",
+  "updatedAt": "2026-12-21T16:20:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -255,6 +255,32 @@
         "official-photos/20261130-timessquare-santa.jpg",
         "official-photos/gallery-6b56421a4a57-d346af5a.jpg",
         "official-photos/miffy-hysan-1.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "theme": "今朝新上架：跨年到新年 8 個親子節目（6 個免費）｜FB Reel dec21-nye-newyear-new-finds 18:00＋IG 4 圖 editorial carousel dec21-nye-newyear 18:30（anti-spam：≤5 圖、0 @、3 hashtag）；測試週冇出 Threads",
+      "channels": [
+        "facebook",
+        "instagram"
+      ],
+      "scheduledTime": "2026-12-21T18:00:00+08:00",
+      "instagramScheduledTime": "2026-12-21T18:30:00+08:00",
+      "images": [
+        "official-photos/pchurch-fanling-soul-christmas-2026.jpg",
+        "official-photos/hk-nye-countdown-2027.jpg",
+        "official-photos/20261221-hk-dragon-lion-2027.jpg",
+        "official-photos/hkscm-biodiversity-jan-2027.jpg",
+        "official-photos/hkscm-mya-mora-ocean-2027.jpg",
+        "official-photos/tiny-steam-factory-kaitak.jpg",
+        "official-photos/20261221-hk-cny-flower-market-2027.jpg",
+        "official-photos/20261221-hk-cny-fireworks-2027.jpg"
+      ],
+      "instagramImages": [
+        "official-photos/hk-nye-countdown-2027.jpg",
+        "official-photos/20261221-hk-dragon-lion-2027.jpg",
+        "official-photos/20261221-hk-cny-flower-market-2027.jpg",
+        "official-photos/20261221-hk-cny-fireworks-2027.jpg"
       ]
     }
   ]

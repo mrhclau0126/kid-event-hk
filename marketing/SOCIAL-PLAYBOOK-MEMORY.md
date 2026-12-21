@@ -376,3 +376,17 @@
 - **逢星期一 10:00** 每日對數加 weekly rollup（上週每帖讀數表、milestone 中位數、新追蹤、下週日程）。
 - Bio 連結：Threads `/go/th-bio`、IG `/go/ig-bio`（要 Gilbert 手機貼）。
 - **一日 5 轉（Gilbert 2026-12-19）**：10:00 Muse 對數、13:00 準備聽日帖、16:30 出帖前 QA、19:30 最後 check、22:30 晚間覆盤。詳情同跨 thread 規則喺 vault 31 §12F。
+
+## 2026-12-21 新規則（Fable 記）
+
+- **IG Anti-Spam 規範（Gilbert 2026-12-21 朝喺主管 thread：「ok, 做antispam」；由 12/21 起）**：① 每帖 **0–1 個 @mention**（唔再一帖 tag 4–5 個場地，地點寫中文名）；② 經 Buffer 發嘅 carousel **≤5 張圖**，caption 簡短口語，唔寫 8 點式編號長清單、唔放裸網址、hashtag ≤3；③ 本週至少 1 條 carousel 用 Meta Business Suite／手機原生發（要 Gilbert 配合）做對照；④ Buffer 報 `potential spam` → 先開公開 IG 核對，已出街就喺 Queue 刪殘留，**永遠唔撳 Retry**。背景：12/13、12/18、12/19 三條 carousel 全部出咗街但 API 報 spam，12/14–17 嘅 Reel 零報錯。
+- **下載＝conversion KPI（Gilbert 2026-12-20 晚喺主管 thread：「每一個下載都算一個conversion吧，as kpi」）**：網站已加底部安裝條＋`pwa_launch` 追蹤（主管 156d44b；Android `install` 基線 27）。weekly rollup 要報下載數。
+- **Threads 清單帖唔好做「零點擊帖」**（主管 12/20 數據）：正文唔好將時間、人數、細節全部寫晒；留一個真實撳入理由（報名連結、完整時間表、泊車放清單頁）。art-mate／要留位嘅活動出帖當日要入到選位層睇仲有冇位。每個叫人出門嘅帖加一句天氣貼士（凍著衫、熱帶水、落雨帶遮）。
+
+## 2026-12-21 16:00 巡檢（Fable 記）
+
+- 數據：FB Reel 12/20 **26 Imp・17 Reach**；IG 12/18 9 圖純相 **22 Views・1 Save・1 Share**；IG 12/19 editorial 第一輯 **16 Views・5 Reach**、0 Save；全部 Clicks 0；Buffer Queue 冇失敗卡。
+- 今日出：FB Reel 18:00 `dec21-nye-newyear-new-finds`（跨年到新年 8 個、6 個免費）；IG 18:30 `ig-editorial/dec21-nye-newyear`（4 張圖、0 個 @、3 個 hashtag）；Threads 冇出（測試週）。文案喺 `marketing/posts-1221/`。
+- **有傳媒水印嘅圖唔用**（YOHO Zoofari Park 張相有 am730 水印 → 成個活動今次冇出，要搵商場自己嘅相）。
+- **有字海報唔好原張上 v2 卡**：左上 logo、右上免費牌、右下 Smiley 都會遮字。做法：縮細放中間、背景用海報自己嘅圖案模糊（例：`_remote_cache/pchurch-soul-christmas-crop.jpg`），或者裁到淨返冇字嘅主體（例：`hk-dragon-lion-2027-crop.jpg`）。卡片相位比例約 1.42:1。
+- IG editorial 封面嘅「往右掃」字句而家可以逐帖改（`build_dec21_nye.py` 用 `cfg["cue"]`）。
