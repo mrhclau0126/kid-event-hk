@@ -7840,7 +7840,8 @@
 
       const kindBtn = e.target.closest('[data-kind-filter]');
       if (kindBtn) {
-        state.kindFilter = kindBtn.dataset.kindFilter;
+        const nextKind = kindBtn.dataset.kindFilter;
+        state.kindFilter = state.kindFilter === nextKind ? 'all' : nextKind;
         renderAll();
         return;
       }

@@ -55,7 +55,7 @@
     '全頁篩選': 'Full filter view', '冇限定活動': 'No limited events', '冇長駐展覽': 'No ongoing shows', '今日最後': 'Last day',
     '活動概覽': 'Event Overview', '活動亮點': 'Highlights', '主打體驗': 'What to expect', '費用與名額': 'Price & booking', '泊車與貼士': 'Parking & tips',
     // Kinds
-    '限定': 'Limited', '特別場次': 'Special session', '長駐': 'Ongoing', '限定活動': 'Limited', '長駐展覽': 'Ongoing',
+    '限定': 'Limited', '特別場次': 'Special session', '長駐': 'Ongoing', '限定活動': 'Limited', '長駐展覽': 'Ongoing', '限時': 'Limited', '長期': 'Ongoing', '篩選': 'Filter', '費用': 'Cost', '類型': 'Type',
     '限定日期': 'Limited dates', '長駐檔期': 'Ongoing run', '只此一日': 'One day only', '最後一日': 'Last day', '長駐展覽特別場次': 'Special sessions at ongoing exhibitions',
     '長駐最後一日': 'Ongoing — last day', '長駐展覽最後一日': 'Ongoing exhibitions — last day', '今日係最後一日': 'Last day today',
     '長駐展覽今日完': 'Ongoing exhibition ends today', '限定活動（過咗就冇）': 'Limited events (gone after this)', '待確認': 'To be confirmed',

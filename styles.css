@@ -980,7 +980,31 @@ a:hover {
   color: var(--ink-3);
   white-space: nowrap;
   flex-shrink: 0;
+  min-width: 28px;
   padding-right: 2px;
+}
+
+.filter-chip-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.chip[data-price-filter="free"] svg {
+  color: var(--green);
+}
+
+.chip[data-price-filter="free"].is-active {
+  border-color: var(--green);
+  background-color: var(--green-soft, rgba(22, 132, 92, 0.1));
+  color: var(--green);
+}
+
+.chip[data-kind-filter="ongoing"].is-active {
+  border-color: var(--green);
+  background-color: var(--green-soft, rgba(22, 132, 92, 0.1));
+  color: var(--green);
 }
 
 .filter-row-sep {
@@ -5485,13 +5509,6 @@ body.has-lightbox {
   padding: var(--space-3);
 }
 
-.toolbar.is-in-map .kind-filter {
-  order: 4;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-}
-
 /* Result count + reset row removed from view (the active-filter bar still offers 重設全部篩選) */
 .toolbar-meta {
   display: none;
@@ -5702,12 +5719,6 @@ body.has-lightbox {
 }
 
 @media (max-width: 960px) {
-  .kind-filter {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-  }
-
   .filter-controls-row {
     flex-direction: column;
     align-items: stretch;
