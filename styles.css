@@ -6054,7 +6054,7 @@ body.has-lightbox {
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     background-color: var(--surface);
     border-top: 1px solid var(--border);
     padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
@@ -7936,109 +7936,77 @@ body.is-plan-dragging {
   gap: 6px;
 }
 
-.day-split-lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
-}
-
-.day-col {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg);
-  overflow: hidden;
-}
-
-.day-col-head {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 8px;
-  background-color: var(--surface-raised);
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-.day-col-count {
-  margin-left: auto;
+.day-total-count {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-3);
 }
 
-.day-col-scroll {
+.day-single-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 6px;
-  max-height: 430px;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  max-height: 520px;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 4px;
 }
 
-.day-col-empty {
-  font-size: 12px;
-  color: var(--ink-3);
-  padding: 12px 4px;
-  text-align: center;
-}
-
-.day-split-lists .fortnight-ev-btn {
-  padding: 7px 6px;
-  gap: 6px;
+.day-single-list .fortnight-ev-btn {
+  padding: 9px 10px;
+  gap: 10px;
   align-items: flex-start;
   background-color: var(--surface);
   border-color: var(--border);
 }
 
-.day-split-lists .fortnight-ev-btn.is-ongoing {
+.day-single-list .fortnight-ev-btn.is-ongoing {
   border-left: 3px solid var(--green);
 }
 
-.day-split-lists .fortnight-ev-btn.is-ending {
+.day-single-list .fortnight-ev-btn.is-ending {
   border-left: 3px solid var(--amber);
   background-color: var(--amber-soft);
 }
 
-.day-split-lists .fortnight-ev-thumb {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+.day-single-list .fortnight-ev-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   flex-shrink: 0;
 }
 
-.day-split-lists .fortnight-ev-title {
-  font-size: 12.5px;
-  line-height: 1.3;
+.day-single-list .fortnight-ev-title {
+  font-size: 14px;
+  line-height: 1.35;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
-.day-split-lists .fortnight-ev-sub {
-  font-size: 11px;
-  line-height: 1.25;
+.day-single-list .fortnight-ev-sub {
+  font-size: 12px;
+  line-height: 1.3;
 }
 
-.day-split-lists .kind-line {
-  gap: 3px;
+.day-single-list .kind-line {
+  gap: 4px;
   margin-bottom: 2px;
 }
 
-.day-split-lists .kind-pill {
-  font-size: 10px;
-  padding: 1px 5px;
+.day-single-list .kind-pill {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+.kind-pill.is-ongoing {
+  background-color: var(--green-soft, rgba(22, 132, 92, 0.12));
+  color: var(--green);
 }
 
 .kind-pill.is-ending {
@@ -8046,35 +8014,38 @@ body.is-plan-dragging {
   color: var(--ink-on-accent);
 }
 
-/* On wide 7-column desktop grid (>1180px), each day column is ~165px wide so stack the two scrollable columns vertically */
+.day-col-empty {
+  font-size: 13px;
+  color: var(--ink-3);
+  padding: 18px 8px;
+  text-align: center;
+}
+
 @media (min-width: 1181px) {
-  .day-split-lists {
-    grid-template-columns: minmax(0, 1fr);
+  .day-single-list {
+    max-height: 440px;
+    gap: 6px;
   }
 
-  .day-col-scroll {
-    max-height: 220px;
+  .day-single-list .fortnight-ev-btn {
+    padding: 7px 6px;
+    gap: 6px;
+  }
+
+  .day-single-list .fortnight-ev-thumb {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+  }
+
+  .day-single-list .fortnight-ev-title {
+    font-size: 12.5px;
   }
 }
 
 @media (max-width: 420px) {
-  .day-split-lists {
-    gap: 6px;
-  }
-
-  .day-col-scroll {
-    padding: 5px;
-    gap: 5px;
-    max-height: 410px;
-  }
-
-  .day-split-lists .fortnight-ev-thumb {
-    width: 26px;
-    height: 26px;
-  }
-
-  .day-split-lists .fortnight-ev-title {
-    font-size: 12px;
+  .day-single-list {
+    max-height: 480px;
   }
 }
 

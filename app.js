@@ -2123,10 +2123,9 @@
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
     const view = params.get('view');
-    if (view === 'directory' || view === 'weekends') {
+    if (view === 'weekends') {
       state.view = 'calendar';
-      state.exploreMode = 'list';
-    } else if (['calendar', 'plan', 'map'].includes(view)) {
+    } else if (['calendar', 'directory', 'plan', 'map'].includes(view)) {
       state.view = view;
     }
     const tab = params.get('tab');
@@ -2195,7 +2194,7 @@
     if (!authReady && hasPendingAuthCallbackInUrl()) return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
-    if (state.view === 'calendar' && state.exploreMode === 'list') params.set('tab', 'list');
+    if (state.view === 'directory' && state.exploreMode === 'list') params.set('tab', 'list');
     if (state.calMode !== '7days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
     if (state.kindFilter !== 'all') params.set('kind', state.kindFilter);
@@ -3789,7 +3788,7 @@
     if (activeBar && activeSummary) {
       activeBar.hidden = true;
       if (jumpDirBtn) {
-        jumpDirBtn.hidden = !hasFilterActive || state.exploreMode === 'list';
+        jumpDirBtn.hidden = !hasFilterActive || (state.view === 'directory' && state.exploreMode === 'list');
       }
       if (hasFilterActive) {
         const filterNames = {
@@ -3828,9 +3827,7 @@
     renderSyncUi();
 
     document.querySelectorAll('[data-view]').forEach((btn) => {
-      const active =
-        btn.dataset.view === state.view ||
-        (btn.dataset.navGroup === 'activities' && (state.view === 'calendar' || state.view === 'weekends' || state.view === 'directory'));
+      const active = btn.dataset.view === state.view;
       btn.classList.toggle('is-active', active);
       if (btn.getAttribute('role') === 'tab') {
         btn.setAttribute('aria-selected', String(active));
@@ -4459,6 +4456,9 @@
     return hour >= 17;
   }
   function getDecideDays() {
+    if (state.dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(state.dateFilter)) {
+      return [state.dateFilter];
+    }
     const today = getTodayIso();
     const { sat, sun } = getCurrentWeekend();
     const weekendDays = isDecideNextWeekend() ? [addDays(sat, 7), addDays(sun, 7)] : [sat, sun].filter((d) => d >= today);
@@ -4755,9 +4755,9 @@
               <button type="button" class="${cls.join(' ')}" data-open-event="${esc(ev.id)}" title="${esc(ev.title)}" aria-label="${esc(`${isEnding ? '長駐最後一日' : '長駐展覽'}：${ev.title}`)}">
                 ${renderEventPhoto(ev, 'fortnight-ev-thumb') || renderThumbPlaceholder(ev, 'fortnight-ev-thumb')}
                 <span class="fortnight-ev-copy">
-                  ${isEnding ? '<span class="kind-line"><span class="kind-pill is-ending">今日最後</span></span>' : ''}
+                  <span class="kind-line"><span class="kind-pill ${isEnding ? 'is-ending' : 'is-ongoing'}">${isEnding ? '今日最後' : '長期'}</span></span>
                   <span class="fortnight-ev-title">${esc(ev.title)}</span>
-                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 22))}</span>` : ''}
+                  ${subText ? `<span class="fortnight-ev-sub">${esc(subText.slice(0, 36))}</span>` : ''}
                 </span>
               </button>
             `;
@@ -4775,6 +4775,8 @@
             : '';
 
         const wkShort = WEEKDAYS_ZH[dow].replace('星期', '週');
+        const totalDayCount = bucket.dated.length + orderedOngoing.length;
+        const combinedListHtml = `${eventsHtml}${ongoingHtml}${upcomingHtml}`;
 
         cellsHtml.push(`
           <div class="${classes.join(' ')}" role="gridcell" data-select-date="${iso}" tabindex="0" aria-selected="${isSelected}" aria-label="${esc(dayCountLabel(iso, bucket))}">
@@ -4782,34 +4784,15 @@
               <div class="day-date-head">
                 <span class="day-num">${dt.getMonth() + 1}/${dt.getDate()}</span>
                 <span class="day-wk-tag">${wkShort}</span>
+                <span class="day-total-count">${totalDayCount} 項</span>
               </div>
               <div class="day-top-right">
                 ${planBadge}
                 <button type="button" class="day-foot-btn" data-day-sheet="${iso}" data-day-tab="${bucket.dated.length ? 'limited' : 'ongoing'}">全頁篩選</button>
               </div>
             </div>
-            <div class="day-split-lists">
-              <div class="day-col is-limited-col">
-                <div class="day-col-head">
-                  <span class="kind-swatch is-limited" aria-hidden="true"></span>
-                  <span>限定</span>
-                  <span class="day-col-count">${bucket.dated.length}</span>
-                </div>
-                <div class="day-col-scroll">
-                  ${eventsHtml || '<span class="day-col-empty">冇限定活動</span>'}
-                  ${upcomingHtml}
-                </div>
-              </div>
-              <div class="day-col is-ongoing-col">
-                <div class="day-col-head">
-                  <span class="kind-swatch is-ongoing" aria-hidden="true"></span>
-                  <span>長駐</span>
-                  <span class="day-col-count">${orderedOngoing.length}</span>
-                </div>
-                <div class="day-col-scroll">
-                  ${ongoingHtml || '<span class="day-col-empty">冇長駐展覽</span>'}
-                </div>
-              </div>
+            <div class="day-single-list">
+              ${combinedListHtml || '<span class="day-col-empty">呢日暫時冇符合篩選嘅活動</span>'}
             </div>
           </div>
         `);
@@ -7623,16 +7606,15 @@
     if (decideLandingEl && state.view !== 'calendar') decideLandingEl.hidden = true;
     if (state.view === 'calendar') {
       renderWeekendTicket(filtered);
+    } else if (state.view === 'weekends') {
+      renderWeekendView(filtered);
+    } else if (state.view === 'directory') {
       if (state.exploreMode === 'list') {
         renderDirectoryView(filtered);
       } else {
         renderCalendarGrid(filtered);
         renderAgendaPane(filtered);
       }
-    } else if (state.view === 'weekends') {
-      renderWeekendView(filtered);
-    } else if (state.view === 'directory') {
-      renderDirectoryView(filtered);
     } else if (state.view === 'plan') {
       renderPlanView();
     } else if (state.view === 'map') {
@@ -7735,11 +7717,7 @@
 
     function switchView(nextView) {
       if (!nextView) return;
-      let targetView = nextView;
-      if (nextView === 'directory' || nextView === 'weekends') {
-        targetView = 'calendar';
-        state.exploreMode = 'list';
-      }
+      const targetView = nextView === 'weekends' ? 'calendar' : nextView;
       const prevView = state.view;
       state.view = targetView;
       if (prevView !== targetView) {
@@ -7752,7 +7730,7 @@
         return;
       }
       renderAll();
-      if (targetView === 'calendar') {
+      if (targetView === 'directory') {
         const anchor = document.getElementById('exploreModeBar') || document.querySelector('.calendar-pane');
         if (anchor) {
           const topbar = document.querySelector('.topbar');
@@ -7761,6 +7739,9 @@
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
         }
+      } else if (targetView === 'calendar') {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
     }
 
@@ -8063,7 +8044,7 @@
         state.dateFilter = '';
         const [y, m] = d.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
-        state.view = 'calendar';
+        state.view = 'directory';
         state.exploreMode = 'calendar';
         state.activeEventId = null;
         renderDetailDrawer();
