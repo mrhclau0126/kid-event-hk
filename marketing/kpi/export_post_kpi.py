@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""
+Hourly zero-AI KPI exporter for GO KIDS HK.
+Queries Supabase (read-only via Supabase CLI) and writes clean aggregated metrics
+(no secrets, no PII, no visitor IDs) to marketing/kpi/post-kpi.json.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HKT = timezone(timedelta(hours=8))
+SUPABASE_REF = "kzffxoaqjexgelhhhmyq"
+WINDOW_DAYS = 14
+CRAWLER_BURST_SECONDS = 120
+KNOWN_INTERNAL_VISITOR_IDS = {
+    "2392209a-3641-4ee8-9f86-6b7ed8e9c995",  # Verified internal QA desktop browser
+}
+
+REPO_DIR = Path(__file__).resolve().parents[2]
+OUT_PATH = REPO_DIR / "marketing" / "kpi" / "post-kpi.json"
+
+
+def run_supabase_sql(sql: str) -> list[dict]:
+    """Execute a single-line read-only SQL query via Supabase CLI and parse rows."""
+    clean_sql = " ".join(line.strip() for line in sql.splitlines() if line.strip())
+    npx_bin = "npx.cmd" if os.name == "nt" else "npx"
+    cmd = [
+        npx_bin,
+        "--yes",
+        "supabase",
+        "db",
+        "query",
+        f"--remote={SUPABASE_REF}",
+        "--read-only",
+        clean_sql,
+    ]
+    run_kwargs = dict(
+        cwd=str(REPO_DIR),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=90,
+        check=False,
+    )
+    if os.name == "nt" and hasattr(subprocess, "CREATE_NO_WINDOW"):
+        run_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+    proc = subprocess.run(cmd, **run_kwargs)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Supabase CLI failed (exit {proc.returncode}): {(proc.stderr or proc.stdout).strip()[:400]}"
+        )
+    stdout = proc.stdout
+    json_start = stdout.find("{")
+    if json_start < 0:
+        raise RuntimeError(f"Unexpected Supabase output: {stdout[:300]}")
+    payload = json.loads(stdout[json_start:])
+    return payload.get("rows", [])
+
+
+def parse_hkt_ts(ts_str: str) -> datetime:
+    """Parse PostgreSQL timestamp string (already AT TIME ZONE 'Asia/Hong_Kong')."""
+    s = ts_str.strip().replace("T", " ")
+    if "." in s:
+        base, frac = s.split(".", 1)
+        frac = (frac[:6]).ljust(6, "0")
+        dt = datetime.strptime(f"{base}.{frac}", "%Y-%m-%d %H:%M:%S.%f")
+    else:
+        dt = datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
+    return dt.replace(tzinfo=HKT)
+
+
+def is_campaign_key(ref: str) -> bool:
+    """Keys that experience Meta/Buffer publish-burst link-preview crawlers."""
+    low = ref.lower()
+    return (
+        low.startswith("threads｜")
+        or low.startswith("facebook｜")
+        or low.startswith("instagram｜")
+        or "th-" in low
+        or "fb-" in low
+        or "ig-" in low
+    )
+
+
+def score_post(human_uv: int) -> str:
+    if human_uv >= 7:
+        return "好"
+    if human_uv >= 3:
+        return "及格"
+    if human_uv == 2:
+        return "偏低"
+    return "失敗"
+
+
+def main() -> int:
+    now_hkt = datetime.now(HKT)
+    today_hkt = now_hkt.date()
+    start_date_hkt = today_hkt - timedelta(days=WINDOW_DAYS)
+    start_utc_iso = (
+        datetime(start_date_hkt.year, start_date_hkt.month, start_date_hkt.day, tzinfo=HKT)
+        .astimezone(timezone.utc)
+        .strftime("%Y-%m-%d %H:%M:%S+00")
+    )
+
+    # 1. Social/campaign landing rows over the last 14+ days
+    social_rows = run_supabase_sql(
+        f"""
+        SELECT
+          referrer_host,
+          visitor_id,
+          is_mobile,
+          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD HH24:MI:SS.US') AS hkt_ts,
+          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day
+        FROM public.kid_page_views
+        WHERE created_at >= '{start_utc_iso}'
+          AND (
+            referrer_host ILIKE 'threads｜%'
+            OR referrer_host ILIKE '%th-%'
+            OR referrer_host ILIKE '%l.threads.com%'
+            OR referrer_host ILIKE '%threads.net%'
+            OR referrer_host ILIKE '%threads.com%'
+            OR referrer_host ILIKE '%ig-bio%'
+            OR referrer_host ILIKE 'instagram｜%'
+            OR referrer_host ILIKE '%instagram.com%'
+            OR referrer_host ILIKE 'facebook｜%'
+            OR referrer_host ILIKE '%fb-%'
+            OR referrer_host ILIKE '%facebook.com%'
+          )
+        ORDER BY created_at ASC;
+        """
+    )
+
+    # 2. All cohort actions for visitors who arrived from social in this window
+    cohort_rows = run_supabase_sql(
+        f"""
+        WITH social_vis AS (
+          SELECT DISTINCT visitor_id
+          FROM public.kid_page_views
+          WHERE created_at >= '{start_utc_iso}'
+            AND (
+              referrer_host ILIKE 'threads｜%'
+              OR referrer_host ILIKE '%th-%'
+              OR referrer_host ILIKE '%l.threads.com%'
+              OR referrer_host ILIKE '%threads.net%'
+              OR referrer_host ILIKE '%threads.com%'
+              OR referrer_host ILIKE '%ig-bio%'
+              OR referrer_host ILIKE 'instagram｜%'
+              OR referrer_host ILIKE '%instagram.com%'
+              OR referrer_host ILIKE 'facebook｜%'
+              OR referrer_host ILIKE '%fb-%'
+              OR referrer_host ILIKE '%facebook.com%'
+            )
+        )
+        SELECT
+          p.visitor_id,
+          p.view,
+          to_char(p.created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day
+        FROM public.kid_page_views p
+        JOIN social_vis s ON s.visitor_id = p.visitor_id
+        WHERE p.created_at >= '{start_utc_iso}'
+          AND p.view IN ('f_list_land', 'event', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch');
+        """
+    )
+
+    # 3. Daily sitewide KPIs
+    daily_site_rows = run_supabase_sql(
+        f"""
+        SELECT
+          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
+          COUNT(DISTINCT visitor_id) AS all_uv,
+          COUNT(DISTINCT CASE WHEN view = 'open' AND is_mobile THEN visitor_id END) AS mobile_open_uv,
+          COUNT(DISTINCT CASE WHEN view = 'event' THEN visitor_id END) AS detail_uv,
+          COUNT(DISTINCT CASE WHEN view = 'install' THEN visitor_id END) AS install_uv,
+          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' THEN visitor_id END) AS pwa_launch_uv,
+          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'ios' THEN visitor_id END) AS pwa_launch_ios_uv,
+          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'android' THEN visitor_id END) AS pwa_launch_android_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_show' THEN visitor_id END) AS install_bar_show_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_click' THEN visitor_id END) AS install_bar_click_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_dismiss' THEN visitor_id END) AS install_bar_dismiss_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_save_guest' THEN visitor_id END) AS save_guest_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_save_member' THEN visitor_id END) AS save_member_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_auth_done' THEN visitor_id END) AS auth_done_uv,
+          COUNT(DISTINCT CASE WHEN referrer_host ILIKE '%google%' THEN visitor_id END) AS google_spa_uv
+        FROM public.kid_page_views
+        WHERE created_at >= '{start_utc_iso}'
+        GROUP BY 1
+        ORDER BY 1 ASC;
+        """
+    )
+
+    # 4. Daily new members (auth.users) + all-time cumulative Android install count
+    member_rows = run_supabase_sql(
+        f"""
+        SELECT
+          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
+          COUNT(*) AS new_members
+        FROM auth.users
+        WHERE created_at >= '{start_utc_iso}'
+        GROUP BY 1
+        ORDER BY 1 ASC;
+        """
+    )
+    cumulative_install_rows = run_supabase_sql(
+        """
+        SELECT COUNT(DISTINCT visitor_id) AS total_install_uv
+        FROM public.kid_page_views
+        WHERE view = 'install';
+        """
+    )
+
+    # Map visitor -> set of interactive actions (overall and by day)
+    visitor_actions_all: dict[str, set[str]] = defaultdict(set)
+    visitor_actions_day: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in cohort_rows:
+        vid = row["visitor_id"]
+        v = row["view"]
+        d = row["hkt_day"]
+        visitor_actions_all[vid].add(v)
+        visitor_actions_day[(vid, d)].add(v)
+
+    REAL_HUMAN_ACTIONS = {"event", "f_decide", "f_save_guest", "f_save_member", "f_auth_done", "install", "pwa_launch"}
+
+    # Group social rows by referrer_host to detect initial publish-burst crawlers per key
+    rows_by_key: dict[str, list[dict]] = defaultdict(list)
+    for r in social_rows:
+        r["_dt"] = parse_hkt_ts(r["hkt_ts"])
+        rows_by_key[r["referrer_host"]].append(r)
+
+    # Determine crawler / internal status per (key, visitor_id)
+    key_first_ts: dict[str, datetime] = {}
+    key_excluded_visitors: dict[str, set[str]] = defaultdict(set)
+
+    for key, krows in rows_by_key.items():
+        first_dt = krows[0]["_dt"]
+        key_first_ts[key] = first_dt
+        if not is_campaign_key(key):
+            # Still exclude known internal browsers on non-campaign keys
+            for r in krows:
+                if r["visitor_id"] in KNOWN_INTERNAL_VISITOR_IDS:
+                    key_excluded_visitors[key].add(r["visitor_id"])
+            continue
+
+        # Identify visitors who hit within initial 120s publish burst
+        burst_visitors: set[str] = set()
+        later_visitors: set[str] = set()
+        for r in krows:
+            vid = r["visitor_id"]
+            if vid in KNOWN_INTERNAL_VISITOR_IDS:
+                key_excluded_visitors[key].add(vid)
+                continue
+            delta = (r["_dt"] - first_dt).total_seconds()
+            if delta <= CRAWLER_BURST_SECONDS:
+                burst_visitors.add(vid)
+            else:
+                later_visitors.add(vid)
+
+        # If a visitor ONLY hit during the initial 120s publish burst AND never performed
+        # any real interactive action (event/save/auth/install), treat as Meta preview crawler.
+        for vid in burst_visitors:
+            if vid in later_visitors:
+                continue
+            if visitor_actions_all.get(vid, set()) & REAL_HUMAN_ACTIONS:
+                continue
+            key_excluded_visitors[key].add(vid)
+
+    # Aggregate by_post_key (full window) and daily[day].by_key
+    by_post_key: dict[str, dict] = {}
+    daily_by_key_raw: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    daily_by_key_human: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    daily_by_key_mobile_human: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    daily_threads_human_uv: dict[str, set[str]] = defaultdict(set)
+
+    for key, krows in rows_by_key.items():
+        excluded = key_excluded_visitors[key]
+        raw_vids: set[str] = set()
+        human_vids: set[str] = set()
+        mobile_human_vids: set[str] = set()
+        is_threads_key = ("thread" in key.lower()) or ("th-" in key.lower())
+
+        for r in krows:
+            vid = r["visitor_id"]
+            day = r["hkt_day"]
+            raw_vids.add(vid)
+            daily_by_key_raw[day][key].add(vid)
+            if vid not in excluded:
+                human_vids.add(vid)
+                daily_by_key_human[day][key].add(vid)
+                if is_threads_key:
+                    daily_threads_human_uv[day].add(vid)
+                if r.get("is_mobile"):
+                    mobile_human_vids.add(vid)
+                    daily_by_key_mobile_human[day][key].add(vid)
+
+        by_post_key[key] = {
+            "first_seen_hkt": key_first_ts[key].strftime("%Y-%m-%d %H:%M"),
+            "last_seen_hkt": krows[-1]["_dt"].strftime("%Y-%m-%d %H:%M"),
+            "raw_uv": len(raw_vids),
+            "excluded_crawler_or_internal_uv": len(raw_vids - human_vids),
+            "human_uv": len(human_vids),
+            "mobile_human_uv": len(mobile_human_vids),
+            "f_list_land_uv": sum(1 for v in human_vids if "f_list_land" in visitor_actions_all[v]),
+            "detail_uv": sum(1 for v in human_vids if "event" in visitor_actions_all[v]),
+            "f_save_guest_uv": sum(1 for v in human_vids if "f_save_guest" in visitor_actions_all[v]),
+            "f_auth_done_uv": sum(1 for v in human_vids if "f_auth_done" in visitor_actions_all[v]),
+            "install_uv": sum(1 for v in human_vids if "install" in visitor_actions_all[v]),
+            "score": score_post(len(human_vids)) if key.startswith("threads｜") else None,
+        }
+
+    # Sort by_post_key newest first
+    by_post_key_sorted = dict(
+        sorted(by_post_key.items(), key=lambda kv: kv[1]["first_seen_hkt"], reverse=True)
+    )
+
+    site_by_day = {r["hkt_day"]: r for r in daily_site_rows}
+    members_by_day = {r["hkt_day"]: int(r["new_members"]) for r in member_rows}
+
+    daily_list = []
+    for offset in range(WINDOW_DAYS + 1):
+        d_str = (start_date_hkt + timedelta(days=offset)).strftime("%Y-%m-%d")
+        sr = site_by_day.get(d_str, {})
+        day_keys_out = {}
+        for key in sorted(daily_by_key_raw.get(d_str, {}).keys()):
+            h_vids = daily_by_key_human[d_str].get(key, set())
+            day_keys_out[key] = {
+                "raw_uv": len(daily_by_key_raw[d_str][key]),
+                "human_uv": len(h_vids),
+                "mobile_human_uv": len(daily_by_key_mobile_human[d_str].get(key, set())),
+                "f_list_land_uv": sum(1 for v in h_vids if "f_list_land" in visitor_actions_day[(v, d_str)]),
+                "detail_uv": sum(1 for v in h_vids if "event" in visitor_actions_day[(v, d_str)]),
+                "f_save_guest_uv": sum(1 for v in h_vids if "f_save_guest" in visitor_actions_day[(v, d_str)]),
+                "f_auth_done_uv": sum(1 for v in h_vids if "f_auth_done" in visitor_actions_day[(v, d_str)]),
+            }
+        daily_list.append(
+            {
+                "date_hkt": d_str,
+                "site": {
+                    "all_uv": int(sr.get("all_uv", 0)),
+                    "mobile_open_uv": int(sr.get("mobile_open_uv", 0)),
+                    "detail_uv": int(sr.get("detail_uv", 0)),
+                    "new_members": members_by_day.get(d_str, 0),
+                    "install_uv": int(sr.get("install_uv", 0)),
+                    "pwa_launch_uv": int(sr.get("pwa_launch_uv", 0)),
+                    "pwa_launch_ios_uv": int(sr.get("pwa_launch_ios_uv", 0)),
+                    "pwa_launch_android_uv": int(sr.get("pwa_launch_android_uv", 0)),
+                    "install_bar_show_uv": int(sr.get("install_bar_show_uv", 0)),
+                    "install_bar_click_uv": int(sr.get("install_bar_click_uv", 0)),
+                    "install_bar_dismiss_uv": int(sr.get("install_bar_dismiss_uv", 0)),
+                    "save_guest_uv": int(sr.get("save_guest_uv", 0)),
+                    "save_member_uv": int(sr.get("save_member_uv", 0)),
+                    "auth_done_uv": int(sr.get("auth_done_uv", 0)),
+                    "google_spa_uv": int(sr.get("google_spa_uv", 0)),
+                    "threads_human_uv": len(daily_threads_human_uv.get(d_str, set())),
+                },
+                "by_key": day_keys_out,
+            }
+        )
+
+    # Rolling 7-day completed summary (yesterday back 7 days vs prior 7 days)
+    completed_days = [d for d in daily_list if d["date_hkt"] < today_hkt.strftime("%Y-%m-%d")]
+    last_7 = completed_days[-7:]
+    prev_7 = completed_days[-14:-7]
+
+    def sum_site(days: list[dict], field: str) -> int:
+        return sum(d["site"].get(field, 0) for d in days)
+
+    total_install_all_time = int(
+        (cumulative_install_rows[0]["total_install_uv"] if cumulative_install_rows else 0)
+    )
+
+    output = {
+        "generated_at": now_hkt.isoformat(timespec="seconds"),
+        "window_days": WINDOW_DAYS,
+        "date_range_hkt": {
+            "from": start_date_hkt.strftime("%Y-%m-%d"),
+            "to": today_hkt.strftime("%Y-%m-%d"),
+        },
+        "filters_applied": {
+            "crawler_burst_seconds": CRAWLER_BURST_SECONDS,
+            "crawler_rule": "Visitors whose only hit on a campaign key occurred within 120s of the key's first appearance and with no real interactive action (event/f_decide/save/auth/install) are excluded as link-preview crawlers.",
+            "internal_browsers_excluded_count": len(KNOWN_INTERNAL_VISITOR_IDS),
+        },
+        "cumulative": {
+            "android_chrome_install_uv": total_install_all_time,
+        },
+        "summary_7d": {
+            "last_7d_range": [last_7[0]["date_hkt"], last_7[-1]["date_hkt"]] if last_7 else [],
+            "prev_7d_range": [prev_7[0]["date_hkt"], prev_7[-1]["date_hkt"]] if prev_7 else [],
+            "last_7d": {
+                "threads_human_uv_sum": sum_site(last_7, "threads_human_uv"),
+                "mobile_open_uv_sum": sum_site(last_7, "mobile_open_uv"),
+                "new_members": sum_site(last_7, "new_members"),
+                "install_uv": sum_site(last_7, "install_uv"),
+                "pwa_launch_uv": sum_site(last_7, "pwa_launch_uv"),
+                "install_bar_show_uv": sum_site(last_7, "install_bar_show_uv"),
+            },
+            "prev_7d": {
+                "threads_human_uv_sum": sum_site(prev_7, "threads_human_uv"),
+                "mobile_open_uv_sum": sum_site(prev_7, "mobile_open_uv"),
+                "new_members": sum_site(prev_7, "new_members"),
+                "install_uv": sum_site(prev_7, "install_uv"),
+                "pwa_launch_uv": sum_site(prev_7, "pwa_launch_uv"),
+                "install_bar_show_uv": sum_site(prev_7, "install_bar_show_uv"),
+            },
+        },
+        "by_post_key": by_post_key_sorted,
+        "daily": daily_list,
+        "gsc": None,
+        "gsc_note": "本地未配置 Google Search Console API 憑證（現有最近 7 日實讀 12/11–12/17：335 clicks / 9,840 impressions / 平均排名 8.5）；日後如有 Service Account JSON 可接入自動填入。",
+    }
+
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = OUT_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_path, OUT_PATH)
+    print(f"OK: wrote {OUT_PATH} ({len(daily_list)} days, {len(by_post_key_sorted)} keys) at {output['generated_at']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

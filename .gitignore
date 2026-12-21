@@ -11,3 +11,5 @@ supabase/.temp
 Thumbs.db
 .DS_Store
 .last-supabase-hash
+marketing/kpi/post-kpi.json
+marketing/kpi/*.log
