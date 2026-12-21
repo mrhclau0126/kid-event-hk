@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="66d1d36db5">
+  <meta name="gokids-build" content="9f0e843a84">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=66d1d36db5">
+  <link rel="stylesheet" href="./styles.css?v=9f0e843a84">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1073,12 +1073,8 @@
       </a>
 
       <nav class="view-nav" aria-label="主要視圖" role="tablist">
-        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="calendar">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-view="calendar" data-nav-group="activities">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
-          <span>月曆</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="directory" data-nav-group="activities">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
           <span>活動</span>
         </button>
         <button type="button" class="nav-tab" role="tab" aria-selected="false" data-view="map">
@@ -1148,15 +1144,8 @@
   </div>
 
   <div id="toolbarHome" hidden></div>
-  <section class="toolbar" aria-label="活動類別、地區、搜尋與篩選">
+  <section class="toolbar" aria-label="活動類別、日期、地區、搜尋與篩選">
     <div class="toolbar-inner">
-      <div id="kindFilterHome" hidden></div>
-      <div class="kind-filter segmented" id="kindFilter" role="group" aria-label="活動類別（主要分類）">
-        <button type="button" class="seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span>全部類型</span><span class="kind-count" data-kind-count="all"></span></button>
-        <button type="button" class="seg-btn" data-kind-filter="limited" aria-pressed="false"><span class="kind-swatch is-limited" aria-hidden="true"></span><span>限定活動</span><span class="kind-count" data-kind-count="limited"></span></button>
-        <button type="button" class="seg-btn" data-kind-filter="ongoing" aria-pressed="false"><span class="kind-swatch is-ongoing" aria-hidden="true"></span><span>長駐展覽</span><span class="kind-count" data-kind-count="ongoing"></span></button>
-      </div>
-
       <div class="search-field">
         <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"></use></svg>
         <label for="searchInput" class="sr-only">搜尋活動</label>
@@ -1165,6 +1154,13 @@
 
       <div class="filter-controls-row">
         <div class="filter-selects">
+          <div class="date-filter-control" id="dateFilterControl">
+            <svg class="date-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+            <span class="date-filter-display" id="dateFilterDisplay">不限日期</span>
+            <label for="dateFilterInput" class="sr-only">按日期篩選活動</label>
+            <input type="date" id="dateFilterInput" class="date-filter-input" aria-label="按日期篩選活動">
+            <button type="button" class="date-filter-clear" id="dateFilterClear" aria-label="清除日期篩選" hidden>×</button>
+          </div>
           <div class="district-control">
             <label for="districtSelect" class="sr-only">地區</label>
             <select id="districtSelect" class="select-input district-select" aria-label="按地區篩選活動">
@@ -1183,7 +1179,7 @@
           </label>
         </div>
 
-        <div class="filter-price-row">
+        <div class="filter-segmented-pair">
           <div class="price-segmented segmented" id="priceFilter" role="group" aria-label="費用篩選">
             <button type="button" class="seg-btn is-active" data-price-filter="all" aria-pressed="true"><span>全部費用</span></button>
             <button type="button" class="seg-btn" data-price-filter="free" aria-pressed="false">
@@ -1196,68 +1192,81 @@
               <span class="price-count" data-price-count="收費活動"></span>
             </button>
           </div>
-          <button type="button" class="chip chip-reset" id="chipResetBtn" data-reset-filters aria-label="重設全部篩選" hidden>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
-            <span>重設</span>
-          </button>
+
+          <div id="kindFilterHome" hidden></div>
+          <div class="kind-filter segmented" id="kindFilter" role="group" aria-label="限時或長期篩選">
+            <button type="button" class="seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span>全部類型</span><span class="kind-count" data-kind-count="all"></span></button>
+            <button type="button" class="seg-btn" data-kind-filter="limited" aria-pressed="false"><span class="kind-swatch is-limited" aria-hidden="true"></span><span>限時活動</span><span class="kind-count" data-kind-count="limited"></span></button>
+            <button type="button" class="seg-btn" data-kind-filter="ongoing" aria-pressed="false"><span class="kind-swatch is-ongoing" aria-hidden="true"></span><span>長期展覽</span><span class="kind-count" data-kind-count="ongoing"></span></button>
+          </div>
         </div>
       </div>
 
-      <div class="filter-strip-wrap">
-        <div class="filter-strip" id="filterStrip" role="group" aria-label="活動主題標籤">
-          <button type="button" class="chip is-active" data-filter="all"><span>全部主題</span></button>
-          <button type="button" class="chip" data-filter="morning">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sunrise"></use></svg>
-            <span>早上</span>
-          </button>
-          <button type="button" class="chip" data-filter="afternoon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sun"></use></svg>
-            <span>下午</span>
-          </button>
-          <button type="button" class="chip" data-filter="night">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-moon"></use></svg>
-            <span>晚上</span>
-          </button>
-          <button type="button" class="chip" data-filter="indoor">
-            <span>落雨都去得</span>
-          </button>
-          <button type="button" class="chip" data-filter="praise">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-star"></use></svg>
-            <span>好評中</span>
-          </button>
-          <button type="button" class="chip" data-filter="戶外">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outdoors"></use></svg>
-            <span>戶外</span>
-          </button>
-          <button type="button" class="chip" data-filter="見面會">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-meetup"></use></svg>
-            <span>見面會</span>
-          </button>
-          <button type="button" class="chip" data-filter="市集">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-market"></use></svg>
-            <span>市集</span>
-          </button>
-          <button type="button" class="chip" data-filter="工作坊">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-workshop"></use></svg>
-            <span>工作坊</span>
-          </button>
-          <button type="button" class="chip" data-filter="文藝">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-music"></use></svg>
-            <span>文藝</span>
-          </button>
-          <button type="button" class="chip" data-filter="人文">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-landmark"></use></svg>
-            <span>人文</span>
-          </button>
-          <button type="button" class="chip" data-filter="教會">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-church"></use></svg>
-            <span>教會</span>
-          </button>
-          <button type="button" class="chip chip-hidden" id="chipHiddenBtn" data-filter="hidden" aria-label="我不感興趣" hidden>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye-off"></use></svg>
-            <span>不感興趣</span>
-            <span class="chip-count" id="chipHiddenCount">0</span>
-          </button>
+      <div class="filter-rows-stack" id="filterStrip">
+        <div class="filter-strip-wrap">
+          <div class="filter-strip" role="group" aria-label="時段及精選標籤">
+            <span class="filter-row-label">時段</span>
+            <button type="button" class="chip" data-filter="morning">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sunrise"></use></svg>
+              <span>早</span>
+            </button>
+            <button type="button" class="chip" data-filter="afternoon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-sun"></use></svg>
+              <span>午</span>
+            </button>
+            <button type="button" class="chip" data-filter="night">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-moon"></use></svg>
+              <span>晚</span>
+            </button>
+            <span class="filter-row-sep" aria-hidden="true"></span>
+            <button type="button" class="chip chip-special" data-filter="praise">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-star"></use></svg>
+              <span>好評中</span>
+            </button>
+            <button type="button" class="chip chip-special" data-filter="indoor">
+              <span>室內／落雨</span>
+            </button>
+            <button type="button" class="chip chip-reset" id="chipResetBtn" data-reset-filters aria-label="重設全部篩選" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+              <span>重設</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-strip-wrap">
+          <div class="filter-strip" role="group" aria-label="活動類別">
+            <span class="filter-row-label">類別</span>
+            <button type="button" class="chip is-active" data-filter="all"><span>全部類別</span></button>
+            <button type="button" class="chip" data-filter="戶外">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-outdoors"></use></svg>
+              <span>戶外</span>
+            </button>
+            <button type="button" class="chip" data-filter="見面會">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-meetup"></use></svg>
+              <span>見面會</span>
+            </button>
+            <button type="button" class="chip" data-filter="市集">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-market"></use></svg>
+              <span>市集</span>
+            </button>
+            <button type="button" class="chip" data-filter="工作坊">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-workshop"></use></svg>
+              <span>工作坊</span>
+            </button>
+            <button type="button" class="chip" data-filter="文藝">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-music"></use></svg>
+              <span>文藝</span>
+            </button>
+            <button type="button" class="chip" data-filter="人文">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-landmark"></use></svg>
+              <span>人文</span>
+            </button>
+            <button type="button" class="chip chip-hidden" id="chipHiddenBtn" data-filter="hidden" aria-label="我不感興趣" hidden>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-eye-off"></use></svg>
+              <span>不感興趣</span>
+              <span class="chip-count" id="chipHiddenCount">0</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1307,10 +1316,8 @@
   </div>
 
   <main id="mainContent" class="workspace">
-    <!-- View 1: 14-Day / Month Calendar Workbench -->
-    <section class="view-section is-active" id="viewCalendar" aria-label="日曆視圖">
-      <div class="kind-slot" data-kind-slot></div>
-
+    <!-- View 1: Unified Activities (Calendar + Full List) -->
+    <section class="view-section is-active" id="viewCalendar" aria-label="活動及日曆視圖">
       <section class="featured-showcase ongoing-showcase" id="ongoingShowcase" aria-labelledby="ongoingRailTitle" hidden>
         <div class="featured-head">
           <div class="featured-head-copy">
@@ -1331,6 +1338,29 @@
         </div>
         <div class="featured-banners" id="ongoingRail" role="region" aria-label="長駐展覽橫幅"></div>
       </section>
+
+      <div class="explore-mode-bar" id="exploreModeBar">
+        <div class="segmented explore-mode-seg" role="group" aria-label="瀏覽方式">
+          <button type="button" class="seg-btn is-active" data-explore-mode="calendar" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+            <span>月曆視圖</span>
+          </button>
+          <button type="button" class="seg-btn" data-explore-mode="list" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
+            <span>全部清單</span>
+            <span class="explore-mode-count" id="exploreListCount"></span>
+          </button>
+        </div>
+        <div class="explore-sort-wrap" id="exploreSortWrap" hidden>
+          <label for="dirSortSelect" class="sr-only">排序方式</label>
+          <select id="dirSortSelect" class="select-input">
+            <option value="default">就快舉行優先</option>
+            <option value="popular">最多人收藏（人氣優先）</option>
+            <option value="parking">有明確泊車優先</option>
+            <option value="free">免費活動優先</option>
+          </select>
+        </div>
+      </div>
 
       <div class="workbench is-fortnight" id="calendarWorkbench">
         <div class="calendar-pane">
@@ -1390,6 +1420,12 @@
           </div>
         </div>
       </div>
+
+      <div class="explore-list-pane" id="exploreListPane" hidden>
+        <div class="directory-table" id="directoryList"></div>
+        <div class="extra-notes" id="extraNotes"></div>
+      </div>
+
       <div class="tip-cta">
         <div class="tip-cta-text">
           <p class="tip-cta-title">知道有親子活動未上架？</p>
@@ -1405,6 +1441,7 @@
           <nav class="seo-hub-nav" aria-label="熱門香港親子活動分類及地區專頁">
             <a href="/weekend">今個週末好去處</a>
             <a href="/christmas">聖誕親子好去處</a>
+            <a href="/new-year">除夕／元旦好去處</a>
             <a href="/free">免費親子活動</a>
             <a href="/indoor">室內落雨好去處</a>
             <a href="/outdoor">戶外大自然</a>
@@ -1453,44 +1490,8 @@
       <div class="weekend-list" id="weekendList"></div>
     </section>
 
-    <!-- View 3: Full Directory -->
-    <section class="view-section" id="viewDirectory" aria-label="全部活動清單" hidden>
-      <div class="kind-slot" data-kind-slot></div>
-      <div class="section-head">
-        <div class="section-head-lead">
-          <div class="section-title-row">
-            <img class="section-mascot" src="./mascot-limited.png?v=2" alt="" width="64" height="64" aria-hidden="true">
-            <div>
-              <h2 class="section-title">全部活動</h2>
-              <p class="section-desc">限定場次同長駐活動，附泊車、距離同官方連結</p>
-            </div>
-          </div>
-        </div>
-        <div class="directory-controls">
-          <label for="dirSortSelect" class="sr-only">排序方式</label>
-          <select id="dirSortSelect" class="select-input">
-            <option value="default">就快舉行優先</option>
-            <option value="popular">最多人收藏（人氣優先）</option>
-            <option value="parking">有明確泊車優先</option>
-            <option value="free">免費活動優先</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="directory-table" id="directoryList"></div>
-
-      <div class="extra-notes" id="extraNotes"></div>
-      <div class="tip-cta">
-        <div class="tip-cta-text">
-          <p class="tip-cta-title">知道有親子活動未上架？</p>
-          <p class="tip-cta-desc">家長、社企、NGO、小團體都歡迎報料，我哋核實後免費刊登</p>
-        </div>
-        <button type="button" class="btn btn-outline tip-cta-btn" data-open-tip>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
-          <span>免費報料</span>
-        </button>
-      </div>
-    </section>
+    <!-- View 3: Legacy Directory placeholder (merged into #viewCalendar -> #exploreListPane) -->
+    <section class="view-section" id="viewDirectory" aria-label="全部活動清單" hidden></section>
 
     <!-- View 4: My Family Plan -->
     <section class="view-section" id="viewPlan" aria-label="家庭行程表" hidden>
@@ -1662,15 +1663,9 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="mobile-nav" aria-label="手機底部導覽">
-    <button type="button" class="mobile-nav-btn is-active" data-view="calendar">
+    <button type="button" class="mobile-nav-btn is-active" data-view="calendar" data-nav-group="activities">
       <span class="mobile-nav-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
-      </span>
-      <span>月曆</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-view="directory" data-nav-group="activities">
-      <span class="mobile-nav-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-compass"></use></svg>
       </span>
       <span>活動</span>
     </button>
@@ -2036,10 +2031,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=66d1d36db5"></script>
-  <script src="./events-data.js?v=66d1d36db5"></script>
-  <script src="./events-en.js?v=66d1d36db5"></script>
-  <script src="./i18n.js?v=66d1d36db5"></script>
-  <script src="./app.js?v=66d1d36db5"></script>
+  <script src="./parser.js?v=9f0e843a84"></script>
+  <script src="./events-data.js?v=9f0e843a84"></script>
+  <script src="./events-en.js?v=9f0e843a84"></script>
+  <script src="./i18n.js?v=9f0e843a84"></script>
+  <script src="./app.js?v=9f0e843a84"></script>
 </body>
 </html>

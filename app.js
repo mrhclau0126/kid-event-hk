@@ -187,8 +187,10 @@
     originCustom: '',
     travelMode: 'transit', // 'transit' | 'driving'
     view: 'calendar',
+    exploreMode: 'calendar', // 'calendar' | 'list' (merged 活動 + 月曆)
     calMode: '7days', // '7days' | 'month'
     fortnightStart: '2026-11-28',
+    dateFilter: '', // '' (any date) | 'YYYY-MM-DD' explicit date filter
     filter: 'all',
     district: 'all',
     ageStage: 'all', // 'all' | '學前' | '幼稚園' | '小學'; members keep theirs in user_metadata.age_stage
@@ -2121,8 +2123,15 @@
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
     const view = params.get('view');
-    if (['calendar', 'weekends', 'directory', 'plan', 'map'].includes(view)) {
+    if (view === 'directory' || view === 'weekends') {
+      state.view = 'calendar';
+      state.exploreMode = 'list';
+    } else if (['calendar', 'plan', 'map'].includes(view)) {
       state.view = view;
+    }
+    const tab = params.get('tab');
+    if (tab === 'list' || tab === 'calendar') {
+      state.exploreMode = tab;
     }
     const origin = params.get('from');
     if (origin && ORIGINS[origin]) {
@@ -2132,7 +2141,11 @@
     if (travel === 'transit' || travel === 'driving') {
       state.travelMode = travel;
     }
-    const date = params.get('date');
+    const onDate = params.get('on');
+    if (onDate && /^\d{4}-\d{2}-\d{2}$/.test(onDate)) {
+      state.dateFilter = onDate;
+    }
+    const date = params.get('date') || state.dateFilter;
     if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
       state.selectedDate = date;
       state.fortnightStart = date;
@@ -2182,9 +2195,11 @@
     if (!authReady && hasPendingAuthCallbackInUrl()) return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
+    if (state.view === 'calendar' && state.exploreMode === 'list') params.set('tab', 'list');
     if (state.calMode !== '7days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
     if (state.kindFilter !== 'all') params.set('kind', state.kindFilter);
+    if (state.dateFilter) params.set('on', state.dateFilter);
     if (state.selectedDate) params.set('date', state.selectedDate);
     if (state.filter !== 'all') params.set('filter', state.filter);
     if (state.district && state.district !== 'all') params.set('district', state.district);
@@ -2695,6 +2710,7 @@
     morning: 'time',
     afternoon: 'time',
     night: 'time',
+    戶外: 'type',
     見面會: 'type',
     市集: 'type',
     工作坊: 'type',
@@ -2702,6 +2718,7 @@
     人文: 'type',
     教會: 'type'
   };
+  const CATEGORY_FILTERS = ['戶外', '見面會', '市集', '工作坊', '文藝', '人文', '教會'];
   // Older listings were tagged before 文藝／人文 existed; these tags count towards them too.
   const FILTER_ALIASES = { 文藝: ['展覽', '博物館', '音樂會', '劇場'], 人文: ['NGO／社區', '教會', '歷史'] };
 
@@ -2763,6 +2780,10 @@
     return getFilterList().filter((f) => !PRICE_FILTERS.includes(f));
   }
 
+  function getCategoryFilterList() {
+    return getFilterList().filter((f) => CATEGORY_FILTERS.includes(f));
+  }
+
   // Price segmented control: mutually exclusive (全部費用 / 免費 / 收費), keeps active topic tags.
   function setPriceFilter(value) {
     const rest = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
@@ -2773,10 +2794,10 @@
     state.filter = [...rest, value].join('+');
   }
 
-  // Topic tag strip "全部": clears topic tags while preserving any active price choice.
+  // Category row "全部類別": clears the 6 category filters while preserving price, time & special tags.
   function clearTopicFilters() {
-    const price = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
-    state.filter = price.length ? price.join('+') : 'all';
+    const rest = getFilterList().filter((f) => f !== 'hidden' && !CATEGORY_FILTERS.includes(f));
+    state.filter = rest.length ? rest.join('+') : 'all';
   }
 
   // Tap a chip: turn it on or off and keep the others. 全部 clears; 不感興趣 is a view of its own.
@@ -2816,8 +2837,31 @@
     return false;
   }
 
+  function matchesDateFilter(ev, dateIso) {
+    if (!dateIso) return true;
+    const today = getTodayIso();
+    const isToday = dateIso === today;
+    if (ev.scheduleType === 'dated') {
+      if (!ev.dates || !ev.dates.includes(dateIso)) return false;
+      if (isToday && isSessionExpiredOnDate(ev, dateIso, { today })) return false;
+      return true;
+    }
+    if (ev.scheduleType === 'ongoing') {
+      const sp = (ev.specialDates || []).find((s) => s.date === dateIso);
+      if (sp) {
+        if (!isToday || !isSessionExpiredOnDate(ev, dateIso, { today, specialOnly: true })) return true;
+      }
+      if (isOngoingOpenOnDate(ev, dateIso)) {
+        if (isToday && isSessionExpiredOnDate(ev, dateIso, { today })) return false;
+        return true;
+      }
+    }
+    return false;
+  }
+
   function matchesFilter(ev) {
     if (!matchesKind(ev)) return false;
+    if (state.dateFilter && !matchesDateFilter(ev, state.dateFilter)) return false;
     if (!matchesDistrict(ev)) return false;
     if (!matchesAge(ev)) return false;
 
@@ -3689,12 +3733,46 @@
         : `顯示 ${filteredEvents.length} / ${activeTotal} 項活動`;
     }
 
+    const dateInput = document.getElementById('dateFilterInput');
+    const dateControl = document.getElementById('dateFilterControl');
+    const dateDisplay = document.getElementById('dateFilterDisplay');
+    const dateClear = document.getElementById('dateFilterClear');
+    if (dateInput && dateInput.value !== (state.dateFilter || '')) {
+      dateInput.value = state.dateFilter || '';
+    }
+    if (dateControl) dateControl.classList.toggle('is-active', Boolean(state.dateFilter));
+    if (dateClear) dateClear.hidden = !state.dateFilter;
+    if (dateDisplay) {
+      if (state.dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(state.dateFilter)) {
+        const [, mm, dd] = state.dateFilter.split('-').map(Number);
+        const wd = WEEKDAYS_ZH[parseIso(state.dateFilter).getDay()].replace('星期', '週');
+        dateDisplay.textContent = `${mm}月${dd}日（${wd}）`;
+      } else {
+        dateDisplay.textContent = '不限日期';
+      }
+    }
+
+    const exploreListCount = document.getElementById('exploreListCount');
+    if (exploreListCount) exploreListCount.textContent = String(filteredEvents.length);
+    document.querySelectorAll('[data-explore-mode]').forEach((btn) => {
+      const active = btn.dataset.exploreMode === state.exploreMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    const exploreSortWrap = document.getElementById('exploreSortWrap');
+    if (exploreSortWrap) exploreSortWrap.hidden = state.exploreMode !== 'list';
+    const calWorkbench = document.getElementById('calendarWorkbench');
+    const exploreListPane = document.getElementById('exploreListPane');
+    if (calWorkbench) calWorkbench.hidden = state.exploreMode === 'list';
+    if (exploreListPane) exploreListPane.hidden = state.exploreMode !== 'list';
+
     const hasFilterActive =
       state.filter !== 'all' ||
+      state.kindFilter !== 'all' ||
+      Boolean(state.dateFilter) ||
       state.district !== 'all' ||
       state.ageStage !== 'all' ||
       Boolean(state.search.trim()) ||
-      (state.view === 'directory' && state.dirType !== 'all') ||
       (state.view === 'map' && state.mapLimitedOnly);
 
     const clearBtn = document.getElementById('clearFilterBtn');
@@ -3711,7 +3789,7 @@
     if (activeBar && activeSummary) {
       activeBar.hidden = true;
       if (jumpDirBtn) {
-        jumpDirBtn.hidden = !hasFilterActive || state.view === 'directory';
+        jumpDirBtn.hidden = !hasFilterActive || state.exploreMode === 'list';
       }
       if (hasFilterActive) {
         const filterNames = {
@@ -3719,21 +3797,21 @@
           near: `近${origin.label}`,
           parking: '明確泊車',
           saved: '已收藏',
-          indoor: '落雨都去得',
-          morning: '早上',
-          afternoon: '下午',
-          night: '晚上',
+          indoor: '室內／落雨',
+          morning: '早',
+          afternoon: '午',
+          night: '晚',
           praise: '好評中',
           hidden: '我不感興趣'
         };
         const parts = [];
+        if (state.dateFilter) parts.push(`日期「${formatShortDate(state.dateFilter)}」`);
+        if (state.kindFilter === 'limited') parts.push('限時活動');
+        else if (state.kindFilter === 'ongoing') parts.push('長期展覽');
         if (state.district !== 'all') parts.push(`地區「${getDistrictOptionLabel(state.district)}」`);
         if (state.ageStage !== 'all') parts.push(`年齡「${AGE_STAGE_LABEL[state.ageStage]}」`);
-        if (state.filter !== 'all') parts.push(`分類「${getFilterList().map((f) => filterNames[f] || f).join('＋')}」`);
+        if (state.filter !== 'all') parts.push(`標籤「${getFilterList().map((f) => filterNames[f] || f).join('＋')}」`);
         if (state.search.trim()) parts.push(`搜尋「${state.search.trim()}」`);
-        if (state.view === 'directory' && state.dirType !== 'all') {
-          parts.push(state.dirType === 'dated' ? '只睇限定日期' : '只睇長駐檔期');
-        }
         if (state.view === 'map' && state.mapLimitedOnly) parts.push('地圖只睇限定');
         activeSummary.textContent = `目前正套用篩選：${parts.join('、')}（顯示 ${filteredEvents.length} / ${activeTotal} 項活動）`;
         if (chipReset) chipReset.title = `${activeSummary.textContent}，㩒一下重設`;
@@ -3752,7 +3830,7 @@
     document.querySelectorAll('[data-view]').forEach((btn) => {
       const active =
         btn.dataset.view === state.view ||
-        (btn.dataset.navGroup === 'activities' && (state.view === 'weekends' || state.view === 'directory'));
+        (btn.dataset.navGroup === 'activities' && (state.view === 'calendar' || state.view === 'weekends' || state.view === 'directory'));
       btn.classList.toggle('is-active', active);
       if (btn.getAttribute('role') === 'tab') {
         btn.setAttribute('aria-selected', String(active));
@@ -3780,30 +3858,38 @@
       btn.setAttribute('aria-pressed', String(active));
     });
 
-    const hasTopicActive = getTopicFilterList().length > 0;
+    const hasCategoryActive = getCategoryFilterList().length > 0;
     document.querySelectorAll('#filterStrip .chip[data-filter]').forEach((chip) => {
-      const active = chip.dataset.filter === 'all' ? !hasTopicActive : hasFilterValue(chip.dataset.filter);
+      const active = chip.dataset.filter === 'all' ? !hasCategoryActive : hasFilterValue(chip.dataset.filter);
       chip.classList.toggle('is-active', active);
       chip.setAttribute('aria-pressed', String(active));
     });
     updateChipCounts();
   }
 
-  // Each control shows how many events it matches inside the current area, age, tab, search & companion group.
+  // Each control shows how many events it matches inside the current area, age, date, kind, search & other active groups.
   function updateChipCounts() {
     const all = getAllEvents();
     const saved = state.filter;
-    const topicPart = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
-    const pricePart = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
+    const activeList = getFilterList().filter((f) => f !== 'hidden');
+    const withoutGroup = (groupName) => activeList.filter((f) => (FILTER_GROUPS[f] || f) !== groupName);
     try {
+      const nonPrice = withoutGroup('price');
       document.querySelectorAll('#priceFilter [data-price-count]').forEach((el) => {
         const pf = el.dataset.priceCount;
-        state.filter = [...topicPart, pf].join('+');
+        state.filter = [...nonPrice, pf].join('+');
         el.textContent = String(all.filter(matchesFilter).length);
       });
       document.querySelectorAll('#filterStrip .chip[data-filter]:not(.chip-hidden)').forEach((chip) => {
         const f = chip.dataset.filter;
-        state.filter = f === 'all' ? (pricePart.length ? pricePart.join('+') : 'all') : [...pricePart, f].join('+');
+        if (f === 'all') {
+          const rest = activeList.filter((x) => !CATEGORY_FILTERS.includes(x));
+          state.filter = rest.length ? rest.join('+') : 'all';
+        } else {
+          const g = FILTER_GROUPS[f] || f;
+          const rest = withoutGroup(g);
+          state.filter = [...rest, f].join('+');
+        }
         const n = all.filter(matchesFilter).length;
         let badge = chip.querySelector('.chip-count');
         if (!badge) {
@@ -6885,8 +6971,10 @@
     const filterBox = document.getElementById('daySheetFilters');
     if (filterBox) {
       const savedFilter = state.filter;
-      const topicPart = getFilterList().filter((f) => f !== 'hidden' && !PRICE_FILTERS.includes(f));
-      const pricePart = getFilterList().filter((f) => PRICE_FILTERS.includes(f));
+      const activeList = getFilterList().filter((f) => f !== 'hidden');
+      const activeSet = new Set(activeList);
+      const withoutGroup = (groupName) => activeList.filter((f) => (FILTER_GROUPS[f] || f) !== groupName);
+      const nonPrice = withoutGroup('price');
       let dayBasePool = [];
       try {
         state.filter = 'all';
@@ -6910,23 +6998,23 @@
           clone.querySelectorAll('.chip-count, .price-count').forEach((n) => n.remove());
           return clone.innerHTML;
         };
+        const allBtn = `<button type="button" class="chip${activeList.length === 0 ? ' is-active' : ''}" data-filter="all" data-day-filter="all" aria-pressed="${activeList.length === 0}"><span>全部</span><span class="chip-count" aria-hidden="true">${countFor('all')}</span></button>`;
         const priceItems = [...document.querySelectorAll('#priceFilter [data-price-filter]:not([data-price-filter="all"])')]
           .map((btn) => {
             const value = btn.dataset.priceFilter;
-            const active = hasFilterValue(value);
-            const cnt = countFor([...topicPart, value].join('+'));
+            const active = activeSet.has(value);
+            const cnt = countFor([...nonPrice, value].join('+'));
             return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${stripLabelHtml(btn)}<span class="chip-count" aria-hidden="true">${cnt}</span></button>`;
           });
-        const topicItems = [...document.querySelectorAll('#filterStrip .chip[data-filter]:not([hidden]):not(.chip-hidden)')]
+        const topicItems = [...document.querySelectorAll('#filterStrip .chip[data-filter]:not([hidden]):not(.chip-hidden):not([data-filter="all"])')]
           .map((chip) => {
             const value = chip.dataset.filter;
-            const active = value === 'all' ? topicPart.length === 0 : hasFilterValue(value);
-            const cnt = value === 'all'
-              ? countFor(pricePart.length ? pricePart.join('+') : 'all')
-              : countFor([...pricePart, value].join('+'));
+            const active = activeSet.has(value);
+            const g = FILTER_GROUPS[value] || value;
+            const cnt = countFor([...withoutGroup(g), value].join('+'));
             return `<button type="button" class="chip${active ? ' is-active' : ''}" data-filter="${esc(value)}" data-day-filter="${esc(value)}" aria-pressed="${active}">${stripLabelHtml(chip)}<span class="chip-count" aria-hidden="true">${cnt}</span></button>`;
           });
-        filterBox.innerHTML = [topicItems[0] || '', ...priceItems, ...topicItems.slice(1)].join('');
+        filterBox.innerHTML = [allBtn, ...priceItems, ...topicItems].join('');
       } finally {
         state.filter = savedFilter;
       }
@@ -7478,16 +7566,8 @@
   }
 
   // On the map page the shared search/filter toolbar sits under the map; elsewhere it stays on top.
-  // On the 活動 pages the 全部／限定／長駐 switch sits right above the list; elsewhere it stays in the toolbar.
-  function placeKindFilter() {
-    const sw = document.getElementById('kindFilter');
-    const home = document.getElementById('kindFilterHome');
-    if (!sw || !home) return;
-    const viewId = { calendar: 'viewCalendar', weekends: 'viewWeekends', directory: 'viewDirectory' }[state.view] || '';
-    const slot = viewId ? document.querySelector(`#${viewId} [data-kind-slot]`) : null;
-    if (slot && sw.parentElement !== slot) slot.appendChild(sw);
-    else if (!slot && sw.parentElement !== home.parentElement) home.after(sw);
-  }
+  // Kind filter (限時活動 / 長期展覽) stays permanently inside the unified filter toolbar.
+  function placeKindFilter() {}
 
   function placeToolbar() {
     const toolbar = document.querySelector('section.toolbar');
@@ -7543,8 +7623,12 @@
     if (decideLandingEl && state.view !== 'calendar') decideLandingEl.hidden = true;
     if (state.view === 'calendar') {
       renderWeekendTicket(filtered);
-      renderCalendarGrid(filtered);
-      renderAgendaPane(filtered);
+      if (state.exploreMode === 'list') {
+        renderDirectoryView(filtered);
+      } else {
+        renderCalendarGrid(filtered);
+        renderAgendaPane(filtered);
+      }
     } else if (state.view === 'weekends') {
       renderWeekendView(filtered);
     } else if (state.view === 'directory') {
@@ -7651,11 +7735,16 @@
 
     function switchView(nextView) {
       if (!nextView) return;
+      let targetView = nextView;
+      if (nextView === 'directory' || nextView === 'weekends') {
+        targetView = 'calendar';
+        state.exploreMode = 'list';
+      }
       const prevView = state.view;
-      state.view = nextView;
-      if (prevView !== nextView) {
-        pushAppHistory('view', { view: nextView });
-        trackView(nextView);
+      state.view = targetView;
+      if (prevView !== targetView) {
+        pushAppHistory('view', { view: targetView });
+        trackView(targetView);
         // Every page (including the map) opens unfiltered.
         resetAllFilters({ quiet: true });
         // …and starts at the top, not at the previous page's scroll position.
@@ -7663,12 +7752,12 @@
         return;
       }
       renderAll();
-      if (nextView === 'calendar') {
-        const calPane = document.querySelector('.calendar-pane');
-        if (calPane) {
+      if (targetView === 'calendar') {
+        const anchor = document.getElementById('exploreModeBar') || document.querySelector('.calendar-pane');
+        if (anchor) {
           const topbar = document.querySelector('.topbar');
           const offset = (topbar ? topbar.offsetHeight : 0) + 8;
-          const targetY = Math.max(0, calPane.getBoundingClientRect().top + window.scrollY - offset);
+          const targetY = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - offset);
           const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
         }
@@ -7756,6 +7845,26 @@
         return;
       }
 
+      const exploreModeBtn = e.target.closest('[data-explore-mode]');
+      if (exploreModeBtn) {
+        const nextMode = exploreModeBtn.dataset.exploreMode;
+        if (nextMode === 'calendar' || nextMode === 'list') {
+          state.exploreMode = nextMode;
+          renderAll();
+        }
+        return;
+      }
+
+      if (e.target.closest('#dateFilterClear')) {
+        e.preventDefault();
+        e.stopPropagation();
+        state.dateFilter = '';
+        const dateInp = document.getElementById('dateFilterInput');
+        if (dateInp) dateInp.value = '';
+        renderAll();
+        return;
+      }
+
       const railBtn = e.target.closest('[data-rail-scroll]');
       if (railBtn) {
         const rail = document.getElementById(railBtn.dataset.railScroll);
@@ -7805,10 +7914,14 @@
       }
       if (e.target.closest('[data-decide-reset]')) {
         state.filter = 'all';
+        state.kindFilter = 'all';
+        state.dateFilter = '';
         state.district = 'all';
         state.ageStage = 'all';
         state.decideDay = '';
         state.showOngoingInAgenda = null;
+        const dateInp = document.getElementById('dateFilterInput');
+        if (dateInp) dateInp.value = '';
         renderAll();
         return;
       }
@@ -7946,9 +8059,11 @@
       if (jumpDateBtn) {
         const d = jumpDateBtn.dataset.jumpDate;
         state.selectedDate = d;
+        state.dateFilter = '';
         const [y, m] = d.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
         state.view = 'calendar';
+        state.exploreMode = 'calendar';
         state.activeEventId = null;
         renderDetailDrawer();
         renderAll();
@@ -8259,6 +8374,20 @@
         return;
       }
 
+      if (e.target && e.target.id === 'dateFilterInput') {
+        const val = (e.target.value || '').trim();
+        state.dateFilter = /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '';
+        if (state.dateFilter) {
+          state.selectedDate = state.dateFilter;
+          state.fortnightStart = state.dateFilter;
+          const [y, m] = state.dateFilter.split('-').map(Number);
+          state.currentMonth = { year: y, month: m };
+        }
+        state.showOngoingInAgenda = null;
+        renderAll();
+        return;
+      }
+
       if (e.target && e.target.id === 'districtSelect') {
         state.district = e.target.value || 'all';
         state.showOngoingInAgenda = null;
@@ -8284,6 +8413,7 @@
     function resetAllFilters(opts = {}) {
       state.filter = 'all';
       state.kindFilter = 'all';
+      state.dateFilter = '';
       state.district = 'all';
       state.ageStage = 'all';
       state.decideDay = '';
@@ -8293,6 +8423,8 @@
       state.showOngoingInAgenda = null;
       const input = document.getElementById('searchInput');
       if (input) input.value = '';
+      const dateInp = document.getElementById('dateFilterInput');
+      if (dateInp) dateInp.value = '';
       const districtSel = document.getElementById('districtSelect');
       if (districtSel) districtSel.value = 'all';
       document.querySelectorAll('[data-dir-type]').forEach((b) => {
@@ -8337,6 +8469,11 @@
       const btn = e.target.closest('[data-strip-date]');
       if (!btn) return;
       state.selectedDate = btn.dataset.stripDate;
+      if (state.dateFilter && state.dateFilter !== state.selectedDate) {
+        state.dateFilter = '';
+        const dateInp = document.getElementById('dateFilterInput');
+        if (dateInp) dateInp.value = '';
+      }
       renderAll();
     });
 
