@@ -91,11 +91,15 @@ def run_supabase_sql(sql: str) -> list[dict]:
             f"Supabase CLI failed (exit {proc.returncode}): {(proc.stderr or proc.stdout).strip()[:400]}"
         )
     stdout = proc.stdout
-    json_start = stdout.find("{")
-    if json_start < 0:
+    candidates = [i for i in (stdout.find("["), stdout.find("{")) if i >= 0]
+    if not candidates:
         raise RuntimeError(f"Unexpected Supabase output: {stdout[:300]}")
-    payload = json.loads(stdout[json_start:])
-    return payload.get("rows", [])
+    payload = json.loads(stdout[min(candidates):])
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        return payload.get("rows", [])
+    return []
 
 
 def parse_hkt_ts(ts_str: str) -> datetime:
