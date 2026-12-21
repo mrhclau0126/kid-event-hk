@@ -2492,5 +2492,110 @@
     "source": "https://space.hk01.com/event/66cd900bfb6db781f5068a2b/papabubble-%E8%A5%BF%E7%8F%AD%E7%89%99%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C%E5%B7%A5%E4%BD%9C%E5%9D%8A01%E7%8D%A8%E5%AE%B6%E5%8D%8A%E5%83%B9-%E4%BA%BA%E5%9D%87162%E8%B5%B7-%E9%99%90%E5%AE%9A%E8%81%96%E8%AA%95%E7%AF%80%E9%80%A0%E5%9E%8B%E4%B8%BB%E9%A1%8C%E8%8B%B1%E6%96%87%E5%AD%97%E6%AF%8D%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C-%E5%85%A8%E5%A4%A9%E7%84%B6%E9%A3%9F%E6%9D%903%E6%AD%B2%E8%B5%B7%E6%8E%A8%E5%BB%A3%E7%A2%BC%E4%BA%AB88%E6%8A%98",
     "kind": "official-event",
     "via": "manual-capture"
+  },
+  "香港旅遊發展局-中銀香港-2027-香港跨年倒數-維港煙花音樂匯演-歷來最大規模-15-分鐘": {
+    "url": "./official-photos/hk-nye-countdown-2027.jpg",
+    "source": "https://www.discoverhongkong.com/tc/events/new-year-countdown.html",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "gallery": [
+      "./official-photos/hk-nye-countdown-2027-2.jpg"
+    ]
+  },
+  "馬灣公園挪亞方舟-星河科研社-跨年觀星體驗營-32-吋望遠鏡觀星-海景晚餐-紮營迎曙光": {
+    "url": "./official-photos/noahs-ark-nye-stargazing-2026.jpg",
+    "source": "https://www.noahsark.com.hk/tra/promotion_565_poster.jsp",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "gallery": [
+      "./official-photos/noahs-ark-nye-stargazing-schedule-2026.jpg"
+    ]
+  },
+  "元朗-yoho-mall-i-獅家樂園-zoofari-park-2-萬呎非洲草原主題戶外遊樂場-全新開幕": {
+    "url": "./official-photos/yoho-zoofari-park-2026.jpg",
+    "source": "https://www.yohomall.hk/zh-hk/focal-points",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "大埔超級城-offline玩樂節-元旦三大主題親子體驗區-桌遊-故事劇場-感官裝置-steam-工作坊": {
+    "url": "./official-photos/taipo-offline-festival-2027.jpg",
+    "source": "https://points852.com/tai-po-mega-mall-offline-festival-2027.htm",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "啟德體育園-啟德零售館-2-tiny-steam-factory-微影夢工場-機械臂-diy-巴士模型-steam-工作坊": {
+    "url": "./official-photos/tiny-steam-factory-kaitak.jpg",
+    "source": "https://tinysteamfactory.com/",
+    "kind": "official-event",
+    "via": "manual-capture",
+    "gallery": [
+      "./official-photos/tiny-steam-factory-kaitak-2.jpg"
+    ]
+  },
+  "kidsfest-2027-香港演藝學院-巫婆的掃帚-room-on-the-broom-英國合家歡英語音樂劇": {
+    "url": "./official-photos/kidsfest-2027-room-on-the-broom.jpg",
+    "source": "https://www.hkapa.edu/tch/event/room-on-the-broom-2027",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "kidsfest-2027-香港演藝學院-糟糕歷史-可怕的埃及人-horrible-histories-awful-egyptians-英語舞台劇": {
+    "url": "./official-photos/kidsfest-2027-awful-egyptians.jpg",
+    "source": "https://www.hkapa.edu/tch/event/horrible-histories-awful-egyptian",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "kidsfest-2027-香港演藝學院-糟糕歷史-荒謬的英國人-horrible-histories-best-of-barmy-britain-英語舞台劇": {
+    "url": "./official-photos/kidsfest-2027-barmy-britain.jpg",
+    "source": "https://www.hkapa.edu/tch/event/horrible-histories-best-of-barmy-britain",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "kidsfest-2027-香港演藝學院-瘋狂樹屋-78-層-the-78-storey-treehouse-澳洲兒童舞台劇": {
+    "url": "./official-photos/kidsfest-2027-78-storey-treehouse.jpg",
+    "source": "https://www.hkapa.edu/tch/event/the78-storey-treehouse",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "kidsfest-2027-香港演藝學院-樹枝人-stick-man-英國布偶音樂舞台劇": {
+    "url": "./official-photos/kidsfest-2027-stick-man.jpg",
+    "source": "https://www.hkapa.edu/tch/event/stick-man",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "kidsfest-2027-香港演藝學院-心裡的獅子-the-lion-inside-英國繪本布偶音樂劇": {
+    "url": "./official-photos/kidsfest-2027-lion-inside.jpg",
+    "source": "https://www.hkapa.edu/tch/event/the-lion-inside-2027",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "西貢白普理營-香港小童群益會-bgca-父-能量-爸-閉日營-親子歷奇-飛天水火箭-bbq": {
+    "url": "./official-photos/bgca-dad-daycamp-2027.jpg",
+    "source": "https://fans.bgca.org.hk/activity/0222002250",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "尖沙咀-香港科學館-香港海事博物館-遇見海洋-免費繪本故事劇場-米亞與摩樂的太平洋奇遇": {
+    "url": "./official-photos/hkscm-mya-mora-ocean-2027.jpg",
+    "source": "https://hk.science.museum/tc/web/scm/event/ocean2026.html",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "粉嶺-基督教九龍五旬節會粉嶺堂-2026-soul-christmas-chill-soul-聖誕市集-聖誕聚會": {
+    "url": "./official-photos/pchurch-fanling-soul-christmas-2026.jpg",
+    "source": "https://www.pchurch.org.hk/activity/210/2026%20SOUL%20CHRISTMAS",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "柴灣青年廣場-ywam-gateway-gateway-christmas-concert-2026-免費粵英雙語聖誕音樂會": {
+    "url": "./official-photos/ywam-gateway-christmas-concert-2026.jpg",
+    "source": "https://ywamgateway.hk/events/gateway-christmas-concert/",
+    "kind": "official-event",
+    "via": "manual-capture"
+  },
+  "亞洲國際博覽館-中國基督教播道會同福堂-2026-聖誕崇拜-耶穌是主-35-beyond": {
+    "url": "./official-photos/tungfook-christmas-worship-2026.jpg",
+    "source": "https://www.asiaworld-expo.com/zh-tc/whats-on/upcoming-events/events/2026-%E8%81%96%E8%AA%95%E5%B4%87%E6%8B%9C/",
+    "kind": "official-event",
+    "via": "manual-capture"
   }
 }
