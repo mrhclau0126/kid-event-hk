@@ -2123,14 +2123,10 @@
   function readUrlState() {
     const params = new URLSearchParams(window.location.search);
     const view = params.get('view');
-    if (view === 'weekends') {
+    if (view === 'weekends' || view === 'directory') {
       state.view = 'calendar';
-    } else if (['calendar', 'directory', 'plan', 'map'].includes(view)) {
+    } else if (['calendar', 'plan', 'map'].includes(view)) {
       state.view = view;
-    }
-    const tab = params.get('tab');
-    if (tab === 'list' || tab === 'calendar') {
-      state.exploreMode = tab;
     }
     const origin = params.get('from');
     if (origin && ORIGINS[origin]) {
@@ -2143,6 +2139,7 @@
     const onDate = params.get('on');
     if (onDate && /^\d{4}-\d{2}-\d{2}$/.test(onDate)) {
       state.dateFilter = onDate;
+      state.decideDay = onDate;
     }
     const date = params.get('date') || state.dateFilter;
     if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
@@ -2194,7 +2191,6 @@
     if (!authReady && hasPendingAuthCallbackInUrl()) return;
     const params = new URLSearchParams();
     if (state.view !== 'calendar') params.set('view', state.view);
-    if (state.view === 'directory' && state.exploreMode === 'list') params.set('tab', 'list');
     if (state.calMode !== '7days') params.set('mode', state.calMode);
     if (state.originKey && state.originKey !== 'none') params.set('from', state.originKey);
     if (state.kindFilter !== 'all') params.set('kind', state.kindFilter);
@@ -2920,6 +2916,16 @@
 
   function getFilteredEvents() {
     return getAllEvents().filter(matchesFilter);
+  }
+
+  function getFilteredEventsIgnoringDate() {
+    const savedDate = state.dateFilter;
+    state.dateFilter = '';
+    try {
+      return getAllEvents().filter(matchesFilter);
+    } finally {
+      state.dateFilter = savedDate;
+    }
   }
 
   // Older data read 「逢星期三休園」 as "only open Wednesdays"; flip it to a closing day.
@@ -4456,9 +4462,6 @@
     return hour >= 17;
   }
   function getDecideDays() {
-    if (state.dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(state.dateFilter)) {
-      return [state.dateFilter];
-    }
     const today = getTodayIso();
     const { sat, sun } = getCurrentWeekend();
     const weekendDays = isDecideNextWeekend() ? [addDays(sat, 7), addDays(sun, 7)] : [sat, sun].filter((d) => d >= today);
@@ -4469,7 +4472,7 @@
   function pickDecideEvents(filteredEvents, skipIds) {
     const today = getTodayIso();
     const days = getDecideDays();
-    const activeDay = (state.decideDay && days.includes(state.decideDay)) ? state.decideDay : (days[0] || today);
+    const activeDay = state.dateFilter || ((state.decideDay && days.includes(state.decideDay)) ? state.decideDay : (days[0] || today));
     const seen = new Set(skipIds);
     const endingToday = [];
     const limited = [];
@@ -4523,12 +4526,22 @@
     }
     const today = getTodayIso();
     const days = getDecideDays();
-    if (!state.decideDay || !days.includes(state.decideDay)) state.decideDay = days[0] || today;
-    const activeDay = state.decideDay;
+    const customDate = state.dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(state.dateFilter) ? state.dateFilter : '';
+    if (!customDate && (!state.decideDay || !days.includes(state.decideDay))) state.decideDay = days[0] || today;
+    const activeDay = customDate || state.decideDay || days[0] || today;
+    const baseFiltered = customDate ? getFilteredEventsIgnoringDate().filter((ev) => !state.hiddenIds.has(ev.id)) : filteredEvents;
     const picks = pickDecideEvents(filteredEvents, skipIds);
     block.hidden = false;
+    const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
     const decideTitle = document.getElementById('decideTitle');
-    if (decideTitle) decideTitle.textContent = isDecideNextWeekend() ? '下個週末，帶小朋友去邊？' : '今個週末，帶小朋友去邊？';
+    if (decideTitle) {
+      if (customDate) {
+        const wd = wdLabels[parseIso(customDate).getDay()] || '';
+        decideTitle.textContent = `${formatShortDate(customDate)}（${wd}）親子活動`;
+      } else {
+        decideTitle.textContent = isDecideNextWeekend() ? '下個週末，帶小朋友去邊？' : '今個週末，帶小朋友去邊？';
+      }
+    }
     const decideEmptyText = document.getElementById('decideEmptyText');
     if (decideEmptyText) {
       decideEmptyText.textContent = `呢個組合 ${formatShortDate(activeDay)} 未有活動，試下切換日子或放寬一個條件。`;
@@ -4539,14 +4552,22 @@
     if (empty) empty.hidden = Boolean(picks.length);
     const dates = document.getElementById('decideDates');
     if (dates) {
-      const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-      dates.innerHTML = days.map((iso) => {
-        const count = getDayBucket(iso, filteredEvents).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
+      const quickHtml = days.map((iso) => {
+        const count = getDayBucket(iso, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
         const active = activeDay === iso;
         const isToday = iso === today;
         const wd = wdLabels[parseIso(iso).getDay()] || '';
         return `<button type="button" class="featured-wk-chip is-day-tag${active ? ' is-active' : ''}" data-decide-day="${iso}" aria-pressed="${active}">${isToday ? '<span class="wk-today-badge">今日</span>' : ''}<time datetime="${iso}">${formatShortDate(iso)}</time><span>${wd} ${count} 場</span></button>`;
       }).join('');
+      const isCustomOutsideQuick = Boolean(customDate && !days.includes(customDate));
+      const customCount = isCustomOutsideQuick
+        ? getDayBucket(customDate, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length
+        : 0;
+      const customWd = isCustomOutsideQuick ? (wdLabels[parseIso(customDate).getDay()] || '') : '';
+      const calChipHtml = isCustomOutsideQuick
+        ? `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger is-active" data-open-mini-cal aria-label="打開日曆揀其他日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><time datetime="${customDate}">${formatShortDate(customDate)}</time><span>${customWd} ${customCount} 場</span></button><button type="button" class="wk-cal-clear" data-clear-date-filter aria-label="清除指定日子">×</button>`
+        : `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger" data-open-mini-cal aria-label="打開日曆揀日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><span>揀日子</span></button>`;
+      dates.innerHTML = `${quickHtml}${calChipHtml}`;
     }
     const from = document.getElementById('districtSelect');
     const sel = document.getElementById('decideDistrict');
@@ -7592,6 +7613,71 @@
     }
   }
 
+  // --- Mini Month Calendar Picker (merged into #decideDates) ---
+  let miniCalMonth = null; // { year, month }
+
+  function renderMiniCal() {
+    const grid = document.getElementById('miniCalGrid');
+    const label = document.getElementById('miniCalMonthLabel');
+    const clearBtn = document.getElementById('miniCalClearBtn');
+    if (!grid) return;
+    const todayIso = getTodayIso();
+    const activeIso = state.dateFilter || state.decideDay || todayIso;
+    if (!miniCalMonth) {
+      const [y, m] = activeIso.split('-').map(Number);
+      miniCalMonth = { year: y, month: m };
+    }
+    const { year, month } = miniCalMonth;
+    if (label) label.textContent = `${year} 年 ${month} 月`;
+    if (clearBtn) clearBtn.hidden = !state.dateFilter;
+
+    const firstDay = new Date(year, month - 1, 1);
+    const offset = (firstDay.getDay() + 6) % 7; // Monday = 0
+    const startDt = new Date(year, month - 1, 1 - offset);
+    const baseEvents = getFilteredEventsIgnoringDate().filter((ev) => !state.hiddenIds.has(ev.id));
+
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i);
+      const iso = `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+      const inMonth = dt.getMonth() + 1 === month;
+      const dow = dt.getDay();
+      const isWk = dow === 0 || dow === 6;
+      const isToday = iso === todayIso;
+      const isSelected = iso === activeIso;
+      const datedCount = getDayBucket(iso, baseEvents).dated.filter((e) => !e.event.isAlert).length;
+      const cls = ['mini-cal-day'];
+      if (!inMonth) cls.push('is-out');
+      if (isWk) cls.push('is-wk');
+      if (isToday) cls.push('is-today');
+      if (isSelected) cls.push('is-selected');
+      cells.push(
+        `<button type="button" class="${cls.join(' ')}" data-mini-cal-day="${iso}" aria-pressed="${isSelected}" aria-label="${esc(`${dt.getMonth() + 1}月${dt.getDate()}日，${datedCount} 項限定活動`)}">` +
+          `<span class="mini-cal-num">${dt.getDate()}</span>` +
+          (datedCount > 0 ? `<span class="mini-cal-badge"><span class="mini-cal-dot" aria-hidden="true"></span>${datedCount}</span>` : '') +
+        `</button>`
+      );
+    }
+    grid.innerHTML = cells.join('');
+  }
+
+  function openMiniCal() {
+    const backdrop = document.getElementById('miniCalBackdrop');
+    if (!backdrop) return;
+    const anchor = state.dateFilter || state.decideDay || getTodayIso();
+    const [y, m] = anchor.split('-').map(Number);
+    miniCalMonth = { year: y, month: m };
+    renderMiniCal();
+    backdrop.hidden = false;
+  }
+
+  function closeMiniCal() {
+    const backdrop = document.getElementById('miniCalBackdrop');
+    if (!backdrop || backdrop.hidden) return false;
+    backdrop.hidden = true;
+    return true;
+  }
+
   function renderAll() {
     applyEventLanguage();
     placeToolbar();
@@ -7717,7 +7803,7 @@
 
     function switchView(nextView) {
       if (!nextView) return;
-      const targetView = nextView === 'weekends' ? 'calendar' : nextView;
+      const targetView = (nextView === 'weekends' || nextView === 'directory') ? 'calendar' : nextView;
       const prevView = state.view;
       state.view = targetView;
       if (prevView !== targetView) {
@@ -7730,16 +7816,7 @@
         return;
       }
       renderAll();
-      if (targetView === 'directory') {
-        const anchor = document.getElementById('exploreModeBar') || document.querySelector('.calendar-pane');
-        if (anchor) {
-          const topbar = document.querySelector('.topbar');
-          const offset = (topbar ? topbar.offsetHeight : 0) + 8;
-          const targetY = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - offset);
-          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
-        }
-      } else if (targetView === 'calendar') {
+      if (targetView === 'calendar') {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
@@ -7864,10 +7941,78 @@
         return;
       }
 
+      if (e.target.closest('[data-open-mini-cal]')) {
+        openMiniCal();
+        return;
+      }
+
+      if (e.target.closest('[data-clear-date-filter]') || e.target.closest('#miniCalClearBtn')) {
+        state.dateFilter = '';
+        state.decideDay = '';
+        closeMiniCal();
+        renderAll();
+        return;
+      }
+
+      if (e.target.closest('#miniCalCloseBtn') || e.target.id === 'miniCalBackdrop') {
+        closeMiniCal();
+        return;
+      }
+
+      if (e.target.closest('#miniCalPrevBtn')) {
+        if (!miniCalMonth) {
+          const [y, m] = getTodayIso().split('-').map(Number);
+          miniCalMonth = { year: y, month: m };
+        }
+        miniCalMonth.month -= 1;
+        if (miniCalMonth.month < 1) { miniCalMonth.month = 12; miniCalMonth.year -= 1; }
+        renderMiniCal();
+        return;
+      }
+
+      if (e.target.closest('#miniCalNextBtn')) {
+        if (!miniCalMonth) {
+          const [y, m] = getTodayIso().split('-').map(Number);
+          miniCalMonth = { year: y, month: m };
+        }
+        miniCalMonth.month += 1;
+        if (miniCalMonth.month > 12) { miniCalMonth.month = 1; miniCalMonth.year += 1; }
+        renderMiniCal();
+        return;
+      }
+
+      if (e.target.closest('#miniCalTodayBtn')) {
+        const today = getTodayIso();
+        state.dateFilter = '';
+        state.decideDay = today;
+        state.selectedDate = today;
+        closeMiniCal();
+        renderAll();
+        return;
+      }
+
+      const miniCalDayBtn = e.target.closest('[data-mini-cal-day]');
+      if (miniCalDayBtn) {
+        const iso = miniCalDayBtn.dataset.miniCalDay;
+        if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+          const quickDays = getDecideDays();
+          state.dateFilter = quickDays.includes(iso) ? '' : iso;
+          state.decideDay = iso;
+          state.selectedDate = iso;
+          closeMiniCal();
+          trackFunnel('decide', 'calendar_pick');
+          renderAll();
+          const railEl = document.getElementById('decideRail');
+          if (railEl) railEl.scrollTo({ left: 0, behavior: 'auto' });
+        }
+        return;
+      }
+
       const decideDayBtn = e.target.closest('[data-decide-day]');
       if (decideDayBtn) {
         const iso = decideDayBtn.dataset.decideDay;
-        if (state.decideDay !== iso) {
+        if (state.decideDay !== iso || state.dateFilter) {
+          state.dateFilter = '';
           state.decideDay = iso;
           trackFunnel('decide', 'day_filter');
           renderAll();
@@ -8041,14 +8186,15 @@
       if (jumpDateBtn) {
         const d = jumpDateBtn.dataset.jumpDate;
         state.selectedDate = d;
-        state.dateFilter = '';
+        state.dateFilter = d;
+        state.decideDay = d;
         const [y, m] = d.split('-').map(Number);
         state.currentMonth = { year: y, month: m };
-        state.view = 'directory';
-        state.exploreMode = 'calendar';
+        state.view = 'calendar';
         state.activeEventId = null;
         renderDetailDrawer();
         renderAll();
+        document.getElementById('decideLanding')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
 
@@ -8769,6 +8915,7 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (closeMiniCal()) return;
         if (closeLightbox()) return;
         if (state.activeEventId) {
           closeDetail();
