@@ -64,6 +64,7 @@ function eventUrl(id) {
 const HUB_PATHS = [
   '/weekend',
   '/christmas',
+  '/new-year',
   '/free',
   '/indoor',
   '/outdoor',

@@ -203,7 +203,7 @@ def main() -> int:
         FROM public.kid_page_views p
         JOIN social_vis s ON s.visitor_id = p.visitor_id
         WHERE p.created_at >= '{start_utc_iso}'
-          AND p.view IN ('f_list_land', 'event', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch');
+          AND p.view IN ('f_list_land', 'event', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
         """
     )
 
@@ -222,6 +222,8 @@ def main() -> int:
           COUNT(DISTINCT CASE WHEN view = 'f_install_bar_show' THEN visitor_id END) AS install_bar_show_uv,
           COUNT(DISTINCT CASE WHEN view = 'f_install_bar_click' THEN visitor_id END) AS install_bar_click_uv,
           COUNT(DISTINCT CASE WHEN view = 'f_install_bar_dismiss' THEN visitor_id END) AS install_bar_dismiss_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_inapp_hint_show' THEN visitor_id END) AS inapp_hint_show_uv,
+          COUNT(DISTINCT CASE WHEN view = 'f_inapp_open_browser' THEN visitor_id END) AS inapp_open_browser_uv,
           COUNT(DISTINCT CASE WHEN view = 'f_save_guest' THEN visitor_id END) AS save_guest_uv,
           COUNT(DISTINCT CASE WHEN view = 'f_save_member' THEN visitor_id END) AS save_member_uv,
           COUNT(DISTINCT CASE WHEN view = 'f_auth_done' THEN visitor_id END) AS auth_done_uv,
@@ -348,6 +350,8 @@ def main() -> int:
             "f_save_guest_uv": sum(1 for v in human_vids if "f_save_guest" in visitor_actions_all[v]),
             "f_auth_done_uv": sum(1 for v in human_vids if "f_auth_done" in visitor_actions_all[v]),
             "install_uv": sum(1 for v in human_vids if "install" in visitor_actions_all[v]),
+            "inapp_hint_show_uv": sum(1 for v in human_vids if "f_inapp_hint_show" in visitor_actions_all[v]),
+            "inapp_open_browser_uv": sum(1 for v in human_vids if "f_inapp_open_browser" in visitor_actions_all[v]),
             "score": score_post(len(human_vids)) if key.startswith("threads｜") else None,
         }
 
@@ -374,6 +378,8 @@ def main() -> int:
                 "detail_uv": sum(1 for v in h_vids if "event" in visitor_actions_day[(v, d_str)]),
                 "f_save_guest_uv": sum(1 for v in h_vids if "f_save_guest" in visitor_actions_day[(v, d_str)]),
                 "f_auth_done_uv": sum(1 for v in h_vids if "f_auth_done" in visitor_actions_day[(v, d_str)]),
+                "inapp_hint_show_uv": sum(1 for v in h_vids if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)]),
+                "inapp_open_browser_uv": sum(1 for v in h_vids if "f_inapp_open_browser" in visitor_actions_day[(v, d_str)]),
             }
         daily_list.append(
             {
@@ -390,6 +396,8 @@ def main() -> int:
                     "install_bar_show_uv": int(sr.get("install_bar_show_uv", 0)),
                     "install_bar_click_uv": int(sr.get("install_bar_click_uv", 0)),
                     "install_bar_dismiss_uv": int(sr.get("install_bar_dismiss_uv", 0)),
+                    "inapp_hint_show_uv": int(sr.get("inapp_hint_show_uv", 0)),
+                    "inapp_open_browser_uv": int(sr.get("inapp_open_browser_uv", 0)),
                     "save_guest_uv": int(sr.get("save_guest_uv", 0)),
                     "save_member_uv": int(sr.get("save_member_uv", 0)),
                     "auth_done_uv": int(sr.get("auth_done_uv", 0)),
@@ -437,6 +445,8 @@ def main() -> int:
                 "install_uv": sum_site(last_7, "install_uv"),
                 "pwa_launch_uv": sum_site(last_7, "pwa_launch_uv"),
                 "install_bar_show_uv": sum_site(last_7, "install_bar_show_uv"),
+                "inapp_hint_show_uv": sum_site(last_7, "inapp_hint_show_uv"),
+                "inapp_open_browser_uv": sum_site(last_7, "inapp_open_browser_uv"),
             },
             "prev_7d": {
                 "threads_human_uv_sum": sum_site(prev_7, "threads_human_uv"),
@@ -445,6 +455,8 @@ def main() -> int:
                 "install_uv": sum_site(prev_7, "install_uv"),
                 "pwa_launch_uv": sum_site(prev_7, "pwa_launch_uv"),
                 "install_bar_show_uv": sum_site(prev_7, "install_bar_show_uv"),
+                "inapp_hint_show_uv": sum_site(prev_7, "inapp_hint_show_uv"),
+                "inapp_open_browser_uv": sum_site(prev_7, "inapp_open_browser_uv"),
             },
         },
         "by_post_key": by_post_key_sorted,

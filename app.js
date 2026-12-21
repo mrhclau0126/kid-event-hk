@@ -884,6 +884,49 @@
     return 'desktop_web';
   }
 
+  function buildExternalBrowserHref(extraParams = {}) {
+    let urlObj;
+    try {
+      urlObj = new URL(window.location.href);
+      if (!/^https?:$/.test(urlObj.protocol) || /^(localhost|127\.)/.test(urlObj.hostname)) {
+        urlObj = new URL('https://gokids-hk.com/');
+      }
+    } catch (_) {
+      urlObj = new URL('https://gokids-hk.com/');
+    }
+    for (const [k, v] of Object.entries(extraParams || {})) {
+      if (v != null && v !== '') urlObj.searchParams.set(k, String(v));
+    }
+    const fullUrl = urlObj.toString();
+    const hostPath = `${urlObj.host}${urlObj.pathname}${urlObj.search}${urlObj.hash}`;
+    const intentUrl = `intent://${hostPath}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fullUrl)};end`;
+    return { fullUrl, intentUrl };
+  }
+
+  function renderInAppHintBox(source = 'auth') {
+    const appLabel = IN_APP_NAME || 'App';
+    const { intentUrl } = buildExternalBrowserHref(source === 'install' ? { install: '1' } : {});
+    if (IS_ANDROID) {
+      return `
+        <div class="inapp-hint-box" role="note">
+          <p class="inapp-hint-title">用 Safari／Chrome 開先可以裝落主畫面同登入</p>
+          <p class="inapp-hint-desc">${esc(appLabel)} 內置瀏覽器唔支援裝 App 或 Google 登入。撳下面一鍵轉去 Chrome：</p>
+          <div class="inapp-hint-actions">
+            <a class="btn btn-sm btn-primary" href="${esc(intentUrl)}" data-inapp-open-browser="${esc(source)}">用 Chrome 打開</a>
+            <button type="button" class="btn btn-sm btn-outline" data-inapp-copy="${esc(source)}">複製網址</button>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="inapp-hint-box" role="note">
+        <p class="inapp-hint-title">用 Safari／Chrome 開先可以裝落主畫面同登入</p>
+        <p class="inapp-hint-desc">${esc(appLabel)} 內置瀏覽器唔支援裝 App 或 Google 登入：請撳右上角「⋯」→ 揀「在瀏覽器中開啟」／「喺 Safari 開啟」。</p>
+        <div class="inapp-hint-actions">
+          <button type="button" class="btn btn-sm btn-primary" data-inapp-open-browser="${esc(source)}" data-inapp-copy="${esc(source)}">複製連結去 Safari 開</button>
+        </div>
+      </div>`;
+  }
+
   function isRunningAsApp() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
@@ -921,26 +964,26 @@
     const subEl = document.getElementById('installBannerSub');
     const btnEl = document.getElementById('installBannerBtn');
     if (!titleEl || !subEl || !btnEl) return;
+    if (IN_APP_NAME) {
+      titleEl.textContent = '用 Safari／Chrome 開先可以裝落主畫面同登入';
+      subEl.textContent = reason === 'after_save'
+        ? `已暫存喺 ${IN_APP_NAME}；轉去 ${IS_IOS ? 'Safari' : 'Chrome'} 開先留得住收藏同裝 App`
+        : `${IN_APP_NAME} 內置瀏覽器裝唔到 App 亦登入唔到`;
+      btnEl.textContent = '用瀏覽器開';
+      return;
+    }
     if (reason === 'after_save') {
       titleEl.textContent = '裝落手機主畫面，隨時睇收藏';
       subEl.textContent = installPromptEvent
         ? '一撳即裝・免 App Store 隨時打開行程'
-        : IN_APP_NAME
-          ? `轉去 ${IS_IOS ? 'Safari' : 'Chrome'} 即可裝成手機 App`
-          : '加到主畫面，下次一撳即睇收藏活動';
-      btnEl.textContent = installPromptEvent ? '立即安裝' : IN_APP_NAME ? '去安裝' : '教學安裝';
+        : '加到主畫面，下次一撳即睇收藏活動';
+      btnEl.textContent = installPromptEvent ? '立即安裝' : '教學安裝';
       return;
     }
     if (installPromptEvent) {
       titleEl.textContent = '裝落手機主畫面，一撳即開';
       subEl.textContent = '免費免 App Store・每日更新親子活動';
       btnEl.textContent = '立即安裝';
-    } else if (IN_APP_NAME) {
-      titleEl.textContent = '裝落手機主畫面，下次唔使再搵';
-      subEl.textContent = IS_IOS
-        ? `用 ${IN_APP_NAME} 開裝唔到，一撳轉去 Safari`
-        : `用 ${IN_APP_NAME} 開裝唔到，一撳轉去 Chrome`;
-      btnEl.textContent = '去安裝';
     } else if (IS_IOS) {
       titleEl.textContent = '加 GO KIDS HK 到主畫面';
       subEl.textContent = '免費 Web App・全螢幕隨時睇週末活動';
@@ -953,6 +996,14 @@
   }
 
   let installBannerTrackedThisSession = false;
+  let inappHintTrackedReasons = new Set();
+  function trackInAppHintOnce(trigger) {
+    if (!IN_APP_NAME && !isInAppBrowser()) return;
+    const key = trigger || 'bar';
+    if (inappHintTrackedReasons.has(key)) return;
+    inappHintTrackedReasons.add(key);
+    trackFunnel('inapp_hint_show', `${key}:${getInstallPlatformTag()}`);
+  }
   function maybeShowInstallBanner(reason) {
     const bar = document.getElementById('installBanner');
     if (!bar || isRunningAsApp() || isInstallBannerDismissed()) return;
@@ -969,6 +1020,9 @@
     if (wasHidden && !installBannerTrackedThisSession) {
       installBannerTrackedThisSession = true;
       trackFunnel('install_bar_show', `${reason || 'landing'}:${getInstallPlatformTag()}`);
+    }
+    if (IN_APP_NAME || isInAppBrowser()) {
+      trackInAppHintOnce(reason || 'landing');
     }
   }
 
@@ -1057,16 +1111,16 @@
         <p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>
         <button type="button" class="btn btn-primary" data-install-now>加到主畫面</button>`;
     } else if (IN_APP_NAME && IS_ANDROID) {
-      const fallback = encodeURIComponent(`${site}?install=1`);
+      const { intentUrl } = buildExternalBrowserHref({ install: '1' });
       html = `
-        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面。撳下面個掣用 Chrome 打開，再撳一次「加到主畫面」就得。</p>
-        <a class="btn btn-primary" href="intent://gokids-hk.com/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${fallback};end">用 Chrome 打開</a>
-        ${copyBtn}`;
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面亦唔支援 Google 登入。撳下面個掣用 Chrome 打開，再撳一次「加到主畫面」就得。</p>
+        <a class="btn btn-primary" href="${esc(intentUrl)}" data-inapp-open-browser="install_modal">用 Chrome 打開</a>
+        <button type="button" class="btn btn-outline" data-inapp-copy="install_modal">複製網址</button>`;
     } else if (IN_APP_NAME && IS_IOS) {
       html = `
-        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面，要先轉去 Safari：</p>
+        <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面亦唔支援 Google 登入，要先轉去 Safari：</p>
         ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '去到 Safari 再撳一次「加到主畫面」，跟住圖解做'])}
-        ${copyBtn}`;
+        <button type="button" class="btn btn-primary" data-inapp-open-browser="install_modal" data-inapp-copy="install_modal">複製連結去 Safari 開</button>`;
     } else if (IS_IOS) {
       // iOS 26 Safari tucks 分享 inside the ⋯ button; older Safari shows it in the bottom bar; Chrome, Edge
       // and Firefox on iPhone put it beside the address bar.
@@ -1104,6 +1158,9 @@
     const b = document.getElementById('installBackdrop');
     if (b) b.hidden = false;
     trackFunnel('install_modal', `${source || 'topbar'}:${getInstallPlatformTag()}`);
+    if (IN_APP_NAME || isInAppBrowser()) {
+      trackInAppHintOnce(source || 'install_modal');
+    }
   }
 
   function closeInstallModal() {
@@ -1166,8 +1223,34 @@
     });
     document.getElementById('installBannerBtn')?.addEventListener('click', () => {
       trackFunnel('install_bar_click', getInstallPlatformTag());
+      if (IN_APP_NAME) {
+        trackFunnel('inapp_open_browser', `bar:${getInstallPlatformTag()}`);
+        if (IS_ANDROID) {
+          window.location.href = buildExternalBrowserHref({ install: '1' }).intentUrl;
+          return;
+        }
+        openInstallModal('bar');
+        return;
+      }
       if (installPromptEvent) runInstallPrompt('bar');
       else openInstallModal('bar');
+    });
+    document.addEventListener('click', async (e) => {
+      const openEl = e.target.closest('[data-inapp-open-browser]');
+      if (openEl) {
+        const src = openEl.getAttribute('data-inapp-open-browser') || 'hint';
+        trackFunnel('inapp_open_browser', `${src}:${getInstallPlatformTag()}`);
+      }
+      const copyEl = e.target.closest('[data-inapp-copy]');
+      if (copyEl) {
+        const targetUrl = buildExternalBrowserHref().fullUrl;
+        try {
+          await navigator.clipboard.writeText(targetUrl);
+          showToast('已複製網址，去 Safari／Chrome 貼上打開');
+        } catch (_) {
+          showToast('網址：gokids-hk.com');
+        }
+      }
     });
     document.getElementById('installBannerClose')?.addEventListener('click', dismissInstallBanner);
     document.getElementById('closeInstallBtn')?.addEventListener('click', closeInstallModal);
@@ -1688,6 +1771,9 @@
     state.authNotice = null;
     if (!state.user) {
       trackFunnel('auth_prompt', reason || 'menu');
+      if (IN_APP_NAME || isInAppBrowser()) {
+        trackInAppHintOnce(`auth_${reason || 'menu'}`);
+      }
       try {
         sessionStorage.setItem('kidEventHk.authStarted', reason || 'menu');
       } catch (_) {}
@@ -3011,7 +3097,9 @@
       }
       saveBookmarks();
       renderAll();
-      if (state.savedIds.has(eventId) && state.savedIds.size === 1) {
+      if (state.savedIds.has(eventId) && (IN_APP_NAME || isInAppBrowser())) {
+        setTimeout(() => maybeShowInstallBanner('after_save'), 700);
+      } else if (state.savedIds.has(eventId) && state.savedIds.size === 1) {
         setTimeout(() => maybeShowInstallBanner('after_save'), 3100);
       }
       if (!user) maybeShowSyncNudge();
@@ -3366,8 +3454,8 @@
           <span>使用 Outlook / Microsoft 繼續</span>
         </button>
         ${
-          isInAppBrowser()
-            ? '<p class="auth-inapp-note">喺 Threads／IG 內置瀏覽器直接撳 Google 會被 Google 擋住：可撳右上角「⋯」用 Safari／Chrome 開啟，或直接喺下面填電郵即刻開通（唔使驗證信）。</p>'
+          IN_APP_NAME || isInAppBrowser()
+            ? renderInAppHintBox('auth')
             : ''
         }
       </div>

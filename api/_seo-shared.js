@@ -232,6 +232,101 @@ const TOPIC_HUBS = [
     ]
   },
   {
+    slug: 'new-year',
+    path: '/new-year',
+    navZh: '除夕／元旦好去處',
+    navEn: 'New Year 2027',
+    titleZh: '2027 香港除夕元旦親子好去處｜跨年倒數煙花・1 月免費活動・室內放電推介｜GO KIDS HK',
+    titleEn: 'New Year 2027 & January Family Events in Hong Kong | NYE Countdown, Free & Indoor Picks | GO KIDS HK',
+    h1Zh: '2027 香港除夕元旦親子好去處・1 月免費活動',
+    h1En: 'New Year 2027 & January Kids Events in Hong Kong',
+    introZh: '一頁睇齊 2026 除夕至 2027 元旦長假期（12/31–1/3）及 1 月香港親子好去處：維港跨年倒數煙花、無人機匯演、免費手作市集、室內商場展覽及 1 月親子工作坊，附地點、交通及泊車資訊。',
+    introEn: 'Curated Hong Kong family events for New Year’s Eve through Jan 3, 2027 and January: Victoria Harbour fireworks, drone shows, free holiday markets, indoor exhibitions, and kids workshops with transport and parking.',
+    appHref: '/?view=calendar',
+    match: (ev) => {
+      const nyeDays = ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+      const openOverNye = nyeDays.some((d) => isEventOpenOnDate(ev, d));
+      const inJanDated =
+        ev.scheduleType === 'dated' &&
+        Array.isArray(ev.dates) &&
+        ev.dates.some((d) => d >= '2027-01-01' && d <= '2027-01-31');
+      return openOverNye || inJanDated;
+    },
+    buildSections: (matched, isEn) => {
+      const nyeDays = ['2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+      const isNyeOpen = (ev) => nyeDays.some((d) => isEventOpenOnDate(ev, d));
+      const countdownRe = /除夕|倒數|跨年|煙花|無人機|元旦|新年|2027/;
+      const countdown = matched.filter(
+        (ev) =>
+          isNyeOpen(ev) &&
+          (ev.scheduleType === 'dated' || countdownRe.test(`${ev.title || ''} ${ev.summary || ''}`))
+      );
+      const countdownIds = new Set(countdown.map((e) => e.id));
+      const freeNye = matched.filter((ev) => isNyeOpen(ev) && ev.isFree && !countdownIds.has(ev.id));
+      const freeIds = new Set(freeNye.map((e) => e.id));
+      const indoorNye = matched.filter(
+        (ev) => isNyeOpen(ev) && isIndoorEvent(ev) && !countdownIds.has(ev.id) && !freeIds.has(ev.id)
+      );
+      const shownIds = new Set([...countdownIds, ...freeIds, ...indoorNye.map((e) => e.id)]);
+      const janDated = matched.filter(
+        (ev) =>
+          ev.scheduleType === 'dated' &&
+          !shownIds.has(ev.id) &&
+          Array.isArray(ev.dates) &&
+          ev.dates.some((d) => d >= '2027-01-04' && d <= '2027-01-31')
+      );
+      const sections = [
+        {
+          id: 'nye-countdown',
+          title: isEn
+            ? `NYE Countdown, Fireworks & Holiday Specials (Dec 31–Jan 3, ${countdown.length})`
+            : `除夕倒數・煙花及跨年限定活動（12/31–1/3・${countdown.length} 項）`,
+          items: countdown
+        },
+        {
+          id: 'nye-free',
+          title: isEn
+            ? `Free New Year Holiday Activities (Dec 31–Jan 3, ${freeNye.length})`
+            : `元旦假期免費好去處（12/31–1/3・${freeNye.length} 項）`,
+          items: freeNye
+        },
+        {
+          id: 'nye-indoor',
+          title: isEn
+            ? `Indoor & Rainy-Day Picks Over New Year (${indoorNye.length})`
+            : `室內落雨都玩得（12/31–1/3 商場・展覽・${indoorNye.length} 項）`,
+          items: indoorNye
+        },
+        {
+          id: 'jan-picks',
+          title: isEn
+            ? `More January 2027 Limited-Date Kids Events (${janDated.length})`
+            : `2027 年 1 月精選限定親子活動（${janDated.length} 項）`,
+          items: janDated
+        }
+      ];
+      return sections.filter((s) => s.items.length > 0);
+    },
+    faqsZh: [
+      {
+        q: '2027 香港除夕倒數煙花同元旦有咩免費親子活動？',
+        a: '12 月 31 日晚有旅發局「2027 香港跨年倒數」維港煙花音樂匯演，1 月 1 日晚有維港 2,000 架無人機光影展演；日間亦有啟德 AIRSIDE 跨年手作市集、九龍灣建造業零碳天地職業體驗及多區免費商場聖誕跨年展覽。'
+      },
+      {
+        q: '元旦假期（1 月 1 至 3 日）帶小朋友落雨去邊好？',
+        a: '可揀全室內免費或商場場地，包括香港科學館及太空館特備展覽、沙田文化博物館兒童探知館、啟德 AIRSIDE 室內市集、九龍灣零碳天地及海港城、朗豪坊等大型商場主題展。'
+      },
+      {
+        q: '2027 年 1 月香港免費親子工作坊使唔使提早報名？',
+        a: '部分人氣免費活動（例如上水塱原自然生態公園 1 月導賞團、香港科學館工作坊、建造業零碳天地及圖書館工作坊）須預先網上登記或抽籤；呢頁每張活動卡都標明開放日子，點擊入詳情頁即有官方報名連結及交通泊車資訊。'
+      },
+      {
+        q: '元旦去跨年活動有冇泊車同交通貼士？',
+        a: '除夕晚維港兩岸（尖沙咀、中環、灣仔）實施封路及特別交通安排，建議乘港鐵前往；其他商場及郊野活動詳情頁均列出最近港鐵出口及停車場資訊。'
+      }
+    ]
+  },
+  {
     slug: 'free',
     path: '/free',
     navZh: '免費親子活動',

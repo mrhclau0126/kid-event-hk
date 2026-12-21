@@ -4201,6 +4201,39 @@ a:hover {
   color: var(--ink-3);
 }
 
+.inapp-hint-box {
+  margin-top: var(--space-2);
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-weekend);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inapp-hint-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.inapp-hint-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.inapp-hint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .install-banner {
     animation: none;

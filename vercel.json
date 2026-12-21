@@ -25,6 +25,10 @@
       "destination": "/api/hub-page?slug=christmas"
     },
     {
+      "source": "/new-year",
+      "destination": "/api/hub-page?slug=new-year"
+    },
+    {
       "source": "/free",
       "destination": "/api/hub-page?slug=free"
     },

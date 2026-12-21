@@ -143,6 +143,38 @@ module.exports = (req, res) => {
       .join('');
   }
 
+  const customSections = typeof hub.buildSections === 'function' ? hub.buildSections(matched, isEn) : null;
+  const sectionJumpHtml = customSections && customSections.length > 1
+    ? `<nav class="hub-nav" aria-label="${isEn ? 'Jump to section' : '快速跳轉分段'}" style="margin-top:14px">${customSections
+        .map((s) => `<a class="hub-pill" href="#${esc(s.id)}">${copyEsc(s.title)}</a>`)
+        .join('')}</nav>`
+    : '';
+  const bodySectionsHtml = customSections
+    ? customSections
+        .map(
+          (s) => `<section aria-labelledby="${esc(s.id)}">
+            <h2 class="section-title" id="${esc(s.id)}">${copyEsc(s.title)}</h2>
+            <div class="event-grid">${renderCards(s.items)}</div>
+          </section>`
+        )
+        .join('')
+    : `${
+        limited.length
+          ? `<section aria-labelledby="limitedHeading">
+              <h2 class="section-title" id="limitedHeading">${isEn ? `Limited-Date Events (${limited.length})` : `限定場次（${limited.length} 項）`}</h2>
+              <div class="event-grid">${renderCards(limited)}</div>
+            </section>`
+          : ''
+      }
+      ${
+        ongoing.length
+          ? `<section aria-labelledby="ongoingHeading">
+              <h2 class="section-title" id="ongoingHeading">${isEn ? `Ongoing Exhibitions & Runs (${ongoing.length})` : `長駐展覽及期間限定（${ongoing.length} 項）`}</h2>
+              <div class="event-grid">${renderCards(ongoing)}</div>
+            </section>`
+          : ''
+      }`;
+
   const faqHtml = faqs.length
     ? `<section aria-labelledby="faqHeading">
         <h2 class="section-title" id="faqHeading">常見問題</h2>
@@ -225,25 +257,10 @@ ${safeJsonLd(jsonLd)}
         <a class="btn btn-primary" href="${esc(hub.appHref)}">${isEn ? 'Filter in Interactive Calendar' : '喺互動月曆按日期／泊車篩選'}</a>
         <a class="btn" href="${isEn ? '/?view=map&lang=en' : '/?view=map'}">${isEn ? 'View on 18-District Map' : '喺香港 18 區地圖睇位置'}</a>
       </div>
+      ${sectionJumpHtml}
     </div>
 
-    ${
-      limited.length
-        ? `<section aria-labelledby="limitedHeading">
-            <h2 class="section-title" id="limitedHeading">${isEn ? `Limited-Date Events (${limited.length})` : `限定場次（${limited.length} 項）`}</h2>
-            <div class="event-grid">${renderCards(limited)}</div>
-          </section>`
-        : ''
-    }
-
-    ${
-      ongoing.length
-        ? `<section aria-labelledby="ongoingHeading">
-            <h2 class="section-title" id="ongoingHeading">${isEn ? `Ongoing Exhibitions & Runs (${ongoing.length})` : `長駐展覽及期間限定（${ongoing.length} 項）`}</h2>
-            <div class="event-grid">${renderCards(ongoing)}</div>
-          </section>`
-        : ''
-    }
+    ${bodySectionsHtml}
 
     ${faqHtml}
   </main>
