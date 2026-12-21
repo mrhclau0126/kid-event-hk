@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
+import traceback
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -25,12 +27,40 @@ KNOWN_INTERNAL_VISITOR_IDS = {
 
 REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_PATH = REPO_DIR / "marketing" / "kpi" / "post-kpi.json"
+LOG_PATH = REPO_DIR / "marketing" / "kpi" / "export_post_kpi.log"
+
+
+def log_line(msg: str) -> None:
+    stamp = datetime.now(HKT).isoformat(timespec="seconds")
+    line = f"[{stamp}] {msg}"
+    try:
+        LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with LOG_PATH.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+    try:
+        if sys.stdout is not None:
+            print(line)
+    except Exception:
+        pass
+
+
+def resolve_npx() -> tuple[str, dict[str, str]]:
+    env = os.environ.copy()
+    if os.name == "nt":
+        node_dir = r"C:\Program Files\nodejs"
+        if node_dir.lower() not in env.get("PATH", "").lower():
+            env["PATH"] = f"{node_dir};{env.get('PATH', '')}"
+        npx_bin = shutil.which("npx.cmd", path=env["PATH"]) or os.path.join(node_dir, "npx.cmd")
+        return npx_bin, env
+    return shutil.which("npx") or "npx", env
 
 
 def run_supabase_sql(sql: str) -> list[dict]:
     """Execute a single-line read-only SQL query via Supabase CLI and parse rows."""
     clean_sql = " ".join(line.strip() for line in sql.splitlines() if line.strip())
-    npx_bin = "npx.cmd" if os.name == "nt" else "npx"
+    npx_bin, env = resolve_npx()
     cmd = [
         npx_bin,
         "--yes",
@@ -43,6 +73,7 @@ def run_supabase_sql(sql: str) -> list[dict]:
     ]
     run_kwargs = dict(
         cwd=str(REPO_DIR),
+        env=env,
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -420,9 +451,13 @@ def main() -> int:
     tmp_path = OUT_PATH.with_suffix(".json.tmp")
     tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp_path, OUT_PATH)
-    print(f"OK: wrote {OUT_PATH} ({len(daily_list)} days, {len(by_post_key_sorted)} keys) at {output['generated_at']}")
+    log_line(f"OK: wrote {OUT_PATH.name} ({len(daily_list)} days, {len(by_post_key_sorted)} keys)")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        log_line("ERROR:\n" + traceback.format_exc())
+        sys.exit(1)
