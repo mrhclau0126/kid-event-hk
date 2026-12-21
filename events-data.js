@@ -124,7 +124,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-21T11:00:12.274Z"
+    "syncedAt": "2026-12-21T15:59:30.811Z"
   },
   "events": [
     {
