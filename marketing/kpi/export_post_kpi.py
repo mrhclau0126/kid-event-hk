@@ -69,6 +69,8 @@ def run_supabase_sql(sql: str) -> list[dict]:
         "query",
         f"--remote={SUPABASE_REF}",
         "--read-only",
+        "-o",
+        "json",
         clean_sql,
     ]
     run_kwargs = dict(
