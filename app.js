@@ -4436,17 +4436,42 @@
     state.activeListDef = def;
     if (!def) return [];
     const today = getTodayIso();
+    const targetDate = def.date && /^\d{4}-\d{2}-\d{2}$/.test(def.date) && def.date >= today ? def.date : '';
     const byId = new Map(getAllEventsIncludingArchived().map((ev) => [ev.id, ev]));
     return def.ids
       .map((id) => byId.get(id))
       .filter((ev) => ev && !isEventExpired(ev, today))
-      .map((ev) => ({
-        ev,
-        featureDate: getNextOpenDate(ev, today) || today,
-        featureNote: '',
-        stamp: ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end ? `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}` : '',
-        tone: ev.scheduleType === 'ongoing' ? 'is-ongoing' : ''
-      }));
+      .map((ev) => {
+        const sp = targetDate ? (ev.specialDates || []).find((s) => s.date === targetDate) : null;
+        if (targetDate && sp) {
+          const wd = WEEKDAYS_ZH[parseIso(targetDate).getDay()].replace('星期', '週');
+          return {
+            ev,
+            featureDate: targetDate,
+            featureNote: sp.note || '',
+            stamp: `${formatShortDate(targetDate)} ${wd}｜限定場次`,
+            tone: 'is-soon',
+            isSpecialOnOngoing: ev.scheduleType === 'ongoing'
+          };
+        }
+        if (targetDate && ev.scheduleType === 'dated' && (ev.dates || []).includes(targetDate)) {
+          const wd = WEEKDAYS_ZH[parseIso(targetDate).getDay()].replace('星期', '週');
+          return {
+            ev,
+            featureDate: targetDate,
+            featureNote: '',
+            stamp: `${formatShortDate(targetDate)} ${wd}`,
+            tone: 'is-soon'
+          };
+        }
+        return {
+          ev,
+          featureDate: targetDate || getNextOpenDate(ev, today) || today,
+          featureNote: '',
+          stamp: ev.scheduleType === 'ongoing' && ev.ongoingRange && ev.ongoingRange.end ? `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}` : '',
+          tone: ev.scheduleType === 'ongoing' ? 'is-ongoing' : ''
+        };
+      });
   }
 
   // --- 今個週末，帶小朋友去邊？ ---
