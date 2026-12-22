@@ -4456,10 +4456,13 @@
         }
         if (targetDate && ev.scheduleType === 'dated' && (ev.dates || []).includes(targetDate)) {
           const wd = WEEKDAYS_ZH[parseIso(targetDate).getDay()].replace('星期', '週');
+          const daySegs = getDateSpecificTextSegments(ev.dateText, targetDate)
+            .map((s) => s.replace(/^(?:\d{4}\s*年\s*)?\d{1,2}\s*月\s*\d{1,2}\s*日\s*/, '').trim())
+            .filter(Boolean);
           return {
             ev,
             featureDate: targetDate,
-            featureNote: '',
+            featureNote: daySegs.join(' ／ '),
             stamp: `${formatShortDate(targetDate)} ${wd}`,
             tone: 'is-soon'
           };
