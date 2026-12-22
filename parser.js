@@ -686,7 +686,7 @@
         nearHome,
         isFree: !cleanTags.includes('收費活動') && (cleanTags.includes('免費') || costSummary.startsWith('免費')),
         isPaid: cleanTags.includes('收費活動'),
-        needsBooking: cleanTags.includes('要報名／預約') || /須.*預約|須.*報名|領取.*入場券/.test(`${dateText} ${costAge}`),
+        needsBooking: cleanTags.includes('要報名／預約') || /(?<![無毋不唔])須[^。；;]*?預約|(?<![無毋不唔])須[^。；;]*?報名|領取[^。；;]*?入場券/.test(`${dateText} ${costAge}`.replace(/[無毋不唔]須(?:預先|事先)?(?:預約|報名|登記)(?:或門票|及門票)?/g, '')),
         isOutdoor: cleanTags.includes('戶外') || cleanTags.includes('大自然') || cleanTags.includes('行山'),
         weatherSensitive: /天氣敏感|隨天氣/.test(`${dateText} ${summary}`),
         scheduleType: schedule.scheduleType,

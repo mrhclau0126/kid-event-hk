@@ -1,6 +1,6 @@
 # GO KIDS HK — Complete Active Hong Kong Family & Kids Events Index
 
-> Updated: 2026-12-22T05:09:35.463Z | Active events: 285 (Total indexed: 387)
+> Updated: 2026-12-22T08:30:31.626Z | Active events: 285 (Total indexed: 387)
 > Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.
 
 ## 屯門市廣場《芝麻街》寶貝聖誕派對
@@ -677,7 +677,7 @@
 
 ## 中環聖約翰座堂（St. John's Cathedral）「聖誕馬槽崇拜、聖嬰劇及詩班頌歌」
 - URL: https://gokids-hk.com/event/%E4%B8%AD%E7%92%B0%E8%81%96%E7%B4%84%E7%BF%B0%E5%BA%A7%E5%A0%82-st-john-s-cathedral-%E8%81%96%E8%AA%95%E9%A6%AC%E6%A7%BD%E5%B4%87%E6%8B%9C-%E8%81%96%E5%AC%B0%E5%8A%87%E5%8F%8A%E8%A9%A9%E7%8F%AD%E9%A0%8C%E6%AD%8C
-- District: 中環／金鐘 (港島) | Fee: 免費 | Booking required
+- District: 中環／金鐘 (港島) | Fee: 免費
 - Dates & Times: 2026年12月1日 19:15–20:30（Light Up a Life 聖誕頌歌音樂會）；2026年12月7日 19:30–21:00（Cecilian Singers《The Midnight Star》聖誕詩班音樂會）；2026年12月13日 09:00–10:30（家庭聖誕聖嬰劇崇拜）；2026年12月13日 17:00–18:30（家庭聖誕聖嬰劇崇拜）；2026年12月24日 15:00–15:30（兒童馬槽崇拜 Crib Service，約 30 分鐘，英語進行）；2026年12月24日 16:30–17:30（兒童燭光橙燈崇拜 Christingle Service，英語進行；18:00 起座堂關閉準備）
 - Location: 中環花園道 4–8 號聖約翰座堂（港鐵中環站 J2 出口步行約 5 分鐘）
 - Parking: 聖約翰座堂不設公眾泊車位，駕車可泊鄰近長江集團中心、中銀大廈或美利道／山頂纜車周邊時租停車場
@@ -901,7 +901,7 @@
 
 ## 元朗「錦田鄉村俱樂部」免費入場親子農莊＋2026 冬日士多啤梨園、親親羊兔豬及花海
 - URL: https://gokids-hk.com/event/%E5%85%83%E6%9C%97-%E9%8C%A6%E7%94%B0%E9%84%89%E6%9D%91%E4%BF%B1%E6%A8%82%E9%83%A8-%E5%85%8D%E8%B2%BB%E5%85%A5%E5%A0%B4%E8%A6%AA%E5%AD%90%E8%BE%B2%E8%8E%8A-2026-%E5%86%AC%E6%97%A5%E5%A3%AB%E5%A4%9A%E5%95%A4%E6%A2%A8%E5%9C%92-%E8%A6%AA%E8%A6%AA%E7%BE%8A%E5%85%94%E8%B1%AC%E5%8F%8A%E8%8A%B1%E6%B5%B7
-- District: 元朗 (新界西) | Fee: 免費 | Booking required
+- District: 元朗 (新界西) | Fee: 免費
 - Dates & Times: 2026年12月1日至2027年4月30日（星期一至五 10:00–18:00；星期六、日及公眾假期 10:00–22:00；12 月正值波斯菊百日菊花海及冬日士多啤梨開季）
 - Location: 元朗錦田水尾村 230 號錦田鄉村俱樂部（港鐵錦上路站 C 出口或元朗站轉乘 601 專線小巴直達）
 - Parking: 設大型免費私家車停車場（先到先得不設預留）
@@ -933,7 +933,7 @@
 
 ## 西九 M+ 博物館「親子隨玩現場：幻想遊樂園」（免費無須預約・大型軟積木 Free Play）
 - URL: https://gokids-hk.com/event/%E8%A5%BF%E4%B9%9D-m-%E5%8D%9A%E7%89%A9%E9%A4%A8-%E8%A6%AA%E5%AD%90%E9%9A%A8%E7%8E%A9%E7%8F%BE%E5%A0%B4-%E5%B9%BB%E6%83%B3%E9%81%8A%E6%A8%82%E5%9C%92-%E5%85%8D%E8%B2%BB%E7%84%A1%E9%A0%88%E9%A0%90%E7%B4%84-%E5%A4%A7%E5%9E%8B%E8%BB%9F%E7%A9%8D%E6%9C%A8-free-play
-- District: 西九龍／九龍站 (九龍西) | Fee: 免費 | Booking required
+- District: 西九龍／九龍站 (九龍西) | Fee: 免費
 - Dates & Times: 2026年12月20日 14:00–16:45；2026年12月27日 14:00–16:45（每日 4 節：14:00–14:30、14:45–15:15、15:30–16:00、16:15–16:45；即場排隊參加）
 - Location: 西九文化區博物館道 38 號 M+ 博物館會堂（港鐵九龍站 C1 或 D1 出口步行約 10 分鐘）
 - Parking: 西九文化區藝術公園／M+ 地庫停車場（時租約 $28–$34）
@@ -941,7 +941,7 @@
 
 ## 西九 M+ 博物館「親子隨玩現場：日常的奇妙時刻」（免費即場廣東話／英語繪本故事時間）
 - URL: https://gokids-hk.com/event/%E8%A5%BF%E4%B9%9D-m-%E5%8D%9A%E7%89%A9%E9%A4%A8-%E8%A6%AA%E5%AD%90%E9%9A%A8%E7%8E%A9%E7%8F%BE%E5%A0%B4-%E6%97%A5%E5%B8%B8%E7%9A%84%E5%A5%87%E5%A6%99%E6%99%82%E5%88%BB-%E5%85%8D%E8%B2%BB%E5%8D%B3%E5%A0%B4%E5%BB%A3%E6%9D%B1%E8%A9%B1-%E8%8B%B1%E8%AA%9E%E7%B9%AA%E6%9C%AC%E6%95%85%E4%BA%8B%E6%99%82%E9%96%93
-- District: 西九龍／九龍站 (九龍西) | Fee: 免費 | Booking required
+- District: 西九龍／九龍站 (九龍西) | Fee: 免費
 - Dates & Times: 2026年12月20日 14:00–16:50；2026年12月27日 14:00–16:50（每日 5 節：14:00、15:30、16:30 廣東話；14:30、16:00 英語；每節 20 分鐘即場參加）
 - Location: 西九文化區博物館道 38 號 M+ 博物館（港鐵九龍站 C1 或 D1 出口步行約 10 分鐘）
 - Parking: 西九文化區藝術公園／M+ 地庫停車場（時租約 $28–$34）
@@ -1405,7 +1405,7 @@
 
 ## 柴灣 康文署鯉魚門公園：《匹克球同樂日》特別主題日營（9–18 歲）
 - URL: https://gokids-hk.com/event/%E6%9F%B4%E7%81%A3-%E5%BA%B7%E6%96%87%E7%BD%B2%E9%AF%89%E9%AD%9A%E9%96%80%E5%85%AC%E5%9C%92-%E5%8C%B9%E5%85%8B%E7%90%83%E5%90%8C%E6%A8%82%E6%97%A5-%E7%89%B9%E5%88%A5%E4%B8%BB%E9%A1%8C%E6%97%A5%E7%87%9F-9-18-%E6%AD%B2
-- District: 港島東 (港島) | Fee: $13–$26 | Booking required
+- District: 港島東 (港島) | Fee: $13–$26
 - Dates & Times: 2026年12月5日 10:00–16:00；2027年1月24日 10:00–16:00（分上下午共 5 節：10:00–12:30 及 13:45–16:00）
 - Location: 港島東柴灣道 75 號康文署鯉魚門公園一號羽毛球場（第十座旁；港鐵太古城／筲箕灣站乘巴士或小巴前往）
 - Parking: 營地不設公眾時租停車場，建議由港鐵筲箕灣站轉乘公共交通或的士前往
@@ -1477,7 +1477,7 @@
 
 ## 香港太空館大堂特備免費展覽：《逐夢太空——航天員的天宮日誌》（天宮機械臂／火箭發射互動展品）
 - URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E5%A4%AA%E7%A9%BA%E9%A4%A8%E5%A4%A7%E5%A0%82%E7%89%B9%E5%82%99%E5%85%8D%E8%B2%BB%E5%B1%95%E8%A6%BD-%E9%80%90%E5%A4%A2%E5%A4%AA%E7%A9%BA-%E8%88%AA%E5%A4%A9%E5%93%A1%E7%9A%84%E5%A4%A9%E5%AE%AE%E6%97%A5%E8%AA%8C-%E5%A4%A9%E5%AE%AE%E6%A9%9F%E6%A2%B0%E8%87%82-%E7%81%AB%E7%AE%AD%E7%99%BC%E5%B0%84%E4%BA%92%E5%8B%95%E5%B1%95%E5%93%81
-- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費 | Booking required
+- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費
 - Dates & Times: 即日起至 2027年7月19日（星期一、三至五 13:00–21:00；星期六、日及公眾假期 10:00–21:00；逢星期二休館）
 - Location: 尖沙咀梳士巴利道 10 號香港太空館大堂（港鐵尖東站 J 出口步行約 5 分鐘）
 - Parking: 鄰近 K11 MUSEA、香港藝術館周邊或星光行公眾時租停車場
@@ -1581,7 +1581,7 @@
 
 ## 長沙灣／荔枝角 D2 Place TWO 飛躍網絡 Network J × 香港學園傳道會：《耶穌生日應援市集 Jesus Birthday Market 2026》
 - URL: https://gokids-hk.com/event/%E9%95%B7%E6%B2%99%E7%81%A3-%E8%8D%94%E6%9E%9D%E8%A7%92-d2-place-two-%E9%A3%9B%E8%BA%8D%E7%B6%B2%E7%B5%A1-network-j-%E9%A6%99%E6%B8%AF%E5%AD%B8%E5%9C%92%E5%82%B3%E9%81%93%E6%9C%83-%E8%80%B6%E7%A9%8C%E7%94%9F%E6%97%A5%E6%87%89%E6%8F%B4%E5%B8%82%E9%9B%86-jesus-birthday-market-2026
-- District: 九龍塘／長沙灣 (九龍西) | Fee: 免費 | Booking required
+- District: 九龍塘／長沙灣 (九龍西) | Fee: 免費
 - Dates & Times: 2026年12月24日 12:00–21:00；2026年12月25日–12月26日 10:00–21:00；2026年12月27日 10:00–20:00
 - Location: 長沙灣／荔枝角長順街 15 號 D2 Place TWO 地下 The Garage（港鐵荔枝角站 D2 出口步行約 2 分鐘）
 - Parking: D2 Place ONE 及 D2 Place TWO 均設公眾時租停車場
@@ -1589,7 +1589,7 @@
 
 ## 九龍塘基督堂 Christ Church Kowloon Tong：《Christmas at Christ Church 2026》兒童聖誕劇及平安夜 Christingle 家庭燭光崇拜
 - URL: https://gokids-hk.com/event/%E4%B9%9D%E9%BE%8D%E5%A1%98%E5%9F%BA%E7%9D%A3%E5%A0%82-christ-church-kowloon-tong-christmas-at-christ-church-2026-%E5%85%92%E7%AB%A5%E8%81%96%E8%AA%95%E5%8A%87%E5%8F%8A%E5%B9%B3%E5%AE%89%E5%A4%9C-christingle-%E5%AE%B6%E5%BA%AD%E7%87%AD%E5%85%89%E5%B4%87%E6%8B%9C
-- District: 九龍塘／長沙灣 (九龍西) | Fee: 免費 | Booking required
+- District: 九龍塘／長沙灣 (九龍西) | Fee: 免費
 - Dates & Times: 2026年12月13日 10:00（兒童聖嬰劇家庭崇拜 Nativity Play）及 18:00（Nine Lessons & Carols 詩歌崇拜）；2026年12月24日 17:00（平安夜 Christingle 兒童燭光及馬槽家庭崇拜）；2026年12月25日 10:00（聖誕日家庭崇拜）
 - Location: 九龍塘窩打老道 132 號九龍塘基督堂 Christ Church（港鐵九龍塘站步行約 10 分鐘）
 - Parking: 鄰近又一城商場或九龍塘一帶路旁咪錶車位
@@ -1597,7 +1597,7 @@
 
 ## 黃竹坑 Watermark Community Church：《The Humble King》聖誕頌歌晚會及聖誕日家庭崇拜
 - URL: https://gokids-hk.com/event/%E9%BB%83%E7%AB%B9%E5%9D%91-watermark-community-church-the-humble-king-%E8%81%96%E8%AA%95%E9%A0%8C%E6%AD%8C%E6%99%9A%E6%9C%83%E5%8F%8A%E8%81%96%E8%AA%95%E6%97%A5%E5%AE%B6%E5%BA%AD%E5%B4%87%E6%8B%9C
-- District: 港島南 (港島) | Fee: 免費 | Booking required
+- District: 港島南 (港島) | Fee: 免費
 - Dates & Times: 2026年12月20日 18:00（聖誕頌歌晚會 Carols Service）；2026年12月25日 10:30（聖誕日家庭崇拜 Christmas Day Service）
 - Location: 黃竹坑香葉道 36 號 Viva Place（大新金融中心）3 樓（港鐵黃竹坑站步行約 5 分鐘，鄰近香港仔）
 - Parking: 鄰近香葉道商廈及 THE SOUTHSIDE 商場公眾時租停車場
@@ -1669,7 +1669,7 @@
 
 ## 漁護署「體驗自然」郊野公園遊客中心免費親子自然手作坊（12 月環保樹形擺設／1 月豹貓紙手偶＆樹葉拓印）
 - URL: https://gokids-hk.com/event/%E6%BC%81%E8%AD%B7%E7%BD%B2-%E9%AB%94%E9%A9%97%E8%87%AA%E7%84%B6-%E9%83%8A%E9%87%8E%E5%85%AC%E5%9C%92%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%85%8D%E8%B2%BB%E8%A6%AA%E5%AD%90%E8%87%AA%E7%84%B6%E6%89%8B%E4%BD%9C%E5%9D%8A-12-%E6%9C%88%E7%92%B0%E4%BF%9D%E6%A8%B9%E5%BD%A2%E6%93%BA%E8%A8%AD-1-%E6%9C%88%E8%B1%B9%E8%B2%93%E7%B4%99%E6%89%8B%E5%81%B6-%E6%A8%B9%E8%91%89%E6%8B%93%E5%8D%B0
-- District: 西貢 (新界東) | Fee: 免費 | Booking required
+- District: 西貢 (新界東) | Fee: 免費
 - Dates & Times: 即日至2027年1月31日逢星期六、日及公眾假期（獅子會中心 12 月逢週末及假期〔12月13日及27日除外〕；林邊中心 12 月逢週六及假期、1 月逢週日及假期；城門中心 12 月及 1 月逢週日及假期）
 - Location: 西貢蕉坑獅子會自然教育中心（同步於鰂魚涌林邊生物多樣性自然教育中心及城門郊野公園遊客中心舉行）
 - Parking: 西貢獅子會自然教育中心設有免費訪客泊車位（先到先得）；林邊中心及城門遊客中心不設公眾停車場，建議乘公共交通
@@ -1677,7 +1677,7 @@
 
 ## 漁護署 大欖郊野公園楓香林紅葉特備節目＆免費自然導賞（2026–2027）
 - URL: https://gokids-hk.com/event/%E6%BC%81%E8%AD%B7%E7%BD%B2-%E5%A4%A7%E6%AC%96%E9%83%8A%E9%87%8E%E5%85%AC%E5%9C%92%E6%A5%93%E9%A6%99%E6%9E%97%E7%B4%85%E8%91%89%E7%89%B9%E5%82%99%E7%AF%80%E7%9B%AE-%E5%85%8D%E8%B2%BB%E8%87%AA%E7%84%B6%E5%B0%8E%E8%B3%9E-2026-2027
-- District: 元朗 (新界西) | Fee: 免費 | Booking required
+- District: 元朗 (新界西) | Fee: 免費
 - Dates & Times: 即日至2027年1月31日逢星期六、日及公眾假期 10:30–16:30（楓香樹定點自然導賞：2026年12月12日至2027年1月17日逢星期六、日及公眾假期 10:30–16:00）
 - Location: 元朗大欖郊野公園大棠楓香林（港鐵朗屏站或元朗市乘 K66 巴士至大棠山路下車步行約 60 分鐘）
 - Parking: 大棠山道週末賞楓期間一般實施封路及交通管制，不建議駕車上山，可泊元朗形點 YOHO MALL 或朗屏附近車場轉乘 K66 巴士
@@ -1685,7 +1685,7 @@
 
 ## 漁護署 八仙嶺郊野公園流水響「落羽杉」聖誕免費自然導賞
 - URL: https://gokids-hk.com/event/%E6%BC%81%E8%AD%B7%E7%BD%B2-%E5%85%AB%E4%BB%99%E5%B6%BA%E9%83%8A%E9%87%8E%E5%85%AC%E5%9C%92%E6%B5%81%E6%B0%B4%E9%9F%BF-%E8%90%BD%E7%BE%BD%E6%9D%89-%E8%81%96%E8%AA%95%E5%85%8D%E8%B2%BB%E8%87%AA%E7%84%B6%E5%B0%8E%E8%B3%9E
-- District: 北區 (新界東) | Fee: 免費 | Booking required
+- District: 北區 (新界東) | Fee: 免費
 - Dates & Times: 2026年12月25日、26日及27日 09:00–16:00
 - Location: 北區粉嶺八仙嶺郊野公園流水響水塘（流水響郊遊徑牌樓至落羽杉林沿途；港鐵粉嶺站 C 出口轉乘 52B 專線小巴至流水響道交界步行前往）
 - Parking: 流水響水塘一帶公眾泊車位極少且假期容易擠塞，建議於港鐵粉嶺站轉乘 52B 專線小巴或的士前往
@@ -1877,7 +1877,7 @@
 
 ## 荃灣南豐紗廠 CHAT 六廠：《「櫻桃」併條機操作示範》（退休紗廠女工親演香港紡紗工藝）
 - URL: https://gokids-hk.com/event/%E8%8D%83%E7%81%A3%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-chat-%E5%85%AD%E5%BB%A0-%E6%AB%BB%E6%A1%83-%E4%BD%B5%E6%A2%9D%E6%A9%9F%E6%93%8D%E4%BD%9C%E7%A4%BA%E7%AF%84-%E9%80%80%E4%BC%91%E7%B4%97%E5%BB%A0%E5%A5%B3%E5%B7%A5%E8%A6%AA%E6%BC%94%E9%A6%99%E6%B8%AF%E7%B4%A1%E7%B4%97%E5%B7%A5%E8%97%9D
-- District: 荃灣 (青衣／荃灣) | Fee: 免費 | Booking required
+- District: 荃灣 (青衣／荃灣) | Fee: 免費
 - Dates & Times: 2026年12月19日 13:30–17:45；2027年1月16日 13:30–17:45；2027年2月20日 13:30–17:45
 - Location: 荃灣白田壩街 45 號南豐紗廠 CHAT 六廠陳廷驊基金會展廳（港鐵荃灣站 A3 出口步行約 8 分鐘或乘免費穿梭巴士／荃灣西站 A2 出口步行約 10 分鐘）
 - Parking: 南豐紗廠停車場，$25/小時（只收八達通）；週末及公眾假期消費滿 $300 換 1 小時、$500 換 2 小時免費泊車
@@ -1997,7 +1997,7 @@
 
 ## 紅磡新海濱／尖沙咀海濱：2,000 架維港聖誕無人機光影展演（DAMODA）
 - URL: https://gokids-hk.com/event/%E7%B4%85%E7%A3%A1%E6%96%B0%E6%B5%B7%E6%BF%B1-%E5%B0%96%E6%B2%99%E5%92%80%E6%B5%B7%E6%BF%B1-2-000-%E6%9E%B6%E7%B6%AD%E6%B8%AF%E8%81%96%E8%AA%95%E7%84%A1%E4%BA%BA%E6%A9%9F%E5%85%89%E5%BD%B1%E5%B1%95%E6%BC%94-damoda
-- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費 | Booking required
+- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費
 - Dates & Times: 2026年12月17日 20:00–20:15（聖誕特別主題）；2026年12月23日 20:00–20:15（聖誕特別主題）；2026年12月30日 20:00–20:15；2027年1月1日 20:00–20:15（每場約 15 分鐘）
 - Location: 紅磡紅鸞道紅磡新海濱長廊（起飛及觀賞區）及尖沙咀海濱花園（觀賞區）（港鐵紅磡站 C2／D1 出口步行約 10–12 分鐘、黃埔站 C2 出口步行約 8 分鐘，或尖東站 P1／J 出口直達尖沙咀海濱）
 - Parking: 紅磡海濱鄰近黃埔天地、置富都會或香港嘉里酒店時租停車場；尖沙咀海濱可泊 K11 MUSEA 或星光行停車場（演出時段海旁車位緊張，建議乘港鐵前往）
@@ -2077,7 +2077,7 @@
 
 ## 北角 基督教宣道會北角堂（城市中心商場）：《聖誕輕鬆玩》免費親子遊戲日（陀螺對戰＋Switch 2＋桌遊）
 - URL: https://gokids-hk.com/event/%E5%8C%97%E8%A7%92-%E5%9F%BA%E7%9D%A3%E6%95%99%E5%AE%A3%E9%81%93%E6%9C%83%E5%8C%97%E8%A7%92%E5%A0%82-%E5%9F%8E%E5%B8%82%E4%B8%AD%E5%BF%83%E5%95%86%E5%A0%B4-%E8%81%96%E8%AA%95%E8%BC%95%E9%AC%86%E7%8E%A9-%E5%85%8D%E8%B2%BB%E8%A6%AA%E5%AD%90%E9%81%8A%E6%88%B2%E6%97%A5-%E9%99%80%E8%9E%BA%E5%B0%8D%E6%88%B0-switch-2-%E6%A1%8C%E9%81%8A
-- District: 港島東 (港島) | Fee: 免費 | Booking required
+- District: 港島東 (港島) | Fee: 免費
 - Dates & Times: 2026年12月23日 14:30–17:00；2026年12月30日 14:30–17:00
 - Location: 港島東／北角電氣道 233 號城市中心商場二樓 7a8 室（港鐵炮台山站 B 出口步行約 5 分鐘）
 - Parking: 鄰近城市花園商場停車場、友邦廣場（AIA Tower）或電氣道 148 號時租停車場
@@ -2245,7 +2245,7 @@
 
 ## 2027 香港龍獅節暨第 9 屆世界龍獅日（尖沙咀文化中心／灣仔金紫荊廣場）
 - URL: https://gokids-hk.com/event/2027-%E9%A6%99%E6%B8%AF%E9%BE%8D%E7%8D%85%E7%AF%80%E6%9A%A8%E7%AC%AC-9-%E5%B1%86%E4%B8%96%E7%95%8C%E9%BE%8D%E7%8D%85%E6%97%A5-%E5%B0%96%E6%B2%99%E5%92%80%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83-%E7%81%A3%E4%BB%94%E9%87%91%E7%B4%AB%E8%8D%8A%E5%BB%A3%E5%A0%B4
-- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費 | Booking required
+- District: 尖沙咀／佐敦 (九龍西) | Fee: 免費
 - Dates & Times: 2027年1月1日 12:00–18:00（尖沙咀香港文化中心露天廣場開幕巡遊及匯演；同日 16:00 灣仔金紫荊廣場特別匯演）；2027年1月2日 09:00–18:00（尖沙咀香港文化中心露天廣場世界龍獅大賽及高樁獅藝競賽）
 - Location: 尖沙咀梳士巴利道 10 號香港文化中心露天廣場（港鐵尖東站 L6 出口步行約 5 分鐘）／灣仔博覽道 1 號金紫荊廣場
 - Parking: 文化中心不設公眾停車場，駕車可泊鄰近星光行、K11 MUSEA 或海港城時租停車場（元旦假日建議乘港鐵）
