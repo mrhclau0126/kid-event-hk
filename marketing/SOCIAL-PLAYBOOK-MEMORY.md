@@ -390,3 +390,25 @@
 - **有傳媒水印嘅圖唔用**（YOHO Zoofari Park 張相有 am730 水印 → 成個活動今次冇出，要搵商場自己嘅相）。
 - **有字海報唔好原張上 v2 卡**：左上 logo、右上免費牌、右下 Smiley 都會遮字。做法：縮細放中間、背景用海報自己嘅圖案模糊（例：`_remote_cache/pchurch-soul-christmas-crop.jpg`），或者裁到淨返冇字嘅主體（例：`hk-dragon-lion-2027-crop.jpg`）。卡片相位比例約 1.42:1。
 - IG editorial 封面嘅「往右掃」字句而家可以逐帖改（`build_dec21_nye.py` 用 `cfg["cue"]`）。
+
+## 2026-12-22 新規則：講過嘅活動唔再講（Gilbert：「有 d 活動講完一次，唔好再講了」）
+
+- 每個活動喺帖入面只做一次主角，Threads／IG／FB 一齊計。寧願少一格，唔好攞舊活動湊數。
+- 出帖前要對兩個紀錄：`lists.json` 所有清單嘅 ids（Threads 清單帖）同 `marketing/posted-events-log.json`（IG／FB）。Threads 清單用 `python marketing/check_posted_repeats.py <key>` 查，有 REPEAT 就換走。
+- 例外只限真正新資訊（加場、改期、最後一日截止），而且只講新嘢。詳情 vault 筆記 31 §12J。
+
+## 2026-12-22 新規則：停用 Buffer 發 IG ＋ 每日留言草稿（Gilbert 13:12「Option 1 and 2 ok」）
+
+- IG 唔再經 Buffer 排、出、改、Retry 任何帖（跟足 anti-spam 都第 4 次被標 potential spam，觸及十幾人）。16:00 排程只做 FB。
+- IG 要出：只準備圖（≤5 張官方實景相）同文案，交 Gilbert 手機原生發做對照測試。
+- 每日 10:00 轉附 2–3 條 Threads 留言草稿（連帖連結），Gilbert 用 @hkgokids 親手貼；AI 唔代登入、唔代發。詳情 vault 筆記 31 §12K。
+
+## 2026-12-22 16:00 巡檢（Fable 記）
+
+- 數據（Buffer Sent）：FB Reel 12/21 **10 Imp・8 Reach**、12/20 **34 Imp・21 Reach**、12/19 **20 Imp・14 Reach**，全部 Clicks 0、0 互動；IG 12/21 4 圖 **10 Views・2 Reach**、12/19 **18 Views・5 Reach**，0 Save。Threads 12/21 帖 Buffer 顯示 0 views（未更新，唔作準；Muse 數係 1,201）。Queue 冇失敗卡；IG Queue 0；Threads Queue 兩篇（12/22、12/23 20:30）冇郁。Drafts 4、Community 21 則未回覆。
+- 今日出：只出 FB Reel 18:00 `dec22-jan-book-early`（Neon 排、Queue 已核對）。今日冇新活動上架，題材係「1 月親子節目 8 個，要報名嘅先記低」，由截止日最近排起：Hobby Horse 玩具馬預選賽（12/27 截）、YMCA 模擬飛行半日營（12/31 截）、女童軍親子營 3 個合一格（1/3、1/9、1/16 截）、BGCA 童遊繪本嘉年華（1/7 前）、潮玩館、《玩轉太空泡泡Show》（同系列另外兩套合一格）、M+《奇幻創世記》、香港公園清晨觀鳥。4 個免費；全部未出過帖（對過 `posted-events-log.json` 同 `lists.json`）；MD5 8/8 唔同相。文案喺 `marketing/posts-1222/`。
+- 官方頁核實：Hobby Horse、YMCA、女童軍三份 PDF、M+、香港公園、泡泡Show 一致；YMCA 官方多一節 14:00–17:00。潮玩館（貿發局頁 403）同 BGCA（頁面冇內文）核實唔到，照 `events-data.json` 寫。
+- 線 B：7 日內新截止項得 Hobby Horse 一個（已做第 1 格）；綠色力量環島行 12/31 截止，但官方圖得 768px 闊，冇用。
+- **橫幅式有字海報（康文署節目 banner、香港公園觀鳥 banner）**：用「原圖縮細放中間＋自己模糊放大做底」（1420×1000）放上卡，字唔會俾 logo／牌／Smiley 遮。做法喺 `build_dec22_pack.py` 之前嘅 `_remote_cache/*-contain.jpg`。
+- **活動海報入面嘅相要裁到冇字**：YMCA 海報裁到淨返模擬器實景（535px 闊放大，略矇但乾淨）；裁到一半嘅手寫字比矇更差。
+- 下次可用嘅未出過帖素材：KidsFest! 2027 六套（banner 945×378，要 contain 做法）、EpicLand 啟德、CHILDLIKE 童心樂園、香港寵物節 2/18–21、M+ 定格動畫工作坊、BGCA「父」能量日營（圖 975px）。
