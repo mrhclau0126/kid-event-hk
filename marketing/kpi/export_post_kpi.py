@@ -276,15 +276,36 @@ def main() -> int:
     # Determine crawler / internal status per (key, visitor_id)
     key_first_ts: dict[str, datetime] = {}
     key_excluded_visitors: dict[str, set[str]] = defaultdict(set)
+    daily_excluded_visitors: dict[str, set[str]] = defaultdict(set)
+    FB_BURST_SECONDS = 20
+    FB_BURST_MIN_COUNT = 3
 
     for key, krows in rows_by_key.items():
         first_dt = krows[0]["_dt"]
         key_first_ts[key] = first_dt
         if not is_campaign_key(key):
-            # Still exclude known internal browsers on non-campaign keys
+            # Exclude known internal browsers on non-campaign keys
             for r in krows:
                 if r["visitor_id"] in KNOWN_INTERNAL_VISITOR_IDS:
                     key_excluded_visitors[key].add(r["visitor_id"])
+                    daily_excluded_visitors[r["hkt_day"]].add(r["visitor_id"])
+            # Detect Meta link-preview crawler bursts on m.facebook.com / www.facebook.com
+            # (>=3 distinct zero-action visitors arriving within a tight 20s window)
+            if "facebook.com" in key.lower():
+                zero_action_rows = [
+                    r for r in krows
+                    if not (visitor_actions_all.get(r["visitor_id"], set()) & REAL_HUMAN_ACTIONS)
+                ]
+                for idx, anchor in enumerate(zero_action_rows):
+                    win_vids = {
+                        r["visitor_id"]
+                        for r in zero_action_rows
+                        if 0 <= (r["_dt"] - anchor["_dt"]).total_seconds() <= FB_BURST_SECONDS
+                    }
+                    if len(win_vids) >= FB_BURST_MIN_COUNT:
+                        for v in win_vids:
+                            key_excluded_visitors[key].add(v)
+                            daily_excluded_visitors[anchor["hkt_day"]].add(v)
             continue
 
         # Identify visitors who hit within initial 120s publish burst
@@ -294,6 +315,7 @@ def main() -> int:
             vid = r["visitor_id"]
             if vid in KNOWN_INTERNAL_VISITOR_IDS:
                 key_excluded_visitors[key].add(vid)
+                daily_excluded_visitors[r["hkt_day"]].add(vid)
                 continue
             delta = (r["_dt"] - first_dt).total_seconds()
             if delta <= CRAWLER_BURST_SECONDS:
@@ -309,6 +331,9 @@ def main() -> int:
             if visitor_actions_all.get(vid, set()) & REAL_HUMAN_ACTIONS:
                 continue
             key_excluded_visitors[key].add(vid)
+            for r in krows:
+                if r["visitor_id"] == vid:
+                    daily_excluded_visitors[r["hkt_day"]].add(vid)
 
     # Aggregate by_post_key (full window) and daily[day].by_key
     by_post_key: dict[str, dict] = {}
@@ -381,6 +406,8 @@ def main() -> int:
                 "inapp_hint_show_uv": sum(1 for v in h_vids if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)]),
                 "inapp_open_browser_uv": sum(1 for v in h_vids if "f_inapp_open_browser" in visitor_actions_day[(v, d_str)]),
             }
+        excl_day = daily_excluded_visitors.get(d_str, set())
+        excl_inapp_hint = sum(1 for v in excl_day if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)])
         daily_list.append(
             {
                 "date_hkt": d_str,
@@ -396,7 +423,7 @@ def main() -> int:
                     "install_bar_show_uv": int(sr.get("install_bar_show_uv", 0)),
                     "install_bar_click_uv": int(sr.get("install_bar_click_uv", 0)),
                     "install_bar_dismiss_uv": int(sr.get("install_bar_dismiss_uv", 0)),
-                    "inapp_hint_show_uv": int(sr.get("inapp_hint_show_uv", 0)),
+                    "inapp_hint_show_uv": max(0, int(sr.get("inapp_hint_show_uv", 0)) - excl_inapp_hint),
                     "inapp_open_browser_uv": int(sr.get("inapp_open_browser_uv", 0)),
                     "save_guest_uv": int(sr.get("save_guest_uv", 0)),
                     "save_member_uv": int(sr.get("save_member_uv", 0)),
