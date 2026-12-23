@@ -213,6 +213,8 @@
     '備忘（例如：泊一期車場、帶水壺）': 'Note (e.g. park in car park 1, bring water)',
     '「我不感興趣」係會員功能。登入後，唔啱嘅活動會由橫幅同清單收起。': 'Not interested is for members. Sign in and events you skip are tucked away from the rails and lists.',
     '「我的行程」日曆係會員功能。登入後可以加入自己嘅活動、幫收藏活動排時間。': 'My schedule is for members. Sign in to add your own events and give saved events a time.',
+    '只想記低呢個活動？': 'Just want to save this event to your phone?',
+    '直接加落手機日曆（唔使登入）': 'Add straight to phone calendar (no sign-in)',
     '重設密碼': 'Reset password',
     '設定新密碼': 'Set a new password',
     '輸入註冊時用嘅電郵，我哋會寄一條重設密碼連結畀你。撳連結返嚟就可以設定新密碼。': 'Enter the email you signed up with and we will send a reset link. Open it to set a new password.',

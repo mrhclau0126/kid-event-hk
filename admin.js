@@ -122,6 +122,11 @@
     f_share: '漏斗｜撳分享',
     f_share_list: '漏斗｜Share 收藏清單畀屋企人',
     f_decide: '首頁｜撳「今個週末」快速揀',
+    f_filter_use: '學習｜用篩選條件',
+    f_search_zero: '學習｜搜尋 0 結果',
+    f_filter_zero: '學習｜篩選組合 0 結果',
+    f_detail_bounce: '學習｜開詳情 4 秒內秒關',
+    f_guest_cal_direct: '學習｜未登入直接加手機日曆',
     f_mail_on: '會員｜開電郵提醒',
     f_review_out: '口碑｜撳去睇原帖',
     f_mail_off: '會員｜熄電郵提醒／取消訂閱'

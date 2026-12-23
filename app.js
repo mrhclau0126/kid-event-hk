@@ -43,6 +43,54 @@
   function trackFunnel(step, id) {
     trackView(`f_${step}`, id);
   }
+  // Anonymous self-learning UX telemetry (Vault 35): zero PII, session-deduped, non-blocking.
+  const uxLearnSent = new Set();
+  function trackUxOnce(step, label) {
+    const clean = label ? String(label).slice(0, 120) : '';
+    const key = `${step}|${clean}`;
+    if (uxLearnSent.has(key)) return;
+    uxLearnSent.add(key);
+    trackFunnel(step, clean);
+  }
+  function sanitizeSearchForLearning(raw) {
+    const t = String(raw || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    if (t.length < 2 || t.length > 20) return null;
+    if (/@|https?:|www\.|\.com|\.hk|\.net|\.org/i.test(t)) return null;
+    const digits = (t.match(/\d/g) || []).length;
+    if (digits >= 6) return null; // Never log phone numbers / IDs
+    const cleaned = t.replace(/[^\u4e00-\u9fff\u3400-\u4dbfa-z0-9\s\-/]/g, '').trim();
+    return cleaned.length >= 2 ? cleaned.slice(0, 20) : null;
+  }
+  let searchZeroTimer = null;
+  let filterZeroTimer = null;
+  let detailSession = null;
+  function flushDetailBounce() {
+    if (!detailSession) return;
+    const elapsed = Date.now() - detailSession.openedAt;
+    if (!detailSession.engaged && elapsed >= 250 && elapsed < 4000) {
+      trackUxOnce('detail_bounce', detailSession.id);
+    }
+    detailSession = null;
+  }
+  function scheduleZeroFilterCheck(filtered) {
+    clearTimeout(filterZeroTimer);
+    if (!filtered || filtered.length > 0) return;
+    if (state.search && state.search.trim()) return;
+    const parts = [];
+    if (state.district && state.district !== 'all') parts.push(`dist:${state.district}`);
+    if (state.ageStage && state.ageStage !== 'all') parts.push(`age:${state.ageStage}`);
+    if (state.kindFilter && state.kindFilter !== 'all') parts.push(`kind:${state.kindFilter}`);
+    if (state.filter && state.filter !== 'all' && state.filter !== 'hidden') parts.push(`f:${state.filter}`);
+    if (state.dateFilter) parts.push(`day:${state.dateFilter.slice(5)}`);
+    else if (state.decideDay) parts.push(`day:${state.decideDay.slice(5)}`);
+    if (!parts.length) return;
+    const combo = parts.join('|');
+    filterZeroTimer = setTimeout(() => {
+      if (getFilteredEvents().length === 0 && !(state.search && state.search.trim())) {
+        trackUxOnce('filter_zero', combo);
+      }
+    }, 650);
+  }
   function trackView(view, eventId) {
     if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
     const key = `${view}|${eventId || ''}`;
@@ -2904,6 +2952,18 @@
       if (/pok[eé]mon|pikachu|皮卡丘|比卡超/.test(hay)) aliasParts.push('pokemon pikachu 比卡超 寶可夢');
       if (/姆明|moomin/.test(hay)) aliasParts.push('姆明 moomin');
       if (/芝麻街|sesame/.test(hay)) aliasParts.push('芝麻街 sesame street');
+      if (/飄雪|下雪|落雪|snow/.test(hay)) aliasParts.push('飄雪 落雪 下雪 snow');
+      if (/聖誕老人|santa/.test(hay)) aliasParts.push('聖誕老人 santa 見面會');
+      if (/波波池|彈床|playhouse|遊樂場|放電|軟積木|滑梯/.test(hay)) aliasParts.push('波波池 彈床 playhouse 室內遊樂場 兒童遊樂場 放電');
+      if (/農莊|農場|士多啤梨|草莓|摘果|採摘/.test(hay)) aliasParts.push('農莊 農場 士多啤梨 草莓 摘士多啤梨 摘果');
+      if (/紅葉|楓香|落羽杉|行山|郊遊|自然/.test(hay)) aliasParts.push('紅葉 楓香 落羽杉 行山 郊遊 大自然');
+      if (/市集|market/.test(hay)) aliasParts.push('市集 手作市集 週末市集 market');
+      if (/工作坊|diy|手作|手工/.test(hay)) aliasParts.push('工作坊 diy 手作 手工 體驗');
+      if (/音樂會|劇場|舞台劇|木偶|偶劇|故事|合唱/.test(hay)) aliasParts.push('音樂會 劇場 舞台劇 表演 故事');
+      if (/恐龍|dinosaur|科學館|太空館|博物館/.test(hay)) aliasParts.push('恐龍 dinosaur 博物館 展覽');
+      if (/動物|馬仔|羊|羊駝|龜|雀鳥|觀鳥|海洋|水族/.test(hay)) aliasParts.push('動物 親親動物 觀鳥 生態');
+      if (ev.isFree) aliasParts.push('免費 free 唔使錢');
+      if (matchesOneFilter(ev, 'indoor') || /室內|商場|博物館|圖書館|展覽廳/.test(hay)) aliasParts.push('室內 落雨 落雨好去處 indoor');
       const fullHay = aliasParts.length ? `${hay} ${aliasParts.join(' ')}` : hay;
 
       const tokens = q.split(/[\s　]+/).filter(Boolean);
@@ -3487,8 +3547,33 @@
     const isMagic = state.authMode === 'magic';
     const submitLabel = isMagic ? '寄出登入連結' : '繼續';
 
+    // Guest escape hatch: when a parent taps 加入日曆 on an event card, let them add straight to Apple/Google Calendar without forcing sign-up.
+    let guestCalHtml = '';
+    if (state.authReason === 'plan') {
+      const pending = loadPendingAuthAction();
+      const pendingEv = pending && pending.type === 'schedule' && pending.eventId
+        ? getAllEventsIncludingArchived().find((x) => x.id === pending.eventId)
+        : null;
+      if (pendingEv) {
+        const todayIso = getTodayIso();
+        const calDate = pending.date ||
+          (pendingEv.dates && pendingEv.dates.find((d) => d >= todayIso)) ||
+          (pendingEv.specialDates && pendingEv.specialDates.find((s) => s.date && s.date >= todayIso)?.date) ||
+          todayIso;
+        const directHref = calendarUrl(pendingEv, calDate);
+        const directExternal = !isAppleMobile() || !directHref.startsWith('/api/');
+        guestCalHtml = `
+          <div class="auth-guest-cal-box">
+            <span class="auth-guest-cal-hint">只想記低呢個活動？</span>
+            <a class="btn btn-secondary auth-guest-cal-btn" href="${esc(directHref)}"${directExternal ? ' target="_blank" rel="noopener"' : ''} data-guest-cal-direct="${esc(pendingEv.id)}">直接加落手機日曆（唔使登入）</a>
+          </div>
+        `;
+      }
+    }
+
     body.innerHTML = `
       ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費會員可以將收藏同步去所有裝置、幫活動排時間入「我的行程」、收起唔啱嘅活動同加入自家活動。瀏覽同收藏都唔使登入。</p>'}
+      ${guestCalHtml}
       <div class="auth-provider-stack">
         <button type="button" class="auth-provider-btn" data-oauth-provider="google">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-google"></use></svg>
@@ -7740,6 +7825,7 @@
     if (state.activeEventId) {
       renderDetailDrawer();
     }
+    scheduleZeroFilterCheck(filtered);
     writeUrlState();
   }
 
@@ -7855,8 +7941,10 @@
     openEventHook = (id) => openEventDetail(id);
     function openEventDetail(eventId) {
       if (!eventId) return;
+      if (detailSession && detailSession.id !== eventId) flushDetailBounce();
       const wasOpen = Boolean(state.activeEventId);
       state.activeEventId = eventId;
+      detailSession = { id: eventId, openedAt: Date.now(), engaged: false };
       if (!wasOpen) pushAppHistory('detail', { eventId });
       trackView('event', eventId);
       renderDetailDrawer();
@@ -7865,6 +7953,25 @@
 
     // Delegated clicks
     document.addEventListener('click', async (e) => {
+      if (detailSession && e.target.closest('#detailDrawer')) {
+        if (e.target.closest('a[href], [data-toggle-save], [data-share-event], [data-plan-schedule], #detailAddPlanBtn, #detailExportIcsBtn, [data-review-out], [data-jump-date], [data-open-lightbox]')) {
+          detailSession.engaged = true;
+        }
+      }
+
+      const guestCalDirect = e.target.closest('[data-guest-cal-direct]');
+      if (guestCalDirect) {
+        const evId = guestCalDirect.dataset.guestCalDirect;
+        trackFunnel('guest_cal_direct', evId);
+        if (evId && !state.savedIds.has(evId)) {
+          state.savedIds.add(evId);
+          saveSavedLocal();
+          renderAll();
+        }
+        closeAuthModal();
+        return;
+      }
+
       const backHome = e.target.closest('[data-back-home]');
       if (backHome) {
         e.preventDefault();
@@ -7930,6 +8037,7 @@
       if (kindBtn) {
         const nextKind = kindBtn.dataset.kindFilter;
         state.kindFilter = state.kindFilter === nextKind ? 'all' : nextKind;
+        if (state.kindFilter !== 'all') trackUxOnce('filter_use', `kind:${state.kindFilter}`);
         renderAll();
         return;
       }
@@ -8086,6 +8194,9 @@
       const priceBtn = e.target.closest('#priceFilter [data-price-filter]');
       if (priceBtn) {
         setPriceFilter(priceBtn.dataset.priceFilter);
+        if (priceBtn.dataset.priceFilter && priceBtn.dataset.priceFilter !== 'all') {
+          trackUxOnce('filter_use', `price:${priceBtn.dataset.priceFilter}`);
+        }
         state.showOngoingInAgenda = null;
         renderAll();
         return;
@@ -8100,7 +8211,10 @@
         if (filterChip.dataset.filter === 'all') {
           clearTopicFilters();
         } else {
-          toggleFilterValue(filterChip.dataset.filter);
+          const val = filterChip.dataset.filter;
+          const wasOn = getFilterList().includes(val);
+          toggleFilterValue(val);
+          if (!wasOn) trackUxOnce('filter_use', `chip:${val}`);
         }
         state.showOngoingInAgenda = null;
         renderAll();
@@ -8548,6 +8662,7 @@
 
       if (e.target && e.target.id === 'districtSelect') {
         state.district = e.target.value || 'all';
+        if (state.district !== 'all') trackUxOnce('filter_use', `dist:${state.district}`);
         state.showOngoingInAgenda = null;
         renderAll();
         return;
@@ -8556,6 +8671,7 @@
       if (e.target && e.target.id === 'ageSelect') {
         const value = e.target.value;
         state.ageStage = AGE_STAGES.includes(value) ? value : 'all';
+        if (state.ageStage !== 'all') trackUxOnce('filter_use', `age:${state.ageStage}`);
         state.showOngoingInAgenda = null;
         renderAll();
         if (state.user) saveMemberAgeStage(state.ageStage);
@@ -8614,6 +8730,17 @@
         state.search = searchInput.value;
         state.showOngoingInAgenda = null;
         renderAll();
+        clearTimeout(searchZeroTimer);
+        const rawVal = state.search;
+        if (rawVal && rawVal.trim().length >= 2) {
+          searchZeroTimer = setTimeout(() => {
+            if (state.search !== rawVal) return;
+            if (getFilteredEvents().length === 0) {
+              const clean = sanitizeSearchForLearning(rawVal);
+              if (clean) trackUxOnce('search_zero', clean);
+            }
+          }, 900);
+        }
       });
     }
 
@@ -8785,6 +8912,7 @@
 
     const closeDetail = (opts = {}) => {
       if (!state.activeEventId) return false;
+      flushDetailBounce();
       state.activeEventId = null;
       renderDetailDrawer();
       if (!opts.fromPop) popAppHistoryLayer('detail');
