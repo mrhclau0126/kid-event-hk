@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:30:00+08:00",
+  "updatedAt": "2026-12-23T16:30:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -303,6 +303,24 @@
         "official-photos/lcsd-frida-journey-2027.jpg",
         "official-photos/mplus-building-fantasia-2027.jpg",
         "official-photos/20261218-hkp-bird-watching.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "theme": "今朝新上架：聖誕假到新年 8 個親子新發現（7 個免費；WWF 米埔慈善行要登記）｜FB Reel dec23-xmas-newyear-new-finds 18:00；Threads 測試週冇出，IG 已停用 Buffer",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-23T18:00:00+08:00",
+      "images": [
+        "official-photos/hkbc-xmas-eve-family-2026.jpg",
+        "official-photos/westk-detention-class-2026.jpg",
+        "official-photos/icho-meet-the-masters-2027.jpg",
+        "official-photos/oi-sensing-interchange-2026.jpg",
+        "official-photos/chat-childhood-textiles-2027.jpg",
+        "official-photos/soho-mills-newyear-market-2027.jpg",
+        "official-photos/heritage-museum-longevity-2027.jpg",
+        "official-photos/wwf-maipo-walkathon-2027.jpg"
       ]
     }
   ]

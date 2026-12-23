@@ -412,3 +412,12 @@
 - **橫幅式有字海報（康文署節目 banner、香港公園觀鳥 banner）**：用「原圖縮細放中間＋自己模糊放大做底」（1420×1000）放上卡，字唔會俾 logo／牌／Smiley 遮。做法喺 `build_dec22_pack.py` 之前嘅 `_remote_cache/*-contain.jpg`。
 - **活動海報入面嘅相要裁到冇字**：YMCA 海報裁到淨返模擬器實景（535px 闊放大，略矇但乾淨）；裁到一半嘅手寫字比矇更差。
 - 下次可用嘅未出過帖素材：KidsFest! 2027 六套（banner 945×378，要 contain 做法）、EpicLand 啟德、CHILDLIKE 童心樂園、香港寵物節 2/18–21、M+ 定格動畫工作坊、BGCA「父」能量日營（圖 975px）。
+
+## 2026-12-23 16:00 巡檢（Fable 記）
+
+- 數據（Buffer Sent）：FB Reel 12/20 **35 Imp・22 Reach** → 12/21 **11 Imp・9 Reach** → 12/22 **3 Imp・3 Reach**（連跌三日），全部 Clicks 0；IG 12/21 **14 Views・2 Reach**；Threads 12/21 帖 1,374 views。Queue 冇失敗卡；IG Queue 0；Threads Queue 一篇（12/23 20:30）冇郁。Drafts 3（1 篇 Overdue）、Community 21 則未回覆。
+- 今日出：只出 FB Reel 18:00 `dec23-xmas-newyear-new-finds`（Neon 排、Queue 已核對）。今朝 `11764fe` 新上架 20 個，揀 8 個、7 個免費：香港浸信教會平安夜親子崇拜、《那一年，打轉教室》、三棟屋「師傅到！」、油街實現《感知譯站》、CHAT《飛越溫暖牌》、南豐紗廠新年市集、文化博物館《福壽無疆》、WWF 米埔慈善行。全部未出過帖；MD5 8/8 唔同相。文案喺 `marketing/posts-1223/`。
+- FB 假設：12/22 講 1 月嘅帖得 3 Imp；今次首句用「聖誕假＋荃灣＋7 個免費」，目標返到 ≥20 Imp。再低過 10 就檢討 FB 日更。
+- 官方頁核實：三棟屋、油街、文化博物館、浸信教會一致。CHAT、POPTICKET、WWF 核實唔到。**海報同資料庫唔一致跟海報**（南豐紗廠市集 12nn–8pm；米埔嘉年華到下午 4 時）。
+- 闊橫幅（2.5:1）contain 縮到 0.82，右下 Smiley 先唔遮字；直幅海報裁標題區做 contain（WWF）。
+- 今朝新上架仲未用：GO PARK 聖誕多元運動營 12/28–30、荃新天地除夕倒數、PMQ 教大年宵（圖 950px）、藝術節圓號音樂會、嘉道理《動物全接觸》、女童軍 2 月親子營 3 個、MegaBox Kids Kids Playhouse、兩套 2 月親子電影、阡陌浸信會平安夜音樂會（12/24 過咗就唔用）。
