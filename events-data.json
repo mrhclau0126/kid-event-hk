@@ -128,7 +128,7 @@
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-23T02:14:03.933Z"
+    "syncedAt": "2026-12-23T08:13:38.800Z"
   },
   "events": [
     {
@@ -23169,7 +23169,7 @@
         "市集",
         "不限"
       ],
-      "dateText": "2027年1月1日 12:00–19:00；2027年1月2日 12:00–19:00；2027年1月3日 12:00–19:00；2027年1月16日 12:00–19:00；2027年1月17日 12:00–19:00",
+      "dateText": "2027年1月1日 12:00–20:00；2027年1月2日 12:00–20:00；2027年1月3日 12:00–20:00；2027年1月16日 12:00–20:00；2027年1月17日 12:00–20:00",
       "location": "荃灣白田壩街 45 號南豐紗廠 The Mills 1/F 走廊（港鐵荃灣站 A3 出口步行約 8 分鐘）",
       "district": "荃灣",
       "region": "青衣／荃灣",
@@ -23209,7 +23209,7 @@
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "12:00–19:00",
+      "primaryTime": "12:00–20:00",
       "imageUrl": "./official-photos/soho-mills-newyear-market-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills"
@@ -23490,7 +23490,7 @@
         "要報名／預約",
         "小學"
       ],
-      "dateText": "2027年3月7日 09:00–16:30（4 公里慈善行 09:00–11:00；自然教育嘉年華 11:00–16:30）",
+      "dateText": "2027年3月7日 09:00–16:00（4 公里慈善行 09:00–11:00；米埔嘉年華 11:00–16:00〔官方海報寫至 16:00，新聞稿另寫至 16:30〕）",
       "location": "元朗米埔自然保護區（大會設免費穿梭巴士往返港鐵元朗站及保護區，須於登記時預約座位）",
       "district": "元朗",
       "region": "新界西",
@@ -23526,7 +23526,7 @@
       "closedWeekdays": [],
       "onlyWeekdays": null,
       "needsConfirm": false,
-      "primaryTime": "09:00–16:30",
+      "primaryTime": "09:00–16:00",
       "imageUrl": "./official-photos/wwf-maipo-walkathon-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://apps.wwf.org.hk/cf/hpwalk27"
