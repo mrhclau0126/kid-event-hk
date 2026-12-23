@@ -312,10 +312,17 @@
     return m ? m[1].replace(/\s+/g, '') : '';
   }
 
+  function extractAllTimeRanges(text) {
+    if (!text) return '';
+    const matches = text.match(/\d{1,2}:\d{2}\s*[–—\-]\s*\d{1,2}:\d{2}/g);
+    if (!matches || !matches.length) return '';
+    return Array.from(new Set(matches.map((s) => s.replace(/\s+/g, '')))).join('、');
+  }
+
   function summarizeHighlightClause(clause) {
     const clean = clause.trim();
     if (/見面會|Pikachu|伊布|耿鬼|姆明|Teddy|聖誕老人/.test(clean)) {
-      const time = extractTimeRange(clean);
+      const time = extractAllTimeRanges(clean) || extractTimeRange(clean);
       const locMatch = clean.match(/（([^）]{2,30})）/);
       const who =
         clean.includes('Pikachu（雌性）') ? 'Pikachu（雌性）與伊布見面會' :
@@ -324,9 +331,10 @@
         clean.includes('Teddy LuLu') ? 'Teddy LuLu 見面會' :
         clean.includes('聖誕老人驚喜巡遊') ? '聖誕老人驚喜巡遊' :
         clean.includes('聖誕老人巡遊') ? '聖誕老人巡遊' :
+        clean.includes('聖誕老人見面會') ? '聖誕老人見面會' :
         '角色見面會';
       const base = time ? `${who} ${time}` : who;
-      return locMatch && /樓|中庭|廣場|花園/.test(locMatch[1]) ? `${base}（${locMatch[1]}）` : base;
+      return locMatch && /樓|中庭|廣場|花園|船尾/.test(locMatch[1]) ? `${base}（${locMatch[1]}）` : base;
     }
     if (/泡泡光影秀/.test(clean)) return '泡泡光影秀（17:00–21:00 每小時）';
     if (/Snowfall|飄雪/.test(clean)) return '戶外飄雪（18:00–20:00 每半小時）';

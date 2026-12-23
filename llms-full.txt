@@ -1,6 +1,6 @@
 # GO KIDS HK — Complete Active Hong Kong Family & Kids Events Index
 
-> Updated: 2026-12-23T08:13:38.800Z | Active events: 303 (Total indexed: 407)
+> Updated: 2026-12-23T08:31:44.592Z | Active events: 303 (Total indexed: 407)
 > Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.
 
 ## 屯門市廣場《芝麻街》寶貝聖誕派對
@@ -389,11 +389,11 @@
 
 ## 黃埔天地 Le Petit Prince X Zu and Pi: The Rose Tale
 - URL: https://gokids-hk.com/event/%E9%BB%83%E5%9F%94%E5%A4%A9%E5%9C%B0-le-petit-prince-x-zu-and-pi-the-rose-tale
-- District: 香港 (其他地區) | Fee: 免費
-- Dates & Times: 即日起至 2027 年 1 月 3 日，亮燈時間 17:00–23:00。聖誕老人見面會在 12 月 19、20 及 25 日 18:00–20:00，屬本視窗之後
-- Location: 黃埔天地「黃埔號」（活動頁只寫此名稱）
+- District: 紅磡 (九龍西) | Fee: 免費
+- Dates & Times: 即日起至 2027 年 1 月 3 日，亮燈時間 17:00–23:00。聖誕老人見面會（聖誕老人＋麋鹿＋薑餅人，黃埔號船尾）：2026年12月19日、20日及25日 18:00–20:00
+- Location: 紅磡黃埔天地「黃埔號」（見面會位於黃埔號船尾）
 - Parking: 活動頁無寫停車場
-- Highlights: 官方聖誕裝置。由青衣出發屬紅磡一程
+- Highlights: 官方聖誕裝置，聖誕正日 18:00–20:00 於黃埔號船尾設聖誕老人、麋鹿及薑餅人見面會。
 
 ## 大埔超級城 Kakao Friends《Ryan 10週年聖誕派對》
 - URL: https://gokids-hk.com/event/%E5%A4%A7%E5%9F%94%E8%B6%85%E7%B4%9A%E5%9F%8E-kakao-friends-ryan-10%E9%80%B1%E5%B9%B4%E8%81%96%E8%AA%95%E6%B4%BE%E5%B0%8D
@@ -590,7 +590,7 @@
 ## 愉景灣「Winter Wonderland 意式冬日慶典」及露天聖誕市集
 - URL: https://gokids-hk.com/event/%E6%84%89%E6%99%AF%E7%81%A3-winter-wonderland-%E6%84%8F%E5%BC%8F%E5%86%AC%E6%97%A5%E6%85%B6%E5%85%B8-%E5%8F%8A%E9%9C%B2%E5%A4%A9%E8%81%96%E8%AA%95%E5%B8%82%E9%9B%86
 - District: 東涌／大嶼山 (大嶼山) | Fee: 免費
-- Dates & Times: 即日至2027年1月3日；Handmade Hong Kong 愉景灣周末露天市集 2026年12月12日、12月13日 11:00–18:00；《廣東歌聖誕沙灘歷奇》2026年12月19日、12月20日 12:00–21:30；「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日、12月27日 12:00–20:00；與聖誕老人會面 2026年12月25日、12月26日 13:00–18:30（指定時段）
+- Dates & Times: 即日至2027年1月3日；Handmade Hong Kong 愉景灣周末露天市集 2026年12月12日、12月13日 11:00–18:00；《廣東歌聖誕沙灘歷奇》2026年12月19日、12月20日 12:00–21:30；「愉景灣可可聖誕村」露天市集 2026年12月25日、12月26日、12月27日 12:00–20:00；聖誕老人見面會 2026年12月25日 13:00–13:30（愉景廣場）、15:00–15:30（愉景北商場及意濤展銷廳）、18:00–18:30（愉景北商場）；聖誕老人見面會 2026年12月26日 13:00–18:30（指定時段）
 - Location: 大嶼山愉景灣愉景廣場露天廣場、愉景北商場、D'Deck 及大白灣沙灘（港鐵東涌站／欣澳站轉乘 DB01R／DB03R 巴士，或於渡輪碼頭乘船直達）
 - Parking: 愉景灣屬無私家車社區，一般私家車不可駛入；駕車家庭可泊東涌東薈城或欣澳停車場再轉乘愉景灣巴士（指定週末及公眾假期 11:30 中環 3 號碼頭設免費單程渡輪優惠，追蹤官方專頁並以八達通入閘先到先得）
 - Highlights: 以意大利穆拉諾玻璃工藝為主題，設巨型聖誕樹、沉浸式光影隧道、歐陸手作及可可聖誕村市集，加碼週末中環免費單程渡輪及大白灣沙灘放電空間，異國渡假感十足。戶外海濱，天氣敏感。
