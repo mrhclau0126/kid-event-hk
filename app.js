@@ -2298,8 +2298,8 @@
   }
 
   function renderCalendarLink(ev, dateIso, extraClass = '') {
-    // Opens the members' 我的行程 sheet (date and time filled in), not Google Calendar.
-    return `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" data-plan-schedule="${esc(ev.id)}" data-date="${esc(dateIso)}" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入我的行程">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span>${ICONS.memberLock}</button>`;
+    // Opens the members' 我的行程 sheet (or instant-adds with auto-filled time when 1 unambiguous session exists).
+    return `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan ${extraClass}" data-plan-schedule="${esc(ev.id)}" data-date="${esc(dateIso)}" data-instant-add="1" aria-label="將 ${esc(ev.title)}（${formatShortDate(dateIso)}）加入我的行程">${ICONS.addToPlan}<span>加入日曆 ${formatShortDate(dateIso)}</span>${ICONS.memberLock}</button>`;
   }
 
   // --- Share one event with friends ---
@@ -5703,14 +5703,6 @@
             const done = isDonePlan(p);
             return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(done ? '已去' : formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
           });
-        // Saved one-off events on their own dates, not scheduled yet: tap to give them a time.
-        for (const id of state.savedIds) {
-          if (isVisited(id)) continue;
-          const ev = allMap.get(id);
-          if (!ev || ev.scheduleType !== 'dated' || !(ev.dates || []).includes(d)) continue;
-          if (plans.some((p) => p.eventId === id && p.date === d)) continue;
-          items.push(`<button type="button" class="pc-item is-saved" data-plan-schedule="${esc(id)}" data-date="${esc(d)}"><span class="pc-item-time">收藏</span><span class="pc-item-title">${esc(ev.title)}</span></button>`);
-        }
         return `
           <div class="pc-day${isToday ? ' is-today' : ''}${items.length ? '' : ' is-empty'}" data-pc-date="${d}">
             <div class="pc-day-label${isWeekend ? ' is-weekend' : ''}">
@@ -5722,6 +5714,61 @@
           </div>`;
       })
       .join('');
+
+    // Unscheduled saved events stay out of the day rows (avoiding multi-day spam) in one clean tray below.
+    const plannedEventIds = new Set(plans.map((p) => p.eventId));
+    const unscheduledEvents = Array.from(state.savedIds)
+      .filter((id) => !plannedEventIds.has(id) && !isVisited(id))
+      .map((id) => allMap.get(id))
+      .filter((ev) => ev && !isEventExpired(ev, today));
+
+    const unschedHtml = unscheduledEvents.length
+      ? `
+        <div class="pc-unscheduled">
+          <div class="pc-unsched-head">
+            <span class="pc-unsched-title">未定日期（${unscheduledEvents.length} 項已收藏）</span>
+            <span class="pc-unsched-hint">揀日子即自動入時間</span>
+          </div>
+          <div class="pc-unsched-list">
+            ${unscheduledEvents
+              .map((ev) => {
+                const upcoming = getUpcomingEventDates(ev, today);
+                let actionsHtml = '';
+                if (upcoming.length >= 1 && upcoming.length <= 3) {
+                  actionsHtml = upcoming
+                    .map((dIso) => {
+                      const sessions = getEventSessionsForDate(ev, dIso);
+                      const first = sessions[0];
+                      const timeHint = first && first.start ? ` ${first.start}` : '';
+                      const multi = sessions.length > 1;
+                      if (!multi && first && first.start) {
+                        return `<button type="button" class="pc-unsched-chip is-instant" data-quick-schedule="${esc(ev.id)}" data-date="${esc(dIso)}" data-start="${esc(first.start)}" data-end="${esc(first.end || '')}">+ ${esc(formatShortDate(dIso))}${esc(timeHint)}</button>`;
+                      }
+                      return `<button type="button" class="pc-unsched-chip" data-plan-schedule="${esc(ev.id)}" data-date="${esc(dIso)}">+ ${esc(formatShortDate(dIso))}${esc(multi ? `（${sessions.length} 場）` : timeHint)}</button>`;
+                    })
+                    .join('');
+                } else {
+                  const defaultDate = upcoming[0] || today;
+                  const hrs = getEventTimeRange(ev, defaultDate);
+                  const hrsStr = hrs.start ? (hrs.end ? `${hrs.start}–${hrs.end}` : hrs.start) : '';
+                  const spanLabel = upcoming.length > 3
+                    ? `至 ${formatShortDate(upcoming[upcoming.length - 1])}`
+                    : (ev.scheduleType === 'ongoing' ? '長駐開放' : '');
+                  const meta = [spanLabel, hrsStr].filter(Boolean).join(' · ');
+                  actionsHtml = `<button type="button" class="pc-unsched-chip" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">揀日子${meta ? `（${esc(meta)}）` : ''}</button>`;
+                }
+                return `
+                  <div class="pc-unsched-row">
+                    <button type="button" class="pc-unsched-name" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                    <div class="pc-unsched-actions">${actionsHtml}</div>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
 
     const scheduledCount = plans.filter((p) => !isDonePlan(p) && p.date >= start && p.date <= end).length;
     host.innerHTML = `
@@ -5736,6 +5783,7 @@
           ${signedIn ? `<span class="mono-stat pc-count">${scheduledCount} 項行程</span>` : ''}
         </div>
         <div class="pc-frame"${signedIn ? '' : ' inert aria-hidden="true"'}>${rows}</div>
+        ${signedIn ? unschedHtml : ''}
         ${
           signedIn
             ? ''
@@ -5750,18 +5798,207 @@
     `;
   }
 
-  // The event's own hours (a note for that day first, then its usual time, then the date text), as HH:MM.
-  function getEventTimeRange(ev, date) {
-    const special = (ev.specialDates || []).find((x) => x.date === date);
-    const sources = [special && special.note, ev.primaryTime, ev.dateText];
-    for (const text of sources) {
-      const m = /(\d{1,2})[:：](\d{2})(?:\s*(?:–|-|—|－|至|to)\s*(\d{1,2})[:：](\d{2}))?/.exec(text || '');
-      if (!m) continue;
-      const start = `${pad2(Number(m[1]))}:${m[2]}`;
-      const end = m[3] ? `${pad2(Number(m[3]))}:${m[4]}` : '';
-      return { start, end: end && end > start ? end : '' };
+  function getUpcomingEventDates(ev, todayIso) {
+    const today = todayIso || getTodayIso();
+    const set = new Set();
+    for (const d of ev.dates || []) {
+      if (d && d >= today) set.add(d);
     }
-    return { start: '', end: '' };
+    for (const s of ev.specialDates || []) {
+      if (s && s.date && s.date >= today) set.add(s.date);
+    }
+    return Array.from(set).sort();
+  }
+
+  function normalizeClock(h, m, mer) {
+    let hh = Number(h);
+    const mm = Number(m || 0);
+    if (Number.isNaN(hh) || Number.isNaN(mm) || mm < 0 || mm > 59) return '';
+    if (mer) {
+      const low = String(mer).toLowerCase();
+      if ((low === 'pm' || low === '下午' || low === '晚上' || low === '傍晚') && hh >= 1 && hh <= 11) hh += 12;
+      else if ((low === 'am' || low === '上午' || low === '早上') && hh === 12) hh = 0;
+    }
+    if (hh < 0 || hh > 23) return '';
+    return `${pad2(hh)}:${pad2(mm)}`;
+  }
+
+  function extractSessionsFromText(text) {
+    const raw = String(text || '');
+    if (!raw) return [];
+    const found = [];
+    const seen = new Set();
+    const pushSession = (start, end, tail) => {
+      if (!start) return;
+      const cleanEnd = end && end > start ? end : '';
+      const key = `${start}|${cleanEnd}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      let label = '';
+      if (tail) {
+        const paren = /^\s*[（(]([^）)]{2,36})/.exec(tail);
+        if (paren) {
+          let rawLbl = paren[1].split(/[，,；;。]/)[0].trim();
+          if (/^[\u4e00-\u9fff]/.test(rawLbl)) rawLbl = rawLbl.replace(/\s+[A-Za-z].*$/, '').trim();
+          label = rawLbl.slice(0, 12);
+        }
+      }
+      found.push({ start, end: cleanEnd, label });
+    };
+
+    // 1. Standard HH:MM (optional –HH:MM, optional am/pm)
+    const rx24 = /(\d{1,2})[:：](\d{2})\s*(am|pm)?(?:\s*(?:–|-|—|－|至|to|~)\s*(\d{1,2})[:：](\d{2})\s*(am|pm)?)?/gi;
+    let m;
+    while ((m = rx24.exec(raw)) !== null) {
+      const before = raw.slice(0, m.index);
+      const openP = (before.match(/[（(]/g) || []).length;
+      const closeP = (before.match(/[）)]/g) || []).length;
+      if (openP > closeP && found.length > 0) continue; // Ignore footnote times inside parentheses like （13:30 設茶點）
+      const sMer = m[3] || (m[6] && Number(m[1]) <= Number(m[4]) ? m[6] : '');
+      const start = normalizeClock(m[1], m[2], sMer);
+      const end = m[4] ? normalizeClock(m[4], m[5], m[6] || m[3]) : '';
+      const tail = raw.slice(m.index + m[0].length, m.index + m[0].length + 45);
+      pushSession(start, end, tail);
+    }
+
+    // 2. Compact 3pm / 7:30pm–9pm if nothing matched yet
+    if (!found.length) {
+      const rxAmPm = /(\d{1,2})(?:[:：](\d{2}))?\s*(am|pm)(?:\s*(?:–|-|—|－|至|to|~)\s*(\d{1,2})(?:[:：](\d{2}))?\s*(am|pm)?)?/gi;
+      while ((m = rxAmPm.exec(raw)) !== null) {
+        const start = normalizeClock(m[1], m[2] || 0, m[3]);
+        const end = m[4] ? normalizeClock(m[4], m[5] || 0, m[6] || m[3]) : '';
+        pushSession(start, end, '');
+      }
+    }
+
+    // 3. Chinese clock phrases (e.g. 下午3時 / 晚上8時30分)
+    if (!found.length) {
+      const rxZh = /(上午|早上|下午|傍晚|晚上)\s*(\d{1,2})\s*[時點](?:(\d{1,2})\s*分?)?(?:\s*(?:至|–|-)\s*(上午|早上|下午|傍晚|晚上)?\s*(\d{1,2})\s*[時點](?:(\d{1,2})\s*分?)?)?/g;
+      while ((m = rxZh.exec(raw)) !== null) {
+        const start = normalizeClock(m[2], m[3] || 0, m[1]);
+        const end = m[5] ? normalizeClock(m[5], m[6] || 0, m[4] || m[1]) : '';
+        pushSession(start, end, '');
+      }
+    }
+    return found;
+  }
+
+  function segmentMatchesIsoDate(seg, dateIso) {
+    if (!seg || !dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return false;
+    const [, mmStr, ddStr] = dateIso.split('-');
+    const mon = Number(mmStr);
+    const day = Number(ddStr);
+    // Exact M月D日 or M/D
+    const exactZh = new RegExp(`(^|[^0-9])${mon}\\s*月\\s*0?${day}\\s*日`);
+    if (exactZh.test(seg)) return true;
+    const exactSlash = new RegExp(`(^|[^0-9])0?${mon}/0?${day}([^0-9]|$)`);
+    if (exactSlash.test(seg)) return true;
+    // Same-month range: e.g. 12月24日至26日 or 12月24–26日 or 12月24、25日
+    const listRx = new RegExp(`${mon}\\s*月\\s*([0-9、,，及與至–\\-\\s]+)日`, 'g');
+    let lm;
+    while ((lm = listRx.exec(seg)) !== null) {
+      const body = lm[1];
+      const rangeM = /(\d{1,2})\s*(?:至|–|-)\s*(\d{1,2})/.exec(body);
+      if (rangeM && day >= Number(rangeM[1]) && day <= Number(rangeM[2])) return true;
+      const nums = (body.match(/\d{1,2}/g) || []).map(Number);
+      if (nums.includes(day)) return true;
+    }
+    return false;
+  }
+
+  // Date-aware session extractor: finds exact time slots for the chosen date first (e.g. 12/24 vs 12/25),
+  // then specialDates, then primaryTime / general hours.
+  function getEventSessionsForDate(ev, dateIso) {
+    if (!ev) return [];
+    const results = [];
+    const seen = new Set();
+    const addAll = (list) => {
+      for (const s of list) {
+        const key = `${s.start}|${s.end || ''}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          results.push(s);
+        }
+      }
+    };
+
+    const dateText = ev.dateText || '';
+    const segments = dateText.split(/[;；。\n]+/).map((s) => s.trim()).filter(Boolean);
+
+    // 1. Date-specific segment(s) in dateText
+    if (dateIso) {
+      for (const seg of segments) {
+        if (segmentMatchesIsoDate(seg, dateIso)) {
+          addAll(extractSessionsFromText(seg));
+        }
+      }
+      // 2. specialDates note for this exact date
+      const special = (ev.specialDates || []).find((x) => x.date === dateIso);
+      if (special && special.note) {
+        addAll(extractSessionsFromText(special.note));
+      }
+    }
+
+    // 3. Fallback to primaryTime / general non-other-date segments / full dateText
+    if (!results.length && ev.primaryTime) {
+      addAll(extractSessionsFromText(ev.primaryTime));
+    }
+    if (!results.length) {
+      const genericSegs = segments.filter((seg) => !/\d{1,2}\s*月\s*\d{1,2}\s*日/.test(seg));
+      for (const seg of genericSegs) addAll(extractSessionsFromText(seg));
+    }
+    if (!results.length && dateText) {
+      addAll(extractSessionsFromText(dateText));
+    }
+    if (!results.length && ev.summary) {
+      addAll(extractSessionsFromText(ev.summary));
+    }
+    return results;
+  }
+
+  // The event's own hours (exact date match first, then specialDates, then primaryTime / dateText), as HH:MM.
+  function getEventTimeRange(ev, date) {
+    const sessions = getEventSessionsForDate(ev, date);
+    return sessions[0] ? { start: sessions[0].start, end: sessions[0].end } : { start: '', end: '' };
+  }
+
+  function quickScheduleEvent({ eventId, date, start, end, note = '' }) {
+    if (!state.user) {
+      setPendingAuthAction({ type: 'schedule', eventId, date: date || '' });
+      openAuthModal('plan');
+      return false;
+    }
+    const ev = getAllEventsIncludingArchived().find((x) => x.id === eventId);
+    if (!ev || !date) return false;
+    let time = start || '';
+    let endTime = end || '';
+    if (!time) {
+      const hrs = getEventTimeRange(ev, date);
+      time = hrs.start;
+      endTime = hrs.end;
+    }
+    const existing = state.plans.find((p) => p.eventId === eventId && p.date === date);
+    if (existing) {
+      Object.assign(existing, { time, endTime, note: note || existing.note || '' });
+    } else {
+      state.plans.push({
+        id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        eventId,
+        date,
+        time,
+        endTime,
+        note,
+        done: false
+      });
+    }
+    state.plans.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+    const autoSaved = ensureEventSaved(eventId);
+    savePlans();
+    state.planCalAnchor = date;
+    renderAll();
+    const timeLabel = time ? (endTime ? ` ${time}–${endTime}` : ` ${time}`) : '';
+    showToast(`已排入 ${formatShortDate(date)}${timeLabel} 我的行程${autoSaved ? '，並自動收藏' : ''}`);
+    return true;
   }
 
   // Schedule sheet: give a saved event (or one of your own) a date and time in 我的行程.
@@ -5809,6 +6046,48 @@
     el.hidden = !msg;
   }
 
+  function refreshScheduleChips(ev, activeDate, autoFillTime) {
+    const dateRow = document.getElementById('scheduleDateChips');
+    const sessRow = document.getElementById('scheduleSessionChips');
+    if (dateRow) {
+      const upcoming = getUpcomingEventDates(ev, getTodayIso());
+      if (upcoming.length >= 2 && upcoming.length <= 6) {
+        dateRow.innerHTML = upcoming
+          .map((d) => `<button type="button" class="schedule-chip${d === activeDate ? ' is-active' : ''}" data-sched-pick-date="${esc(d)}">${esc(formatShortDate(d))}</button>`)
+          .join('');
+        dateRow.hidden = false;
+      } else {
+        dateRow.innerHTML = '';
+        dateRow.hidden = true;
+      }
+    }
+    const sessions = getEventSessionsForDate(ev, activeDate);
+    if (autoFillTime) {
+      const first = sessions[0] || { start: '', end: '' };
+      const tEl = document.getElementById('scheduleTime');
+      const eEl = document.getElementById('scheduleEndTime');
+      if (tEl) tEl.value = first.start || '';
+      if (eEl) eEl.value = first.end || '';
+    }
+    if (sessRow) {
+      const curStart = (document.getElementById('scheduleTime')?.value || '').trim();
+      const curEnd = (document.getElementById('scheduleEndTime')?.value || '').trim();
+      if (sessions.length >= 2) {
+        sessRow.innerHTML = `<span class="schedule-chip-label">揀場次：</span>` + sessions
+          .map((s) => {
+            const active = s.start === curStart && (s.end || '') === curEnd;
+            const timeText = s.end ? `${s.start}–${s.end}` : s.start;
+            return `<button type="button" class="schedule-chip${active ? ' is-active' : ''}" data-sched-pick-time="${esc(s.start)}" data-sched-pick-end="${esc(s.end || '')}">${esc(timeText)}${s.label ? ` ${esc(s.label)}` : ''}</button>`;
+          })
+          .join('');
+        sessRow.hidden = false;
+      } else {
+        sessRow.innerHTML = '';
+        sessRow.hidden = true;
+      }
+    }
+  }
+
   function openScheduleModal({ eventId, planId, date, note } = {}) {
     if (!state.user) {
       if (eventId) setPendingAuthAction({ type: 'schedule', eventId, date: date || '' });
@@ -5825,6 +6104,7 @@
       (ev.dates && ev.dates.find((d) => d >= today)) ||
       (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
       today;
+    const activeDate = plan ? plan.date : defaultDate;
     scheduleCtx = { eventId: evId, planId: plan ? plan.id : null };
     const set = (id, v) => {
       const el = document.getElementById(id);
@@ -5836,11 +6116,12 @@
     if (route) route.href = googleMapsUrl(ev);
     const visitedLabel = document.querySelector('#scheduleVisitedBtn span');
     if (visitedLabel) visitedLabel.textContent = isVisited(evId) ? '改返未去' : '已去';
-    set('scheduleDate', plan ? plan.date : defaultDate);
-    const hours = plan ? null : getEventTimeRange(ev, defaultDate);
-    set('scheduleTime', plan ? plan.time : hours.start);
-    set('scheduleEndTime', plan ? plan.endTime : hours.end);
+    set('scheduleDate', activeDate);
+    const hours = getEventTimeRange(ev, activeDate);
+    set('scheduleTime', (plan && plan.time) ? plan.time : hours.start);
+    set('scheduleEndTime', (plan && plan.time) ? (plan.endTime || '') : hours.end);
     set('scheduleNote', plan ? plan.note : note || '');
+    refreshScheduleChips(ev, activeDate, false);
     const removeBtn = document.getElementById('scheduleRemoveBtn');
     if (removeBtn) removeBtn.hidden = !plan;
     setScheduleStatus('');
@@ -5957,11 +6238,21 @@
           showToast('嗰日已經排咗呢個活動');
           return;
         }
+        const oldDate = plan.date;
         plan.date = date;
+        const ev = getAllEventsIncludingArchived().find((x) => x.id === plan.eventId);
+        if (ev) {
+          const oldHrs = getEventTimeRange(ev, oldDate);
+          const newHrs = getEventTimeRange(ev, date);
+          if (newHrs.start && (!plan.time || plan.time === oldHrs.start)) {
+            plan.time = newHrs.start;
+            plan.endTime = newHrs.end || '';
+          }
+        }
         state.plans.sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
         savePlans();
         renderAll();
-        showToast(`已搬去 ${formatShortDate(date)}`);
+        showToast(`已搬去 ${formatShortDate(date)}${plan.time ? ` ${plan.time}` : ''}`);
       } else if (d.eventId) {
         openScheduleModal({ eventId: d.eventId, date });
       }
@@ -6083,9 +6374,50 @@
         openScheduleModal({ planId: openPlan.dataset.planOpen });
         return;
       }
+      const quickSched = e.target.closest('[data-quick-schedule]');
+      if (quickSched) {
+        quickScheduleEvent({
+          eventId: quickSched.dataset.quickSchedule,
+          date: quickSched.dataset.date,
+          start: quickSched.dataset.start || '',
+          end: quickSched.dataset.end || ''
+        });
+        return;
+      }
+      const schedPickDate = e.target.closest('[data-sched-pick-date]');
+      if (schedPickDate && scheduleCtx) {
+        const nextDate = schedPickDate.dataset.schedPickDate;
+        const dateInp = document.getElementById('scheduleDate');
+        if (dateInp) dateInp.value = nextDate;
+        const ev = getAllEventsIncludingArchived().find((x) => x.id === scheduleCtx.eventId);
+        if (ev) refreshScheduleChips(ev, nextDate, true);
+        return;
+      }
+      const schedPickTime = e.target.closest('[data-sched-pick-time]');
+      if (schedPickTime && scheduleCtx) {
+        const tEl = document.getElementById('scheduleTime');
+        const eEl = document.getElementById('scheduleEndTime');
+        if (tEl) tEl.value = schedPickTime.dataset.schedPickTime || '';
+        if (eEl) eEl.value = schedPickTime.dataset.schedPickEnd || '';
+        const ev = getAllEventsIncludingArchived().find((x) => x.id === scheduleCtx.eventId);
+        const curDate = document.getElementById('scheduleDate')?.value || '';
+        if (ev) refreshScheduleChips(ev, curDate, false);
+        return;
+      }
       const sched = e.target.closest('[data-plan-schedule]');
       if (sched) {
-        openScheduleModal({ eventId: sched.dataset.planSchedule, date: sched.dataset.date });
+        const evId = sched.dataset.planSchedule;
+        const date = sched.dataset.date;
+        if (state.user && date && sched.dataset.instantAdd === '1') {
+          const ev = getAllEventsIncludingArchived().find((x) => x.id === evId);
+          const already = state.plans.find((p) => p.eventId === evId && p.date === date);
+          const sessions = ev ? getEventSessionsForDate(ev, date) : [];
+          if (ev && !already && sessions.length === 1 && sessions[0].start) {
+            quickScheduleEvent({ eventId: evId, date, start: sessions[0].start, end: sessions[0].end });
+            return;
+          }
+        }
+        openScheduleModal({ eventId: evId, date });
         return;
       }
       const slot = e.target.closest('[data-plan-slot]');
@@ -6095,6 +6427,11 @@
       }
     });
     document.getElementById('scheduleForm')?.addEventListener('submit', submitSchedule);
+    document.getElementById('scheduleDate')?.addEventListener('change', (e) => {
+      if (!scheduleCtx) return;
+      const ev = getAllEventsIncludingArchived().find((x) => x.id === scheduleCtx.eventId);
+      if (ev) refreshScheduleChips(ev, e.target.value, true);
+    });
     document.getElementById('closeScheduleBtn')?.addEventListener('click', () => closeScheduleModal());
     document.getElementById('cancelScheduleBtn')?.addEventListener('click', () => closeScheduleModal());
     document.getElementById('scheduleRemoveBtn')?.addEventListener('click', () => {
