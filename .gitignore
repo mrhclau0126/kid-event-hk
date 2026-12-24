@@ -13,5 +13,6 @@ Thumbs.db
 .last-supabase-hash
 marketing/kpi/post-kpi.json
 marketing/kpi/ux-learning.json
+marketing/kpi/gokids-office-board.json
 marketing/kpi/*.log
 __pycache__/

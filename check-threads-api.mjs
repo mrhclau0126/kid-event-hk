@@ -14,12 +14,14 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ENV_PATH = path.join(__dirname, '.env');
+const USER_ENV_PATH = path.join(process.env.USERPROFILE || process.env.HOME || '', '.gokids', 'threads.env');
 const STATE_PATH = path.join(__dirname, 'threads-watch-state.json');
 const REPORT_PATH = path.join(__dirname, '待查Threads新線索.md');
 
-// Load .env if present (never hardcode tokens)
-if (fs.existsSync(ENV_PATH)) {
-  for (const line of fs.readFileSync(ENV_PATH, 'utf8').split(/\r?\n/)) {
+// Load .env and ~/.gokids/threads.env if present (never hardcode tokens)
+for (const p of [ENV_PATH, USER_ENV_PATH]) {
+  if (!fs.existsSync(p)) continue;
+  for (const line of fs.readFileSync(p, 'utf8').split(/\r?\n/)) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
     if (m && !process.env[m[1]]) {
       process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
@@ -27,23 +29,26 @@ if (fs.existsSync(ENV_PATH)) {
   }
 }
 
-const ACCESS_TOKEN = process.env.THREADS_ACCESS_TOKEN || '';
+let ACCESS_TOKEN = process.env.THREADS_ACCESS_TOKEN || '';
 const TEST_MODE = process.argv.includes('--test');
+const REFRESH_MODE = process.argv.includes('--refresh');
 
-// Curated HK kids / micro-workshop keywords (well within 2,200 queries / 24h free quota)
+// Curated HK kids / micro-workshop keywords (14 queries << 2,200 queries / 24h Meta free quota)
 const KEYWORDS = [
+  '香港親子活動',
   '香港親子工作坊',
   '親子工作坊 香港',
-  '親子Playgroup',
-  '香港親子活動',
+  '免費親子活動 香港',
+  '香港親子市集',
   '親子農莊 香港',
-  '親子義工 香港',
   '香港開放日 親子',
+  '親子Playgroup 香港',
   '香港森林學校',
-  '香港聖誕工作坊 親子',
-  '六色積木',
-  '大埔林村 工作坊',
-  '二澳 工作坊'
+  '香港親子營',
+  '香港親子展覽',
+  '香港元旦 親子',
+  '香港新年 親子',
+  '親子義工 香港'
 ];
 
 // Exclude spam, tutoring, political/natedu noise (aligned with SKILL.md Hard Rule #7)
@@ -75,26 +80,73 @@ async function searchKeyword(q) {
   return Array.isArray(body.data) ? body.data : [];
 }
 
+function persistTokenToEnv(newToken) {
+  const target = fs.existsSync(ENV_PATH) ? ENV_PATH : USER_ENV_PATH;
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  let lines = fs.existsSync(target) ? fs.readFileSync(target, 'utf8').split(/\r?\n/) : [];
+  let updated = false;
+  lines = lines.map((line) => {
+    if (/^\s*THREADS_ACCESS_TOKEN\s*=/.test(line)) {
+      updated = true;
+      return `THREADS_ACCESS_TOKEN=${newToken}`;
+    }
+    return line;
+  });
+  if (!updated) lines.push(`THREADS_ACCESS_TOKEN=${newToken}`);
+  fs.writeFileSync(target, lines.filter((l, i, a) => l || i < a.length - 1).join('\n') + '\n', 'utf8');
+  return target;
+}
+
+async function refreshLongLivedToken() {
+  const url = `https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${encodeURIComponent(ACCESS_TOKEN)}`;
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const body = await res.json();
+  if (!res.ok || !body.access_token) {
+    throw new Error(body.error ? body.error.message : `HTTP ${res.status}`);
+  }
+  ACCESS_TOKEN = body.access_token;
+  persistTokenToEnv(ACCESS_TOKEN);
+  return body.expires_in || 5184000;
+}
+
 async function main() {
   if (!ACCESS_TOKEN) {
-    console.error('[check-threads-api] Missing THREADS_ACCESS_TOKEN in .env or environment.');
-    console.error('Add THREADS_ACCESS_TOKEN=your_long_lived_token to .env after Meta App Review approval.');
+    console.error('[check-threads-api] Missing THREADS_ACCESS_TOKEN in .env or ~/.gokids/threads.env.');
+    console.error('Connect Threads on https://gokids-hk.com/admin and save the 60-day token to .env.');
     process.exit(1);
   }
 
+  const prevState = loadJson(STATE_PATH, { seenIds: [], checkedAt: null, tokenRefreshedAt: null });
+
+  // Auto-refresh long-lived token every 40 days (Meta tokens last 60 days)
+  const lastRefreshMs = prevState.tokenRefreshedAt ? Date.parse(prevState.tokenRefreshedAt) : 0;
+  if (REFRESH_MODE || (lastRefreshMs && Date.now() - lastRefreshMs > 40 * 86400000)) {
+    try {
+      const expiresIn = await refreshLongLivedToken();
+      prevState.tokenRefreshedAt = new Date().toISOString();
+      console.log(`[check-threads-api] Token refreshed cleanly (valid ~${Math.round(expiresIn / 86400)} days).`);
+      if (REFRESH_MODE) {
+        fs.writeFileSync(STATE_PATH, JSON.stringify(prevState, null, 2), 'utf8');
+        return;
+      }
+    } catch (err) {
+      console.warn(`[check-threads-api] Token refresh skipped: ${err.message}`);
+      if (REFRESH_MODE) process.exit(1);
+    }
+  } else if (!prevState.tokenRefreshedAt) {
+    prevState.tokenRefreshedAt = new Date().toISOString();
+  }
+
   if (TEST_MODE) {
-    console.log('Testing Meta Threads Keyword Search API with query "親子工作坊"...');
-    const items = await searchKeyword('親子工作坊');
-    console.log(`Success! Returned ${items.length} post(s).`);
+    console.log('Testing Meta Threads Keyword Search API with query "香港親子活動"...');
+    const items = await searchKeyword('香港親子活動');
+    console.log(`Success! Returned ${items.length} public post(s).`);
     if (items[0]) {
       console.log('Sample:', JSON.stringify(items[0], null, 2));
-    } else {
-      console.log('Note: 0 results is normal before Meta approves threads_keyword_search (dev mode only searches your own posts).');
     }
     return;
   }
 
-  const prevState = loadJson(STATE_PATH, { seenIds: [], checkedAt: null });
   const seenSet = new Set(prevState.seenIds || []);
   const freshLeads = [];
   const errors = [];
@@ -133,7 +185,11 @@ async function main() {
   // Keep latest 1500 seen IDs so state stays compact
   const nextSeen = [...seenSet].slice(-1500);
   const nowIso = new Date().toISOString();
-  fs.writeFileSync(STATE_PATH, JSON.stringify({ checkedAt: nowIso, seenIds: nextSeen }, null, 2), 'utf8');
+  fs.writeFileSync(
+    STATE_PATH,
+    JSON.stringify({ checkedAt: nowIso, tokenRefreshedAt: prevState.tokenRefreshedAt || nowIso, seenIds: nextSeen }, null, 2),
+    'utf8'
+  );
 
   const lines = [
     '# Threads 官方 API 公開親子工作坊新線索',

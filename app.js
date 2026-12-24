@@ -1046,6 +1046,9 @@
   }
 
   let installBannerTrackedThisSession = false;
+  let installPopupShownThisSession = false;
+  let installPopupDeferred = false;
+  let installModalAutoOpened = false;
   let inappHintTrackedReasons = new Set();
   function trackInAppHintOnce(trigger) {
     if (!IN_APP_NAME && !isInAppBrowser()) return;
@@ -1053,6 +1056,32 @@
     if (inappHintTrackedReasons.has(key)) return;
     inappHintTrackedReasons.add(key);
     trackFunnel('inapp_hint_show', `${key}:${getInstallPlatformTag()}`);
+  }
+  function hasBlockingOverlayOpen() {
+    const ids = ['authBackdrop', 'addEventBackdrop', 'scheduleBackdrop', 'installBackdrop', 'miniCalBackdrop', 'lightboxBackdrop'];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && !el.hidden) return true;
+    }
+    if (state.activeEventId || state.daySheet) return true;
+    return false;
+  }
+  // Option 1 (Gilbert 2026-12-24): SEO-safe post-interaction install popup (after detail / after save / after 8s).
+  // Never shown if already running as PWA or dismissed within 7 days.
+  function maybeShowInstallPopup(reason) {
+    if (installPopupShownThisSession || isRunningAsApp() || isInstallBannerDismissed()) return false;
+    const isMobileDevice = IS_IOS || IS_ANDROID || Boolean(IN_APP_NAME);
+    if (!isMobileDevice && !installPromptEvent) return false;
+    if (hasBlockingOverlayOpen()) {
+      if (reason === 'after_8s') installPopupDeferred = true;
+      return false;
+    }
+    installPopupShownThisSession = true;
+    installPopupDeferred = false;
+    installModalAutoOpened = true;
+    openInstallModal(reason || 'popup', { isAutoPopup: true });
+    trackFunnel('install_popup_show', `${reason || 'popup'}:${getInstallPlatformTag()}`);
+    return true;
   }
   function maybeShowInstallBanner(reason) {
     const bar = document.getElementById('installBanner');
@@ -1150,27 +1179,44 @@
     </ol>`;
   }
 
-  function renderInstallModalBody() {
+  function renderInstallModalBody(opts = {}) {
     const body = document.getElementById('installModalBody');
     if (!body) return;
     const site = 'https://gokids-hk.com/';
     const copyBtn = '<button type="button" class="btn btn-outline" data-install-copy>複製網址</button>';
+    const heroHtml = opts.isAutoPopup
+      ? `<div class="install-popup-hero">
+           <img src="./icon-192.png" alt="GO KIDS HK" width="52" height="52" class="install-popup-icon">
+           <div class="install-popup-copy">
+             <strong>裝落手機主畫面，週末一撳即搵活動</strong>
+             <span>免費免 App Store・每日更新全港親子好去處</span>
+           </div>
+         </div>`
+      : '';
+    const dismissBtn = opts.isAutoPopup
+      ? '<button type="button" class="text-btn install-popup-later" data-install-dismiss>遲啲先（7 日內唔再提示）</button>'
+      : '';
     let html = '';
     if (installPromptEvent) {
       html = `
-        <p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>
-        <button type="button" class="btn btn-primary" data-install-now>加到主畫面</button>`;
+        ${heroHtml || '<p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>'}
+        <button type="button" class="btn btn-primary install-popup-cta" data-install-now>立即加到主畫面</button>
+        ${dismissBtn}`;
     } else if (IN_APP_NAME && IS_ANDROID) {
       const { intentUrl } = buildExternalBrowserHref({ install: '1' });
       html = `
+        ${heroHtml}
         <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面亦唔支援 Google 登入。撳下面個掣用 Chrome 打開，再撳一次「加到主畫面」就得。</p>
-        <a class="btn btn-primary" href="${esc(intentUrl)}" data-inapp-open-browser="install_modal">用 Chrome 打開</a>
-        <button type="button" class="btn btn-outline" data-inapp-copy="install_modal">複製網址</button>`;
+        <a class="btn btn-primary install-popup-cta" href="${esc(intentUrl)}" data-inapp-open-browser="install_modal">用 Chrome 打開</a>
+        <button type="button" class="btn btn-outline" data-inapp-copy="install_modal">複製網址</button>
+        ${dismissBtn}`;
     } else if (IN_APP_NAME && IS_IOS) {
       html = `
+        ${heroHtml}
         <p class="modal-desc">${IN_APP_NAME} 內置瀏覽器加唔到主畫面亦唔支援 Google 登入，要先轉去 Safari：</p>
         ${installSteps(['撳右上角「⋯」', '揀「在瀏覽器中開啟」或「喺 Safari 開啟」', '去到 Safari 再撳一次「加到主畫面」，跟住圖解做'])}
-        <button type="button" class="btn btn-primary" data-inapp-open-browser="install_modal" data-inapp-copy="install_modal">複製連結去 Safari 開</button>`;
+        <button type="button" class="btn btn-primary install-popup-cta" data-inapp-open-browser="install_modal" data-inapp-copy="install_modal">複製連結去 Safari 開</button>
+        ${dismissBtn}`;
     } else if (IS_IOS) {
       // iOS 26 Safari tucks 分享 inside the ⋯ button; older Safari shows it in the bottom bar; Chrome, Edge
       // and Firefox on iPhone put it beside the address bar.
@@ -1181,29 +1227,37 @@
       const otherBrowser = /CriOS|EdgiOS|FxiOS/i.test(UA);
       html = otherBrowser
         ? `
+        ${heroHtml}
         <p class="modal-desc">iPhone 三步裝好：</p>
         ${installSteps([`撳網址列右邊嘅 ${shareKey} 掣（喺頂部或者底部）`, `向上碌，揀 ${addKey}（見唔到就撳「查看更多」或「編輯動作」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
         <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「加到主畫面」。</p>
-        ${copyBtn}`
+        ${copyBtn}
+        ${dismissBtn}`
         : `
+        ${heroHtml}
         <p class="modal-desc">iPhone Safari 四步裝好，跟住圖撳：</p>
         ${iosGuideSteps()}
-        <p class="field-hint">底部條工具列唔見咗？輕輕向下碌一下或者撳一下網址，工具列就會出返嚟。</p>`;
+        <p class="field-hint">底部條工具列唔見咗？輕輕向下碌一下或者撳一下網址，工具列就會出返嚟。</p>
+        ${dismissBtn}`;
     } else if (IS_ANDROID) {
       html = `
+        ${heroHtml}
         <p class="modal-desc">用 Chrome 裝：</p>
         ${installSteps(['撳右上角「⋮」選單', '揀「安裝應用程式」或「加到主畫面」', '撳「安裝」，主畫面就有 GO KIDS HK'])}
-        ${copyBtn}`;
+        ${copyBtn}
+        ${dismissBtn}`;
     } else {
       html = `
+        ${heroHtml}
         <p class="modal-desc">電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「加到主畫面」都得。</p>
-        ${copyBtn}`;
+        ${copyBtn}
+        ${dismissBtn}`;
     }
     body.innerHTML = html;
   }
 
-  function openInstallModal(source) {
-    renderInstallModalBody();
+  function openInstallModal(source, opts = {}) {
+    renderInstallModalBody(opts);
     hideInstallBanner();
     const b = document.getElementById('installBackdrop');
     if (b) b.hidden = false;
@@ -1213,10 +1267,17 @@
     }
   }
 
-  function closeInstallModal() {
+  function closeInstallModal(opts = {}) {
     const b = document.getElementById('installBackdrop');
     if (!b || b.hidden) return false;
     b.hidden = true;
+    if (installModalAutoOpened && !opts.installed) {
+      installModalAutoOpened = false;
+      try {
+        localStorage.setItem(INSTALL_BANNER_DISMISS_KEY, String(Date.now()));
+      } catch (_) {}
+      trackFunnel('install_popup_dismiss', getInstallPlatformTag());
+    }
     return true;
   }
 
@@ -1228,12 +1289,12 @@
     try {
       const choice = await ev.userChoice;
       if (choice && choice.outcome === 'accepted') {
-        closeInstallModal();
+        closeInstallModal({ installed: true });
         hideInstallBanner();
         showToast('裝好喇，喺主畫面搵 GO KIDS HK');
         recordInstallConversion(source || 'prompt');
       } else {
-        renderInstallModalBody();
+        renderInstallModalBody({ isAutoPopup: installModalAutoOpened });
       }
     } catch (_) {}
   }
@@ -1252,13 +1313,10 @@
       e.preventDefault();
       installPromptEvent = e;
       const b = document.getElementById('installBackdrop');
-      if (b && !b.hidden) renderInstallModalBody();
+      if (b && !b.hidden) renderInstallModalBody({ isAutoPopup: installModalAutoOpened });
       const bar = document.getElementById('installBanner');
       if (bar && !bar.hidden) {
         updateInstallBannerCopy('native_ready');
-      } else if (!isRunningAsApp() && !isInstallBannerDismissed()) {
-        clearTimeout(initInstallApp._barTimer);
-        initInstallApp._barTimer = setTimeout(() => maybeShowInstallBanner('native_ready'), 2500);
       }
     });
     window.addEventListener('appinstalled', () => {
@@ -1310,6 +1368,10 @@
         closeInstallModal();
         return;
       }
+      if (e.target.closest('[data-install-dismiss]')) {
+        closeInstallModal();
+        return;
+      }
       if (e.target.closest('[data-install-now]')) {
         runInstallPrompt('modal');
         return;
@@ -1340,9 +1402,10 @@
         setTimeout(() => openInstallModal(fromSrc), 900);
       }
     } catch (_) {}
-    // Mobile web visitors (not yet installed, not recently dismissed): show quiet bottom install bar after 2.5s.
+    // Option 1 (SEO-safe post-interaction popup): keep initial screen clean; pop once after 8s if no overlay is open,
+    // or right after closing the first event detail / saving first event (7-day cooldown).
     if (!explicitInstallParam && !isRunningAsApp() && !isInstallBannerDismissed() && (IS_IOS || IS_ANDROID || IN_APP_NAME)) {
-      initInstallApp._barTimer = setTimeout(() => maybeShowInstallBanner('landing'), 2500);
+      initInstallApp._barTimer = setTimeout(() => maybeShowInstallPopup('after_8s'), 8000);
     }
   }
 
@@ -3207,9 +3270,9 @@
       saveBookmarks();
       renderAll();
       if (state.savedIds.has(eventId) && (IN_APP_NAME || isInAppBrowser())) {
-        setTimeout(() => maybeShowInstallBanner('after_save'), 700);
+        setTimeout(() => maybeShowInstallPopup('after_save'), 700);
       } else if (state.savedIds.has(eventId) && state.savedIds.size === 1) {
-        setTimeout(() => maybeShowInstallBanner('after_save'), 3100);
+        setTimeout(() => maybeShowInstallPopup('after_save'), 900);
       }
       if (!user) maybeShowSyncNudge();
     } finally {
@@ -9249,11 +9312,15 @@
 
     const closeDetail = (opts = {}) => {
       if (!state.activeEventId) return false;
+      const viewedMs = detailSession ? Date.now() - detailSession.openedAt : 0;
       flushDetailBounce();
       state.activeEventId = null;
       renderDetailDrawer();
       if (!opts.fromPop) popAppHistoryLayer('detail');
       writeUrlState();
+      if (!installPopupShownThisSession && (installPopupDeferred || viewedMs >= 1200)) {
+        setTimeout(() => maybeShowInstallPopup(installPopupDeferred ? 'after_8s' : 'after_detail'), 350);
+      }
       return true;
     };
     document.getElementById('closeDetailBtn')?.addEventListener('click', () => closeDetail());

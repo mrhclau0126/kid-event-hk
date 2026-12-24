@@ -27,6 +27,7 @@ KNOWN_INTERNAL_VISITOR_IDS = {
 
 REPO_DIR = Path(__file__).resolve().parents[2]
 OUT_PATH = REPO_DIR / "marketing" / "kpi" / "post-kpi.json"
+OFFICE_BOARD_PATH = REPO_DIR / "marketing" / "kpi" / "gokids-office-board.json"
 LOG_PATH = REPO_DIR / "marketing" / "kpi" / "export_post_kpi.log"
 
 
@@ -254,6 +255,12 @@ def main() -> int:
         WHERE view = 'install';
         """
     )
+    total_member_rows = run_supabase_sql(
+        """
+        SELECT COUNT(*) AS total_members
+        FROM auth.users;
+        """
+    )
 
     # Map visitor -> set of interactive actions (overall and by day)
     visitor_actions_all: dict[str, set[str]] = defaultdict(set)
@@ -446,6 +453,54 @@ def main() -> int:
     total_install_all_time = int(
         (cumulative_install_rows[0]["total_install_uv"] if cumulative_install_rows else 0)
     )
+    total_members_all_time = int(
+        (total_member_rows[0]["total_members"] if total_member_rows else 0)
+    )
+
+    total_events_count = 0
+    active_events_count = 0
+    try:
+        ev_file = REPO_DIR / "events-data.json"
+        if ev_file.exists():
+            ev_payload = json.loads(ev_file.read_text(encoding="utf-8"))
+            ev_list = ev_payload.get("events", [])
+            total_events_count = len(ev_list)
+            today_str = today_hkt.strftime("%Y-%m-%d")
+            active_events_count = sum(
+                1 for e in ev_list
+                if not e.get("archived") and (not e.get("endDate") or str(e.get("endDate")) >= today_str)
+            )
+    except Exception:
+        pass
+
+    today_row = daily_list[-1]["site"] if daily_list else {}
+    office_board = {
+        "updated_at_hkt": now_hkt.strftime("%Y-%m-%d %H:%M HKT"),
+        "site_url": "https://gokids-hk.com",
+        "admin_url": "https://gokids-hk.com/admin",
+        "total_events": total_events_count,
+        "active_events": active_events_count,
+        "total_members": total_members_all_time,
+        "install_total": total_install_all_time,
+        "last_7d": {
+            "range": [last_7[0]["date_hkt"], last_7[-1]["date_hkt"]] if last_7 else [],
+            "mobile_open_uv": sum_site(last_7, "mobile_open_uv"),
+            "detail_uv": sum_site(last_7, "detail_uv"),
+            "pwa_launch_uv": sum_site(last_7, "pwa_launch_uv"),
+            "install_uv": sum_site(last_7, "install_uv"),
+            "new_members": sum_site(last_7, "new_members"),
+            "threads_human_uv": sum_site(last_7, "threads_human_uv"),
+        },
+        "today": {
+            "date_hkt": today_hkt.strftime("%Y-%m-%d"),
+            "mobile_open_uv": int(today_row.get("mobile_open_uv", 0)),
+            "detail_uv": int(today_row.get("detail_uv", 0)),
+            "pwa_launch_uv": int(today_row.get("pwa_launch_uv", 0)),
+            "install_uv": int(today_row.get("install_uv", 0)),
+            "new_members": int(today_row.get("new_members", 0)),
+            "threads_human_uv": int(today_row.get("threads_human_uv", 0)),
+        },
+    }
 
     output = {
         "generated_at": now_hkt.isoformat(timespec="seconds"),
@@ -496,7 +551,11 @@ def main() -> int:
     tmp_path = OUT_PATH.with_suffix(".json.tmp")
     tmp_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp_path, OUT_PATH)
-    log_line(f"OK: wrote {OUT_PATH.name} ({len(daily_list)} days, {len(by_post_key_sorted)} keys)")
+
+    board_tmp = OFFICE_BOARD_PATH.with_suffix(".json.tmp")
+    board_tmp.write_text(json.dumps(office_board, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(board_tmp, OFFICE_BOARD_PATH)
+    log_line(f"OK: wrote {OUT_PATH.name} + {OFFICE_BOARD_PATH.name} ({len(daily_list)} days, {len(by_post_key_sorted)} keys)")
     return 0
 
 

@@ -127,6 +127,8 @@
     f_filter_zero: '學習｜篩選組合 0 結果',
     f_detail_bounce: '學習｜開詳情 4 秒內秒關',
     f_guest_cal_direct: '學習｜未登入直接加手機日曆',
+    f_install_popup_show: '安裝｜互動後彈窗曝光',
+    f_install_popup_dismiss: '安裝｜互動後彈窗關閉',
     f_mail_on: '會員｜開電郵提醒',
     f_review_out: '口碑｜撳去睇原帖',
     f_mail_off: '會員｜熄電郵提醒／取消訂閱'

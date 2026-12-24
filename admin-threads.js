@@ -101,7 +101,15 @@
       box.innerHTML = `
         <p class="threads-status-text">Connected as 已連接 <strong>@${esc(me.username || me.id)}</strong></p>
         <div class="panel-actions">
+          <button type="button" class="btn btn-secondary" id="threadsCopyTokenBtn">複製 CLI Token（自動搵活動用）</button>
           <button type="button" class="btn btn-secondary" id="threadsDisconnectBtn">Disconnect 中斷連接</button>
+        </div>
+        <div class="panel-actions" style="margin-top:8px;flex-wrap:wrap;gap:6px;">
+          <button type="button" class="btn btn-sm btn-quiet" data-threads-preset="香港親子活動">香港親子活動</button>
+          <button type="button" class="btn btn-sm btn-quiet" data-threads-preset="香港親子工作坊">香港親子工作坊</button>
+          <button type="button" class="btn btn-sm btn-quiet" data-threads-preset="免費親子活動 香港">免費親子活動</button>
+          <button type="button" class="btn btn-sm btn-quiet" data-threads-preset="親子農莊 香港">親子農莊</button>
+          <button type="button" class="btn btn-sm btn-quiet" data-threads-preset="香港元旦 親子">香港元旦親子</button>
         </div>
         ${notice ? `<p class="threads-notice">${esc(notice)}</p>` : ''}`;
     } catch (err) {
@@ -156,6 +164,21 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('#threadsConnectBtn') && config && config.ready) {
       location.href = connectUrl();
+    } else if (e.target.closest('#threadsCopyTokenBtn')) {
+      const token = store.get(TOKEN_KEY);
+      if (token && navigator.clipboard) {
+        navigator.clipboard.writeText(token).then(() => {
+          notice = '已複製 60 日長效 Token，貼入安全卡片或本地 .env（THREADS_ACCESS_TOKEN=...）即可啟動自動搵活動。';
+          renderStatus();
+        }).catch(() => {});
+      }
+    } else if (e.target.closest('[data-threads-preset]')) {
+      const btn = e.target.closest('[data-threads-preset]');
+      const inp = $('threadsKeyword');
+      if (inp) {
+        inp.value = btn.dataset.threadsPreset;
+        $('threadsSearchForm')?.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
     } else if (e.target.closest('#threadsDisconnectBtn')) {
       store.set(TOKEN_KEY, '');
       notice = 'Disconnected. The token was removed from this browser. 已中斷連接。';
