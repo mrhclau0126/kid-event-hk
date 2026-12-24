@@ -254,8 +254,19 @@
     mapMode: 'events', // 'events' | 'places' (Fixed HK places map, strictly separate from events)
     placesData: null,
     placeCat: 'all',
+    placeDistrict: 'all',
+    placeCrowdQuick: 'all',
     placeTraits: new Set(),
     placeSearch: '',
+    placeVisits: (() => {
+      try {
+        const raw = localStorage.getItem('gokids_place_visits_v1');
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    })(),
     kindFilter: 'all', // 'all' | 'limited' | 'ongoing': the main way events are classified
     daySheet: null,
     mapLimitedOnly: false,
@@ -7591,7 +7602,7 @@
     nature: { short: '郊遊', label: '郊遊／海灘／離島', cls: 'place-nature' }
   };
   const mapView = { promise: null, placesPromise: null, map: null, layer: null, tiles: null, tileFallbackUsed: false, markers: new Map(), fitKey: '', places: [], focusKeys: new Set(), focusLabel: '', userLoc: null, L: null };
-  const placesMapView = { map: null, layer: null, tiles: null, tileFallbackUsed: false, markers: new Map(), fitKey: '', fixedPlaces: [], userLoc: null, L: null };
+  const placesMapView = { map: null, layer: null, tiles: null, tileFallbackUsed: false, markers: new Map(), fitKey: '', fixedPlaces: [], clusters: [], focusDistricts: new Set(), focusPlaceId: '', focusLabel: '', userLoc: null, L: null };
 
   async function loadFixedPlaces() {
     if (state.placesData) return state.placesData;
@@ -7609,54 +7620,116 @@
     return mapView.placesPromise;
   }
 
+  const PLACE_VISITS_KEY = 'gokids_place_visits_v1';
+  function loadPlaceVisits() {
+    try {
+      const raw = localStorage.getItem(PLACE_VISITS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+  function savePlaceVisits() {
+    try {
+      localStorage.setItem(PLACE_VISITS_KEY, JSON.stringify(state.placeVisits || {}));
+    } catch (_) {}
+  }
+  function getPlaceVisit(placeId) {
+    const v = state.placeVisits && state.placeVisits[placeId];
+    return v && v.visited ? v : null;
+  }
+  function togglePlaceVisit(placeId) {
+    if (!state.placeVisits) state.placeVisits = {};
+    const cur = state.placeVisits[placeId];
+    if (cur && cur.visited) {
+      delete state.placeVisits[placeId];
+      savePlaceVisits();
+      showToast('已取消「已去」印章');
+      return null;
+    }
+    const next = { visited: true, visitedAt: getTodayIso(), rating: cur?.rating || 0 };
+    state.placeVisits[placeId] = next;
+    savePlaceVisits();
+    showToast('蓋咗「已去」印章！可以順手畀粒星評分');
+    return next;
+  }
+  function setPlaceRating(placeId, stars) {
+    const val = Math.max(1, Math.min(5, Number(stars) || 0));
+    if (!val) return null;
+    if (!state.placeVisits) state.placeVisits = {};
+    const cur = state.placeVisits[placeId];
+    const next = { visited: true, visitedAt: cur?.visitedAt || getTodayIso(), rating: val };
+    state.placeVisits[placeId] = next;
+    savePlaceVisits();
+    showToast(`已評分 ${val}★ 並蓋上「已去」印章`);
+    return next;
+  }
+
   const PLACE_CROWD_META = {
     low: { label: '人流鬆動', cls: 'is-crowd-low' },
     medium: { label: '人流中等', cls: 'is-crowd-mid' },
     high: { label: '假日旺場', cls: 'is-crowd-high' }
   };
 
+  function matchesPlaceFilters(p, opts = {}) {
+    const cat = opts.ignoreCat ? 'all' : (opts.overrideCat ?? state.placeCat);
+    const dist = opts.ignoreDistrict ? 'all' : state.placeDistrict;
+    const traits = opts.overrideTraits ?? state.placeTraits;
+    const crowdQ = opts.ignoreCrowdQuick ? 'all' : state.placeCrowdQuick;
+    const q = (state.placeSearch || '').trim().toLowerCase();
+
+    if (cat !== 'all' && p.category !== cat) return false;
+    if (dist !== 'all' && p.district !== dist) return false;
+    if (crowdQ === 'star5' && p.starTier !== 5) return false;
+    if (crowdQ === 'new' && !p.isNew2024_2026) return false;
+    if (crowdQ === 'large' && p.sizeTier !== 'large') return false;
+    if (crowdQ === 'quiet' && p.crowdLevel !== 'low') return false;
+
+    if (traits.has('visited') && !getPlaceVisit(p.id)) return false;
+    if (traits.has('unvisited') && getPlaceVisit(p.id)) return false;
+    if (traits.has('star5') && p.starTier !== 5) return false;
+    if (traits.has('new') && !p.isNew2024_2026) return false;
+    if (traits.has('free') && !p.isFree) return false;
+    if (traits.has('large') && p.sizeTier !== 'large') return false;
+    if (traits.has('quiet') && p.crowdLevel !== 'low') return false;
+    if (traits.has('lawn') && !(p.playFunctions || []).includes('lawn')) return false;
+    if (traits.has('kite') && !p.kiteFriendly && !(p.playFunctions || []).includes('kite')) return false;
+    if (traits.has('cycling') && !(p.playFunctions || []).includes('cycling')) return false;
+    if (traits.has('watersand') && !(p.playFunctions || []).includes('watersand')) return false;
+    if (traits.has('slides') && !(p.playFunctions || []).includes('slides')) return false;
+    if (traits.has('trail') && !p.easyTrail && !(p.playFunctions || []).includes('trail')) return false;
+    if (traits.has('indoor') && !p.isIndoor) return false;
+    if (traits.has('parking') && !p.easyParking) return false;
+    if (traits.has('mtr') && !p.mtrDirect) return false;
+
+    if (q) {
+      const hay = [
+        p.name,
+        p.nameEn,
+        p.district,
+        p.region,
+        p.address,
+        p.transit,
+        p.parking,
+        p.highlights,
+        p.sizeLabel,
+        p.crowdNote,
+        (p.facilities || []).join(' '),
+        (p.parentComments || []).join(' '),
+        (p.tags || []).join(' ')
+      ].join(' ').toLowerCase();
+      const tokens = q.split(/[\s　]+/).filter(Boolean);
+      for (const t of tokens) {
+        if (!hay.includes(t)) return false;
+      }
+    }
+    return true;
+  }
+
   function getFilteredFixedPlaces() {
     const all = (state.placesData && state.placesData.places) || [];
-    const q = (state.placeSearch || '').trim().toLowerCase();
-    const filtered = all.filter((p) => {
-      if (state.placeCat !== 'all' && p.category !== state.placeCat) return false;
-      if (state.placeTraits.has('star5') && p.starTier !== 5) return false;
-      if (state.placeTraits.has('new') && !p.isNew2024_2026) return false;
-      if (state.placeTraits.has('free') && !p.isFree) return false;
-      if (state.placeTraits.has('large') && p.sizeTier !== 'large') return false;
-      if (state.placeTraits.has('quiet') && p.crowdLevel !== 'low') return false;
-      if (state.placeTraits.has('lawn') && !(p.playFunctions || []).includes('lawn')) return false;
-      if (state.placeTraits.has('kite') && !p.kiteFriendly && !(p.playFunctions || []).includes('kite')) return false;
-      if (state.placeTraits.has('cycling') && !(p.playFunctions || []).includes('cycling')) return false;
-      if (state.placeTraits.has('watersand') && !(p.playFunctions || []).includes('watersand')) return false;
-      if (state.placeTraits.has('slides') && !(p.playFunctions || []).includes('slides')) return false;
-      if (state.placeTraits.has('trail') && !p.easyTrail && !(p.playFunctions || []).includes('trail')) return false;
-      if (state.placeTraits.has('indoor') && !p.isIndoor) return false;
-      if (state.placeTraits.has('parking') && !p.easyParking) return false;
-      if (state.placeTraits.has('mtr') && !p.mtrDirect) return false;
-      if (q) {
-        const hay = [
-          p.name,
-          p.nameEn,
-          p.district,
-          p.region,
-          p.address,
-          p.transit,
-          p.parking,
-          p.highlights,
-          p.sizeLabel,
-          p.crowdNote,
-          (p.facilities || []).join(' '),
-          (p.parentComments || []).join(' '),
-          (p.tags || []).join(' ')
-        ].join(' ').toLowerCase();
-        const tokens = q.split(/[\s　]+/).filter(Boolean);
-        for (const t of tokens) {
-          if (!hay.includes(t)) return false;
-        }
-      }
-      return true;
-    });
+    const filtered = all.filter((p) => matchesPlaceFilters(p));
     return filtered.sort((a, b) => {
       const sa = a.starTier === 5 ? 1 : 0;
       const sb = b.starTier === 5 ? 1 : 0;
@@ -7672,6 +7745,48 @@
       if (rb !== ra) return rb - ra;
       return (b.googleReviews || 0) - (a.googleReviews || 0);
     });
+  }
+
+  function updatePlacesToolbarCounts() {
+    const all = (state.placesData && state.placesData.places) || [];
+    const distSel = document.getElementById('placeDistrictSelect');
+    if (distSel) {
+      const distBase = all.filter((p) => matchesPlaceFilters(p, { ignoreDistrict: true }));
+      const distMap = new Map();
+      for (const p of distBase) {
+        if (!p.district) continue;
+        distMap.set(p.district, (distMap.get(p.district) || 0) + 1);
+      }
+      const distList = [...distMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-HK'));
+      const cur = state.placeDistrict;
+      const html = `<option value="all">全部地區（${distBase.length}）</option>` +
+        distList.map(([d, c]) => `<option value="${esc(d)}">${esc(d)}（${c}）</option>`).join('');
+      if (distSel.innerHTML !== html) distSel.innerHTML = html;
+      distSel.value = distMap.has(cur) ? cur : 'all';
+    }
+
+    const crowdSel = document.getElementById('placeCrowdSelect');
+    if (crowdSel) crowdSel.value = state.placeCrowdQuick;
+
+    document.querySelectorAll('[data-place-cat-count]').forEach((el) => {
+      const cat = el.dataset.placeCatCount;
+      const n = all.filter((p) => matchesPlaceFilters(p, { overrideCat: cat })).length;
+      el.textContent = String(n);
+    });
+
+    document.querySelectorAll('[data-place-trait-count]').forEach((el) => {
+      const tr = el.dataset.placeTraitCount;
+      const nextTraits = new Set(state.placeTraits);
+      nextTraits.add(tr);
+      const n = all.filter((p) => matchesPlaceFilters(p, { overrideTraits: nextTraits })).length;
+      el.textContent = String(n);
+    });
+
+    const resetBtn = document.getElementById('placeResetBtn');
+    if (resetBtn) {
+      const hasAny = state.placeCat !== 'all' || state.placeDistrict !== 'all' || state.placeCrowdQuick !== 'all' || state.placeTraits.size > 0 || Boolean((state.placeSearch || '').trim());
+      resetBtn.hidden = !hasAny;
+    }
   }
 
   function fixedPlaceMapsUrl(p, mode) {
@@ -7703,8 +7818,13 @@
     const facs = Array.isArray(p.facilities) ? p.facilities : [];
     const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
     const comments = Array.isArray(p.parentComments) ? p.parentComments.filter(Boolean) : [];
+    const visit = getPlaceVisit(p.id);
+    const myRating = visit ? (visit.rating || 0) : 0;
+    const starBtns = [1, 2, 3, 4, 5].map((n) => `
+      <button type="button" class="place-rate-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-label="評 ${n} 粒星" title="評 ${n} 粒星">★</button>
+    `).join('');
     return `
-      <div class="map-pop map-place-pop">
+      <div class="map-pop map-place-pop" data-place-pop-id="${esc(p.id)}">
         ${imgs.length ? `
           <div class="place-pop-gallery${imgs.length > 1 ? ' is-multi' : ''}">
             ${imgs.map((src, i) => `
@@ -7715,6 +7835,15 @@
             `).join('')}
           </div>
         ` : ''}
+        <div class="place-visit-box${visit ? ' is-stamped' : ''}">
+          <button type="button" class="place-stamp-btn${visit ? ' is-stamped' : ''}" data-toggle-place-visit="${esc(p.id)}" aria-pressed="${visit ? 'true' : 'false'}">
+            ${visit ? `<span class="place-stamp-ink">已去</span><span class="place-stamp-date">${esc((visit.visitedAt || '').replace(/-/g, '/'))}</span>` : '<span>蓋「已去」印章</span>'}
+          </button>
+          <div class="place-rate-wrap" role="group" aria-label="我嘅評分">
+            <span class="place-rate-label">${myRating ? `我評 ${myRating}★` : '我嘅評分'}</span>
+            <span class="place-rate-stars">${starBtns}</span>
+          </div>
+        </div>
         <div class="place-pop-badges">
           <span class="place-cat-pill is-${meta.cls}">${esc(meta.label)}</span>
           ${p.starTier === 5 ? '<span class="tag tag-star5-place">5★ 必去大場</span>' : ''}
@@ -7762,8 +7891,10 @@
     const listEl = document.getElementById('placesMapList');
     const countEl = document.getElementById('placesMapListCount');
     const titleEl = document.getElementById('placesMapListTitle');
+    const allPlaces = (state.placesData && state.placesData.places) || [];
+    const visitedTotal = allPlaces.filter((x) => getPlaceVisit(x.id)).length;
     if (titleEl) titleEl.textContent = '全港固定好去處';
-    if (countEl) countEl.textContent = `共 ${places.length} 個地點`;
+    if (countEl) countEl.textContent = visitedTotal ? `共 ${places.length} 個｜已去 ${visitedTotal}` : `共 ${places.length} 個地點`;
     if (!listEl) return;
     if (!places.length) {
       listEl.innerHTML = `<div class="empty-state"><p class="empty-title">搵唔到符合條件嘅固定好去處</p><p>試下轉其他類別標籤或者清除搜尋字。</p><button type="button" class="btn btn-sm btn-reset-filter" data-reset-place-filters>重設好去處篩選</button></div>`;
@@ -7778,13 +7909,14 @@
         const thumb = Array.isArray(p.images) && p.images[0] ? p.images[0] : '';
         const photoCount = Array.isArray(p.images) ? p.images.length : 0;
         const firstComment = Array.isArray(p.parentComments) && p.parentComments[0] ? p.parentComments[0] : '';
+        const visit = getPlaceVisit(p.id);
         return `
-          <button type="button" class="map-list-row map-place-row${thumb ? ' has-thumb' : ''} is-${meta.cls}" data-place-focus="${esc(p.id)}">
+          <div class="map-list-row map-place-row${thumb ? ' has-thumb' : ''}${visit ? ' is-visited' : ''} is-${meta.cls}" data-place-focus="${esc(p.id)}" role="button" tabindex="0">
             ${thumb ? `
               <span class="map-place-thumb-wrap">
                 <img class="map-place-thumb" src="${esc(thumb)}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
                 <span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>
-                ${photoCount > 1 ? `<span class="map-place-photocnt">${photoCount}相</span>` : ''}
+                ${visit ? `<span class="place-thumb-stamp">已去${visit.rating ? ` ${visit.rating}★` : ''}</span>` : (photoCount > 1 ? `<span class="map-place-photocnt">${photoCount}相</span>` : '')}
               </span>
             ` : `<span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>`}
             <span class="map-list-copy">
@@ -7792,9 +7924,9 @@
                 ${p.starTier === 5 ? '<span class="tag tag-star5-place">5★必去</span>' : ''}
                 ${p.isNew2024_2026 ? '<span class="tag tag-new-place">新場</span>' : ''}
                 <span class="tag ${p.isFree ? 'tag-free' : 'tag-paid'}">${p.isFree ? '免費' : '收費'}</span>
-                ${p.isIndoor ? '<span class="tag">室內</span>' : ''}
                 ${crowd ? `<span class="place-crowd-pill ${crowd.cls}">${esc(crowd.label)}</span>` : ''}
                 <span class="map-place-dist">${esc(p.district)}</span>
+                <button type="button" class="place-mini-stamp-btn${visit ? ' is-stamped' : ''}" data-toggle-place-visit="${esc(p.id)}" title="${visit ? '已去（撳一下取消）' : '標記已去'}">${visit ? `已去${visit.rating ? ` ${visit.rating}★` : ' ✓'}` : '+ 去過'}</button>
               </span>
               <span class="map-list-name">${esc(p.name)}</span>
               ${(ratingText || p.sizeLabel) ? `
@@ -7808,10 +7940,60 @@
               <span class="map-place-mini"><strong>坐車：</strong>${esc(p.transit)}</span>
               <span class="map-place-mini"><strong>泊車：</strong>${esc(p.parking)}</span>
             </span>
-          </button>
+          </div>
         `;
       })
       .join('');
+  }
+
+  function isPlacesMapFocused() {
+    return placesMapView.focusDistricts.size > 0 || Boolean(placesMapView.userLoc) || Boolean(placesMapView.focusPlaceId);
+  }
+
+  function updatePlacesFocusBar() {
+    const bar = document.getElementById('placesFocusBar');
+    if (!bar) return;
+    bar.hidden = !isPlacesMapFocused();
+    const title = document.getElementById('placesFocusTitle');
+    if (title) title.textContent = placesMapView.focusLabel;
+  }
+
+  function revealPlacesMapBox() {
+    const wrap = document.querySelector('#viewPlaces .map-canvas-wrap');
+    if (!wrap) return;
+    const topbar = document.querySelector('.topbar')?.offsetHeight || 0;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.top >= topbar && rect.bottom <= window.innerHeight) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topbar - 8), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function groupFixedPlacesByDistrict(places) {
+    const groups = new Map();
+    for (const p of places) {
+      const key = p.district || p.region || '其他';
+      if (!groups.has(key)) groups.set(key, { key, items: [] });
+      groups.get(key).items.push(p);
+    }
+    const out = [];
+    for (const g of groups.values()) {
+      const lat = g.items.reduce((s, x) => s + x.lat, 0) / g.items.length;
+      const lng = g.items.reduce((s, x) => s + x.lng, 0) / g.items.length;
+      const catCounts = new Map();
+      for (const x of g.items) catCounts.set(x.category, (catCounts.get(x.category) || 0) + 1);
+      const topCat = [...catCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 'park';
+      out.push({ key: g.key, lat, lng, topCat, items: g.items });
+    }
+    return out;
+  }
+
+  function fitPlacesOverview(animate) {
+    const L = placesMapView.L;
+    if (!L || !placesMapView.map || !placesMapView.fixedPlaces.length) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bounds = L.latLngBounds(placesMapView.fixedPlaces.map((p) => [p.lat, p.lng]));
+    if (animate && !reduce) placesMapView.map.flyToBounds(bounds, { padding: [38, 38], maxZoom: 14, duration: 0.6 });
+    else placesMapView.map.fitBounds(bounds, { padding: [38, 38], maxZoom: 14 });
   }
 
   function renderFixedPlaceMarkers() {
@@ -7827,23 +8009,57 @@
       autoPanPaddingTopLeft: [16, 56],
       autoPanPaddingBottomRight: [16, 56]
     };
-    for (const p of placesMapView.fixedPlaces) {
+
+    const showIndividual = (p) => {
       const meta = PLACE_CAT_META[p.category] || { short: '地點', cls: 'place-park' };
       const shortName = p.name.replace(/（.*$/, '').replace(/\s*＆.*$/, '').slice(0, 8);
+      const visit = getPlaceVisit(p.id);
+      const stampBadge = visit ? `<span class="map-pin-visited">✓${visit.rating ? visit.rating : ''}</span>` : '';
       const marker = L.marker([p.lat, p.lng], {
         icon: L.divIcon({
-          className: `map-marker is-${meta.cls}`,
-          html: `<span class="map-pin is-${meta.cls}">${esc(meta.short)}<span class="map-pin-name">${esc(shortName)}</span></span>`,
+          className: `map-marker is-${meta.cls} is-spread`,
+          html: `<span class="map-pin is-${meta.cls}">${esc(meta.short)}<span class="map-pin-name">${esc(shortName)}</span>${stampBadge}</span>`,
           iconSize: null
         }),
         title: p.name,
-        zIndexOffset: p.starTier === 5 ? 900 : 300,
+        zIndexOffset: p.id === placesMapView.focusPlaceId ? 2400 : (p.starTier === 5 ? 1600 : 1200),
         keyboard: true
       });
       marker.bindPopup(renderFixedPlacePopup(p), popupOpts);
       marker.addTo(placesMapView.layer);
       placesMapView.markers.set(p.id, marker);
+    };
+
+    // Overview mode: cluster by district (identical UX to Event Map) when > 15 places & not zoomed into a district.
+    const useClusters = !isPlacesMapFocused() && placesMapView.fixedPlaces.length > 15 && state.placeDistrict === 'all';
+    if (useClusters) {
+      for (const cl of placesMapView.clusters) {
+        if (cl.items.length === 1) {
+          showIndividual(cl.items[0]);
+          continue;
+        }
+        const meta = PLACE_CAT_META[cl.topCat] || { short: '好去處', cls: 'place-park' };
+        const shortDist = cl.key.split('／')[0];
+        const marker = L.marker([cl.lat, cl.lng], {
+          icon: L.divIcon({
+            className: `map-marker is-${meta.cls}`,
+            html: `<span class="map-pin is-${meta.cls}">${esc(shortDist)}<span class="map-pin-count">${cl.items.length}</span></span>`,
+            iconSize: null
+          }),
+          title: `${cl.key}｜${cl.items.length} 個好去處`,
+          zIndexOffset: 700 + cl.items.length * 10,
+          keyboard: true
+        });
+        marker.on('click', () => enterPlacesFocus(cl.key));
+        marker.addTo(placesMapView.layer);
+      }
+    } else {
+      const visible = isPlacesMapFocused() && placesMapView.focusDistricts.size
+        ? placesMapView.fixedPlaces.filter((p) => placesMapView.focusDistricts.has(p.district || p.region || '其他'))
+        : placesMapView.fixedPlaces;
+      for (const p of visible) showIndividual(p);
     }
+
     if (placesMapView.userLoc) {
       L.marker([placesMapView.userLoc.lat, placesMapView.userLoc.lng], {
         icon: L.divIcon({ className: 'map-marker is-me', html: '<span class="map-me" aria-hidden="true"></span>', iconSize: null }),
@@ -7852,27 +8068,58 @@
         zIndexOffset: 2500
       }).addTo(placesMapView.layer);
     }
+    updatePlacesFocusBar();
+  }
+
+  function enterPlacesFocus(districtKey, opts = {}) {
+    const L = placesMapView.L;
+    const cluster = placesMapView.clusters.find((c) => c.key === districtKey);
+    if (!L || !placesMapView.map || !cluster) return;
+    if (!isPlacesMapFocused()) pushAppHistory('placesFocus');
+    placesMapView.focusDistricts = new Set([districtKey]);
+    placesMapView.focusPlaceId = opts.placeId || '';
+    placesMapView.userLoc = null;
+    placesMapView.focusLabel = `${districtKey}｜${cluster.items.length} 個好去處`;
+    renderFixedPlaceMarkers();
+    renderFixedPlaceList(cluster.items);
+    revealPlacesMapBox();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (opts.placeId) {
+      const target = cluster.items.find((x) => x.id === opts.placeId);
+      const marker = placesMapView.markers.get(opts.placeId);
+      if (target) {
+        if (reduce) placesMapView.map.setView([target.lat, target.lng], 15);
+        else placesMapView.map.flyTo([target.lat, target.lng], 15, { duration: 0.55 });
+        if (marker) placesMapView.map.once('moveend', () => marker.openPopup());
+      }
+      return;
+    }
+    const bounds = L.latLngBounds(cluster.items.map((p) => [p.lat, p.lng]));
+    const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15 };
+    if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
+    else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
+  }
+
+  function exitPlacesFocus(opts = {}) {
+    if (!isPlacesMapFocused()) return false;
+    placesMapView.focusDistricts = new Set();
+    placesMapView.focusPlaceId = '';
+    placesMapView.userLoc = null;
+    placesMapView.focusLabel = '';
+    placesMapView.map?.closePopup();
+    renderFixedPlaceMarkers();
+    renderFixedPlaceList(placesMapView.fixedPlaces);
+    revealPlacesMapBox();
+    fitPlacesOverview(true);
+    if (!opts.fromPop) popAppHistoryLayer('placesFocus');
+    return true;
   }
 
   function focusFixedPlace(id) {
     const p = placesMapView.fixedPlaces.find((x) => x.id === id);
     if (!p || !placesMapView.map) return;
-    const wrap = document.querySelector('#viewPlaces .map-canvas-wrap');
-    if (wrap) {
-      const topbar = document.querySelector('.topbar')?.offsetHeight || 0;
-      const rect = wrap.getBoundingClientRect();
-      if (rect.top < topbar || rect.bottom > window.innerHeight) {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - topbar - 8), behavior: reduce ? 'auto' : 'smooth' });
-      }
-    }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const marker = placesMapView.markers.get(id);
-    if (reduce) placesMapView.map.setView([p.lat, p.lng], 15);
-    else placesMapView.map.flyTo([p.lat, p.lng], 15, { duration: 0.55 });
-    if (marker) {
-      placesMapView.map.once('moveend', () => marker.openPopup());
-    }
+    const distKey = p.district || p.region || '其他';
+    enterPlacesFocus(distKey, { placeId: id });
   }
 
   function locateNearbyPlaces() {
@@ -7892,15 +8139,21 @@
           showToast('你而家唔喺香港範圍，顯示返全港地圖');
           return;
         }
-        placesMapView.userLoc = { lat, lng };
         const rankedFixed = placesMapView.fixedPlaces
           .map((p) => ({ p, km: distanceKm(lat, lng, p.lat, p.lng) }))
           .sort((a, b) => a.km - b.km);
-        const nearFixed = rankedFixed.filter((r) => r.km <= 5);
-        const showNear = nearFixed.length ? nearFixed : rankedFixed.slice(0, 3);
+        const nearFixed = rankedFixed.filter((r) => r.km <= 4.5);
+        const showNear = nearFixed.length ? nearFixed : rankedFixed.slice(0, 4);
+        if (!isPlacesMapFocused()) pushAppHistory('placesFocus');
+        placesMapView.userLoc = { lat, lng };
+        placesMapView.focusDistricts = new Set(showNear.map((r) => r.p.district || r.p.region || '其他'));
+        placesMapView.focusPlaceId = '';
+        placesMapView.focusLabel = `你附近｜${showNear.length} 個好去處`;
         renderFixedPlaceMarkers();
+        renderFixedPlaceList(showNear.map((r) => r.p));
+        revealPlacesMapBox();
         const bounds = placesMapView.L.latLngBounds([[lat, lng], ...showNear.map((r) => [r.p.lat, r.p.lng])]);
-        placesMapView.map.flyToBounds(bounds, { padding: [36, 36], maxZoom: 15, duration: 0.6 });
+        placesMapView.map.flyToBounds(bounds, { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15, duration: 0.6 });
         showToast(`已定位，附近有 ${showNear.length} 個公園／好去處`);
       },
       (err) => {
@@ -7923,8 +8176,30 @@
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     });
+    updatePlacesToolbarCounts();
+
     const fixedPlaces = getFilteredFixedPlaces();
-    renderFixedPlaceList(fixedPlaces);
+    const clusters = groupFixedPlacesByDistrict(fixedPlaces);
+    placesMapView.fixedPlaces = fixedPlaces;
+    placesMapView.clusters = clusters;
+
+    if (placesMapView.focusDistricts.size) {
+      const live = new Set(clusters.map((c) => c.key));
+      const kept = [...placesMapView.focusDistricts].filter((k) => live.has(k));
+      if (!kept.length && !placesMapView.userLoc) {
+        placesMapView.focusDistricts = new Set();
+        placesMapView.focusPlaceId = '';
+        placesMapView.focusLabel = '';
+        popAppHistoryLayer('placesFocus');
+      } else {
+        placesMapView.focusDistricts = new Set(kept);
+      }
+    }
+
+    const listPlaces = isPlacesMapFocused() && placesMapView.focusDistricts.size
+      ? fixedPlaces.filter((p) => placesMapView.focusDistricts.has(p.district || p.region || '其他'))
+      : fixedPlaces;
+    renderFixedPlaceList(listPlaces);
 
     const statusEl = document.getElementById('placesMapStatus');
     let L;
@@ -7959,6 +8234,28 @@
         }
       });
       new LocateControl().addTo(placesMapView.map);
+      // Handle stamp toggle & 1-5★ self-rating clicks directly inside Leaflet popups without closing popup.
+      placesMapView.map.on('popupopen', (e) => {
+        const popEl = e.popup.getElement();
+        if (!popEl || popEl._gkVisitBound) return;
+        popEl._gkVisitBound = true;
+        popEl.addEventListener('click', (ev) => {
+          const stampBtn = ev.target.closest('[data-toggle-place-visit]');
+          const rateBtn = ev.target.closest('[data-rate-place]');
+          if (!stampBtn && !rateBtn) return;
+          ev.stopPropagation();
+          const pid = stampBtn ? stampBtn.dataset.togglePlaceVisit : rateBtn.dataset.ratePlace;
+          if (stampBtn) togglePlaceVisit(pid);
+          else setPlaceRating(pid, Number(rateBtn.dataset.rateVal));
+          const placeObj = (state.placesData?.places || []).find((x) => x.id === pid);
+          if (placeObj) e.popup.setContent(renderFixedPlacePopup(placeObj));
+          updatePlacesToolbarCounts();
+          const listPlaces = isPlacesMapFocused() && placesMapView.focusDistricts.size
+            ? placesMapView.fixedPlaces.filter((p) => placesMapView.focusDistricts.has(p.district || p.region || '其他'))
+            : placesMapView.fixedPlaces;
+          renderFixedPlaceList(listPlaces);
+        });
+      });
     }
     if (!placesMapView.tiles) {
       let tileErrCount = 0;
@@ -7981,13 +8278,11 @@
     canvas.classList.toggle('is-dark', document.documentElement.dataset.theme === 'dark');
     placesMapView.map.invalidateSize();
     placesMapView.L = L;
-    placesMapView.fixedPlaces = fixedPlaces;
     renderFixedPlaceMarkers();
-    const fitKey = `places|${state.placeCat}|${[...state.placeTraits].sort().join(',')}|${state.placeSearch}|${fixedPlaces.length}`;
+    const fitKey = `places|${state.placeCat}|${state.placeDistrict}|${state.placeCrowdQuick}|${[...state.placeTraits].sort().join(',')}|${state.placeSearch}|${fixedPlaces.length}`;
     if (fitKey !== placesMapView.fitKey && fixedPlaces.length) {
       placesMapView.fitKey = fitKey;
-      const bounds = L.latLngBounds(fixedPlaces.map((p) => [p.lat, p.lng]));
-      placesMapView.map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+      if (!isPlacesMapFocused()) fitPlacesOverview(false);
     }
   }
 
@@ -8527,7 +8822,7 @@
   function placeKindFilter() {}
 
   function placeToolbar() {
-    const toolbar = document.querySelector('section.toolbar');
+    const toolbar = document.querySelector('section.toolbar:not(.places-toolbar)');
     const slot = document.getElementById('mapToolbarSlot');
     const home = document.getElementById('toolbarHome');
     if (!toolbar || !slot || !home) return;
@@ -8537,6 +8832,13 @@
       mapView.focusKeys = new Set();
       mapView.userLoc = null;
       mapView.fitKey = '';
+    }
+    if (state.view !== 'places' && isPlacesMapFocused()) {
+      placesMapView.focusDistricts = new Set();
+      placesMapView.focusPlaceId = '';
+      placesMapView.userLoc = null;
+      placesMapView.focusLabel = '';
+      placesMapView.fitKey = '';
     }
     if (onMap && toolbar.parentElement !== slot) slot.appendChild(toolbar);
     else if (!onMap && toolbar.parentElement === slot) home.after(toolbar);
@@ -8849,6 +9151,11 @@
         return;
       }
 
+      if (e.target.closest('#placesFocusBack')) {
+        exitPlacesFocus();
+        return;
+      }
+
       const placeCatBtn = e.target.closest('[data-place-cat]');
       if (placeCatBtn) {
         state.placeCat = placeCatBtn.dataset.placeCat || 'all';
@@ -8862,7 +9169,11 @@
       if (placeTraitBtn) {
         const tr = placeTraitBtn.dataset.placeTrait;
         if (state.placeTraits.has(tr)) state.placeTraits.delete(tr);
-        else state.placeTraits.add(tr);
+        else {
+          if (tr === 'visited') state.placeTraits.delete('unvisited');
+          if (tr === 'unvisited') state.placeTraits.delete('visited');
+          state.placeTraits.add(tr);
+        }
         placesMapView.fitKey = '';
         placesMapView.map?.closePopup();
         renderAll();
@@ -8871,12 +9182,36 @@
 
       if (e.target.closest('[data-reset-place-filters]')) {
         state.placeCat = 'all';
+        state.placeDistrict = 'all';
+        state.placeCrowdQuick = 'all';
         state.placeTraits.clear();
         state.placeSearch = '';
         const inp = document.getElementById('placeSearchInput');
         if (inp) inp.value = '';
+        placesMapView.focusDistricts = new Set();
+        placesMapView.focusPlaceId = '';
+        placesMapView.userLoc = null;
+        placesMapView.focusLabel = '';
         placesMapView.fitKey = '';
+        placesMapView.map?.closePopup();
         renderAll();
+        return;
+      }
+
+      const placeStampBtn = e.target.closest('[data-toggle-place-visit]');
+      if (placeStampBtn && !e.target.closest('.leaflet-popup')) {
+        e.stopPropagation();
+        const pid = placeStampBtn.dataset.togglePlaceVisit;
+        togglePlaceVisit(pid);
+        renderPlacesView();
+        return;
+      }
+
+      const placeRateBtn = e.target.closest('[data-rate-place]');
+      if (placeRateBtn && !e.target.closest('.leaflet-popup')) {
+        e.stopPropagation();
+        setPlaceRating(placeRateBtn.dataset.ratePlace, Number(placeRateBtn.dataset.rateVal));
+        renderPlacesView();
         return;
       }
 
@@ -9612,6 +9947,30 @@
       });
     }
 
+    const placeDistrictSel = document.getElementById('placeDistrictSelect');
+    if (placeDistrictSel) {
+      placeDistrictSel.addEventListener('change', () => {
+        state.placeDistrict = placeDistrictSel.value || 'all';
+        placesMapView.focusDistricts = new Set();
+        placesMapView.focusPlaceId = '';
+        placesMapView.userLoc = null;
+        placesMapView.focusLabel = '';
+        placesMapView.fitKey = '';
+        placesMapView.map?.closePopup();
+        renderAll();
+      });
+    }
+
+    const placeCrowdSel = document.getElementById('placeCrowdSelect');
+    if (placeCrowdSel) {
+      placeCrowdSel.addEventListener('change', () => {
+        state.placeCrowdQuick = placeCrowdSel.value || 'all';
+        placesMapView.fitKey = '';
+        placesMapView.map?.closePopup();
+        renderAll();
+      });
+    }
+
     const searchInput = document.getElementById('searchInput');
     if (searchInput) {
       searchInput.addEventListener('input', () => {
@@ -9829,6 +10188,7 @@
       if (closeDetail({ fromPop: true })) return;
       if (closeDaySheet({ fromPop: true })) return;
       if (state.view === 'map' && exitMapFocus({ fromPop: true })) return;
+      if (state.view === 'places' && exitPlacesFocus({ fromPop: true })) return;
       if (state.view !== 'calendar') {
         const targetView = e.state && e.state.gokids && e.state.view && ['calendar', 'weekends', 'directory', 'plan', 'map', 'places'].includes(e.state.view)
           ? e.state.view

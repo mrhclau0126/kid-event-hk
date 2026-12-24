@@ -5204,6 +5204,144 @@ a:hover {
   color: var(--ink-2);
 }
 
+/* Visited passport stamp & 1-5★ self-rating */
+.place-visit-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-xs, 8px);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--surface-weekend, #fbf7f0);
+}
+
+.place-visit-box.is-stamped {
+  border-style: solid;
+  border-color: #d97757;
+  background-color: #fff6f2;
+}
+
+.place-stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface, #fff);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.place-stamp-btn.is-stamped {
+  border: 2px solid #c93b2b;
+  background-color: #fff0ed;
+  color: #b8291a;
+  transform: rotate(-2deg);
+}
+
+.place-stamp-ink {
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+
+.place-stamp-date {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+.place-rate-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.place-rate-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.place-rate-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.place-rate-star {
+  border: 0;
+  background: transparent;
+  padding: 2px 3px;
+  font-size: 18px;
+  line-height: 1;
+  color: #d3c6b5;
+  cursor: pointer;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.place-rate-star:hover,
+.place-rate-star.is-lit {
+  color: #e69d17;
+  transform: scale(1.12);
+}
+
+.place-thumb-stamp {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1.5px solid #c93b2b;
+  background-color: rgba(255, 245, 242, 0.94);
+  color: #b8291a;
+  font-size: 10px;
+  font-weight: 800;
+  transform: rotate(-5deg);
+  line-height: 1.25;
+}
+
+.place-mini-stamp-btn {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--surface, #fff);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.place-mini-stamp-btn.is-stamped {
+  border-style: solid;
+  border-color: #c93b2b;
+  background-color: #fff0ed;
+  color: #b8291a;
+}
+
+.map-pin-visited {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: #fff0ed;
+  color: #b8291a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.places-toolbar {
+  margin-top: var(--space-3);
+}
+
 .place-fac-list,
 .place-fac-mini {
   display: flex;
