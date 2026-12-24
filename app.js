@@ -7607,17 +7607,40 @@
     return mapView.placesPromise;
   }
 
+  const PLACE_CROWD_META = {
+    low: { label: '人流鬆動', cls: 'is-crowd-low' },
+    medium: { label: '人流中等', cls: 'is-crowd-mid' },
+    high: { label: '假日旺場', cls: 'is-crowd-high' }
+  };
+
   function getFilteredFixedPlaces() {
     const all = (state.placesData && state.placesData.places) || [];
     const q = (state.placeSearch || '').trim().toLowerCase();
     return all.filter((p) => {
       if (state.placeCat !== 'all' && p.category !== state.placeCat) return false;
       if (state.placeTraits.has('free') && !p.isFree) return false;
+      if (state.placeTraits.has('large') && p.sizeTier !== 'large') return false;
+      if (state.placeTraits.has('quiet') && p.crowdLevel !== 'low') return false;
+      if (state.placeTraits.has('kite') && !p.kiteFriendly) return false;
+      if (state.placeTraits.has('trail') && !p.easyTrail) return false;
       if (state.placeTraits.has('indoor') && !p.isIndoor) return false;
       if (state.placeTraits.has('parking') && !p.easyParking) return false;
       if (state.placeTraits.has('mtr') && !p.mtrDirect) return false;
       if (q) {
-        const hay = [p.name, p.nameEn, p.district, p.region, p.address, p.transit, p.parking, p.highlights, (p.tags || []).join(' ')].join(' ').toLowerCase();
+        const hay = [
+          p.name,
+          p.nameEn,
+          p.district,
+          p.region,
+          p.address,
+          p.transit,
+          p.parking,
+          p.highlights,
+          p.sizeLabel,
+          p.crowdNote,
+          (p.facilities || []).join(' '),
+          (p.tags || []).join(' ')
+        ].join(' ').toLowerCase();
         const tokens = q.split(/[\s　]+/).filter(Boolean);
         for (const t of tokens) {
           if (!hay.includes(t)) return false;
@@ -7634,18 +7657,45 @@
     return `https://www.google.com/maps/dir/?api=1${origParam}&destination=${dest}&travelmode=${mode === 'driving' ? 'driving' : 'transit'}`;
   }
 
+  function fixedPlaceGoogleUrl(p) {
+    if (p.googleMapsUri) return p.googleMapsUri;
+    const query = p.googleMapsQuery || `${p.name} 香港`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  function formatPlaceRating(p) {
+    if (typeof p.googleRating !== 'number') return '';
+    const r = p.googleRating.toFixed(1);
+    const rev = typeof p.googleReviews === 'number' && p.googleReviews > 0
+      ? ` (${p.googleReviews >= 1000 ? `${(p.googleReviews / 1000).toFixed(1).replace(/\.0$/, '')}k+` : `${p.googleReviews}+`})`
+      : '';
+    return `★ ${r}${rev}`;
+  }
+
   function renderFixedPlacePopup(p) {
     const meta = PLACE_CAT_META[p.category] || { label: '好去處', cls: 'place-park' };
+    const crowd = PLACE_CROWD_META[p.crowdLevel] || null;
+    const ratingText = formatPlaceRating(p);
+    const facs = Array.isArray(p.facilities) ? p.facilities : [];
     return `
       <div class="map-pop map-place-pop">
         <div class="place-pop-badges">
           <span class="place-cat-pill is-${meta.cls}">${esc(meta.label)}</span>
           <span class="tag ${p.isFree ? 'tag-free' : 'tag-paid'}">${p.isFree ? '免費' : '收費'}</span>
           ${p.isIndoor ? '<span class="tag">室內</span>' : ''}
+          ${ratingText ? `<span class="place-rating-pill" title="Google 參考評分">${esc(ratingText)}</span>` : ''}
+          ${crowd ? `<span class="place-crowd-pill ${crowd.cls}">${esc(crowd.label)}</span>` : ''}
         </div>
         <div class="place-pop-title">${esc(p.name)}</div>
         <div class="place-pop-addr">${esc(p.district)} · ${esc(p.address)}</div>
         <p class="place-pop-desc">${esc(p.highlights)}</p>
+        ${(p.sizeLabel || facs.length || p.crowdNote) ? `
+          <div class="place-analysis-box">
+            ${p.sizeLabel ? `<div class="place-analysis-row"><strong>場地大細：</strong><span>${esc(p.sizeLabel)}</span></div>` : ''}
+            ${p.crowdNote ? `<div class="place-analysis-row"><strong>人潮分析：</strong><span>${esc(p.crowdNote)}</span></div>` : ''}
+            ${facs.length ? `<div class="place-fac-list">${facs.map((f) => `<span class="place-fac-chip">${esc(f)}</span>`).join('')}</div>` : ''}
+          </div>
+        ` : ''}
         <div class="place-pop-info">
           <div><strong>開放：</strong>${esc(p.hours)}</div>
           <div><strong>收費：</strong>${esc(p.admission)}</div>
@@ -7655,6 +7705,7 @@
         <div class="place-pop-actions">
           <a class="btn btn-sm btn-primary" href="${esc(fixedPlaceMapsUrl(p, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>搭車路線</span></a>
           <a class="btn btn-sm btn-secondary" href="${esc(fixedPlaceMapsUrl(p, 'driving'))}" target="_blank" rel="noopener noreferrer">${ICONS.car}<span>揸車導航</span></a>
+          <a class="btn btn-sm btn-secondary" href="${esc(fixedPlaceGoogleUrl(p))}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>Google 即時人潮／評價</span></a>
           ${p.url ? `<a class="btn btn-sm btn-quiet" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官網</span></a>` : ''}
         </div>
       </div>
@@ -7675,6 +7726,9 @@
     listEl.innerHTML = places
       .map((p) => {
         const meta = PLACE_CAT_META[p.category] || { short: '地點', cls: 'place-park' };
+        const crowd = PLACE_CROWD_META[p.crowdLevel] || null;
+        const ratingText = formatPlaceRating(p);
+        const facs = Array.isArray(p.facilities) ? p.facilities.slice(0, 4) : [];
         return `
           <button type="button" class="map-list-row map-place-row is-${meta.cls}" data-place-focus="${esc(p.id)}">
             <span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>
@@ -7683,9 +7737,17 @@
                 <span class="tag ${p.isFree ? 'tag-free' : 'tag-paid'}">${p.isFree ? '免費' : '收費'}</span>
                 ${p.isIndoor ? '<span class="tag">室內</span>' : ''}
                 ${p.easyParking ? '<span class="tag">易泊車</span>' : ''}
+                ${crowd ? `<span class="place-crowd-pill ${crowd.cls}">${esc(crowd.label)}</span>` : ''}
                 <span class="map-place-dist">${esc(p.district)}</span>
               </span>
               <span class="map-list-name">${esc(p.name)}</span>
+              ${(ratingText || p.sizeLabel) ? `
+                <span class="place-list-stats">
+                  ${ratingText ? `<span class="place-rating-pill">${esc(ratingText)}</span>` : ''}
+                  ${p.sizeLabel ? `<span class="place-size-pill">${esc(p.sizeLabel)}</span>` : ''}
+                </span>
+              ` : ''}
+              ${facs.length ? `<span class="place-fac-mini">${facs.map((f) => `<span class="place-fac-chip">${esc(f)}</span>`).join('')}</span>` : ''}
               <span class="map-place-mini"><strong>坐車：</strong>${esc(p.transit)}</span>
               <span class="map-place-mini"><strong>泊車：</strong>${esc(p.parking)}</span>
             </span>
