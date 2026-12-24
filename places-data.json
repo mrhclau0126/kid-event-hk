@@ -90,7 +90,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tuen-mun-park.webp"
     },
     {
       "id": "place-cha-kwo-ling-promenade",
@@ -149,7 +150,8 @@
         "lawn",
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-cha-kwo-ling-promenade.webp"
     },
     {
       "id": "place-tai-po-waterfront-park",
@@ -209,7 +211,8 @@
         "lawn",
         "kite",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-po-waterfront-park.webp"
     },
     {
       "id": "place-shatin-park",
@@ -266,7 +269,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-shatin-park.webp"
     },
     {
       "id": "place-hk-park",
@@ -323,7 +327,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hk-park.webp"
     },
     {
       "id": "place-westk-art-park",
@@ -381,7 +386,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-westk-art-park.webp"
     },
     {
       "id": "place-velodrome-park",
@@ -440,7 +446,8 @@
         "lawn",
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-velodrome-park.webp"
     },
     {
       "id": "place-sham-shui-po-park",
@@ -499,7 +506,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-sham-shui-po-park.webp"
     },
     {
       "id": "place-jordan-valley-park",
@@ -558,7 +566,8 @@
         "lawn",
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-jordan-valley-park.webp"
     },
     {
       "id": "place-tsing-yi-park",
@@ -615,7 +624,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsing-yi-park.webp"
     },
     {
       "id": "place-tsuen-wan-park",
@@ -672,7 +682,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsuen-wan-park.webp"
     },
     {
       "id": "place-victoria-park",
@@ -729,7 +740,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-victoria-park.webp"
     },
     {
       "id": "place-quarry-bay-park",
@@ -787,7 +799,8 @@
       "playFunctions": [
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-quarry-bay-park.webp"
     },
     {
       "id": "place-yuen-long-park",
@@ -843,7 +856,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-yuen-long-park.webp"
     },
     {
       "id": "place-wanchai-harbourchill",
@@ -902,7 +916,8 @@
         "lawn",
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-wanchai-harbourchill.webp"
     },
     {
       "id": "place-kaitak-station-square",
@@ -911,8 +926,8 @@
       "category": "park",
       "district": "啟德／鑽石山",
       "region": "九龍",
-      "lat": 22.3264,
-      "lng": 114.1984,
+      "lat": 22.3278,
+      "lng": 114.1992,
       "address": "九龍啟德沐安街／啟德體育園北斗園",
       "isFree": true,
       "isIndoor": false,
@@ -960,7 +975,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kaitak-station-square.webp"
     },
     {
       "id": "place-kfbg",
@@ -1015,7 +1031,8 @@
         "小朋友睇豬舍、猛禽同爬蟲館開心到唔願走，週末自駕記住提早去官網搶免費泊車證。",
         "山坡樹蔭多但蚊蟲亦唔少，記得噴定蚊怕水同帶輕便外衣，小食亭素食好味但選擇唔算多。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-kfbg.webp"
     },
     {
       "id": "place-produce-green",
@@ -1070,7 +1087,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-produce-green.webp"
     },
     {
       "id": "place-kam-tin-country-club",
@@ -1125,7 +1143,8 @@
         "除咗摘士多啤梨仲可以餵山羊、兔仔同玩撈金魚，每項逐樣收費，記得帶夠現金同防曬帽。",
         "田間泥路較窄，推車可放草地邊，假日中午後人潮急增，早去早玩兼喺草地放電最寫意。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-kam-tin-country-club.webp"
     },
     {
       "id": "place-tai-tong-ecopark",
@@ -1182,7 +1201,8 @@
       "playFunctions": [
         "lawn",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-tong-ecopark.webp"
     },
     {
       "id": "place-bunny-wonderland",
@@ -1239,7 +1259,8 @@
       "playFunctions": [
         "lawn",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-bunny-wonderland.webp"
     },
     {
       "id": "place-butterfly-valley",
@@ -1294,7 +1315,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-butterfly-valley.webp"
     },
     {
       "id": "place-fung-yuen",
@@ -1346,7 +1368,8 @@
         "全程幾乎唔會迫，記得幫小朋友著長袖透氣衫同噴蚊怕水，切記唔好伸手捉蝴蝶或摘花。",
         "鳳園村內無訪客泊車位，自駕建議泊大埔海濱公園或超級城再轉20P小巴入去最穩陣。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-fung-yuen.webp"
     },
     {
       "id": "place-oikos-farmhouse",
@@ -1397,7 +1420,8 @@
         "由港鐵車公廟站或沙田站行幾分鐘就到，市區罕見唔使長途跋涉嘅城市農莊，記得帶齊替換衫。",
         "村內冇私家車位，自駕可泊新城市廣場或車公廟附近再行過去，熱門週末班要提早幾星期報名。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-oikos-farmhouse.webp"
     },
     {
       "id": "place-holiday-farm",
@@ -1455,7 +1479,8 @@
         "lawn",
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-holiday-farm.webp"
     },
     {
       "id": "place-lions-nature-centre",
@@ -1511,7 +1536,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-lions-nature-centre.webp"
     },
     {
       "id": "place-hk-science-museum",
@@ -1565,7 +1591,8 @@
         "逢星期三常設展免費入場，但逢星期四休館，出發前要睇清楚唔好摸門釘。",
         "館內升降機同育嬰室都算方便，地下有空間泊 BB 車，落雨天最強冷氣放電點。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-science-museum.webp"
     },
     {
       "id": "place-hk-space-museum",
@@ -1619,7 +1646,8 @@
         "宇宙展覽廳互動遊戲啱晒小學生，平日下晝一點先開門，逢星期二休館。",
         "逢星期三常設展免費，行完可以順路去隔離海旁吹海風，推 BB 車全程無障礙。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-space-museum.webp"
     },
     {
       "id": "place-hk-history-museum",
@@ -1672,7 +1700,8 @@
         "館內通道平緩又有乾淨育嬰室，好適合帶幼童避暑，逢星期二休館要留意。",
         "同科學館只係一街之隔，好多家長都會安排同一日串連玩晒兩個館。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-history-museum.webp"
     },
     {
       "id": "place-hk-heritage-museum",
@@ -1726,7 +1755,8 @@
         "香江童玩區連大人都睇得好有共鳴，全館免費仲有免費儲物櫃，性價比極高。",
         "育嬰室整潔闊落，車公廟站行過去大約五分鐘，逢星期二休館千祈唔好記錯。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-heritage-museum.webp"
     },
     {
       "id": "place-railway-museum",
@@ -1778,7 +1808,8 @@
         "部分展區屬戶外月台，夏天記得帶蚊怕水同風扇，逢星期二休館唔好白行。",
         "大埔墟站行去大約十分鐘，行完仲可以去大埔墟熟食中心食嘢，親子半日遊一流。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-railway-museum.webp"
     },
     {
       "id": "place-hk-maritime-museum",
@@ -1832,7 +1863,8 @@
         "中環八號碼頭正對維港景，館內有升降機同育嬰室，假日帶 BB 嚟都好輕鬆。",
         "小童收費親民，行完可以順便搭天星小輪過尖沙咀，小朋友當搭船郊遊。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-maritime-museum.webp"
     },
     {
       "id": "place-mplus",
@@ -1885,7 +1917,8 @@
         "留意大部份展廳要買標準飛，逢星期一休館，小朋友適合揀視覺搶眼嘅互動展區。",
         "館內育嬰室新淨企理，行完出西九藝術公園草地野餐放電，可以玩足成日。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-mplus.webp"
     },
     {
       "id": "place-hkpm",
@@ -1937,7 +1970,8 @@
         "展廳冷氣偏凍記得帶薄外套，部分互動多媒體展品好吸睛，小學生睇得最投入。",
         "全館無障礙設施同育嬰室質素極高，行完可順遊西九海濱長廊睇日落。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hkpm.webp"
     },
     {
       "id": "place-city-gallery",
@@ -1990,7 +2024,8 @@
         "中環愛丁堡廣場好易搵，冷氣夠靜又企理，帶 BB 嚟歇腳避暑或者落雨後備一流。",
         "大概行一至個半鐘就夠，逢星期二休館，行完可順路去中環海濱或者大會堂。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-city-gallery.webp"
     },
     {
       "id": "place-sam-tung-uk",
@@ -2042,7 +2077,8 @@
         "中庭開揚好行，但古蹟部分門檻較高，推 BB 車要稍為留意路線，逢星期二休館。",
         "大約行一粒鐘好輕鬆，行完可以行去南豐紗廠或者愉景新城繼續室內放電。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-sam-tung-uk.webp"
     },
     {
       "id": "place-green-hub",
@@ -2096,7 +2132,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-green-hub.webp"
     },
     {
       "id": "place-jccac",
@@ -2148,7 +2185,8 @@
         "中庭同天台空間好適合小朋友睇裝置藝術，走廊懷舊味濃，推 BB 車有升降機直達。",
         "館內有特色咖啡店可以歇腳，建議揀週末市集日子去氣氛最熱鬧，平日較靜。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-jccac.webp"
     },
     {
       "id": "place-central-library",
@@ -2202,7 +2240,8 @@
         "兒童圖書館繪本藏書全港最齊，冷氣舒適又有育嬰室，銅鑼灣落雨天必去救星。",
         "星期三下晝一點先開門，玩具圖書館入內大人細路都要著襪，記得帶定備用襪。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-central-library.webp"
     },
     {
       "id": "place-ping-shan-library",
@@ -2256,7 +2295,8 @@
         "天水圍西鐵站一出即到超方便，免費冷氣睇書一流，留意逢星期四中午十二點先開。",
         "高層中庭採光極靚，洗手間同育嬰室夠乾淨，行完仲可以去隔離屏山文物徑行下。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-ping-shan-library.webp"
     },
     {
       "id": "place-tiu-keng-leng-playroom",
@@ -2312,7 +2352,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tiu-keng-leng-playroom.webp"
     },
     {
       "id": "place-yuen-chau-kok-playroom",
@@ -2368,7 +2409,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-yuen-chau-kok-playroom.webp"
     },
     {
       "id": "place-dpark",
@@ -2424,7 +2466,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-dpark.webp"
     },
     {
       "id": "place-kaitak-retail-indoor",
@@ -2479,7 +2522,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kaitak-retail-indoor.webp"
     },
     {
       "id": "place-megabox-family",
@@ -2533,7 +2577,8 @@
         "商場走廊超闊極啱推 BB 車，九龍灣站有免費穿梭巴士直達，落雨天全家出動一流。",
         "週末溜冰場同室內遊樂場都幾旺，玩完仲可以順便行埋 IKEA 食肉丸，一站式搞掂。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-megabox-family.webp"
     },
     {
       "id": "place-wetland-park",
@@ -2588,7 +2633,8 @@
         "室內「沼澤歷奇」冷氣攀爬區落雨日同週末好搶手，一入園記得即刻攞籌先再慢慢行展覽館。",
         "11至3月候鳥季帶望遠鏡去觀鳥屋一流，戶外區較開揚曬太陽記得帶帽、防蚊水同足夠飲用水。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-wetland-park.webp"
     },
     {
       "id": "place-lau-shui-heung",
@@ -2645,7 +2691,8 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-lau-shui-heung.webp"
     },
     {
       "id": "place-nam-sang-wai",
@@ -2706,7 +2753,8 @@
         "kite",
         "cycling",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-nam-sang-wai.webp"
     },
     {
       "id": "place-tai-mei-tuk",
@@ -2767,7 +2815,8 @@
         "kite",
         "cycling",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-mei-tuk.webp"
     },
     {
       "id": "place-repulse-bay",
@@ -2823,7 +2872,8 @@
       ],
       "playFunctions": [
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-repulse-bay.webp"
     },
     {
       "id": "place-ma-wan-park",
@@ -2878,7 +2928,8 @@
       ],
       "playFunctions": [
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ma-wan-park.webp"
     },
     {
       "id": "place-discovery-bay-beach",
@@ -2935,7 +2986,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-discovery-bay-beach.webp"
     },
     {
       "id": "place-olympian-cherry-street",
@@ -2991,7 +3043,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-olympian-cherry-street.webp"
     },
     {
       "id": "place-moko-playground",
@@ -3047,7 +3100,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-moko-playground.webp"
     },
     {
       "id": "place-ntp-dino-park",
@@ -3103,7 +3157,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ntp-dino-park.webp"
     },
     {
       "id": "place-tsuen-wan-plaza-playgarden",
@@ -3160,7 +3215,8 @@
       "playFunctions": [
         "lawn",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsuen-wan-plaza-playgarden.webp"
     },
     {
       "id": "place-metroplaza-adventure-park",
@@ -3217,7 +3273,8 @@
       "playFunctions": [
         "lawn",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-metroplaza-adventure-park.webp"
     },
     {
       "id": "place-gopark-saisha",
@@ -3274,7 +3331,8 @@
         "cycling",
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-gopark-saisha.webp"
     },
     {
       "id": "place-ym2-park",
@@ -3328,7 +3386,8 @@
       "playFunctions": [
         "lawn",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ym2-park.webp"
     },
     {
       "id": "place-tko-south-promenade",
@@ -3385,7 +3444,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tko-south-promenade.webp"
     },
     {
       "id": "place-vwalk-nam-cheong-park",
@@ -3440,7 +3500,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-vwalk-nam-cheong-park.webp"
     },
     {
       "id": "place-yoho-egret-garden",
@@ -3495,7 +3556,8 @@
       "playFunctions": [
         "lawn",
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-yoho-egret-garden.webp"
     },
     {
       "id": "place-maritime-square-garden",
@@ -3549,7 +3611,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-maritime-square-garden.webp"
     },
     {
       "id": "place-mostown-ma-on-shan-park",
@@ -3605,7 +3668,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-mostown-ma-on-shan-park.webp"
     },
     {
       "id": "place-woo-tsw-park",
@@ -3659,7 +3723,8 @@
         "樹蔭多地方夠闊，週末都好鬆動唔使排隊，帶小朋友睇魚、玩滑梯加野餐輕鬆半日。",
         "嘉湖停車場車位多收費平，消費免泊好抵，入商場食飯同去育嬰室行兩步即到。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-woo-tsw-park.webp"
     },
     {
       "id": "place-citygate-man-tung-park",
@@ -3716,7 +3781,8 @@
       "playFunctions": [
         "lawn",
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-citygate-man-tung-park.webp"
     },
     {
       "id": "place-kowloon-station-elements-park",
@@ -3772,7 +3838,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kowloon-station-elements-park.webp"
     },
     {
       "id": "place-tai-wai-che-kung-miu-playground",
@@ -3827,7 +3894,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-wai-che-kung-miu-playground.webp"
     },
     {
       "id": "place-tai-wai-hin-tin-playground",
@@ -3881,7 +3949,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-wai-hin-tin-playground.webp"
     },
     {
       "id": "place-tai-wai-playground-station",
@@ -3934,7 +4003,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-wai-playground-station.webp"
     },
     {
       "id": "place-kowloon-park",
@@ -3989,7 +4059,8 @@
         "全園大樹林立樹蔭極多，夏天行都唔怕中暑，兒童歷奇樂園同迷宮花園夠玩兩個鐘。",
         "玩完去海港城或尖沙咀食飯超方便，但園內斜路多，帶BB車記得留意無障礙通道指示。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-kowloon-park.webp"
     },
     {
       "id": "place-hk-zoological-botanical-gardens",
@@ -4044,14 +4115,15 @@
         "園區依山而建有唔少斜路同樓梯，推BB車會較吃力，用孭帶或者輕便摺車會輕鬆好多。",
         "樹蔭夠多兼涼爽，記得過行人隧道去東面兒童遊樂場放電，夏日要噴定蚊怕水。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-hk-zoological-botanical-gardens.webp"
     },
     {
       "id": "place-belcher-bay-promenade",
       "name": "堅尼地城 卑路乍灣海濱長廊 ＆ 卑路乍灣公園",
       "nameEn": "Belcher Bay Promenade & Belcher Bay Park",
       "category": "park",
-      "district": "中環／西環",
+      "district": "西環",
       "region": "港島",
       "lat": 22.2856,
       "lng": 114.1304,
@@ -4101,7 +4173,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-belcher-bay-promenade.webp"
     },
     {
       "id": "place-east-coast-park-precinct",
@@ -4160,7 +4233,8 @@
         "lawn",
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-east-coast-park-precinct.webp"
     },
     {
       "id": "place-hk-science-park-pak-shek-kok",
@@ -4218,7 +4292,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hk-science-park-pak-shek-kok.webp"
     },
     {
       "id": "place-hang-hau-man-kuk-lane-park",
@@ -4276,7 +4351,8 @@
       "playFunctions": [
         "lawn",
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hang-hau-man-kuk-lane-park.webp"
     },
     {
       "id": "place-hung-hom-urban-park",
@@ -4334,7 +4410,8 @@
         "lawn",
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hung-hom-urban-park.webp"
     },
     {
       "id": "place-kian-wan-street-park",
@@ -4391,7 +4468,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kian-wan-street-park.webp"
     },
     {
       "id": "place-tai-au-mun-kite",
@@ -4452,7 +4530,8 @@
         "lawn",
         "kite",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-au-mun-kite.webp"
     },
     {
       "id": "place-shing-mun-reservoir",
@@ -4511,7 +4590,8 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-shing-mun-reservoir.webp"
     },
     {
       "id": "place-tai-tam-waterworks",
@@ -4570,7 +4650,8 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-tam-waterworks.webp"
     },
     {
       "id": "place-aberdeen-country-park",
@@ -4628,7 +4709,8 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-aberdeen-country-park.webp"
     },
     {
       "id": "place-peak-lugard-trail",
@@ -4688,7 +4770,8 @@
         "lawn",
         "kite",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-peak-lugard-trail.webp"
     },
     {
       "id": "place-pak-tam-chung-trail",
@@ -4748,7 +4831,8 @@
         "lawn",
         "kite",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-pak-tam-chung-trail.webp"
     },
     {
       "id": "place-tai-mo-shan-rotary-park",
@@ -4806,14 +4890,15 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-mo-shan-rotary-park.webp"
     },
     {
       "id": "place-lung-fu-shan-pinewood",
       "name": "龍虎山郊野公園 松林廢堡歷史徑（1★ 港島西親子短徑＋砲台遺址）",
       "nameEn": "Lung Fu Shan Country Park & Pinewood Battery Heritage Trail (1★)",
       "category": "nature",
-      "district": "中環／西環",
+      "district": "西環",
       "region": "港島",
       "lat": 22.2794,
       "lng": 114.1362,
@@ -4864,14 +4949,15 @@
       "playFunctions": [
         "lawn",
         "trail"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-lung-fu-shan-pinewood.webp"
     },
     {
       "id": "place-sai-ying-pun-waterfront",
       "name": "西營盤海濱公園（「片片雲海」雲朵彈床＋嬉水玩沙區）",
       "nameEn": "Sai Ying Pun Waterfront Park (Cloud Trampoline & Sand/Water Play)",
       "category": "park",
-      "district": "中環／西環",
+      "district": "西環",
       "region": "港島",
       "lat": 22.2896,
       "lng": 114.1422,
@@ -4920,7 +5006,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-sai-ying-pun-waterfront.webp"
     },
     {
       "id": "place-olympian-oc-commons",
@@ -4975,7 +5062,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-olympian-oc-commons.webp"
     },
     {
       "id": "place-ttown-town-play",
@@ -5030,7 +5118,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ttown-town-play.webp"
     },
     {
       "id": "place-kaitak-five-elements",
@@ -5039,8 +5128,8 @@
       "category": "park",
       "district": "啟德／鑽石山",
       "region": "九龍",
-      "lat": 22.3238,
-      "lng": 114.1972,
+      "lat": 22.3219,
+      "lng": 114.1976,
       "address": "九龍城承啟道 38 號啟德體育園北斗園（啟德零售館後方）",
       "isFree": true,
       "isIndoor": false,
@@ -5086,7 +5175,8 @@
       "playFunctions": [
         "watersand",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kaitak-five-elements.webp"
     },
     {
       "id": "place-east-coast-boardwalk",
@@ -5141,7 +5231,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-east-coast-boardwalk.webp"
     },
     {
       "id": "place-hoi-sham-park",
@@ -5198,7 +5289,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hoi-sham-park.webp"
     },
     {
       "id": "place-east-kai-tak-park",
@@ -5255,7 +5347,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-east-kai-tak-park.webp"
     },
     {
       "id": "place-ap-lei-chau-park",
@@ -5312,7 +5405,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ap-lei-chau-park.webp"
     },
     {
       "id": "place-lifekcc-green",
@@ -5369,7 +5463,8 @@
       ],
       "playFunctions": [
         "lawn"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-lifekcc-green.webp"
     },
     {
       "id": "place-morse-park",
@@ -5423,7 +5518,8 @@
         "由細路仔遊樂場到滾軸溜冰場都有齊，行完荷花池同棕櫚園放電半日好輕鬆。",
         "泊車去樂富廣場行五分鐘最穩陣，補給飲品、去育嬰室或者食飯都好近。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-morse-park.webp"
     },
     {
       "id": "place-po-kong-village-park",
@@ -5479,7 +5575,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-po-kong-village-park.webp"
     },
     {
       "id": "place-nan-lian-garden",
@@ -5533,7 +5630,8 @@
         "留意園內唔准跑跳同踩單車，比較適合靜態散步打卡，唔係劇烈放電類型。",
         "鑽石山站行五分鐘就到，泊荷里活廣場順便食飯用育嬰室，免費景點性價比極高。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-nan-lian-garden.webp"
     },
     {
       "id": "place-kowloon-walled-city-park",
@@ -5589,7 +5687,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-kowloon-walled-city-park.webp"
     },
     {
       "id": "place-carpenter-road-park",
@@ -5645,7 +5744,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-carpenter-road-park.webp"
     },
     {
       "id": "place-butterfly-beach-park",
@@ -5702,7 +5802,8 @@
       "playFunctions": [
         "lawn",
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-butterfly-beach-park.webp"
     },
     {
       "id": "place-gold-coast-promenade",
@@ -5759,7 +5860,8 @@
       "playFunctions": [
         "lawn",
         "watersand"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-gold-coast-promenade.webp"
     },
     {
       "id": "place-chai-wan-park",
@@ -5813,7 +5915,8 @@
         "樹蔭充足夏天唔算太曬，行完仲可以順便去旁邊免費羅屋民俗館打卡行下。",
         "柴灣站行五分鐘就到，旁邊新翠商場有停車場同餐廳，街坊式輕鬆放電好選擇。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-chai-wan-park.webp"
     },
     {
       "id": "place-aldrich-bay-park",
@@ -5867,7 +5970,8 @@
         "人流比維園同大型公園少好多，唔使排隊等滑梯，但遊樂設施規模屬中小型。",
         "玩完行六分鐘去筲箕灣東大街掃魚蛋同雞蛋仔超正，搭港鐵去亦好方便。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-aldrich-bay-park.webp"
     },
     {
       "id": "place-north-district-park",
@@ -5921,7 +6025,8 @@
         "有多組兒童遊樂場同滾軸溜冰場，分散人流唔會迫，啱晒粉嶺上水街坊半日遊。",
         "上水站行過去約十分鐘，馬會道咪錶位週末較緊張，泊上水廣場行過去較穩陣。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-north-district-park.webp"
     },
     {
       "id": "place-tsing-yi-northeast-park",
@@ -5977,7 +6082,8 @@
       ],
       "playFunctions": [
         "cycling"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsing-yi-northeast-park.webp"
     },
     {
       "id": "place-tsing-yi-sw-playroom",
@@ -6033,7 +6139,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsing-yi-sw-playroom.webp"
     },
     {
       "id": "place-po-wing-road-playroom",
@@ -6088,7 +6195,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-po-wing-road-playroom.webp"
     },
     {
       "id": "place-ma-on-shan-playroom",
@@ -6144,7 +6252,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ma-on-shan-playroom.webp"
     },
     {
       "id": "place-hang-hau-playroom",
@@ -6200,7 +6309,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hang-hau-playroom.webp"
     },
     {
       "id": "place-sham-shui-po-playroom",
@@ -6254,7 +6364,8 @@
         "每節四十五分鐘免費派籌，大人細路都要著襪，留意每月第二及第四個星期一保養。",
         "同棟有深水埗公共圖書館同全新育嬰室，南昌站或長沙灣站行過去都算就腳。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-sham-shui-po-playroom.webp"
     },
     {
       "id": "place-lai-chi-kok-playroom",
@@ -6307,7 +6418,8 @@
         "每節四十五分鐘先到先得或派籌，大人細路記得著襪，留意每月第一及第三星期一保養。",
         "隔離就係嶺南之風同荔枝角公園，天氣好可以室內放電完再出去公園散步餵龜。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-lai-chi-kok-playroom.webp"
     },
     {
       "id": "place-hk-park-playroom",
@@ -6362,7 +6474,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-hk-park-playroom.webp"
     },
     {
       "id": "place-island-east-playroom",
@@ -6416,7 +6529,8 @@
         "每節四十五分鐘免費入場，記得大人小朋友都要著襪，每月第一、三個星期一朝早保養。",
         "西灣河站行五分鐘就到，同場有室內泳池，附近太安樓同蘇豪東搵食超多選擇。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-island-east-playroom.webp"
     },
     {
       "id": "place-ap-lei-chau-playroom",
@@ -6471,7 +6585,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-ap-lei-chau-playroom.webp"
     },
     {
       "id": "place-kowloon-park-playroom",
@@ -6524,7 +6639,8 @@
         "場地偏小巧但五臟俱全，假日好易爆滿要提早排隊，入場大人細路一定要著襪。",
         "留意每月第一及第三個星期一朝早保養，出面就係九龍公園睇紅鶴同泳池好充實。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-kowloon-park-playroom.webp"
     },
     {
       "id": "place-po-kong-village-playroom",
@@ -6580,7 +6696,8 @@
       "playFunctions": [
         "cycling",
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-po-kong-village-playroom.webp"
     },
     {
       "id": "place-siu-lun-playroom",
@@ -6636,7 +6753,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-siu-lun-playroom.webp"
     },
     {
       "id": "place-tsuen-wan-sports-playroom",
@@ -6692,7 +6810,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tsuen-wan-sports-playroom.webp"
     },
     {
       "id": "place-tung-chung-playroom",
@@ -6745,7 +6864,8 @@
         "地方整潔冷氣夠凍，每節四十五分鐘記得著襪入場，留意每月第一、三星期一朝早保養。",
         "同棟有東涌公共圖書館，排隊等下一節或者玩完可以帶小朋友上樓睇故事書。"
       ],
-      "playFunctions": []
+      "playFunctions": [],
+      "thumb": "./place-photos/thumbs/place-tung-chung-playroom.webp"
     },
     {
       "id": "place-tai-po-hui-playroom",
@@ -6801,7 +6921,8 @@
       ],
       "playFunctions": [
         "slides"
-      ]
+      ],
+      "thumb": "./place-photos/thumbs/place-tai-po-hui-playroom.webp"
     }
   ]
 }

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 const ASSETS = ['app.js', 'styles.css', 'parser.js', 'events-data.js', 'events-en.js', 'i18n.js'];
+const HASH_ONLY = ['places-data.json'];
 
 // Normalise the stamps away so the hash only changes when real content changes.
 const strip = (html) =>
@@ -20,6 +21,9 @@ let html = read('index.html');
 const hash = crypto.createHash('sha1');
 hash.update(strip(html));
 for (const f of ASSETS) hash.update(read(f));
+for (const f of HASH_ONLY) {
+  if (fs.existsSync(path.join(dir, f))) hash.update(read(f));
+}
 const build = hash.digest('hex').slice(0, 10);
 
 html = html.replace(/<meta name="gokids-build" content="[^"]*">/, `<meta name="gokids-build" content="${build}">`);
