@@ -17,6 +17,24 @@ const ENV_PATH = path.join(__dirname, '.env');
 const USER_ENV_PATH = path.join(process.env.USERPROFILE || process.env.HOME || '', '.gokids', 'threads.env');
 const STATE_PATH = path.join(__dirname, 'threads-watch-state.json');
 const REPORT_PATH = path.join(__dirname, '待查Threads新線索.md');
+const AUTO_RADAR_PATH = path.join(__dirname, 'auto-radar-sources.json');
+const OFFICIAL_RADAR_SCRIPT = path.join(__dirname, 'check-official-sites.mjs');
+
+// Domains that must NEVER be auto-added to the official web radar (socials, shorteners, aggregators, ticketing)
+const BLOCKED_RADAR_HOSTS = new Set([
+  'threads.net', 'threads.com', 'instagram.com', 'facebook.com', 'fb.com', 'fb.me', 'm.facebook.com',
+  'youtube.com', 'youtu.be', 'tiktok.com', 'x.com', 'twitter.com', 'xiaohongshu.com', 'weibo.com',
+  'wa.me', 'api.whatsapp.com', 'chat.whatsapp.com', 't.me', 'line.me', 'lin.ee',
+  'bit.ly', 'tinyurl.com', 'linktr.ee', 'linkin.bio', 'beacons.ai', 'forms.gle', 'docs.google.com', 'drive.google.com',
+  'google.com', 'maps.app.goo.gl', 'goo.gl', 'apple.com', 'gokids-hk.com',
+  'playwhat.hk', 'timable.com', 'klook.com', 'kkday.com', 'eventbrite.hk', 'eventbrite.com',
+  'art-mate.net', 'popticket.hk', 'hk01.com', 'sundaykiss.com', 'weekendhk.com', 'superpama.hk',
+  'ulifestyle.com.hk', 'ufood.com.hk', 'hket.com', 'etnet.com.hk', 'am730.com.hk', 'orientaldaily.on.cc',
+  'stheadline.com', 'mingpao.com', 'scmp.com', 'passiontimes.hk', 'lihkg.com'
+]);
+
+const MAX_AUTO_RADAR_PER_RUN = 5;
+const MAX_AUTO_RADAR_TOTAL = 100;
 
 // Load .env and ~/.gokids/threads.env if present (never hardcode tokens)
 for (const p of [ENV_PATH, USER_ENV_PATH]) {
@@ -57,6 +75,123 @@ const EXCLUDE_RE = /(補習|呈分試|升中面試|Phonics班|股票|加密貨�
 const HK_LOCALE_RE = /(香港|港島|九龍|新界|中環|金鐘|上環|銅鑼灣|灣仔|天后|北角|太古|柴灣|堅尼地城|赤柱|香港仔|黃竹坑|尖沙咀|佐敦|油麻地|旺角|太子|奧運|深水埗|長沙灣|荔枝角|石硤尾|九龍塘|紅磡|黃埔|土瓜灣|九龍灣|觀塘|啟德|西九|將軍澳|調景嶺|康城|沙田|大圍|馬鞍山|火炭|大埔|林村|粉嶺|上水|元朗|錦田|天水圍|屯門|荃灣|葵芳|葵涌|青衣|西貢|馬灣|長洲|愉景灣|大嶼山|東涌|南丫島|港鐵|MTR|K11|PMQ|JCCAC|AIRSIDE|M\+|HKG|HK\b)/i;
 // Positive HK family workshop / event cues
 const HK_EVENT_RE = /(報名|留位|WhatsApp|日期|時間|免費|名額|工作坊|嘉年華|開放日|市集|農莊|體驗|導賞|Playgroup|展覽|音樂會|劇場|露營|親子營|同樂日|打卡|市集)/i;
+
+function extractCandidateOfficialUrls(text) {
+  const out = [];
+  const seen = new Set();
+  const addUrl = (raw) => {
+    let u = String(raw || '').trim().replace(/[),.;!?'"」』】》）\]]+$/, '');
+    if (!u) return;
+    if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+    try {
+      const parsed = new URL(u);
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+      if (!host || !host.includes('.')) return;
+      if (BLOCKED_RADAR_HOSTS.has(host) || [...BLOCKED_RADAR_HOSTS].some((b) => host.endsWith('.' + b))) return;
+      // Only auto-add genuine HK official/org/venue/school sites (.hk or hk-branded domain)
+      if (!/(\.hk$|hk\.(org|com|net|edu)$|hongkong)/i.test(host)) return;
+      const cleanUrl = `${parsed.protocol}//${parsed.hostname}${parsed.pathname === '/' ? '/' : parsed.pathname}`;
+      if (!seen.has(host)) {
+        seen.add(host);
+        out.push({ host, url: cleanUrl });
+      }
+    } catch (_) {}
+  };
+  // Full URLs
+  for (const m of String(text || '').matchAll(/https?:\/\/[^\s"'<>()（）「」『』【】]+/gi)) {
+    addUrl(m[0]);
+  }
+  // Bare .hk / .org.hk / .gov.hk / .edu.hk domains mentioned in text
+  for (const m of String(text || '').matchAll(/\b([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:org\.hk|gov\.hk|edu\.hk|com\.hk|hk)(?:\/[^\s"'<>()（）「」『』【】]*)?)/gi)) {
+    addUrl(m[1]);
+  }
+  return out;
+}
+
+async function verifyReachableHtml(url) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      redirect: 'follow',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8'
+      }
+    });
+    if (!res.ok) return null;
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (!ct.includes('text/html') && !ct.includes('application/xhtml')) return null;
+    const html = await res.text();
+    const titleM = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    const pageTitle = titleM ? titleM[1].replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    return { finalUrl: res.url || url, title: pageTitle };
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function autoUpdateRadarFromLeads(leads) {
+  const autoList = loadJson(AUTO_RADAR_PATH, []);
+  const existingHosts = new Set();
+  const existingUrls = new Set();
+
+  // Read static hosts/URLs from check-official-sites.mjs so we never duplicate
+  if (fs.existsSync(OFFICIAL_RADAR_SCRIPT)) {
+    const src = fs.readFileSync(OFFICIAL_RADAR_SCRIPT, 'utf8');
+    for (const m of src.matchAll(/url:\s*'([^']+)'/g)) {
+      existingUrls.add(m[1]);
+      try { existingHosts.add(new URL(m[1]).hostname.toLowerCase().replace(/^www\./, '')); } catch (_) {}
+    }
+  }
+  for (const s of autoList) {
+    if (s.url) {
+      existingUrls.add(s.url);
+      try { existingHosts.add(new URL(s.url).hostname.toLowerCase().replace(/^www\./, '')); } catch (_) {}
+    }
+  }
+
+  const newlyAdded = [];
+  for (const lead of leads) {
+    if (newlyAdded.length >= MAX_AUTO_RADAR_PER_RUN || autoList.length >= MAX_AUTO_RADAR_TOTAL) break;
+    const candidates = extractCandidateOfficialUrls(lead.text);
+    for (const c of candidates) {
+      if (newlyAdded.length >= MAX_AUTO_RADAR_PER_RUN || autoList.length >= MAX_AUTO_RADAR_TOTAL) break;
+      if (existingUrls.has(c.url)) continue;
+      // Allow distinct subpaths on had.gov.hk / lcsd.gov.hk, dedupe other orgs by hostname
+      const isGovMulti = /\.(gov\.hk)$/i.test(c.host);
+      if (!isGovMulti && existingHosts.has(c.host)) continue;
+
+      const check = await verifyReachableHtml(c.url);
+      if (!check) continue;
+      const slug = c.host.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28);
+      const id = `auto_${slug}_${Date.now().toString(36).slice(-4)}`;
+      const entry = {
+        id,
+        tier: 'official',
+        kind: 'html',
+        name: `${check.title || c.host}（Threads 自動加入｜@${lead.username}）`,
+        url: check.finalUrl,
+        discoveredFrom: `@${lead.username}`,
+        discoveredPost: lead.permalink || '',
+        discoveredAt: new Date().toISOString()
+      };
+      autoList.push(entry);
+      newlyAdded.push(entry);
+      existingUrls.add(c.url);
+      existingUrls.add(check.finalUrl);
+      existingHosts.add(c.host);
+    }
+  }
+
+  if (newlyAdded.length > 0 || !fs.existsSync(AUTO_RADAR_PATH)) {
+    fs.writeFileSync(AUTO_RADAR_PATH, JSON.stringify(autoList, null, 2) + '\n', 'utf8');
+  }
+  return newlyAdded;
+}
 
 function loadJson(p, fallback) {
   try {
@@ -194,6 +329,9 @@ async function main() {
     }
   }
 
+  // Auto-discover and verify new official HK organizer URLs from fresh Threads leads -> update radar automatically
+  const autoAdded = await autoUpdateRadarFromLeads(freshLeads);
+
   // Keep latest 1500 seen IDs so state stays compact
   const nextSeen = [...seenSet].slice(-1500);
   const nowIso = new Date().toISOString();
@@ -209,8 +347,17 @@ async function main() {
     `- 掃描時間：${nowIso}`,
     `- 掃描關鍵字：${KEYWORDS.length} 組`,
     `- 發現新候選帖文：${freshLeads.length} 則`,
+    `- 自動加入官網雷達新源：${autoAdded.length} 個`,
     ''
   ];
+
+  if (autoAdded.length) {
+    lines.push('## 自動加入雷達嘅新官方源（已存入 `auto-radar-sources.json`）', '');
+    for (const a of autoAdded) {
+      lines.push(`- **${a.name}**：${a.url}`);
+    }
+    lines.push('');
+  }
 
   if (errors.length) {
     lines.push('## API 錯誤／提醒', ...errors.map((e) => `- ${e}`), '');
@@ -231,7 +378,7 @@ async function main() {
   }
 
   fs.writeFileSync(REPORT_PATH, lines.join('\n'), 'utf8');
-  console.log(`Threads API scan done: ${freshLeads.length} new lead(s) -> ${REPORT_PATH}`);
+  console.log(`Threads API scan done: ${freshLeads.length} new lead(s), ${autoAdded.length} new radar source(s) auto-added -> ${REPORT_PATH}`);
 }
 
 main().catch((err) => {

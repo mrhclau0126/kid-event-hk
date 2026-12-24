@@ -1,0 +1,32 @@
+[
+  {
+    "id": "auto_apply_hk_j7qv",
+    "tier": "official",
+    "kind": "html",
+    "name": "Application placeholder（Threads 自動加入｜@hkaitalents）",
+    "url": "https://apply.hk/",
+    "discoveredFrom": "@hkaitalents",
+    "discoveredPost": "https://www.threads.com/@hkaitalents/post/DhPFzinkklz",
+    "discoveredAt": "2026-12-24T15:19:22.615Z"
+  },
+  {
+    "id": "auto_amo_gov_hk_j7z5",
+    "tier": "official",
+    "kind": "html",
+    "name": "古物古蹟辦事處 - 最新消息 (1204)（Threads 自動加入｜@reelationship.xyz）",
+    "url": "https://www.amo.gov.hk/tc/news/index_id_1204.html",
+    "discoveredFrom": "@reelationship.xyz",
+    "discoveredPost": "https://www.threads.com/@reelationship.xyz/post/DhU8Hx-gV3t",
+    "discoveredAt": "2026-12-24T15:19:22.913Z"
+  },
+  {
+    "id": "auto_urbtix_hk_j89q",
+    "tier": "official",
+    "kind": "html",
+    "name": "urbtix.hk（Threads 自動加入｜@hk.familyfun）",
+    "url": "https://www.urbtix.hk/event-detail/15708",
+    "discoveredFrom": "@hk.familyfun",
+    "discoveredPost": "https://www.threads.com/@hk.familyfun/post/DhNnej8lLZO",
+    "discoveredAt": "2026-12-24T15:19:23.294Z"
+  }
+]

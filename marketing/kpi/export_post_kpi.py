@@ -475,6 +475,7 @@ def main() -> int:
 
     radar_info = {
         "web_sources_total": 133,
+        "auto_discovered_sources": 0,
         "web_last_checked": None,
         "threads_api_live": False,
         "threads_keywords_total": 14,
@@ -483,6 +484,11 @@ def main() -> int:
         "threads_seen_total": 0,
     }
     try:
+        auto_radar_path = REPO_DIR / "auto-radar-sources.json"
+        if auto_radar_path.exists():
+            ar = json.loads(auto_radar_path.read_text(encoding="utf-8"))
+            if isinstance(ar, list):
+                radar_info["auto_discovered_sources"] = len(ar)
         web_state_path = REPO_DIR / "official-watch-state.json"
         if web_state_path.exists():
             ws = json.loads(web_state_path.read_text(encoding="utf-8"))

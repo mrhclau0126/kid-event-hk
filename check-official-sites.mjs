@@ -21,6 +21,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STATE_PATH = path.join(__dirname, 'official-watch-state.json');
 const REPORT_PATH = path.join(__dirname, '待查新變動.md');
 const DATA_PATH = path.join(__dirname, 'events-data.json');
+const AUTO_RADAR_PATH = path.join(__dirname, 'auto-radar-sources.json');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -281,7 +282,18 @@ async function main() {
     (dataset.events || []).flatMap((e) => (e.links || []).map((l) => l.url))
   );
 
-  const results = await Promise.all(WATCH_SOURCES.map(checkSite));
+  // Merge static WATCH_SOURCES + auto-discovered sources from Threads API (deduped by URL)
+  const autoSources = loadJson(AUTO_RADAR_PATH, []);
+  const seenSourceUrls = new Set(WATCH_SOURCES.map((s) => s.url));
+  const allSources = [...WATCH_SOURCES];
+  for (const s of Array.isArray(autoSources) ? autoSources : []) {
+    if (s && s.id && s.url && !seenSourceUrls.has(s.url)) {
+      seenSourceUrls.add(s.url);
+      allSources.push(s);
+    }
+  }
+
+  const results = await Promise.all(allSources.map(checkSite));
   const nextSites = { ...(prevState.sites || {}) };
   const changedOfficial = [];
   const changedRadar = [];
@@ -317,7 +329,7 @@ async function main() {
     '# 官方網站＋線索雷達 0-Token 變動監察報告',
     '',
     `- 檢查時間：${nowIso}`,
-    `- 成功掃描：${okCount} / ${WATCH_SOURCES.length} 個來源（官網＋Playwhat／Timable 雷達）`,
+    `- 成功掃描：${okCount} / ${allSources.length} 個來源（固定 ${WATCH_SOURCES.length}＋Threads 自動發現 ${allSources.length - WATCH_SOURCES.length}）`,
     `- 發現新變動：${changedOfficial.length} 個官方源、${changedRadar.length} 個整合線索雷達`,
     ''
   ];
@@ -346,7 +358,7 @@ async function main() {
   }
 
   fs.writeFileSync(REPORT_PATH, lines.join('\n') + '\n', 'utf8');
-  console.log(`Official+Radar monitor: ${okCount}/${WATCH_SOURCES.length} reachable, ${changedOfficial.length} official + ${changedRadar.length} radar site(s) with new links.`);
+  console.log(`Official+Radar monitor: ${okCount}/${allSources.length} reachable (${allSources.length - WATCH_SOURCES.length} auto-discovered), ${changedOfficial.length} official + ${changedRadar.length} radar site(s) with new links.`);
 
   // Also run official Meta Threads Keyword Search API radar automatically when token is configured
   const skipThreads = process.argv.includes('--no-threads');
