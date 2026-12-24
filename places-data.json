@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-25",
-  "note": "全港固定親子好去處（非限定活動），包含開放時間、坐車、泊車、場地大細、設施清單、人潮分析與 Google 評分／即時人潮連結，與 events-data.json 完全分開。",
+  "note": "全港 18 區固定親子好去處（非限定活動），包含實景相簿、5★必去分級、2024–26 新場、場地大細、設施清單、人潮分析、家長實評與坐車泊車資料，與 events-data.json 完全分開。",
   "categories": [
     {
       "id": "park",
@@ -75,7 +75,22 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 7200,
-      "googleMapsQuery": "Tuen Mun Park Inclusive Playground 屯門公園共融遊樂場"
+      "googleMapsQuery": "Tuen Mun Park Inclusive Playground 屯門公園共融遊樂場",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tuen-mun-park-1.jpg",
+        "./place-photos/place-tuen-mun-park-2.jpg",
+        "./place-photos/place-tuen-mun-park-3.jpg"
+      ],
+      "parentComments": [
+        "玩水同沙池必濕身，一定要帶多兩套換衫、毛巾同涼鞋，旁邊有更衣室算方便。",
+        "假日下晝人超多，彈床同共融韆鞦要排隊，建議朝早十點前到玩得最鬆動。",
+        "全場推BB車零難度，玩完行五分鐘去屯門市廣場開餐兼順路睇免費爬蟲館。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-cha-kwo-ling-promenade",
@@ -118,7 +133,23 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 1200,
-      "googleMapsQuery": "Cha Kwo Ling Promenade 茶果嶺海濱公園"
+      "googleMapsQuery": "Cha Kwo Ling Promenade 茶果嶺海濱公園",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-cha-kwo-ling-promenade-1.jpg",
+        "./place-photos/place-cha-kwo-ling-promenade-2.jpg"
+      ],
+      "parentComments": [
+        "海濱開揚但樹蔭極少，中午暴曬到金屬滑梯好辣手，四點後嚟吹海風睇日落最舒服。",
+        "八米樹屋繩網同攀爬設施好放電，四至十歲玩到唔捨得走，幼兒區亦分得好清晰。",
+        "噴水戲水區好易全身濕透，記得帶替換衫褲同毛巾，場內有育嬰室同家庭廁所。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-tai-po-waterfront-park",
@@ -162,7 +193,23 @@
       "kiteFriendly": true,
       "googleRating": 4.5,
       "googleReviews": 9800,
-      "googleMapsQuery": "Tai Po Waterfront Park 大埔海濱公園"
+      "googleMapsQuery": "Tai Po Waterfront Park 大埔海濱公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tai-po-waterfront-park-1.jpg",
+        "./place-photos/place-tai-po-waterfront-park-2.jpg",
+        "./place-photos/place-tai-po-waterfront-park-3.jpg"
+      ],
+      "parentComments": [
+        "公園範圍超大，租家庭單車沿吐露港踩最輕鬆，仲可以順便上回歸塔睇全景。",
+        "放風箏草地開揚但遮蔭位偏少，假日建議自備Pop-up帳篷、野餐墊同足夠飲水。",
+        "附近食肆較遠，最好去大埔墟買定外賣入嚟野餐，免費昆蟲屋細路仔每次必睇。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "kite",
+        "cycling"
+      ]
     },
     {
       "id": "place-shatin-park",
@@ -205,7 +252,21 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 8500,
-      "googleMapsQuery": "Sha Tin Park 沙田公園"
+      "googleMapsQuery": "Sha Tin Park 沙田公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-shatin-park-1.jpg",
+        "./place-photos/place-shatin-park-2.jpg",
+        "./place-photos/place-shatin-park-3.jpg"
+      ],
+      "parentComments": [
+        "南北兩個遊樂場樹蔭夠多，推BB車行城門河畔好平緩，連埋新城市廣場玩足半日。",
+        "三樓史諾比開心世界免費打卡一流，但假日坐小船要排長龍，平日下晝去輕鬆好多。",
+        "最大優點係落雨或者太熱即刻入商場嘆冷氣食飯，搵育嬰室同換片完全無壓力。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
     },
     {
       "id": "place-hk-park",
@@ -248,7 +309,21 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 16000,
-      "googleMapsQuery": "Hong Kong Park 香港公園"
+      "googleMapsQuery": "Hong Kong Park 香港公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-park-1.jpg",
+        "./place-photos/place-hk-park-2.jpg",
+        "./place-photos/place-hk-park-3.jpg"
+      ],
+      "parentComments": [
+        "尤德觀鳥園高架木橋推BB車都行到，近距離睇彩色雀鳥免費又唔曬，細路超興奮。",
+        "梯田遊樂場條四米長滑梯好受歡迎，但園內斜路樓梯較多，帶BB車要善用電梯位。",
+        "霍士傑溫室冷氣夠凍啱熱天避暑，玩完行去太古廣場食飯補給只需五分鐘。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-westk-art-park",
@@ -291,7 +366,22 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 11000,
-      "googleMapsQuery": "Art Park West Kowloon Cultural District 西九文化區藝術公園"
+      "googleMapsQuery": "Art Park West Kowloon Cultural District 西九文化區藝術公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-westk-art-park-3.png",
+        "./place-photos/place-westk-art-park-2.jpg",
+        "./place-photos/place-westk-art-park-1.jpg"
+      ],
+      "parentComments": [
+        "草地極大兼對正維港日落，帶泡泡機、平衡車或者租單車放電一流，推車超方便。",
+        "假日下晝海濱草坪好快爆滿，想霸樹蔭靚位野餐記得早啲到，自備野餐墊同防蚊液。",
+        "海濱Café消費偏高兼假日要等位，唔少家長會喺圓方買好輕食外賣過嚟坐草地。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-velodrome-park",
@@ -334,7 +424,23 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 6900,
-      "googleMapsQuery": "Hong Kong Velodrome Park 香港單車館公園"
+      "googleMapsQuery": "Hong Kong Velodrome Park 香港單車館公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-velodrome-park-1.jpg",
+        "./place-photos/place-velodrome-park-2.jpg",
+        "./place-photos/place-velodrome-park-3.jpg"
+      ],
+      "parentComments": [
+        "中央大草坪週末變帳篷海，啱晒一家大細野餐放風，但無樹蔭位建議帶細帳篷遮陽。",
+        "最屈機係隔離單車館有免費室內兒童遊戲室，突然落雨即刻轉場繼續放電零掃興。",
+        "坑口或將軍澳站行過去約八分鐘，玩完去東港城或者PopCorn食飯同泊車都就腳。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling",
+        "slides"
+      ]
     },
     {
       "id": "place-sham-shui-po-park",
@@ -377,7 +483,23 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 2400,
-      "googleMapsQuery": "Sham Shui Po Park Inclusive Playground 深水埗公園共融遊樂場"
+      "googleMapsQuery": "Sham Shui Po Park Inclusive Playground 深水埗公園共融遊樂場",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-sham-shui-po-park-1.jpg",
+        "./place-photos/place-sham-shui-po-park-2.jpg",
+        "./place-photos/place-sham-shui-po-park-3.jpg"
+      ],
+      "parentComments": [
+        "十三米旋轉滑梯同大沙池超人氣，週末下晝排長龍，想唔使爭最好平日或朝早嚟。",
+        "沙池無工具借記緊自備鏟桶，加上噴泉戲水區必濕身，一定要帶換衫、拖鞋同防水袋。",
+        "長沙灣或南昌站行過嚟好平坦，玩完行去西九龍中心或深水埗搵食極之方便。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-jordan-valley-park",
@@ -403,23 +525,40 @@
       "admission": "免費入場",
       "transit": "港鐵彩虹站 B 出口乘九巴 27／29M／26／91 至順利消防局步行約 5 分鐘",
       "parking": "佐敦谷公園附設公眾收費停車場（新清水灣道入口，約 $14–$18／小時，週末宜早於 10:30 到達）",
-      "highlights": "九龍區最闊落嘅野餐大草坪！小朋友可以喺迷宮花園奔跑、睇國際級遙控車飛馳、行溫室同玩兒童遊樂場。",
+      "highlights": "6.3 公頃野餐大草坪＋全新改造共融遊樂空間，增設 5 米長滑梯、沙池及親子多人搖籃韆鞦，同場設遙控模型賽車場與迷宮花園。",
       "url": "https://www.lcsd.gov.hk/tc/parks/jvp/index.html",
       "sizeTier": "large",
       "sizeLabel": "大型草坪公園 · 6.3 公頃",
       "crowdLevel": "high",
       "crowdNote": "假日草坪野餐及放遙控車極旺，停車場經常滿座；平日上午極為清靜寫意",
       "facilities": [
-        "超大草坪（可野餐）",
-        "兒童遊樂場",
+        "5 米長滑梯＋新沙池",
+        "親子多人搖籃韆鞦",
+        "超大野餐草坪",
         "遙控模型賽車場",
         "迷宮花園",
-        "溫室教育中心",
         "公眾停車場"
       ],
       "googleRating": 4.5,
       "googleReviews": 5800,
-      "googleMapsQuery": "Jordan Valley Park 佐敦谷公園"
+      "googleMapsQuery": "Jordan Valley Park 佐敦谷公園",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-jordan-valley-park-1.jpg",
+        "./place-photos/place-jordan-valley-park-2.jpg",
+        "./place-photos/place-jordan-valley-park-3.jpg"
+      ],
+      "parentComments": [
+        "草坪勁大啱晒鋪墊野餐同走動，新改建共融遊樂場有五米長滑梯同沙池，好玩咗好多。",
+        "遙控車場週末成日有高手鬥車，小朋友企喺看台睇到唔願走，仲有迷宮花園玩捉迷藏。",
+        "公眾停車場假日十點後好快排長龍，搭港鐵到彩虹轉小巴或巴士會慳時間得多。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-tsing-yi-park",
@@ -462,7 +601,21 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 4600,
-      "googleMapsQuery": "Tsing Yi Park 青衣公園"
+      "googleMapsQuery": "Tsing Yi Park 青衣公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tsing-yi-park-1.jpg",
+        "./place-photos/place-tsing-yi-park-2.jpg",
+        "./place-photos/place-tsing-yi-park-3.jpg"
+      ],
+      "parentComments": [
+        "十二月至一月落羽杉轉紅超靚，湖邊餵龜睇魚好寫意，而且全園樹蔭夠密夏天唔算曬。",
+        "三個兒童遊樂場分佈唔同位置，設施偏傳統但乾淨安全，最啱兩至六歲幼童放電。",
+        "青衣站行過天橋即達，隔離青衣城食肆選擇極多，半日散步加商場開餐好輕鬆。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-tsuen-wan-park",
@@ -504,7 +657,22 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 5100,
-      "googleMapsQuery": "Tsuen Wan Park 荃灣公園"
+      "googleMapsQuery": "Tsuen Wan Park 荃灣公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tsuen-wan-park-1.jpg",
+        "./place-photos/place-tsuen-wan-park-2.jpg",
+        "./place-photos/place-tsuen-wan-park-3.jpg"
+      ],
+      "parentComments": [
+        "分開幼兒同大童遊樂區好體貼，旁邊直駁海濱長廊單車徑，踩平衡車吹海風一流。",
+        "荃灣西站一出幾分鐘就到，隔離海之戀、如心廣場同荃灣廣場林立，食飯換片零煩惱。",
+        "海濱段風大兼少遮擋，夏天記得做好防曬，秋冬黃昏嚟散步睇汀九橋方向最靚。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-victoria-park",
@@ -547,11 +715,25 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 17500,
-      "googleMapsQuery": "Victoria Park 維多利亞公園 Hong Kong"
+      "googleMapsQuery": "Victoria Park 維多利亞公園 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-victoria-park-1.jpg",
+        "./place-photos/place-victoria-park-2.jpg",
+        "./place-photos/place-victoria-park-3.jpg"
+      ],
+      "parentComments": [
+        "地方闊落推BB車好順，四個遊樂場加遙控模型船池夠玩兩粒鐘，樹蔭位比新公園多。",
+        "強烈建議連埋對面中央圖書館玩具圖書館一齊排行程，一動一靜免費玩足大半日。",
+        "銅鑼灣同天后站行過嚟都近，附近天后食街同銅鑼灣商場大把親子餐廳揀。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-quarry-bay-park",
-      "name": "鰂魚涌公園 ＆ 葛量洪號滅火輪展覽館",
+      "name": "鰂魚涌公園（「海洋歷奇」新共融遊樂場＋葛量洪號滅火輪）",
       "nameEn": "Quarry Bay Park & Fireboat Alexander Grantham Gallery",
       "category": "park",
       "district": "港島東",
@@ -573,23 +755,39 @@
       "admission": "免費入場",
       "transit": "港鐵太古站 E1 出口經太古城中心行天橋步行約 8 分鐘",
       "parking": "太古城中心停車場（$28–$32／小時，消費享免泊）",
-      "highlights": "小朋友可以免費登上退役真消防船「葛量洪號」睇駕駛室同水炮，旁邊有寬闊海濱單車／跑步徑與兒童遊樂場。",
+      "highlights": "9.8 公頃海濱公園！一期全新改造嘅「海洋歷奇」共融遊樂場設有八爪魚攀爬塔、海星鞦韆、蟹形彈床及燈籠魚氹氹轉，同場仲有免費葛量洪號滅火輪展覽館及海濱單車徑。",
       "url": "https://hk.history.museum/tc/web/mh/about-us/fireboat-alexander-grantham-exhibition-gallery.html",
       "sizeTier": "large",
       "sizeLabel": "大型海濱公園 · 9.8 公頃",
       "crowdLevel": "medium",
       "crowdNote": "港島東家庭熱點，但海濱長廊長、唔算逼；葛量洪號滅火輪逢星期二休館要留意",
       "facilities": [
+        "八爪魚攀爬塔（新翻新）",
+        "海星鞦韆＋蟹形彈床",
         "葛量洪號滅火輪展覽館",
         "海濱長廊",
-        "多組兒童遊樂場",
-        "緩跑徑",
         "鄰近太古城中心",
         "公眾停車場"
       ],
       "googleRating": 4.4,
       "googleReviews": 4100,
-      "googleMapsQuery": "Quarry Bay Park 鰂魚涌公園"
+      "googleMapsQuery": "Quarry Bay Park 鰂魚涌公園",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-quarry-bay-park-1.jpg",
+        "./place-photos/place-quarry-bay-park-2.jpg",
+        "./place-photos/place-quarry-bay-park-3.jpg"
+      ],
+      "parentComments": [
+        "新開海洋歷奇遊樂場隻四米八爪魚攀爬塔超吸睛，蟹形彈床同長滑梯三至十歲必玩。",
+        "假日八爪魚塔同彈床好多人排隊，幼兒入網陣要大人跟實，加上遮蔭少建議下晝去。",
+        "同場免費登葛量洪號滅火輪參觀好特別，玩完行十分鐘返太古城中心嘆冷氣食飯。"
+      ],
+      "playFunctions": [
+        "cycling",
+        "slides"
+      ]
     },
     {
       "id": "place-yuen-long-park",
@@ -631,7 +829,21 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 4500,
-      "googleMapsQuery": "Yuen Long Park 元朗公園"
+      "googleMapsQuery": "Yuen Long Park 元朗公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-yuen-long-park-1.jpg",
+        "./place-photos/place-yuen-long-park-2.jpg",
+        "./place-photos/place-yuen-long-park-3.jpg"
+      ],
+      "parentComments": [
+        "七層高百鳥塔免費入場，底層近距離睇雀鳥再行上頂層望元朗全景，細路仔好開心。",
+        "大草地環境清幽兼多老樹遮蔭，週末人流比大埔海濱少一截，野餐踢波好舒服。",
+        "上百鳥塔斜路有少少暗斜，推BB車上落要小心，旁邊水牛嶺一帶輕鐵站行過嚟好近。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-wanchai-harbourchill",
@@ -674,11 +886,27 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 4200,
-      "googleMapsQuery": "Wan Chai HarbourChill 海濱站"
+      "googleMapsQuery": "Wan Chai HarbourChill 海濱站",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-wanchai-harbourchill-2.jpg",
+        "./place-photos/place-wanchai-harbourchill-1.jpg",
+        "./place-photos/place-wanchai-harbourchill-3.jpg"
+      ],
+      "parentComments": [
+        "退役烏蠅頭東鐵車廂免費任上打卡，車廂內有冷氣坐低唞暑，鐵路迷細路仔必去。",
+        "會展站行過嚟約五分鐘全平路，推車超輕鬆，仲可以一家大細租維港鴨仔船踩水。",
+        "海濱開揚無乜樹蔭，夏天日頭極曬，最好黃昏五點後嚟睇維港日落同燈飾。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling",
+        "slides"
+      ]
     },
     {
       "id": "place-kaitak-station-square",
-      "name": "啟德車站廣場 ＆ 啟德體育園「北斗園」共融遊樂場",
+      "name": "啟德車站廣場（大草坪＋露天廣場）",
       "nameEn": "Kai Tak Station Square & Sports Park Playground",
       "category": "park",
       "district": "啟德／鑽石山",
@@ -701,7 +929,7 @@
       "admission": "免費入場",
       "transit": "港鐵屯馬綫啟德站 A／D 出口或宋皇臺站 D 出口步行約 5–8 分鐘",
       "parking": "AIRSIDE 停車場、啟德零售館停車場或雙子匯停車場（約 $24–$28／小時，消費享免泊）",
-      "highlights": "全新 4,300 平方米五行主題兒童遊樂場（雙塔滑梯、攀石牆、玩水玩沙區），相鄰超大草坪及 AIRSIDE／啟德零售館。",
+      "highlights": "啟德核心 8.5 公頃全新大型草坪與有蓋步行廊，平坦闊落極啱踩平衡車、野餐同推 BB 車，隔離即係 AIRSIDE 商場及啟德體育園「五行童樂園」。",
       "url": "https://www.kaitaksportspark.com.hk/",
       "sizeTier": "large",
       "sizeLabel": "大型全新園區 · 逾 8.5 公頃廣場及園區",
@@ -717,7 +945,22 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 1100,
-      "googleMapsQuery": "Kai Tak Station Square 啟德車站廣場"
+      "googleMapsQuery": "Kai Tak Station Square 啟德車站廣場",
+      "isNew2024_2026": true,
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-kaitak-station-square-1.jpg",
+        "./place-photos/place-kaitak-station-square-2.jpg"
+      ],
+      "parentComments": [
+        "啟德站A出口一出就係，草地同廣場地面極平闊，好啱幼兒踩平衡車、吹泡泡同推BB車。",
+        "新區樹木仲細棵遮蔭位唔多，烈日下會好曬，建議黃昏嚟玩或者自備太陽傘同飲水。",
+        "隔離就係AIRSIDE商場同啟德體育園，熱咗即刻入商場嘆冷氣開餐，配套滿分。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-kfbg",
@@ -760,7 +1003,19 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 6800,
-      "googleMapsQuery": "Kadoorie Farm and Botanic Garden 嘉道理農場暨植物園"
+      "googleMapsQuery": "Kadoorie Farm and Botanic Garden 嘉道理農場暨植物園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kfbg-1.jpg",
+        "./place-photos/place-kfbg-2.jpg",
+        "./place-photos/place-kfbg-3.jpg"
+      ],
+      "parentComments": [
+        "上山路斜一定要買園內穿梭巴飛，坐上去觀音山再慢慢行落來最省力，推BB車只啱行下山區。",
+        "小朋友睇豬舍、猛禽同爬蟲館開心到唔願走，週末自駕記住提早去官網搶免費泊車證。",
+        "山坡樹蔭多但蚊蟲亦唔少，記得噴定蚊怕水同帶輕便外衣，小食亭素食好味但選擇唔算多。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-produce-green",
@@ -802,7 +1057,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 260,
-      "googleMapsQuery": "Produce Green Foundation 綠田園基金"
+      "googleMapsQuery": "Produce Green Foundation 綠田園基金",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-produce-green-1.jpg",
+        "./place-photos/place-produce-green-2.jpg"
+      ],
+      "parentComments": [
+        "好純樸唔商業化嘅老牌有機農莊，免費入場兼人流斯文，小朋友親手餵羊同落田摘菜超興奮。",
+        "秋冬士多啤梨同有機菜特別靚，但田埂多泥地唔太啱推BB車，記得著易洗波鞋同帶蚊怕水。",
+        "鶴藪村口泊車位好有限，週末坐52B小巴入去最方便，可以順手行埋流水響水塘。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-kam-tin-country-club",
@@ -845,7 +1113,19 @@
       ],
       "googleRating": 4.1,
       "googleReviews": 1800,
-      "googleMapsQuery": "Kam Tin Country Club 錦田鄉村俱樂部"
+      "googleMapsQuery": "Kam Tin Country Club 錦田鄉村俱樂部",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kam-tin-country-club-1.jpg",
+        "./place-photos/place-kam-tin-country-club-2.jpg",
+        "./place-photos/place-kam-tin-country-club-3.jpg"
+      ],
+      "parentComments": [
+        "免費入場兼有大型免費停車場泊車無難度，12至3月士多啤梨季記得10點開門即到先摘到大粒果。",
+        "除咗摘士多啤梨仲可以餵山羊、兔仔同玩撈金魚，每項逐樣收費，記得帶夠現金同防曬帽。",
+        "田間泥路較窄，推車可放草地邊，假日中午後人潮急增，早去早玩兼喺草地放電最寫意。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-tai-tong-ecopark",
@@ -888,7 +1168,21 @@
       ],
       "googleRating": 3.9,
       "googleReviews": 1600,
-      "googleMapsQuery": "Tai Tong Organic EcoPark 大棠有機生態園"
+      "googleMapsQuery": "Tai Tong Organic EcoPark 大棠有機生態園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tai-tong-ecopark-1.jpg",
+        "./place-photos/place-tai-tong-ecopark-2.jpg"
+      ],
+      "parentComments": [
+        "小朋友餵小羊、野豬同騎迷你馬好開心，買格仔套票會抵玩過散買，記得預先睇清邊啲項目包咗。",
+        "12至1月紅葉季週末大棠山道會塞到爆，自駕一定要9點半前入到去，場口日泊位夠大但易排隊。",
+        "園區好大行路多，部分石仔路推BB車略顛簸，天氣熱要帶定風扇同大量食水。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "slides"
+      ]
     },
     {
       "id": "place-bunny-wonderland",
@@ -931,7 +1225,21 @@
       ],
       "googleRating": 4.2,
       "googleReviews": 680,
-      "googleMapsQuery": "Bunny Wonderland 小白兔音樂農莊"
+      "googleMapsQuery": "Bunny Wonderland 小白兔音樂農莊",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-bunny-wonderland-1.jpg",
+        "./place-photos/place-bunny-wonderland-2.jpg"
+      ],
+      "parentComments": [
+        "幼兒放電首選！5千呎真草地加有蓋充氣彈床，落微雨都照玩到，小朋友餵兔仔餵到唔捨得走。",
+        "外圍免費停車場好易泊，唔揸車由錦上路站搭的士幾分鐘就到，留意逢星期一二或平日休園安排。",
+        "場內可以叫泰式外賣醫肚好方便，夏天草地較曬兼有蚊，記得帶替換衫同防蚊貼。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "slides"
+      ]
     },
     {
       "id": "place-butterfly-valley",
@@ -973,7 +1281,20 @@
       ],
       "googleRating": 4.1,
       "googleReviews": 920,
-      "googleMapsQuery": "Butterfly Valley Organic Farm 蝶豆花園有機農莊"
+      "googleMapsQuery": "Butterfly Valley Organic Farm 蝶豆花園有機農莊",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-butterfly-valley-1.jpg",
+        "./place-photos/place-butterfly-valley-2.jpg"
+      ],
+      "parentComments": [
+        "羊駝好溫馴超啱打卡，週末親親羊駝時段好快滿，建議上網預訂套票連天鵝船同手作最划算。",
+        "園區50萬呎好開揚推BB車都行得順，大埔墟站坐20P小巴直達門口，好過假日排隊等車位。",
+        "戶外花海同湖邊比較少遮蔭，春夏去要做好防曬同噴蚊怕水，小食價錢偏高可自備少量乾糧。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-fung-yuen",
@@ -1014,7 +1335,18 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 540,
-      "googleMapsQuery": "Fung Yuen Butterfly Reserve 鳳園蝴蝶保育區"
+      "googleMapsQuery": "Fung Yuen Butterfly Reserve 鳳園蝴蝶保育區",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-fung-yuen-1.jpg",
+        "./place-photos/place-fung-yuen-2.jpg"
+      ],
+      "parentComments": [
+        "春夏4至10月賞蝶旺季超震撼，平緩步道輕鬆行到，帶小朋友認識過百種本地蝴蝶好有教育意義。",
+        "全程幾乎唔會迫，記得幫小朋友著長袖透氣衫同噴蚊怕水，切記唔好伸手捉蝴蝶或摘花。",
+        "鳳園村內無訪客泊車位，自駕建議泊大埔海濱公園或超級城再轉20P小巴入去最穩陣。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-oikos-farmhouse",
@@ -1054,7 +1386,18 @@
         "潔淨洗手間",
         "預約控流"
       ],
-      "googleMapsQuery": "OIKOS Farmhouse 田舍 沙田"
+      "googleMapsQuery": "OIKOS Farmhouse 田舍 沙田",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-oikos-farmhouse-1.jpg",
+        "./place-photos/place-oikos-farmhouse-2.jpg"
+      ],
+      "parentComments": [
+        "全預約制控流環境超企理乾淨，主打泥巴廚房同Sensory Play，1至6歲幼童玩水玩泥好投入。",
+        "由港鐵車公廟站或沙田站行幾分鐘就到，市區罕見唔使長途跋涉嘅城市農莊，記得帶齊替換衫。",
+        "村內冇私家車位，自駕可泊新城市廣場或車公廟附近再行過去，熱門週末班要提早幾星期報名。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-holiday-farm",
@@ -1097,7 +1440,22 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 410,
-      "googleMapsQuery": "Holiday Farm 上水假日農場"
+      "googleMapsQuery": "Holiday Farm 上水假日農場",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-holiday-farm-1.jpg",
+        "./place-photos/place-holiday-farm-2.jpg"
+      ],
+      "parentComments": [
+        "全預約制唔會人逼人，無電動自製木滑梯、震盪高搖板同滑草好玩到癲，小朋友放電足一日。",
+        "設施較原始刺激啱3歲以上大膽啲嘅細路，記得著長褲波鞋防擦傷，同場餵山羊大肥豬好開心。",
+        "入村山路較窄，自駕預約時記得登記車位；唔揸車上水站搭的士十分鐘直達，炭火無酒雞必預訂。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-lions-nature-centre",
@@ -1139,7 +1497,21 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 2600,
-      "googleMapsQuery": "Lions Nature Education Centre 獅子會自然教育中心"
+      "googleMapsQuery": "Lions Nature Education Centre 獅子會自然教育中心",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-lions-nature-centre-1.jpg",
+        "./place-photos/place-lions-nature-centre-2.jpg",
+        "./place-photos/place-lions-nature-centre-3.jpg"
+      ],
+      "parentComments": [
+        "零消費高質寶藏場！貝殼館、昆蟲館、漁館加農田全部免費，平路多推BB車好輕鬆行足半日。",
+        "門口免費停車場週末10點後極快爆滿，想免費泊車一定要早到，唔係就要搭92巴士北港落車。",
+        "園區大片草地啱野餐跑跳，聰鳴茶座價錢公道，但週末西貢出市區易塞車建議4點前走。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-hk-science-museum",
@@ -1182,7 +1554,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 12500,
-      "googleMapsQuery": "Hong Kong Science Museum 香港科學館"
+      "googleMapsQuery": "Hong Kong Science Museum 香港科學館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-science-museum-1.jpg",
+        "./place-photos/place-hk-science-museum-2.jpg"
+      ],
+      "parentComments": [
+        "三樓兒童天地最搶手，假日朝早十點前到唔使排長龍，細路起碼玩足三粒鐘。",
+        "逢星期三常設展免費入場，但逢星期四休館，出發前要睇清楚唔好摸門釘。",
+        "館內升降機同育嬰室都算方便，地下有空間泊 BB 車，落雨天最強冷氣放電點。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hk-space-museum",
@@ -1225,7 +1608,18 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 8800,
-      "googleMapsQuery": "Hong Kong Space Museum 香港太空館"
+      "googleMapsQuery": "Hong Kong Space Museum 香港太空館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-space-museum-1.jpg",
+        "./place-photos/place-hk-space-museum-2.jpg"
+      ],
+      "parentComments": [
+        "天象廳球幕節目好震撼，建議早幾日上網買飛，三歲以下幼童唔准入天象廳。",
+        "宇宙展覽廳互動遊戲啱晒小學生，平日下晝一點先開門，逢星期二休館。",
+        "逢星期三常設展免費，行完可以順路去隔離海旁吹海風，推 BB 車全程無障礙。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hk-history-museum",
@@ -1267,7 +1661,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 7600,
-      "googleMapsQuery": "Hong Kong Museum of History 香港歷史博物館"
+      "googleMapsQuery": "Hong Kong Museum of History 香港歷史博物館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-history-museum-1.jpg",
+        "./place-photos/place-hk-history-museum-2.jpg"
+      ],
+      "parentComments": [
+        "免費入場冷氣又夠凍，常設同專題展廳都闊落，推 BB 車行完全無壓力。",
+        "館內通道平緩又有乾淨育嬰室，好適合帶幼童避暑，逢星期二休館要留意。",
+        "同科學館只係一街之隔，好多家長都會安排同一日串連玩晒兩個館。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hk-heritage-museum",
@@ -1310,7 +1715,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 6200,
-      "googleMapsQuery": "Hong Kong Heritage Museum 香港文化博物館"
+      "googleMapsQuery": "Hong Kong Heritage Museum 香港文化博物館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-heritage-museum-1.jpg",
+        "./place-photos/place-hk-heritage-museum-2.jpg"
+      ],
+      "parentComments": [
+        "兒童探知館免費任玩又多互動機關，三至八歲最啱玩，假日記得早啲去排隊入場。",
+        "香江童玩區連大人都睇得好有共鳴，全館免費仲有免費儲物櫃，性價比極高。",
+        "育嬰室整潔闊落，車公廟站行過去大約五分鐘，逢星期二休館千祈唔好記錯。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-railway-museum",
@@ -1351,7 +1767,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 4700,
-      "googleMapsQuery": "Hong Kong Railway Museum 香港鐵路博物館"
+      "googleMapsQuery": "Hong Kong Railway Museum 香港鐵路博物館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-railway-museum-1.jpg",
+        "./place-photos/place-railway-museum-2.jpg"
+      ],
+      "parentComments": [
+        "免費入場仲可以行入多卡復古火車廂打卡，車迷小朋友見到真火車頭開心到唔肯走。",
+        "部分展區屬戶外月台，夏天記得帶蚊怕水同風扇，逢星期二休館唔好白行。",
+        "大埔墟站行去大約十分鐘，行完仲可以去大埔墟熟食中心食嘢，親子半日遊一流。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hk-maritime-museum",
@@ -1394,7 +1821,18 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 2300,
-      "googleMapsQuery": "Hong Kong Maritime Museum 香港海事博物館"
+      "googleMapsQuery": "Hong Kong Maritime Museum 香港海事博物館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-maritime-museum-1.jpg",
+        "./place-photos/place-hk-maritime-museum-2.jpg"
+      ],
+      "parentComments": [
+        "模擬駕駛貨櫃船體驗最受小朋友歡迎，三層展廳冷氣足又唔算迫，行得好舒服。",
+        "中環八號碼頭正對維港景，館內有升降機同育嬰室，假日帶 BB 嚟都好輕鬆。",
+        "小童收費親民，行完可以順便搭天星小輪過尖沙咀，小朋友當搭船郊遊。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-mplus",
@@ -1436,7 +1874,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 8900,
-      "googleMapsQuery": "M+ Museum West Kowloon Hong Kong"
+      "googleMapsQuery": "M+ Museum West Kowloon Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-mplus-1.jpg",
+        "./place-photos/place-mplus-2.jpg"
+      ],
+      "parentComments": [
+        "每逢星期日不時有家庭免費工作坊，建築空間好大好闊落，推 BB 車行好寫意。",
+        "留意大部份展廳要買標準飛，逢星期一休館，小朋友適合揀視覺搶眼嘅互動展區。",
+        "館內育嬰室新淨企理，行完出西九藝術公園草地野餐放電，可以玩足成日。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hkpm",
@@ -1477,7 +1926,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 7100,
-      "googleMapsQuery": "Hong Kong Palace Museum 香港故宮文化博物館"
+      "googleMapsQuery": "Hong Kong Palace Museum 香港故宮文化博物館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hkpm-1.jpg",
+        "./place-photos/place-hkpm-2.jpg"
+      ],
+      "parentComments": [
+        "逢星期三標準門票免費但要提早上網預約，六歲以下小童免費入場好抵睇。",
+        "展廳冷氣偏凍記得帶薄外套，部分互動多媒體展品好吸睛，小學生睇得最投入。",
+        "全館無障礙設施同育嬰室質素極高，行完可順遊西九海濱長廊睇日落。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-city-gallery",
@@ -1519,7 +1979,18 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 1200,
-      "googleMapsQuery": "City Gallery 展城館 Hong Kong"
+      "googleMapsQuery": "City Gallery 展城館 Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-city-gallery-1.jpg",
+        "./place-photos/place-city-gallery-2.jpg"
+      ],
+      "parentComments": [
+        "完全免費又唔多人，巨型香港立體城市模型同互動投影最啱小朋友搵自己屋企。",
+        "中環愛丁堡廣場好易搵，冷氣夠靜又企理，帶 BB 嚟歇腳避暑或者落雨後備一流。",
+        "大概行一至個半鐘就夠，逢星期二休館，行完可順路去中環海濱或者大會堂。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-sam-tung-uk",
@@ -1560,7 +2031,18 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 1600,
-      "googleMapsQuery": "Sam Tung Uk Museum 三棟屋博物館"
+      "googleMapsQuery": "Sam Tung Uk Museum 三棟屋博物館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-sam-tung-uk-1.jpg",
+        "./place-photos/place-sam-tung-uk-2.jpg"
+      ],
+      "parentComments": [
+        "免費入場又近荃灣站，小朋友可以認識傳統客家圍村同舞麒麟非遺文化。",
+        "中庭開揚好行，但古蹟部分門檻較高，推 BB 車要稍為留意路線，逢星期二休館。",
+        "大約行一粒鐘好輕鬆，行完可以行去南豐紗廠或者愉景新城繼續室內放電。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-green-hub",
@@ -1601,7 +2083,20 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 1300,
-      "googleMapsQuery": "Green Hub 綠匯學苑 Tai Po"
+      "googleMapsQuery": "Green Hub 綠匯學苑 Tai Po",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-green-hub-1.jpg",
+        "./place-photos/place-green-hub-2.jpg"
+      ],
+      "parentComments": [
+        "由舊大埔警署活化而成，保留晒監房同報案室，小朋友覺得好似探險咁過癮。",
+        "免費入場但團體或週末建議網上預約，逢星期二休館，園區草木多要噴蚊怕水。",
+        "慧食堂主打素食輕食環境清幽，行完古蹟坐低飲杯嘢好寫意，泊車位較少宜搭港鐵。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-jccac",
@@ -1642,7 +2137,18 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 1800,
-      "googleMapsQuery": "JCCAC 賽馬會創意藝術中心"
+      "googleMapsQuery": "JCCAC 賽馬會創意藝術中心",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-jccac-1.jpg",
+        "./place-photos/place-jccac-2.jpg"
+      ],
+      "parentComments": [
+        "石硤尾舊工廠大廈活化，免費參觀之餘週末經常有手作市集同親子藝術工作坊。",
+        "中庭同天台空間好適合小朋友睇裝置藝術，走廊懷舊味濃，推 BB 車有升降機直達。",
+        "館內有特色咖啡店可以歇腳，建議揀週末市集日子去氣氛最熱鬧，平日較靜。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-central-library",
@@ -1685,7 +2191,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 4600,
-      "googleMapsQuery": "Hong Kong Central Library 香港中央圖書館"
+      "googleMapsQuery": "Hong Kong Central Library 香港中央圖書館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-central-library-1.jpg",
+        "./place-photos/place-central-library-2.jpg"
+      ],
+      "parentComments": [
+        "二樓玩具圖書館免費玩但極搶手，記得提早上網預約或開館前排隊拎即場籌。",
+        "兒童圖書館繪本藏書全港最齊，冷氣舒適又有育嬰室，銅鑼灣落雨天必去救星。",
+        "星期三下晝一點先開門，玩具圖書館入內大人細路都要著襪，記得帶定備用襪。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-ping-shan-library",
@@ -1728,7 +2245,18 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 1900,
-      "googleMapsQuery": "Ping Shan Tin Shui Wai Public Library 屏山天水圍公共圖書館"
+      "googleMapsQuery": "Ping Shan Tin Shui Wai Public Library 屏山天水圍公共圖書館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-ping-shan-library-1.jpg",
+        "./place-photos/place-ping-shan-library-2.jpg"
+      ],
+      "parentComments": [
+        "全港數一數二靚嘅圖書館，二樓兒童繪本角闊落舒服，仲有戶外庭園可以抖氣。",
+        "天水圍西鐵站一出即到超方便，免費冷氣睇書一流，留意逢星期四中午十二點先開。",
+        "高層中庭採光極靚，洗手間同育嬰室夠乾淨，行完仲可以去隔離屏山文物徑行下。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-tiu-keng-leng-playroom",
@@ -1771,7 +2299,20 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 860,
-      "googleMapsQuery": "Tiu Keng Leng Sports Centre 調景嶺體育館"
+      "googleMapsQuery": "Tiu Keng Leng Sports Centre 調景嶺體育館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tiu-keng-leng-playroom-1.jpg",
+        "./place-photos/place-tiu-keng-leng-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "將軍澳區人氣超旺免費遊戲室，假日開節前四十五分鐘開始派籌，要早啲排隊。",
+        "大人細路入場都一定要著襪，裡面軟墊齊全，四歲以下幼童由家長陪同玩得好安心。",
+        "調景嶺站行五分鐘就到，留意逢星期二朝早保養時段，隔離商場食飯補給好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-yuen-chau-kok-playroom",
@@ -1814,7 +2355,20 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 720,
-      "googleMapsQuery": "Yuen Chau Kok Sports Centre 圓洲角體育館"
+      "googleMapsQuery": "Yuen Chau Kok Sports Centre 圓洲角體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-yuen-chau-kok-playroom-1.jpg",
+        "./place-photos/place-yuen-chau-kok-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "森林主題軟墊設計好可愛，設施保養得新淨，第一城站行過去大約五分鐘好方便。",
+        "開節前四十五分鐘即場派籌，假日好快派晒，記得大人細路都要帶襪先可以入場。",
+        "同棟有圓洲角公共圖書館，排籌等入場或者玩完一節可以順便去睇繪本。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-dpark",
@@ -1857,7 +2411,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 5200,
-      "googleMapsQuery": "D PARK 愉景新城 Tsuen Wan"
+      "googleMapsQuery": "D PARK 愉景新城 Tsuen Wan",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-dpark-1.jpg",
+        "./place-photos/place-dpark-2.jpg"
+      ],
+      "parentComments": [
+        "全港數一數二親子友善商場，中庭鯨魚花園免費放電，食肆同兒童用品店超集中。",
+        "育嬰室設施非常齊全又有免費借 BB 車服務，落雨天或者大熱天帶小朋友嚟最安心。",
+        "荃灣站行天橋全程有瓦遮頭直達，室內收費遊樂場選擇多，玩足大半日完全無難度。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-kaitak-retail-indoor",
@@ -1898,7 +2465,21 @@
         "育嬰室",
         "商場泊車"
       ],
-      "googleMapsQuery": "Kai Tak Mall EpicLand 啟德零售館"
+      "googleMapsQuery": "Kai Tak Mall EpicLand 啟德零售館",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kaitak-retail-indoor-1.jpg",
+        "./place-photos/place-kaitak-retail-indoor-2.jpg"
+      ],
+      "parentComments": [
+        "新開啟德零售館冷氣足地方新淨，EpicLand 歷奇王國滑梯攀爬超放電，小學生最愛。",
+        "商場走廊闊落推 BB 車好順暢，育嬰室新淨企理，玩完即刻有大量親子餐廳醫肚。",
+        "週末 EpicLand 人流較多建議提早網上購票，記得大人細路都要著防滑襪入場。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-megabox-family",
@@ -1941,7 +2522,18 @@
       ],
       "googleRating": 4.2,
       "googleReviews": 11500,
-      "googleMapsQuery": "MegaBox 九龍灣 Hong Kong"
+      "googleMapsQuery": "MegaBox 九龍灣 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-megabox-family-1.jpg",
+        "./place-photos/place-megabox-family-2.jpg"
+      ],
+      "parentComments": [
+        "九樓親子層集合多間 Playhouse 同玩具反斗城，加上十樓 Mega Ice 溜冰場超好放電。",
+        "商場走廊超闊極啱推 BB 車，九龍灣站有免費穿梭巴士直達，落雨天全家出動一流。",
+        "週末溜冰場同室內遊樂場都幾旺，玩完仲可以順便行埋 IKEA 食肉丸，一站式搞掂。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-wetland-park",
@@ -1984,7 +2576,19 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 6800,
-      "googleMapsQuery": "Hong Kong Wetland Park 香港濕地公園"
+      "googleMapsQuery": "Hong Kong Wetland Park 香港濕地公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-wetland-park-1.jpg",
+        "./place-photos/place-wetland-park-2.jpg",
+        "./place-photos/place-wetland-park-3.jpg"
+      ],
+      "parentComments": [
+        "入場平泊車又抵，全園無障礙平路推BB車無敵，睇完鱷魚貝貝行紅樹林浮橋小朋友超開心。",
+        "室內「沼澤歷奇」冷氣攀爬區落雨日同週末好搶手，一入園記得即刻攞籌先再慢慢行展覽館。",
+        "11至3月候鳥季帶望遠鏡去觀鳥屋一流，戶外區較開揚曬太陽記得帶帽、防蚊水同足夠飲用水。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-lau-shui-heung",
@@ -2026,7 +2630,22 @@
       "easyTrail": true,
       "googleRating": 4.5,
       "googleReviews": 2300,
-      "googleMapsQuery": "Lau Shui Heung Reservoir 流水響水塘"
+      "googleMapsQuery": "Lau Shui Heung Reservoir 流水響水塘",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-lau-shui-heung-1.jpg",
+        "./place-photos/place-lau-shui-heung-2.jpg",
+        "./place-photos/place-lau-shui-heung-3.jpg"
+      ],
+      "parentComments": [
+        "環塘徑平緩易行，3至4歲小朋友都行到半圈，12至1月落羽杉轉紅影天空之鏡真係靚到嘩嘩聲。",
+        "紅葉季週末10點後粉嶺站52B小巴大排長龍，想避人潮兼影平靜倒影一定要8點半前到場。",
+        "山徑多樹根石級唔適合推BB車，而且沿途違泊嚴打，強烈建議泊聯和墟轉的士或搭小巴。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
     },
     {
       "id": "place-nam-sang-wai",
@@ -2070,7 +2689,24 @@
       "easyTrail": true,
       "googleRating": 4.4,
       "googleReviews": 4600,
-      "googleMapsQuery": "Nam Sang Wai 南生圍 Hong Kong"
+      "googleMapsQuery": "Nam Sang Wai 南生圍 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-nam-sang-wai-1.jpg",
+        "./place-photos/place-nam-sang-wai-2.jpg",
+        "./place-photos/place-nam-sang-wai-3.jpg"
+      ],
+      "parentComments": [
+        "坐幾蚊手划橫水渡已經令小朋友勁興奮，全程平路推BB車完全OK，大草坪放風箏野餐一流。",
+        "週末下午山貝村排橫水渡要等約20分鐘，早啲出發人少又涼爽，回程必去敬輝農場食豆腐花。",
+        "草地同濕地蚊蠓極多，無論咩季節都一定要噴足蚊怕水，自駕泊YOHO再搭的士入去最慳心。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "kite",
+        "cycling",
+        "trail"
+      ]
     },
     {
       "id": "place-tai-mei-tuk",
@@ -2115,7 +2751,23 @@
       "easyTrail": true,
       "googleRating": 4.5,
       "googleReviews": 5300,
-      "googleMapsQuery": "Tai Mei Tuk 大美督 Hong Kong"
+      "googleMapsQuery": "Tai Mei Tuk 大美督 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tai-mei-tuk-1.jpg",
+        "./place-photos/place-tai-mei-tuk-2.jpg",
+        "./place-photos/place-tai-mei-tuk-3.jpg"
+      ],
+      "parentComments": [
+        "2公里淡水湖主壩全平路兼無車，租家庭單車帶小朋友踩同放風箏超安全，黃昏睇日落無得頂。",
+        "主壩海風大又無遮蔭，放風箏極易起飛但夏天會勁曬，記得帶防曬袖、太陽帽同風褸。",
+        "週末10點半後大美督公眾停車場必爆，想泊咪錶要一早出發，旁邊仲有龍尾灘同燒烤場連玩全日。"
+      ],
+      "playFunctions": [
+        "kite",
+        "cycling",
+        "trail"
+      ]
     },
     {
       "id": "place-repulse-bay",
@@ -2157,7 +2809,21 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 11200,
-      "googleMapsQuery": "Repulse Bay Beach 淺水灣泳灘"
+      "googleMapsQuery": "Repulse Bay Beach 淺水灣泳灘",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-repulse-bay-1.jpg",
+        "./place-photos/place-repulse-bay-2.jpg",
+        "./place-photos/place-repulse-bay-3.jpg"
+      ],
+      "parentComments": [
+        "沙質幼滑海浪平緩，康文署沖身更衣室夠大又企理，帶幼童玩沙掘窿放心過好多偏遠沙灘。",
+        "背後就係The Pulse商場食肆同便利店齊晒，玩完沙即刻有冷氣開餐同換片，推車補給零壓力。",
+        "夏天週末11點後會好旺兼商場時租貴，秋冬下午去玩沙吹海風勁寫意，由中環搭260巴士直達。"
+      ],
+      "playFunctions": [
+        "watersand"
+      ]
     },
     {
       "id": "place-ma-wan-park",
@@ -2199,7 +2865,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 1900,
-      "googleMapsQuery": "Tung Wan Beach Ma Wan 馬灣東灣泳灘"
+      "googleMapsQuery": "Tung Wan Beach Ma Wan 馬灣東灣泳灘",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-ma-wan-park-1.jpg",
+        "./place-photos/place-ma-wan-park-2.jpg"
+      ],
+      "parentComments": [
+        "全島無私家車帶小朋友行得好安心，東灣沙灘望住青馬大橋玩沙打卡一流，人流比市區灘少好多。",
+        "行入免費馬灣大自然公園彩虹牆同古蹟館輕鬆易行，部分樓梯位收起輕便BB車會更靈活。",
+        "唔可以渣私家車入島，自駕泊青衣城轉NR330巴士十幾分鐘即達，或者中環坐船入去更有度假感。"
+      ],
+      "playFunctions": [
+        "watersand"
+      ]
     },
     {
       "id": "place-discovery-bay-beach",
@@ -2241,7 +2920,22 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 2100,
-      "googleMapsQuery": "Tai Pak Beach Discovery Bay 愉景灣大白灣沙灘"
+      "googleMapsQuery": "Tai Pak Beach Discovery Bay 愉景灣大白灣沙灘",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-discovery-bay-beach-1.jpg",
+        "./place-photos/place-discovery-bay-beach-2.jpg",
+        "./place-photos/place-discovery-bay-beach-3.jpg"
+      ],
+      "parentComments": [
+        "沙灘免費繩網滑梯同飛索係全港頂級，小朋友玩到拉唔走，400米長灘夠闊週末都唔會覺得逼。",
+        "中環3號碼頭坐25分鐘船已經好有去旅行感覺，社區無私家車推BB車超安全，D'Deck食飯選擇多。",
+        "沙灘遊樂場太陽落山前較曬，記得帶沙灘玩具、替換衫同防曬，欣澳轉DB03R巴士入去亦好快。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-olympian-cherry-street",
@@ -2284,7 +2978,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 1800,
-      "googleMapsQuery": "Cherry Street Park 櫻桃街公園 Olympian City"
+      "googleMapsQuery": "Cherry Street Park 櫻桃街公園 Olympian City",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-olympian-cherry-street-1.jpg",
+        "./place-photos/place-olympian-cherry-street-2.jpg"
+      ],
+      "parentComments": [
+        "奧海城二期行出嚟就係，有分齡遊樂場同大草地，放電完即刻入商場嘆冷氣食飯。",
+        "比新開五環遊樂園少人一截，唔想排長龍可以轉場過嚟玩，幼童玩得更自在。",
+        "泊奧海城停車場消費儲分免泊好方便，商場育嬰室乾淨企理，落雨亦有後備方案。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-moko-playground",
@@ -2327,7 +3034,20 @@
       ],
       "googleRating": 4.2,
       "googleReviews": 620,
-      "googleMapsQuery": "MOKO Garden MOKO動樂園 Mong Kok"
+      "googleMapsQuery": "MOKO Garden MOKO動樂園 Mong Kok",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-moko-playground-1.jpg",
+        "./place-photos/place-moko-playground-2.jpg"
+      ],
+      "parentComments": [
+        "五十米攀爬牆加八米高雀鳥滑梯放電度滿分，市中心免費場嚟講質素數一數二。",
+        "週末一點至五點半高滑梯要排隊，建議朝早十點半前入場，玩完即落樓食午飯。",
+        "旺角東站直達唔怕日曬雨淋，同層就有美食廣場同靚育嬰室，湊BB一拖二都輕鬆。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-ntp-dino-park",
@@ -2370,7 +3090,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 940,
-      "googleMapsQuery": "Dino Park New Town Plaza 沙田恐龍公園"
+      "googleMapsQuery": "Dino Park New Town Plaza 沙田恐龍公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-ntp-dino-park-1.jpg",
+        "./place-photos/place-ntp-dino-park-2.jpg"
+      ],
+      "parentComments": [
+        "二十六米暴龍攀爬架同二十三米飛索小朋友玩到瘋狂，3至10歲放電首選大場。",
+        "留意每日一點半同五點半有清潔清場時段，週末下午排飛索較耐，十點前到最爽。",
+        "全露天冇乜遮蔭，晴天滑梯較熱記得著包頭運動鞋，如廁同育嬰室要返商場內。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-tsuen-wan-plaza-playgarden",
@@ -2413,7 +3146,21 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 530,
-      "googleMapsQuery": "Tsuen Wan Plaza Play Garden 荃灣廣場空中樂園"
+      "googleMapsQuery": "Tsuen Wan Plaza Play Garden 荃灣廣場空中樂園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tsuen-wan-plaza-playgarden-1.jpg",
+        "./place-photos/place-tsuen-wan-plaza-playgarden-2.jpg"
+      ],
+      "parentComments": [
+        "八米彩虹晴空塔同幾條高速旋轉滑梯夠刺激，亦有幼兒山丘區，大小朋友都啱玩。",
+        "留意下午兩點半至三點清潔暫停，傍晚亮燈後人流回落兼有光影打卡，影相好靚。",
+        "荃灣西站行三分鐘即到，商場停車場夠大兼多親子餐廳，育嬰室設備亦好齊全。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "slides"
+      ]
     },
     {
       "id": "place-metroplaza-adventure-park",
@@ -2456,7 +3203,21 @@
       ],
       "googleRating": 4.2,
       "googleReviews": 480,
-      "googleMapsQuery": "Metroplaza Adventure Park 新都會廣場歷奇公園"
+      "googleMapsQuery": "Metroplaza Adventure Park 新都會廣場歷奇公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-metroplaza-adventure-park-1.jpg",
+        "./place-photos/place-metroplaza-adventure-park-2.jpg"
+      ],
+      "parentComments": [
+        "巨型蔬果造型加芬蘭攀爬繩網同三米半管道滑梯好受歡迎，仲有罕見親子南瓜鞦韆。",
+        "週末下午兩點至五點半管道滑梯人較多，傍晚開燈後涼快兼少人，玩得更暢快。",
+        "葵芳站有蓋天橋直達唔怕淋雨，場內有洗手台好貼心，入商場用育嬰室零距離。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "slides"
+      ]
     },
     {
       "id": "place-gopark-saisha",
@@ -2497,7 +3258,23 @@
         "全新商場餐廳",
         "大型停車場"
       ],
-      "googleMapsQuery": "GO PARK Sai Sha 西沙歷奇天地"
+      "googleMapsQuery": "GO PARK Sai Sha 西沙歷奇天地",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-gopark-saisha-1.jpg",
+        "./place-photos/place-gopark-saisha-2.jpg"
+      ],
+      "parentComments": [
+        "四萬呎免費遊樂空間超大，巨熊滑梯、攀爬繩網同彈床樣樣齊，放電三小時冇難度。",
+        "週末自駕人潮極旺，停車場中午後常排長龍，強烈建議十點半前到或者搭巴士入去。",
+        "遮蔭位偏少夏天記得做足防曬，場內寵物友善兼多新餐廳，育嬰室新淨夠寬敞。"
+      ],
+      "playFunctions": [
+        "cycling",
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-ym2-park",
@@ -2537,7 +3314,21 @@
         "育嬰室",
         "港鐵直達"
       ],
-      "googleMapsQuery": "YM2 Yue Man Square 裕民坊凱匯平台花園"
+      "googleMapsQuery": "YM2 Yue Man Square 裕民坊凱匯平台花園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-ym2-park-1.jpg",
+        "./place-photos/place-ym2-park-2.jpg"
+      ],
+      "parentComments": [
+        "觀塘市中心難得有綠化空中平台，比大型商場公園清靜好多，啱幼童放風散步。",
+        "遊具規模較輕量，唔算大型刺激放電場，勝在樓下即有商場餐廳、冷氣同育嬰室。",
+        "觀塘站有蓋通道三分鐘直達，泊地庫停車場消費免泊，順路買餸食飯快閃半小時一流。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "slides"
+      ]
     },
     {
       "id": "place-tko-south-promenade",
@@ -2580,7 +3371,21 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 2900,
-      "googleMapsQuery": "Tseung Kwan O Waterfront Park 將軍澳南海濱長廊"
+      "googleMapsQuery": "Tseung Kwan O Waterfront Park 將軍澳南海濱長廊",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tko-south-promenade-1.jpg",
+        "./place-photos/place-tko-south-promenade-2.jpg"
+      ],
+      "parentComments": [
+        "海濱長廊又長又闊全無車，超啱小朋友踩平衡車同滑板車，仲可以遠望跨灣大橋。",
+        "海風大好舒服但少遮蔭，建議下午四點後去最寫意，兩邊大把海景親子餐廳任揀。",
+        "MONTEREY同翩滙坊停車場夠位又易泊，食飯免泊加育嬰室齊全，週末半日遊首選。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-vwalk-nam-cheong-park",
@@ -2622,7 +3427,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 3200,
-      "googleMapsQuery": "Nam Cheong Park 南昌公園 Hong Kong"
+      "googleMapsQuery": "Nam Cheong Park 南昌公園 Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-vwalk-nam-cheong-park-1.jpg",
+        "./place-photos/place-vwalk-nam-cheong-park-2.jpg"
+      ],
+      "parentComments": [
+        "九龍市區罕有超大平坦草坪，小朋友任意奔跑踢波野餐一流，仲有單車仔遊樂區。",
+        "三月黃花風鈴木花期週末極逼，平時草坪好鬆動，唯獨草地全無遮蔭記得帶帳篷防曬。",
+        "南昌站行兩分鐘直達，過馬路就係V Walk商場食飯、泊車同用育嬰室，補給零煩惱。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-yoho-egret-garden",
@@ -2663,7 +3481,21 @@
         "港鐵直達",
         "大型停車場"
       ],
-      "googleMapsQuery": "YOHO MALL Egret Garden 元朗白鷺花園"
+      "googleMapsQuery": "YOHO MALL Egret Garden 元朗白鷺花園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-yoho-egret-garden-1.jpg",
+        "./place-photos/place-yoho-egret-garden-2.jpg"
+      ],
+      "parentComments": [
+        "白鷺花園同YOHO MIX戶外草坪空間開揚，連埋附近主題遊樂區，元朗區放風好方便。",
+        "週末下午家庭客同打卡人流幾旺，好在商場超大，曬得滯隨時行入去嘆冷氣食飯。",
+        "元朗站直達加大型停車場免泊優惠多，YOHO MALL育嬰室寬敞又靚，推BB車首選。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand"
+      ]
     },
     {
       "id": "place-maritime-square-garden",
@@ -2704,7 +3536,20 @@
         "港鐵直達",
         "大型商場泊車"
       ],
-      "googleMapsQuery": "Maritime Square 2 Roof Garden 青衣城空中花園"
+      "googleMapsQuery": "Maritime Square 2 Roof Garden 青衣城空中花園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-maritime-square-garden-1.jpg",
+        "./place-photos/place-maritime-square-garden-2.jpg"
+      ],
+      "parentComments": [
+        "頂層平台花園平整無車又望到藍巴勒海峽海景，好啱學行BB同幼兒安全散步放電。",
+        "冇大型刺激滑梯但勝在人流清靜唔會撞親細路，行天橋仲可以駁埋去青衣公園睇湖。",
+        "青衣站上蓋落一層就係食肆同育嬰室，泊青衣城停車場方便，啱晒輕鬆半日親子遊。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-mostown-ma-on-shan-park",
@@ -2747,7 +3592,20 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 4300,
-      "googleMapsQuery": "Ma On Shan Park 馬鞍山公園"
+      "googleMapsQuery": "Ma On Shan Park 馬鞍山公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-mostown-ma-on-shan-park-1.jpg",
+        "./place-photos/place-mostown-ma-on-shan-park-2.jpg"
+      ],
+      "parentComments": [
+        "對住吐露港無敵海景，有大型攀爬遊樂場、迷宮花園同大草地，週末都唔算好逼。",
+        "海濱長廊好啱推BB車同睇日落，遊樂場部分位置較曬，建議朝早或者四點後去玩。",
+        "馬鞍山站穿過MOSTown行五分鐘就到，泊商場消費免泊兼落樓食飯用育嬰室超方便。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-woo-tsw-park",
@@ -2790,7 +3648,18 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 4800,
-      "googleMapsQuery": "Tin Shui Wai Park 天水圍公園"
+      "googleMapsQuery": "Tin Shui Wai Park 天水圍公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-woo-tsw-park-1.jpg",
+        "./place-photos/place-woo-tsw-park-2.jpg"
+      ],
+      "parentComments": [
+        "十五公頃超大公園直連+WOO嘉湖商場，有多組分齡遊樂場、人工湖同模型船池好耐玩。",
+        "樹蔭多地方夠闊，週末都好鬆動唔使排隊，帶小朋友睇魚、玩滑梯加野餐輕鬆半日。",
+        "嘉湖停車場車位多收費平，消費免泊好抵，入商場食飯同去育嬰室行兩步即到。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-citygate-man-tung-park",
@@ -2833,7 +3702,21 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 920,
-      "googleMapsQuery": "Man Tung Road Park 東涌文東路公園"
+      "googleMapsQuery": "Man Tung Road Park 東涌文東路公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-citygate-man-tung-park-1.jpg",
+        "./place-photos/place-citygate-man-tung-park-2.jpg"
+      ],
+      "parentComments": [
+        "東涌區清靜舒服嘅共融遊樂場，有分齡滑梯攀爬架同大草地，仲可以抬頭睇飛機飛過。",
+        "遊人唔多玩得幾自在，落雨或者太熱即刻入隔離文東路體育館免費室內遊戲室做後備。",
+        "行五分鐘就返到東薈城名店倉掃貨食飯，泊東薈城停車場消費免泊，行程極順路。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand"
+      ]
     },
     {
       "id": "place-kowloon-station-elements-park",
@@ -2876,7 +3759,20 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 450,
-      "googleMapsQuery": "Kowloon Station Public Open Space Elements Civic Square Playground Hong Kong"
+      "googleMapsQuery": "Kowloon Station Public Open Space Elements Civic Square Playground Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-kowloon-station-elements-park-1.jpg",
+        "./place-photos/place-kowloon-station-elements-park-2.jpg"
+      ],
+      "parentComments": [
+        "西九罕有少人秘密基地，主打腳踏氹氹轉同平衡感統設施，2至8歲玩得好投入。",
+        "四周被ICC同豪宅高樓包圍有天然遮蔭，夏天下午都唔會太猛太陽，週末亦唔逼。",
+        "落一層就係圓方商場嘆冷氣、食飯同用五星級育嬰室，九龍站行三分鐘但入口要認路。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-tai-wai-che-kung-miu-playground",
@@ -2917,7 +3813,21 @@
         "幼兒遊樂區",
         "鄰近圍方育嬰室"
       ],
-      "googleMapsQuery": "車公廟路遊樂場 Che Kung Miu Road Playground Tai Wai Hong Kong"
+      "googleMapsQuery": "車公廟路遊樂場 Che Kung Miu Road Playground Tai Wai Hong Kong",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tai-wai-che-kung-miu-playground-1.jpg",
+        "./place-photos/place-tai-wai-che-kung-miu-playground-2.jpg"
+      ],
+      "parentComments": [
+        "翻新後黃色風車三層高旋轉滑梯超吸睛，攀爬塔、繩網同彈床齊晒，大細路都超鍾意。",
+        "平日放學四點半後同週末下午最旺，想避開人潮建議朝早十點半前去玩得更盡興。",
+        "旁邊圍方停車場夠位兼有靚育嬰室，放電完沿天橋行去圍方食飯嘆冷氣一流。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-tai-wai-hin-tin-playground",
@@ -2958,7 +3868,20 @@
         "夏日公眾泳池",
         "場內公眾停車場"
       ],
-      "googleMapsQuery": "顯田遊樂場 Hin Tin Playground Tai Wai Hong Kong"
+      "googleMapsQuery": "顯田遊樂場 Hin Tin Playground Tai Wai Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tai-wai-hin-tin-playground-1.jpg",
+        "./place-photos/place-tai-wai-hin-tin-playground-2.jpg"
+      ],
+      "parentComments": [
+        "最大賣點係公眾停車場夠位又平，自駕家庭週末嚟唔使兜圈搵位，推車落車即玩。",
+        "旁邊就係顯徑體育館免費兒童遊戲室同顯田泳池，落雨或者太熱即刻轉場勁有彈性。",
+        "遊樂場人流比大公園少好多，小朋友唔使爭設施，顯徑站行過嚟只需三分鐘。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
     },
     {
       "id": "place-tai-wai-playground-station",
@@ -2998,7 +3921,20 @@
         "平坦地面推車友善",
         "圍方商場對面"
       ],
-      "googleMapsQuery": "大圍遊樂場 Tai Wai Playground Tsuen Nam Road Hong Kong"
+      "googleMapsQuery": "大圍遊樂場 Tai Wai Playground Tsuen Nam Road Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tai-wai-playground-station-1.jpg",
+        "./place-photos/place-tai-wai-playground-station-2.jpg"
+      ],
+      "parentComments": [
+        "大圍站A出口過馬路兩分鐘即到，去圍方食飯前後或者轉車前快閃放電半小時啱啱好。",
+        "屬傳統街坊小型遊樂場，設施有滑梯韆鞦唔算大，放學時段四至六點街坊細路較多。",
+        "地面平坦推BB車方便，泊車同育嬰室都係過對面馬路用圍方商場，勝在零距離。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     },
     {
       "id": "place-kowloon-park",
@@ -3041,7 +3977,19 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 19000,
-      "googleMapsQuery": "Kowloon Park 九龍公園 Hong Kong"
+      "googleMapsQuery": "Kowloon Park 九龍公園 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kowloon-park-1.jpg",
+        "./place-photos/place-kowloon-park-2.jpg",
+        "./place-photos/place-kowloon-park-3.jpg"
+      ],
+      "parentComments": [
+        "尖沙咀站A1出口行一分鐘即到，鳥湖成群粉紅火烈鳥免費睇，小朋友次次睇到唔願走。",
+        "全園大樹林立樹蔭極多，夏天行都唔怕中暑，兒童歷奇樂園同迷宮花園夠玩兩個鐘。",
+        "玩完去海港城或尖沙咀食飯超方便，但園內斜路多，帶BB車記得留意無障礙通道指示。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-hk-zoological-botanical-gardens",
@@ -3084,7 +4032,19 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 12000,
-      "googleMapsQuery": "Hong Kong Zoological and Botanical Gardens 香港動植物公園"
+      "googleMapsQuery": "Hong Kong Zoological and Botanical Gardens 香港動植物公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-zoological-botanical-gardens-1.jpg",
+        "./place-photos/place-hk-zoological-botanical-gardens-2.jpg",
+        "./place-photos/place-hk-zoological-botanical-gardens-3.jpg"
+      ],
+      "parentComments": [
+        "市中心免費睇紅毛猩猩、狐猴、金頭獅狨猴同大火烈鳥，性價比無敵，二至八歲最愛。",
+        "園區依山而建有唔少斜路同樓梯，推BB車會較吃力，用孭帶或者輕便摺車會輕鬆好多。",
+        "樹蔭夠多兼涼爽，記得過行人隧道去東面兒童遊樂場放電，夏日要噴定蚊怕水。"
+      ],
+      "playFunctions": []
     },
     {
       "id": "place-belcher-bay-promenade",
@@ -3127,7 +4087,21 @@
       ],
       "googleRating": 4.4,
       "googleReviews": 2600,
-      "googleMapsQuery": "Belcher Bay Promenade 卑路乍灣海濱長廊 Hong Kong"
+      "googleMapsQuery": "Belcher Bay Promenade 卑路乍灣海濱長廊 Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-belcher-bay-promenade-2.jpg",
+        "./place-photos/place-belcher-bay-promenade-1.jpg",
+        "./place-photos/place-belcher-bay-promenade-3.jpg"
+      ],
+      "parentComments": [
+        "海濱有免費借用兒童平衡車同滑板車，地面平坦加上西面海景日落，週末氣氛極Chill。",
+        "過條馬路即達卑路乍灣公園航海主題遊樂場，兩個場連住玩夠消磨整個下晝。",
+        "堅尼地城站C出口行五分鐘即到，附近大把特色Café同茶餐廳，補給搵食零難度。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
     },
     {
       "id": "place-east-coast-park-precinct",
@@ -3170,7 +4144,23 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 3400,
-      "googleMapsQuery": "East Coast Park Precinct 東岸公園主題區 Hong Kong"
+      "googleMapsQuery": "East Coast Park Precinct 東岸公園主題區 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-east-coast-park-precinct-2.jpg",
+        "./place-photos/place-east-coast-park-precinct-1.jpg",
+        "./place-photos/place-east-coast-park-precinct-3.jpg"
+      ],
+      "parentComments": [
+        "草地山丘滑梯加平衡車賽道好啱二至六歲放電，行出百米防波堤三百六十度睇維港超正。",
+        "全場幾乎無天然樹蔭，大太陽時好曬兼無乜瓦遮頭，強烈建議黃昏四點半後先嚟。",
+        "炮台山站A出口經油街行約七分鐘，地面平坦推BB車輕鬆，玩完返電氣道搵食好近。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling",
+        "slides"
+      ]
     },
     {
       "id": "place-hk-science-park-pak-shek-kok",
@@ -3213,7 +4203,22 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 6800,
-      "googleMapsQuery": "Hong Kong Science Park 香港科學園"
+      "googleMapsQuery": "Hong Kong Science Park 香港科學園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hk-science-park-pak-shek-kok-1.jpg",
+        "./place-photos/place-hk-science-park-pak-shek-kok-2.jpg",
+        "./place-photos/place-hk-science-park-pak-shek-kok-3.jpg"
+      ],
+      "parentComments": [
+        "全港最易泊車嘅親子熱點之一，週末食飯仲有泊車優惠，自駕帶單車同平衡車嚟零壓力。",
+        "白石角海濱單車徑闊落平坦，沿途望吐露港好舒服，金蛋水池同大草坪亦好啱影相跑跳。",
+        "園內餐廳林立兼多戶外座位，推BB車出入好鬆動，但海濱段暴曬記得做好防曬補水。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-hang-hau-man-kuk-lane-park",
@@ -3256,7 +4261,22 @@
       ],
       "googleRating": 4.3,
       "googleReviews": 980,
-      "googleMapsQuery": "坑口文曲里公園 Hang Hau Man Kuk Lane Park Hong Kong"
+      "googleMapsQuery": "坑口文曲里公園 Hang Hau Man Kuk Lane Park Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-hang-hau-man-kuk-lane-park-1.jpg",
+        "./place-photos/place-hang-hau-man-kuk-lane-park-2.jpg",
+        "./place-photos/place-hang-hau-man-kuk-lane-park-3.jpg"
+      ],
+      "parentComments": [
+        "相比隔離熱鬧嘅單車館公園，呢度清靜人少好多，帶一至四歲幼兒散步睇荷花池好寫意。",
+        "中式亭台流水加樹蔭夠多，夏天行都好舒服，記得噴定防蚊液免得喺草叢邊俾蚊咬。",
+        "坑口站B出口行四分鐘直達，去完可以行去東港城或者連理街食飯補給，好啱半日輕鬆遊。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling"
+      ]
     },
     {
       "id": "place-hung-hom-urban-park",
@@ -3297,7 +4317,24 @@
         "海濱休憩涼亭",
         "公廁"
       ],
-      "googleMapsQuery": "Hung Hom Urban Park 紅磡都市公園"
+      "googleMapsQuery": "Hung Hom Urban Park 紅磡都市公園",
+      "isNew2024_2026": true,
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-hung-hom-urban-park-2.jpg",
+        "./place-photos/place-hung-hom-urban-park-3.jpg",
+        "./place-photos/place-hung-hom-urban-park-1.jpg"
+      ],
+      "parentComments": [
+        "智樂二份一遊樂場收費區要網上搶飛，玩泥沙玩水整木板一定全身污糟，必帶兩套換衫。",
+        "公眾區免費打卡退役消防車F418、踩平衡車道同大草坪，車迷細路仔單係影消防車已超開心。",
+        "黃埔站C2出口行六分鐘即達，玩完連埋隔離建灣街公園一齊放電，再去黃埔天地食飯。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "cycling",
+        "slides"
+      ]
     },
     {
       "id": "place-kian-wan-street-park",
@@ -3338,7 +4375,23 @@
         "寵物共享區",
         "海濱長廊"
       ],
-      "googleMapsQuery": "建灣街公園 Kian Wan Street Park Hung Hom Hong Kong"
+      "googleMapsQuery": "建灣街公園 Kian Wan Street Park Hung Hom Hong Kong",
+      "isNew2024_2026": true,
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-kian-wan-street-park-1.webp",
+        "./place-photos/place-kian-wan-street-park-3.webp",
+        "./place-photos/place-kian-wan-street-park-2.webp"
+      ],
+      "parentComments": [
+        "市區罕見有大沙池加攀爬塔同繩網隧道，細路仔喺沙池掘半個鐘唔願走，必帶換衫同毛巾。",
+        "船形觀景台望維港日落好靚，下層設有獨立育嬰室、淋浴間同飲水機，母嬰配套超貼心。",
+        "海濱戶外無乜遮蔭中午偏曬，建議下晝四點後嚟，黃埔站行八分鐘全平路推車好輕鬆。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
     },
     {
       "id": "place-tai-au-mun-kite",
@@ -3383,7 +4436,23 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 2900,
-      "googleMapsQuery": "Tai Hang Tun Kite Flying Area Clear Water Bay 大坑墩放風箏場"
+      "googleMapsQuery": "Tai Hang Tun Kite Flying Area Clear Water Bay 大坑墩放風箏場",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tai-au-mun-kite-1.jpg",
+        "./place-photos/place-tai-au-mun-kite-2.jpg",
+        "./place-photos/place-tai-au-mun-kite-3.jpg"
+      ],
+      "parentComments": [
+        "大坑墩山坡海風夠穩又無電線遮擋，新手小朋友放風箏都一放即起，順便行埋1星樹木研習徑。",
+        "秋冬週末10點半後免費停車場必排長龍，自駕要早出發，或者搭91巴士到大坳門慢慢行上去。",
+        "山坡空曠風大，記住幫小朋友帶防風外套、地墊同自備風箏，野餐時亦要留意間中有牛牛經過。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "kite",
+        "trail"
+      ]
     },
     {
       "id": "place-shing-mun-reservoir",
@@ -3427,7 +4496,22 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 4800,
-      "googleMapsQuery": "Shing Mun Reservoir Pineapple Dam Nature Trail 城門水塘菠蘿壩"
+      "googleMapsQuery": "Shing Mun Reservoir Pineapple Dam Nature Trail 城門水塘菠蘿壩",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-shing-mun-reservoir-1.jpg",
+        "./place-photos/place-shing-mun-reservoir-2.jpg",
+        "./place-photos/place-shing-mun-reservoir-3.jpg"
+      ],
+      "parentComments": [
+        "菠蘿壩自然教育徑平緩樹蔭多，行去白千層林影湖景倒影好靚，主壩段推BB車輕鬆行到。",
+        "沿途野生馬騮超多兼好識搶膠袋，千萬唔好手持食物或開袋食嘢，記得同小朋友保持距離。",
+        "週末9點半後菠蘿壩免費車位就爆，由荃灣兆和街搭82號綠van直達總站最快最方便。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
     },
     {
       "id": "place-tai-tam-waterworks",
@@ -3471,7 +4555,22 @@
       ],
       "googleRating": 4.6,
       "googleReviews": 1900,
-      "googleMapsQuery": "Tai Tam Reservoirs Waterworks Heritage Trail 大潭水務文物徑"
+      "googleMapsQuery": "Tai Tam Reservoirs Waterworks Heritage Trail 大潭水務文物徑",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tai-tam-waterworks-1.jpg",
+        "./place-photos/place-tai-tam-waterworks-2.jpg",
+        "./place-photos/place-tai-tam-waterworks-3.jpg"
+      ],
+      "parentComments": [
+        "全港最推車友善嘅1星郊遊徑！全程寬闊柏油落斜平路，推BB車一次過睇晒4座百年古蹟石橋。",
+        "建議由黃泥涌水塘起步向下行去大潭篤水壩最省腳力，終點搭14號巴士去赤柱食埋飯超順路。",
+        "沿途綠蔭密布唔太曬但冇補給士多，出發前記得帶夠水同小食，行山徑旁有水務解說牌好適合講故事。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
     },
     {
       "id": "place-aberdeen-country-park",
@@ -3515,7 +4614,21 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 1400,
-      "googleMapsQuery": "Aberdeen Country Park 香港仔郊野公園"
+      "googleMapsQuery": "Aberdeen Country Park 香港仔郊野公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-aberdeen-country-park-1.jpg",
+        "./place-photos/place-aberdeen-country-park-2.jpg"
+      ],
+      "parentComments": [
+        "離市區超近嘅1星親子徑，全程大樹遮蔭夏天行都涼爽，經過百年水塘石橋同溪澗好啱幼童探險。",
+        "人流比城門水塘同山頂少好多，週末去野餐燒烤都好鬆動，記得幫小朋友噴蚊怕水同帶防滑鞋。",
+        "入口香港仔水塘道有一小段上斜，推BB車上落要留力，公園無泊車位建議搭巴士或黃竹坑轉車。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
     },
     {
       "id": "place-peak-lugard-trail",
@@ -3559,7 +4672,23 @@
       ],
       "googleRating": 4.7,
       "googleReviews": 5600,
-      "googleMapsQuery": "Lugard Road Lookout Victoria Peak Garden 盧吉道 山頂公園"
+      "googleMapsQuery": "Lugard Road Lookout Victoria Peak Garden 盧吉道 山頂公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-peak-lugard-trail-1.jpg",
+        "./place-photos/place-peak-lugard-trail-2.jpg",
+        "./place-photos/place-peak-lugard-trail-3.jpg"
+      ],
+      "parentComments": [
+        "盧吉道連夏力道全程平路樹蔭密，推BB車1小時行完睇360度維港靚景，絕對係港島最強親子徑。",
+        "行完環山徑強烈建議上埋山頂公園大草地野餐放電，人少過山頂廣場好多，英式涼亭影相一流。",
+        "週末纜車排到長龍，由中環搭15號巴士上山舒服又慳時間，山上風大記得幫小朋友多帶件風褸。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "kite",
+        "trail"
+      ]
     },
     {
       "id": "place-pak-tam-chung-trail",
@@ -3604,7 +4733,22 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 1700,
-      "googleMapsQuery": "Pak Tam Chung Nature Trail 西貢北潭涌自然教育徑"
+      "googleMapsQuery": "Pak Tam Chung Nature Trail 西貢北潭涌自然教育徑",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-pak-tam-chung-trail-1.jpg",
+        "./place-photos/place-pak-tam-chung-trail-2.jpg"
+      ],
+      "parentComments": [
+        "1公里平路自然教育徑超輕鬆，沿途睇紅樹林、招潮蟹、小溪同百年上窰民俗文物館，3歲起行到。",
+        "入口大片草地夠闊落，好適合野餐、吹泡泡同燒烤，亦可以行去碼頭影相，廁所同補給士多齊全。",
+        "週末10點半後停車場極快滿，而且下晝西貢公路出九龍必塞車，建議早上9點到兼4點前起程走。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "kite",
+        "trail"
+      ]
     },
     {
       "id": "place-tai-mo-shan-rotary-park",
@@ -3648,7 +4792,21 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 1500,
-      "googleMapsQuery": "Tai Mo Shan Rotary Park 大帽山扶輪公園"
+      "googleMapsQuery": "Tai Mo Shan Rotary Park 大帽山扶輪公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tai-mo-shan-rotary-park-1.jpg",
+        "./place-photos/place-tai-mo-shan-rotary-park-2.jpg"
+      ],
+      "parentComments": [
+        "大帽山家樂徑得0.5公里20分鐘行完，連幼童都零投訴，2至3月仲可以喺扶輪公園賞緋寒櫻。",
+        "行完去連姐茶水亭食魚蛋燒賣豆腐花係必做指定動作，觀景台望青馬大橋同荃灣風景好開揚。",
+        "山上比市區低3至4度又大風，一定要帶多件厚風褸；免費停車場週末10點後易滿，搭51巴士都直達。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
     },
     {
       "id": "place-lung-fu-shan-pinewood",
@@ -3692,7 +4850,1958 @@
       ],
       "googleRating": 4.5,
       "googleReviews": 1100,
-      "googleMapsQuery": "Pinewood Battery Lung Fu Shan Country Park 龍虎山松林廢堡"
+      "googleMapsQuery": "Pinewood Battery Lung Fu Shan Country Park 龍虎山松林廢堡",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-lung-fu-shan-pinewood-1.jpg",
+        "./place-photos/place-lung-fu-shan-pinewood-2.jpg"
+      ],
+      "parentComments": [
+        "港島西隱世親子歷史短徑！由龍虎山環境教育中心行20分鐘石屎平路就到二戰松林廢堡砲台遺址。",
+        "人少清靜樹蔭極多，沿途有歷史解說牌同野餐桌，帶男仔女仔探險講二戰故事投入到唔想走。",
+        "旭龢道無車位，搭13號巴士總站落車行3分鐘起步最輕鬆，推輕便BB車行去廢堡觀景區都OK。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "trail"
+      ]
+    },
+    {
+      "id": "place-sai-ying-pun-waterfront",
+      "name": "西營盤海濱公園（「片片雲海」雲朵彈床＋嬉水玩沙區）",
+      "nameEn": "Sai Ying Pun Waterfront Park (Cloud Trampoline & Sand/Water Play)",
+      "category": "park",
+      "district": "中環／西環",
+      "region": "港島",
+      "lat": 22.2896,
+      "lng": 114.1422,
+      "address": "西營盤東邊街北盡頭海濱（西營盤海濱公園）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": false,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "雲朵彈床",
+        "玩水玩沙",
+        "維港日落"
+      ],
+      "hours": "公園 24 小時開放；「片片雲海」彈床：平日 11:00–20:00、週末及假期 10:00–21:00（13:00–13:45 及 17:00–17:45 清潔）",
+      "admission": "免費入場（彈床適合 3–14 歲身高 80cm 以上兒童）",
+      "transit": "港鐵西營盤站 A2 出口沿東邊街往海旁步行約 10 分鐘；或乘電車至「東邊街」站步行前往",
+      "parking": "干諾道西一帶商廈時租停車場（車位較少，建議乘港鐵或電車前往）",
+      "highlights": "近年爆紅全新維港海濱遊樂場！設有全港首個戶外雲朵充氣彈床「片片雲海」、海濱首創「沙丘探秘」嬉水玩沙區、日落滑梯及 270° 維港日落觀景台，放電指數爆燈。",
+      "url": "https://www.hfc.org.hk/",
+      "sizeTier": "medium",
+      "sizeLabel": "中型全新海濱場 · 雲朵彈床＋嬉水沙池",
+      "crowdLevel": "high",
+      "crowdNote": "週末 14:00–18:00「片片雲海」彈床及嬉沙區非常熱鬧；留意 13:00 及 17:00 清潔時段，早上 10:00 或平日去最爽",
+      "facilities": [
+        "「片片雲海」戶外彈床",
+        "「沙丘探秘」嬉水沙池",
+        "日落滑梯",
+        "共融旋轉遊具",
+        "270° 維港觀景台",
+        "洗手間及沖腳位"
+      ],
+      "googleMapsQuery": "西營盤海濱公園 Sai Ying Pun Waterfront Park Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-sai-ying-pun-waterfront-1.jpg",
+        "./place-photos/place-sai-ying-pun-waterfront-2.jpg"
+      ],
+      "parentComments": [
+        "片片雲海彈床小朋友跳到唔肯走，每節十分鐘好有秩序，記得除鞋除眼鏡入場。",
+        "全場比較曬冇乜樹蔭，建議避開一時及五時清潔時段，傍晚睇埋日落最舒服。",
+        "玩沙玩水區有沖腳位但容易濕身，一定帶定替換衫褲同毛巾，搭港鐵最方便。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
+    },
+    {
+      "id": "place-olympian-oc-commons",
+      "name": "奧海城 OC Commons「五環遊樂園」（2026 新開 38 米網環）",
+      "nameEn": "Olympian City OC Commons Five-Ring Playground",
+      "category": "mallpark",
+      "district": "旺角／奧運",
+      "region": "九龍",
+      "lat": 22.3171,
+      "lng": 114.1616,
+      "address": "大角咀海庭道 18 號奧海城 2 期戶外廣場（OC Commons）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "商場公園",
+        "38米網環",
+        "竹林迷宮"
+      ],
+      "hours": "每日 10:00–21:00（每日 14:30–15:00 清潔時段）",
+      "admission": "免費入場",
+      "transit": "港鐵奧運站 D 出口經行人天橋入奧海城 2 期，於地下商場出口直達戶外廣場（步行約 5 分鐘）",
+      "parking": "奧海城 2 期／3 期大型商場停車場（$26–$30／小時，消費滿額免泊）",
+      "highlights": "2026 年 2 月全新啟用嘅 15,000 平方呎免費大型商場遊樂園（連 11 萬呎社區空間）！以奧運五環為概念，設 2 米高 38 米長歷險網環、竹林迷宮、攀爬繩索同彈跳山丘共 13 組挑戰遊具，行入奧海城嘆冷氣食飯零距離。",
+      "url": "https://www.olympiancity.com.hk/",
+      "sizeTier": "large",
+      "sizeLabel": "大型全新商場樂園 · 15,000 呎（38 米網環）",
+      "crowdLevel": "high",
+      "crowdNote": "2026 全新爆紅放電場！週末下午人潮旺，留意 14:30–15:00 清潔暫停，建議早上 10:00–12:00 玩最暢快",
+      "facilities": [
+        "38 米長歷險網環",
+        "竹林迷宮",
+        "彈跳山丘",
+        "13 組攀爬感官遊具",
+        "直連奧海城育嬰室食肆",
+        "大型商場泊車"
+      ],
+      "googleMapsQuery": "奧海城 OC Commons 五環遊樂園 Olympian City Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-olympian-oc-commons-1.jpg",
+        "./place-photos/place-olympian-oc-commons-2.jpg"
+      ],
+      "parentComments": [
+        "2026新開五環主題場，38米長歷險網環同竹林迷宮超有挑戰性，4至12歲放電一流。",
+        "新場週末下午好爆棚，記得避開兩點半至三點清潔暫停，朝早十點開門即玩最爽。",
+        "正對奧海城二期地下出口，玩到身水身汗即入商場嘆冷氣換衫食飯，泊車亦好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-ttown-town-play",
+      "name": "天水圍 T Town「Town 玩天地」（2025 新開 3.2 萬呎濕地樂園）",
+      "nameEn": "T Town Rooftop Wetland Playground (Tin Shui Wai)",
+      "category": "mallpark",
+      "district": "天水圍",
+      "region": "新界",
+      "lat": 22.4616,
+      "lng": 113.9978,
+      "address": "天水圍天華路 30 號 T Town 北館頂層空中花園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": false,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "商場公園",
+        "濕地主題",
+        "6米樹屋"
+      ],
+      "hours": "每日約 09:00–20:00（以商場空中花園公告為準）",
+      "admission": "免費入場",
+      "transit": "港鐵天水圍站轉乘輕鐵 705／706 至「頌富站」即達 T Town（步行 2 分鐘）",
+      "parking": "T Town（頌富廣場）大型停車場（約 $18–$22／小時，消費滿額免泊，車位充足）",
+      "highlights": "2025 年底全新開幕、逾 32,000 平方呎全港首個「濕地生態」主題免費空中遊樂園！設有 6 米高 BulBul 樹屋滑梯、5 米高 BillBill 歷險塔、樹蛙彈床及彈塗魚／招潮蟹探索區，新界西放電新地標！",
+      "url": "https://www.linkhk.com/",
+      "sizeTier": "large",
+      "sizeLabel": "大型全新商場樂園 · 逾 32,000 平方呎",
+      "crowdLevel": "high",
+      "crowdNote": "天水圍全新打卡放電王牌！週末下午樹屋滑梯及彈床較旺，平日上午或週末 10:30 前最鬆動",
+      "facilities": [
+        "6 米高 BulBul 樹屋滑梯",
+        "5 米高 BillBill 歷險塔",
+        "樹蛙彈彈床",
+        "濕地主題 7 大探索區",
+        "商場冷氣育嬰室",
+        "大型停車場"
+      ],
+      "googleMapsQuery": "T Town Town玩天地 天水圍頌富",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-ttown-town-play-1.webp",
+        "./place-photos/place-ttown-town-play-2.webp"
+      ],
+      "parentComments": [
+        "三萬二千呎濕地主題空中樂園，六米樹屋滑梯加五米歷險塔超震撼，新界西必去大場。",
+        "天台較開揚少遮蔭，晴天正午幾曬，建議朝早十點半前或者黃昏傍晚帶小朋友去玩。",
+        "輕鐵頌富站直達，T Town停車場平又夠位，商場冷氣育嬰室同平價餐廳選擇好多。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-kaitak-five-elements",
+      "name": "啟德體育園「五行童樂園」（2025 新開 10 米高塔＋滑索沙池）",
+      "nameEn": "Kai Tak Sports Park Five Elements Playground",
+      "category": "park",
+      "district": "啟德／鑽石山",
+      "region": "九龍",
+      "lat": 22.3238,
+      "lng": 114.1972,
+      "address": "九龍城承啟道 38 號啟德體育園北斗園（啟德零售館後方）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "10米高遊戲塔",
+        "滑索沙池",
+        "共融遊樂場"
+      ],
+      "hours": "每日 09:00–21:00",
+      "admission": "免費入場",
+      "transit": "港鐵啟德站 D 出口或宋皇臺站 D 出口穿過啟德體育園步行約 8–10 分鐘",
+      "parking": "啟德體育園／啟德零售館大型地庫停車場（約 $24–$30／小時，消費滿額免泊；大型賽事日收費或有調整）",
+      "highlights": "2025 年隨啟德體育園全新開幕嘅 4,300 平方米旗艦級免費共融遊樂場！以「金、木、水、火、土」五行及宋代鹽田為靈感，設 10 米高雙塔滑梯、高空滑索、攀石牆、戶外彈床、大型沙池及戲水區！",
+      "url": "https://www.kaitaksportspark.com.hk/",
+      "sizeTier": "large",
+      "sizeLabel": "大型全新旗艦場 · 4,300 ㎡（10 米高塔）",
+      "crowdLevel": "high",
+      "crowdNote": "九龍東超人氣新地標！週末 14:00–18:00 滑索及沙池大排長龍，建議早上 09:30–11:30 玩完去啟德零售館食飯",
+      "facilities": [
+        "10 米高五行遊戲塔",
+        "兒童高空滑索",
+        "大型沙池＋戲水區",
+        "戶外彈床＋攀石牆",
+        "鄰近啟德零售館育嬰室",
+        "大型地庫泊車"
+      ],
+      "googleMapsQuery": "啟德體育園 五行童樂園 Kai Tak Sports Park Playground",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kaitak-five-elements-1.webp",
+        "./place-photos/place-kaitak-five-elements-2.webp"
+      ],
+      "parentComments": [
+        "十米高紅塔滑梯同飛索超放電，3至10歲最啱玩，週末下午排隊人龍幾長。",
+        "全露天場地正午滑梯同地面幾熱，建議朝早九點半去，記得自備防曬同帽。",
+        "沙池同嬉水區好易整濕身，玩完行去啟德零售館用育嬰室同食飯極方便。"
+      ],
+      "playFunctions": [
+        "watersand",
+        "slides"
+      ]
+    },
+    {
+      "id": "place-east-coast-boardwalk",
+      "name": "北角—炮台山「東岸板道」（2025 新開維港海面架空板道＋玻璃台）",
+      "nameEn": "East Coast Boardwalk (North Point to Fortress Hill)",
+      "category": "park",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2932,
+      "lng": 114.1995,
+      "address": "北角糖水道／書局街至炮台山東岸公園維港海濱（東區走廊橋底）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "海面玻璃觀景台",
+        "橋底遮蔭",
+        "共享單車徑"
+      ],
+      "hours": "板道 24 小時開放；轉盤橋 06:00–23:00；「水空之鏡」玻璃觀景台 10:00–18:00",
+      "admission": "免費入場（玻璃台免費借用鞋套）",
+      "transit": "港鐵北角站 A1 出口經糖水道／書局街步行約 3–5 分鐘；炮台山站 A 出口步行約 7 分鐘；鰂魚涌站 C 出口步行約 5 分鐘",
+      "parking": "北角匯（Harbour North）停車場（$28–$32／小時，消費滿額免泊，步行 3 分鐘即上板道）",
+      "highlights": "2025 年全新啟用、全長約 2.2 公里嘅維港海面架空板道！東區走廊橋底天然遮太陽擋微雨，設全港首個轉盤橋、開合橋、「水空之鏡」透明玻璃觀景台及平坦共享徑，超啱推 BB 車同小朋友踩平衡車！",
+      "url": "https://www.hfc.org.hk/",
+      "sizeTier": "large",
+      "sizeLabel": "超大型海濱板道 · 2.2 公里（橋底有遮蔭）",
+      "crowdLevel": "medium",
+      "crowdNote": "板道夠長夠闊、平日好舒服；週末 14:00–17:30 透明玻璃觀景台較多人排隊影相",
+      "facilities": [
+        "「水空之鏡」玻璃觀景台",
+        "全港首個轉盤橋＋開合橋",
+        "2.2 km 共享平衡車／單車徑",
+        "東廊橋底防曬擋微雨",
+        "寵物友善",
+        "鄰近北角匯育嬰室"
+      ],
+      "googleMapsQuery": "East Coast Boardwalk 北角東岸板道 Hong Kong",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-east-coast-boardwalk-1.jpg",
+        "./place-photos/place-east-coast-boardwalk-2.jpg"
+      ],
+      "parentComments": [
+        "東廊橋底天然遮太陽又擋到微雨，夏天推BB車同踩平衡車都完全唔怕曬。",
+        "水空之鏡玻璃台週末下午好多人排隊打卡，朝早十一點前去影相鬆動好多。",
+        "泊車揀北角匯最順路，行三分鐘就上到板道，商場育嬰室同餐廳選擇多。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-hoi-sham-park",
+      "name": "土瓜灣 海心公園擴建海濱（2024 新開海濱長廊＋兒童單車場）",
+      "nameEn": "Hoi Sham Park Extension (To Kwa Wan Waterfront)",
+      "category": "park",
+      "district": "紅磡／土瓜灣",
+      "region": "九龍",
+      "lat": 22.3143,
+      "lng": 114.1921,
+      "address": "土瓜灣旭日街海心公園（擴建部分海濱長廊）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": false,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "兒童單車場",
+        "魚尾石地標",
+        "海濱長廊"
+      ],
+      "hours": "每日 24 小時開放",
+      "admission": "免費入場",
+      "transit": "港鐵屯馬綫土瓜灣站 D 出口沿落山道步行約 6 分鐘直達",
+      "parking": "翔龍灣廣場停車場（步行約 5 分鐘）或土瓜灣道／美景街一帶公眾咪錶",
+      "highlights": "2024 年完成擴建至 1.3 公頃嘅土瓜灣海濱公園！保留咗經典「海心石」與「魚尾石」地標，同時新增開揚海濱長廊、全新共融兒童遊樂場及專屬兒童單車練習場，九龍城／土瓜灣親子放電好去處。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/hsp/index.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型海濱擴建場 · 1.3 公頃（連兒童單車場）",
+      "crowdLevel": "low",
+      "crowdNote": "以土瓜灣街坊為主，平日同週末早上都好鬆動舒服，傍晚吹海風散步最寫意",
+      "facilities": [
+        "全新兒童遊樂場",
+        "兒童單車練習場",
+        "魚尾石＋海心亭地標",
+        "維港東面海濱長廊",
+        "健身園地",
+        "公廁"
+      ],
+      "googleRating": 4.3,
+      "googleReviews": 1400,
+      "googleMapsQuery": "Hoi Sham Park 海心公園 土瓜灣",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-hoi-sham-park-1.jpg",
+        "./place-photos/place-hoi-sham-park-2.jpg"
+      ],
+      "parentComments": [
+        "擴建後海濱長廊好開揚，設有獨立兒童單車練習場，啱晒幼童帶平衡車練習。",
+        "平日同週末朝早人流都好鬆動，街坊為主唔使同人迫，傍晚吹海風好寫意。",
+        "遊樂場遮蔭唔算多但附近有涼亭休息，土瓜灣站行六分鐘直達，好方便。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-east-kai-tak-park",
+      "name": "新蒲崗 東啟德公園（黃大仙區新共融遊樂場＋大型戶外彈床）",
+      "nameEn": "East Kai Tak Playground / Park (San Po Kong)",
+      "category": "park",
+      "district": "黃大仙",
+      "region": "九龍",
+      "lat": 22.3338,
+      "lng": 114.1995,
+      "address": "黃大仙新蒲崗四美街 21 號（東啟德體育館旁）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "大型戶外彈床",
+        "共融遊樂場",
+        "體育館旁"
+      ],
+      "hours": "每日 24 小時開放",
+      "admission": "免費入場",
+      "transit": "港鐵鑽石山站 A2 出口步行約 6–7 分鐘，或啟德站步行約 8 分鐘",
+      "parking": "Mikiki 商場停車場（步行約 5 分鐘）或荷里活廣場停車場（步行約 6 分鐘）",
+      "highlights": "黃大仙／新蒲崗區最受歡迎新式共融遊樂場！分為「森林歷奇」、「叢林探索」及「旋轉綠地」3 大區，設有大型戶外地面彈床、山丘隧道、攀爬小刺蝟、旋轉吊椅及多款高度滑梯，旁連 Mikiki 商場食飯極方便。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/parks.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型新式共融場 · 3 大主題區＋彈床",
+      "crowdLevel": "medium",
+      "crowdNote": "平日上午鬆動；放學後及週末下午彈床同山丘滑梯較多小朋友，旁有 Mikiki 可補給嘆冷氣",
+      "facilities": [
+        "大型戶外地面彈床",
+        "山丘隧道＋滑梯",
+        "旋轉吊椅",
+        "攀爬小刺蝟",
+        "鄰近 Mikiki 商場育嬰室",
+        "公廁"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 380,
+      "googleMapsQuery": "東啟德公園 East Kai Tak Park San Po Kong Hong Kong",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-east-kai-tak-park-1.jpg",
+        "./place-photos/place-east-kai-tak-park-2.jpg"
+      ],
+      "parentComments": [
+        "地面彩色彈床同倉鼠滾輪好有新鮮感，由幼兒到小學生都有啱玩嘅分齡設施。",
+        "放學後四點半同週末下午較熱鬧，建議朝早去玩，彈床唔使點排隊任跳。",
+        "隔離行五分鐘就係Mikiki商場，玩完去嘆冷氣食飯、換片同泊車都好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-ap-lei-chau-park",
+      "name": "鴨脷洲公園（海濱長廊＋翻新共融遊樂場）",
+      "nameEn": "Ap Lei Chau Park & Inclusive Playground",
+      "category": "park",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2442,
+      "lng": 114.1558,
+      "address": "香港仔鴨脷洲大街海濱（鴨脷洲市政大廈旁）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": false,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "2024–26新場",
+        "共融遊樂場",
+        "海濱長廊",
+        "避風塘風景"
+      ],
+      "hours": "每日 24 小時開放",
+      "admission": "免費入場",
+      "transit": "港鐵南港島綫利東站 A1 出口步行約 5 分鐘直達海濱及公園",
+      "parking": "鴨脷洲大街／利東邨附近時租停車場（車位較少，乘南港島綫最方便）",
+      "highlights": "港島南區海濱翻新共融兒童遊樂場！設 2–5 歲及 5–12 歲分齡攀爬架、滑梯、共融搖搖板同旋轉設施，面向香港仔避風塘睇漁船同街渡，行去隔離鴨脷洲市政大廈仲有免費室內兒童遊戲室做雨天後備！",
+      "url": "https://www.lcsd.gov.hk/tc/parks/alcp/index.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型海濱公園 · 避風塘海景＋共融場",
+      "crowdLevel": "low",
+      "crowdNote": "南區街坊為主，平日及週末早上好清靜舒服，仲可以順便坐 $2.5 街渡過香港仔玩",
+      "facilities": [
+        "分齡共融遊樂場",
+        "避風塘海濱長廊",
+        "旁設免費室內遊戲室",
+        "涼亭及樹蔭",
+        "可乘傳統街渡",
+        "洗手間"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 880,
+      "googleMapsQuery": "Ap Lei Chau Park 鴨脷洲公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-ap-lei-chau-park-1.jpg",
+        "./place-photos/place-ap-lei-chau-park-2.jpg"
+      ],
+      "parentComments": [
+        "翻新後共融遊樂場乾淨新淨，對住避風塘睇漁船，仲可以順便搭街渡過香港仔。",
+        "平時好清靜唔會人逼人，啱2至6歲細路慢玩，利東站行五分鐘推車零難度。",
+        "落雨或者太曬可以即刻行去隔離鴨脷洲市政大廈免費遊戲室，進可攻退可守。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-lifekcc-green",
+      "name": "葵興 life@KCC「green@KCC」空中花園 ＆ 打卡平台",
+      "nameEn": "life@KCC green@KCC Roof Garden (Kwai Hing)",
+      "category": "mallpark",
+      "district": "葵涌／葵芳",
+      "region": "新界",
+      "lat": 22.3627,
+      "lng": 114.1322,
+      "address": "葵涌葵昌路 72–76 號 life@KCC 空中花園及 3 樓",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "isNew2024_2026": true,
+      "tags": [
+        "免費",
+        "商場公園",
+        "空中花園",
+        "寵物友善",
+        "港鐵天橋直達"
+      ],
+      "hours": "每日 10:00–22:00",
+      "admission": "免費入場",
+      "transit": "港鐵葵興站 E 出口經有蓋行人天橋步行約 3 分鐘直達",
+      "parking": "life@KCC／KCC 商廈停車場（假日泊車收費相宜，消費滿額享免費泊車）",
+      "highlights": "葵青區少人又靚嘅商場空中綠洲！空中花園 green@KCC 設草坪休憩位、主題裝置打卡區及週末親子市集／手作活動，空間唔似大商場咁擠迫，啱幼兒放風兼入商場嘆冷氣食飯。",
+      "url": "https://www.lifekcc.com/",
+      "sizeTier": "compact",
+      "sizeLabel": "中小型商場空中花園 · 有蓋天橋直達",
+      "crowdLevel": "low",
+      "crowdNote": "平日極清靜；週末比隔離葵芳新都會廣場鬆動好多，適合幼兒慢玩打卡",
+      "facilities": [
+        "空中草坪花園",
+        "季節主題打卡裝置",
+        "商場冷氣食肆",
+        "育嬰室",
+        "寵物友善",
+        "有蓋天橋連港鐵"
+      ],
+      "googleRating": 4.1,
+      "googleReviews": 520,
+      "googleMapsQuery": "life@KCC green@KCC 葵興",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-lifekcc-green-1.jpg",
+        "./place-photos/place-lifekcc-green-2.jpg"
+      ],
+      "parentComments": [
+        "葵興少人又企理嘅空中花園，草坪加季節打卡裝置好啱影相，比新都會廣場靜好多。",
+        "主打輕鬆放風同假日市集，冇大型攀爬滑梯，比較適合幼童散步同毛孩家庭慢玩。",
+        "葵興站E出口有蓋天橋三分鐘直達，假日商廈泊車收費相宜，樓下餐廳育嬰室齊備。"
+      ],
+      "playFunctions": [
+        "lawn"
+      ]
+    },
+    {
+      "id": "place-morse-park",
+      "name": "黃大仙 摩士公園（15.8 公頃大型公園＋多組遊樂場）",
+      "nameEn": "Morse Park (Wong Tai Sin)",
+      "category": "park",
+      "district": "黃大仙",
+      "region": "九龍",
+      "lat": 22.3385,
+      "lng": 114.1912,
+      "address": "黃大仙鳳舞街 40 號（一至四號公園）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "大型公園",
+        "多組遊樂場",
+        "樹蔭多",
+        "滾軸溜冰場"
+      ],
+      "hours": "每日 06:30–23:00（三號及四號公園部分設施 24 小時）",
+      "admission": "免費入場",
+      "transit": "港鐵樂富站 A 出口步行約 5 分鐘，或黃大仙站 C2 出口步行約 7 分鐘",
+      "parking": "樂富廣場停車場（步行約 5 分鐘）或黃大仙中心停車場",
+      "highlights": "九龍區數一數二大嘅 15.8 公頃公園！橫跨四個園區，有露天劇場、棕櫚園、多組兒童遊樂場、緩跑徑、滾軸溜冰場及夏天開放嘅摩士公園游泳池，濃密大樹遮蔭夠晒舒服。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/mp/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "超大型 · 15.8 公頃（橫跨 4 個園區）",
+      "crowdLevel": "medium",
+      "crowdNote": "地方極廣分散人流，平日上午極清幽，週末家庭及踢波客多但遊樂場唔算擠迫",
+      "facilities": [
+        "多組兒童遊樂場",
+        "滾軸溜冰場",
+        "棕櫚園＋荷花池",
+        "大樹遮蔭緩跑徑",
+        "夏日公眾泳池",
+        "公廁"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 4100,
+      "googleMapsQuery": "Morse Park 摩士公園 黃大仙",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-morse-park-1.jpg",
+        "./place-photos/place-morse-park-2.jpg"
+      ],
+      "parentComments": [
+        "公園超大樹蔭又夠密，夏天帶小朋友放電都唔會太曬，分開幾組遊樂場唔怕迫。",
+        "由細路仔遊樂場到滾軸溜冰場都有齊，行完荷花池同棕櫚園放電半日好輕鬆。",
+        "泊車去樂富廣場行五分鐘最穩陣，補給飲品、去育嬰室或者食飯都好近。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-po-kong-village-park",
+      "name": "鑽石山 蒲崗村道公園（高架單車徑＋兒童單車區＋極限場）",
+      "nameEn": "Po Kong Village Road Park (Elevated Cycling Track)",
+      "category": "park",
+      "district": "黃大仙",
+      "region": "九龍",
+      "lat": 22.3452,
+      "lng": 114.2054,
+      "address": "鑽石山蒲崗村道 140 號",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "高架單車徑",
+        "兒童單車區",
+        "公眾停車場",
+        "大型公園"
+      ],
+      "hours": "每日 07:00–23:00（高架單車徑 08:00–22:30）",
+      "admission": "免費入場（園內有單車租借亭）",
+      "transit": "港鐵鑽石山站 A1 出口乘 33M 綠色專線小巴或 3B／3D／116 巴士上蒲崗村道（約 8 分鐘）",
+      "parking": "公園附設收費公眾停車場（蒲崗村道入口，車位充足，假日早上極易泊）",
+      "highlights": "全港唯一設有 1 公里高架單車徑嘅 9 公頃運動公園！細小朋友可以喺專屬平坦「兒童單車區」練習平衡車／輔助輪單車，大朋友可以踩高架環迴道同睇 BMX 極限運動場，場內有單車租兼好泊車！",
+      "url": "https://www.lcsd.gov.hk/tc/parks/pkvrp/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "大型單車公園 · 9 公頃（1 km 高架單車徑）",
+      "crowdLevel": "medium",
+      "crowdNote": "九龍區週末學踩單車勝地，但場地夠大唔逼；11:00 前泊車及租兒童單車最穩陣",
+      "facilities": [
+        "1 km 高架單車徑",
+        "兒童專屬單車練習區",
+        "園內單車租借亭",
+        "兒童遊樂場",
+        "小食亭",
+        "附設公眾停車場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 3100,
+      "googleMapsQuery": "Po Kong Village Road Park 蒲崗村道公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-po-kong-village-park-1.jpg",
+        "./place-photos/place-po-kong-village-park-2.jpg"
+      ],
+      "parentComments": [
+        "有專屬平坦兒童單車練習區，初學平衡車同輔助輪好安全，大啲仲可以上高架徑。",
+        "園內有單車亭租家庭車同兒童車，週末十一點前到最易泊公園停車場又唔使等車。",
+        "場地比較開揚少樹蔭，踩單車記得帶夠水同防曬，頭盔同護具亦要準備好。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-nan-lian-garden",
+      "name": "鑽石山 南蓮園池（免費唐代古園林＋金閣＋錦鯉池）",
+      "nameEn": "Nan Lian Garden (Diamond Hill)",
+      "category": "park",
+      "district": "黃大仙",
+      "region": "九龍",
+      "lat": 22.3396,
+      "lng": 114.2056,
+      "address": "鑽石山鳳德道 60 號",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "唐代園林",
+        "錦鯉瀑布",
+        "人少清幽",
+        "推車友善"
+      ],
+      "hours": "每日 07:00–21:00",
+      "admission": "免費入場",
+      "transit": "港鐵鑽石山站 C2 出口步行約 5 分鐘直達",
+      "parking": "荷里活廣場停車場（步行約 5 分鐘）或斧山道附近時租停車場",
+      "highlights": "鑽石山鬧市奇蹟！3.5 公頃仿唐代木建築園林，有打卡金閣「圓滿閣」、瀑布水車、巨型錦鯉池、石館同免費古建築模型展，環境極為安靜企理，推 BB 車慢行睇魚好治癒。",
+      "url": "https://www.nanliangarden.org/",
+      "sizeTier": "medium",
+      "sizeLabel": "中型古風園林 · 3.5 公頃（極清幽）",
+      "crowdLevel": "low",
+      "crowdNote": "園內規定保持安靜不可跑跳踩車，人流斯文清幽，啱帶幼兒散步睇魚影靚相",
+      "facilities": [
+        "金色圓滿閣＋朱紅木橋",
+        "錦鯉池＋水車瀑布",
+        "中國木結構建築館",
+        "松茶榭／龍門樓素食",
+        "推車無障礙步道",
+        "潔淨洗手間"
+      ],
+      "googleRating": 4.6,
+      "googleReviews": 12500,
+      "googleMapsQuery": "Nan Lian Garden 南蓮園池",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-nan-lian-garden-1.jpg",
+        "./place-photos/place-nan-lian-garden-2.jpg"
+      ],
+      "parentComments": [
+        "園林環境極清幽企理，推BB車全無障礙，小朋友睇巨型錦鯉同水車已經好開心。",
+        "留意園內唔准跑跳同踩單車，比較適合靜態散步打卡，唔係劇烈放電類型。",
+        "鑽石山站行五分鐘就到，泊荷里活廣場順便食飯用育嬰室，免費景點性價比極高。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-kowloon-walled-city-park",
+      "name": "九龍城 九龍寨城公園（法定古蹟＋十二生肖像＋免費展覽）",
+      "nameEn": "Kowloon Walled City Park",
+      "category": "park",
+      "district": "九龍城",
+      "region": "九龍",
+      "lat": 22.3322,
+      "lng": 114.1904,
+      "address": "九龍城東正道九龍寨城公園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "法定古蹟",
+        "十二生肖像",
+        "清靜園林",
+        "電影展覽"
+      ],
+      "hours": "每日 06:30–23:00（衙門展覽館 10:00–18:00，逢星期三休館）",
+      "admission": "免費入場",
+      "transit": "港鐵屯馬綫宋皇臺站 B3 出口步行約 6–8 分鐘直達",
+      "parking": "九龍城廣場停車場（步行約 3 分鐘）或賈炳達道公眾停車場",
+      "highlights": "3.1 公頃江南園林古蹟公園！小朋友最愛搵齊「十二生肖石像」、睇舊九龍寨城微縮銅像模型、行入法定古蹟「南門遺蹟」同「衙門」，旁邊連住賈炳達道公園單車練習場，九龍城食完泰國菜／甜品行埋超順路。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/kwcp/index.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型古蹟園林 · 3.1 公頃",
+      "crowdLevel": "medium",
+      "crowdNote": "地方開揚樹蔭多，平日好靜；週末參觀衙門展覽遊客較多，但園林散步完全唔逼",
+      "facilities": [
+        "十二生肖像廣場",
+        "九龍寨城微縮銅像",
+        "古蹟衙門免費展覽",
+        "小橋魚池園林",
+        "連賈炳達道遊樂場",
+        "公廁"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 9800,
+      "googleMapsQuery": "Kowloon Walled City Park 九龍寨城公園",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-kowloon-walled-city-park-1.jpg",
+        "./place-photos/place-kowloon-walled-city-park-2.jpg"
+      ],
+      "parentComments": [
+        "搵齊十二生肖石像同睇舊寨城微縮模型好吸引小朋友，行衙門免費展覽又長知識。",
+        "園內大樹濃蔭夏天行都算涼爽，平日好靜，週末遊客多但地方大唔會覺擠迫。",
+        "隔離連住賈炳達道公園可以繼續放電，玩完行去九龍城廣場泊車食甜品好順路。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-carpenter-road-park",
+      "name": "九龍城 賈炳達道公園（兒童單車練習場＋遊樂場）",
+      "nameEn": "Carpenter Road Park (Cycling Track & Playground)",
+      "category": "park",
+      "district": "九龍城",
+      "region": "九龍",
+      "lat": 22.3315,
+      "lng": 114.1878,
+      "address": "九龍城賈炳達道（九龍寨城公園及九龍城廣場旁）",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "單車練習場",
+        "平衡車",
+        "商場旁",
+        "推車友善"
+      ],
+      "hours": "每日 24 小時開放（單車場 07:00–23:00）",
+      "admission": "免費入場",
+      "transit": "港鐵宋皇臺站 B2／B3 出口步行約 7 分鐘；或樂富站 B 出口步行約 10 分鐘",
+      "parking": "九龍城廣場停車場（過馬路即達）或賈炳達道公眾停車場",
+      "highlights": "九龍城家長最愛帶小朋友學踩單車同平衡車嘅免費公園！設有寬敞環迴單車徑＋單車練習場、兒童遊樂場及多張長椅樹蔭，行兩步就係九龍城廣場及九龍寨城公園。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/crp/index.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型運動公園 · 單車練習場＋遊樂場",
+      "crowdLevel": "medium",
+      "crowdNote": "週末 15:00–18:00 學踩單車家庭較多，平日上午幾乎包場任踩",
+      "facilities": [
+        "免費單車徑及練習場",
+        "兒童遊樂場",
+        "籃球／足球場",
+        "鄰近九龍城廣場食肆",
+        "樹蔭長椅",
+        "公廁"
+      ],
+      "googleRating": 4.3,
+      "googleReviews": 1400,
+      "googleMapsQuery": "Carpenter Road Park 賈炳達道公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-carpenter-road-park-1.jpg",
+        "./place-photos/place-carpenter-road-park-2.jpg"
+      ],
+      "parentComments": [
+        "九龍城學踩單車同平衡車必去，環迴單車徑平坦安全，朝早去幾乎可以包場任踩。",
+        "週末下午三至六點學車小朋友較多，要睇緊幼童避免同快車碰撞，旁有長椅樹蔭。",
+        "過對面馬路就係九龍城廣場停車場同食肆，帶埋九龍寨城公園一齊行啱晒半日遊。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-butterfly-beach-park",
+      "name": "屯門 蝴蝶灣公園 ＆ 蝴蝶灣泳灘（沙灘＋大草地＋燒烤場）",
+      "nameEn": "Butterfly Beach Park & Beach (Tuen Mun)",
+      "category": "park",
+      "district": "屯門",
+      "region": "新界",
+      "lat": 22.3718,
+      "lng": 113.9598,
+      "address": "屯門龍門路蝴蝶灣公園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "沙灘玩沙",
+        "大型燒烤場",
+        "免費停車場",
+        "日落海景"
+      ],
+      "hours": "每日 24 小時開放",
+      "admission": "免費入場",
+      "transit": "輕鐵美樂站或蝴蝶站步行約 6–8 分鐘；港鐵屯門站轉乘 K52 港鐵巴士直達",
+      "parking": "蝴蝶灣公園設有大型免費公眾泊車位及龍門路咪錶位（週末中午較滿，早到超易泊）",
+      "highlights": "屯門區超闊落海濱公園＋全屯門最長沙灘！有兒童遊樂場、迷宮花園、大片草坪、逾 80 個免費海景燒烤爐、露營區同超靚屯赤日落景，仲有免費泊車，自駕家庭半日放電一流。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/bbp/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "超大型海濱公園 · 連長沙灘及 80+ 燒烤爐",
+      "crowdLevel": "medium",
+      "crowdNote": "地方極長極闊唔會迫；週末下午燒烤區較旺，平日同早上沙灘玩沙極寫意",
+      "facilities": [
+        "長幼沙泳灘",
+        "兒童遊樂場",
+        "80+ 海景免費燒烤爐",
+        "大草坪＋緩跑徑",
+        "沖身更衣室",
+        "免費公眾停車場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 3900,
+      "googleMapsQuery": "Butterfly Beach Park 蝴蝶灣公園 屯門",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-butterfly-beach-park-1.jpg",
+        "./place-photos/place-butterfly-beach-park-2.jpg"
+      ],
+      "parentComments": [
+        "有齊免費沙灘、迷宮花園、大草地同遊樂場，仲有免費泊車，自駕家庭半日放電一流。",
+        "週末中午過後免費停車場同燒烤區好爆，想輕鬆泊車玩沙建議十點半前到達。",
+        "沙灘旁有沖身同更衣室好方便，黃昏留低睇屯赤大橋日落景色好靚，記得帶蚊怕水。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand"
+      ]
+    },
+    {
+      "id": "place-gold-coast-promenade",
+      "name": "屯門 黃金海岸商場 ＆ 黃金泳灘（海濱大草坪＋480 米沙灘）",
+      "nameEn": "Hong Kong Gold Coast Piazza & Golden Beach",
+      "category": "mallpark",
+      "district": "屯門",
+      "region": "新界",
+      "lat": 22.3728,
+      "lng": 113.9922,
+      "address": "屯門青山公路青山灣段 1 號黃金海岸商場及黃金泳灘",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "商場海濱",
+        "度假感沙灘",
+        "大草坪",
+        "易泊車"
+      ],
+      "hours": "海濱長廊及泳灘 24 小時開放；商場 10:00–22:00",
+      "admission": "免費入場",
+      "transit": "港鐵屯門站乘 K51／K53 巴士或荃灣站乘 52X／61M 巴士至「黃金泳灘」下車步行 3 分鐘",
+      "parking": "黃金海岸商場大型停車場（約 $20–$24／小時，消費滿額免泊，車位充足）",
+      "highlights": "充滿南歐度假感嘅海濱商場＋全港首個人工幼沙泳灘（480 米長）！有 480 米海濱長廊、海豚廣場、大片草坪、親子海景餐廳及週末海濱市集，小朋友玩完沙即刻沖身行商場食飯。",
+      "url": "https://www.goldcoastpiazza.com.hk/",
+      "sizeTier": "large",
+      "sizeLabel": "大型度假感商場海濱 · 480 米泳灘＋草坪",
+      "crowdLevel": "medium",
+      "crowdNote": "空間開揚充滿度假感；週末海濱餐廳午市較旺，海濱草坪及沙灘散步好舒服",
+      "facilities": [
+        "480 米幼沙泳灘",
+        "海豚廣場＋海濱長廊",
+        "商場草坪",
+        "海景親子餐廳群",
+        "育嬰室及沖身設施",
+        "大型商場泊車"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 4600,
+      "googleMapsQuery": "Hong Kong Gold Coast Piazza Golden Beach 屯門黃金海岸",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-gold-coast-promenade-1.jpg",
+        "./place-photos/place-gold-coast-promenade-2.jpg"
+      ],
+      "parentComments": [
+        "四百八十米幼沙泳灘連住海濱長廊同大草坪，充滿度假感覺，小朋友玩沙玩到唔願走。",
+        "海濱親子餐廳週末午市好爆建議訂位，玩完沙有公眾沖身位即刻沖乾淨入商場食飯。",
+        "黃金海岸商場停車場夠大又易泊，消費免泊好抵，夏天防曬帳篷同替換衫褲不可少。"
+      ],
+      "playFunctions": [
+        "lawn",
+        "watersand"
+      ]
+    },
+    {
+      "id": "place-chai-wan-park",
+      "name": "柴灣公園（7.13 公頃大型公園＋模型船池＋3 大遊樂場）",
+      "nameEn": "Chai Wan Park",
+      "category": "park",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2662,
+      "lng": 114.2384,
+      "address": "柴灣翠灣街柴灣公園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "大型公園",
+        "模型船池",
+        "3組遊樂場",
+        "港鐵5分鐘"
+      ],
+      "hours": "每日 24 小時開放（部分球場 07:00–23:00）",
+      "admission": "免費入場",
+      "transit": "港鐵柴灣站 D 出口步行約 5 分鐘直達",
+      "parking": "新翠商場停車場或柴灣工業城一帶時租停車場（步行約 5–6 分鐘）",
+      "highlights": "港島東最大型社區公園之一（7.13 公頃）！設有大型模型船池、荷花池瀑布、山景觀景台及 3 組分齡兒童遊樂場，旁邊即係新翠商場及羅屋民俗館（免費古蹟），港島東放電高性價比選擇。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/cwp/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "大型公園 · 7.13 公頃（3 組遊樂場）",
+      "crowdLevel": "low",
+      "crowdNote": "港島東街坊公園，面積大而遊客少，平日及週末都算鬆動好行",
+      "facilities": [
+        "3 組分齡兒童遊樂場",
+        "模型船池",
+        "瀑布荷花池",
+        "山景觀景台",
+        "鄰近羅屋民俗館",
+        "公廁"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 2100,
+      "googleMapsQuery": "Chai Wan Park 柴灣公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-chai-wan-park-1.jpg",
+        "./place-photos/place-chai-wan-park-2.jpg"
+      ],
+      "parentComments": [
+        "港島東少有大型公園，有三組分齡遊樂場加模型船池，地方夠大週末都好鬆動。",
+        "樹蔭充足夏天唔算太曬，行完仲可以順便去旁邊免費羅屋民俗館打卡行下。",
+        "柴灣站行五分鐘就到，旁邊新翠商場有停車場同餐廳，街坊式輕鬆放電好選擇。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-aldrich-bay-park",
+      "name": "筲箕灣 愛秩序灣公園（漁村海盜船主題＋大水池）",
+      "nameEn": "Aldrich Bay Park (Shau Kei Wan)",
+      "category": "park",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2816,
+      "lng": 114.2292,
+      "address": "筲箕灣愛禮街愛秩序灣公園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "漁村主題",
+        "兒童遊樂場",
+        "人少清幽",
+        "港鐵6分鐘"
+      ],
+      "hours": "每日 06:30–23:00",
+      "admission": "免費入場",
+      "transit": "港鐵筲箕灣站 B1／D1 出口步行約 6 分鐘直達",
+      "parking": "愛東商場停車場或愛秩序灣綜合大樓附近咪錶（步行約 3–5 分鐘）",
+      "highlights": "以舊筲箕灣漁村歷史為主題嘅 2.2 公頃特色公園！中央有大水池、漁船及棚屋擺設、兒童遊樂場、緩跑徑及香草園，行完仲可以去筲箕灣東大街掃小食。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/abp/index.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型主題公園 · 2.2 公頃漁村園林",
+      "crowdLevel": "low",
+      "crowdNote": "環境清幽整潔、遊人唔多，係港島東避開鬧市帶幼兒放電嘅好地方",
+      "facilities": [
+        "漁村棚屋主題水池",
+        "兒童遊樂場",
+        "緩跑徑",
+        "香草園",
+        "鄰近東大街美食",
+        "公廁"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 1500,
+      "googleMapsQuery": "Aldrich Bay Park 愛秩序灣公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-aldrich-bay-park-1.jpg",
+        "./place-photos/place-aldrich-bay-park-2.jpg"
+      ],
+      "parentComments": [
+        "以舊漁村同漁船水池做主題幾有特色，環境乾淨靜局，啱2至6歲幼兒放電散步。",
+        "人流比維園同大型公園少好多，唔使排隊等滑梯，但遊樂設施規模屬中小型。",
+        "玩完行六分鐘去筲箕灣東大街掃魚蛋同雞蛋仔超正，搭港鐵去亦好方便。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-north-district-park",
+      "name": "上水／粉嶺 北區公園（8.6 公頃清式園林＋多組遊樂場）",
+      "nameEn": "North District Park (Sheung Shui / Fanling)",
+      "category": "park",
+      "district": "粉嶺／上水",
+      "region": "新界",
+      "lat": 22.4978,
+      "lng": 114.1362,
+      "address": "上水馬會道北區公園",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "大型公園",
+        "清式園林",
+        "滾軸溜冰場",
+        "推車友善"
+      ],
+      "hours": "每日 06:00–23:00",
+      "admission": "免費入場",
+      "transit": "港鐵上水站 B2 出口或粉嶺站 C 出口步行約 10 分鐘",
+      "parking": "北區公園旁馬會道咪錶位或上水廣場／天平商場停車場（步行約 6–8 分鐘）",
+      "highlights": "北區最大型 8.6 公頃清代揚州式園林公園！設有人工湖瀑布、多組兒童遊樂場、滾軸溜冰場、露天劇場及石卵路足健徑，綠蔭極多，係粉嶺／上水家庭週末放電主場。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/ndp/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "大型園林公園 · 8.6 公頃",
+      "crowdLevel": "medium",
+      "crowdNote": "地方闊落樹蔭多唔覺逼，平日早上極靜，週末家庭野餐及玩遊樂場氣氛熱鬧",
+      "facilities": [
+        "多組兒童遊樂場",
+        "滾軸溜冰場",
+        "清式人工湖瀑布",
+        "露天劇場",
+        "樹蔭緩跑徑",
+        "公廁"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 3200,
+      "googleMapsQuery": "North District Park 北區公園 上水",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-north-district-park-1.jpg",
+        "./place-photos/place-north-district-park-2.jpg"
+      ],
+      "parentComments": [
+        "面積好廣闊又有清式人工湖同瀑布，大樹遮蔭多，週末一家大細野餐放風好舒服。",
+        "有多組兒童遊樂場同滾軸溜冰場，分散人流唔會迫，啱晒粉嶺上水街坊半日遊。",
+        "上水站行過去約十分鐘，馬會道咪錶位週末較緊張，泊上水廣場行過去較穩陣。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-tsing-yi-northeast-park",
+      "name": "青衣東北公園（海濱單車徑＋兒童單車區＋兩大遊樂場）",
+      "nameEn": "Tsing Yi Northeast Park",
+      "category": "park",
+      "district": "青衣",
+      "region": "新界",
+      "lat": 22.3622,
+      "lng": 114.0978,
+      "address": "青衣担杆山路 10 號",
+      "isFree": true,
+      "isIndoor": false,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "海濱單車徑",
+        "兒童單車區",
+        "公眾停車場",
+        "大型公園"
+      ],
+      "hours": "每日 05:30–23:30",
+      "admission": "免費入場（設有單車租借亭）",
+      "transit": "港鐵青衣站轉乘 409／409K 小巴或步行約 15 分鐘沿青衣海濱長廊直達",
+      "parking": "公園附設收費公眾停車場（約 30+ 車位，平價方便，假日中午後較滿）",
+      "highlights": "佔地 5.8 公頃嘅青衣海濱運動公園！面向荃灣海景，設有海濱單車徑（園內可租家庭／兒童單車）、專屬兒童單車練習區、兩組大型兒童遊樂場及滑板場，放電一整日都唔會悶。",
+      "url": "https://www.lcsd.gov.hk/tc/parks/tynep/index.html",
+      "sizeTier": "large",
+      "sizeLabel": "大型海濱公園 · 5.8 公頃（連單車租借）",
+      "crowdLevel": "medium",
+      "crowdNote": "空間闊落唔算迫，週末下午海濱踩單車及租家庭車家庭較多，早上到最易泊車",
+      "facilities": [
+        "海濱單車徑（設租車亭）",
+        "兒童單車練習區",
+        "2 組分齡兒童遊樂場",
+        "滑板場",
+        "海景長廊",
+        "公眾停車場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 2600,
+      "googleMapsQuery": "Tsing Yi Northeast Park 青衣東北公園",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tsing-yi-northeast-park-1.jpg",
+        "./place-photos/place-tsing-yi-northeast-park-2.jpg"
+      ],
+      "parentComments": [
+        "海濱單車徑對住荃灣海景好開揚，設有兒童單車區同租車亭，啱晒初學踩單車。",
+        "兩組遊樂場加滑板場夠玩大半日，公園附設停車場收費平，但週末中午後易爆滿。",
+        "海旁風大舒服但少遮太陽位，夏天建議下午四點後去踩車，記得帶防曬同飲品。"
+      ],
+      "playFunctions": [
+        "cycling"
+      ]
+    },
+    {
+      "id": "place-tsing-yi-sw-playroom",
+      "name": "青衣西南體育館 免費兒童遊戲室（全港最大級 350 ㎡ 海洋海盜船）",
+      "nameEn": "Tsing Yi Southwest Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "青衣",
+      "region": "新界",
+      "lat": 22.3456,
+      "lng": 114.1018,
+      "address": "青衣涌美路 70 號青衣西南康體大樓 2 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "350㎡特大",
+        "海洋海盜船"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘派籌；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，大人細路均須著襪）",
+      "transit": "港鐵青衣站轉乘九巴 249M 或 88A 小巴至長康邨／涌美路步行約 3 分鐘",
+      "parking": "長康商場或青衣西南一帶公眾咪錶車位（步行約 3–5 分鐘）",
+      "highlights": "全港面積數一數二大（約 350 平方米）嘅康文署免費室內兒童遊戲室！落地大玻璃採光極靚，以「海洋世界＋海盜船」為主題，有高低軟墊小丘、燈塔滑梯同船型攀爬網，落雨酷熱放電神級選擇。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "large",
+      "sizeLabel": "特大型免費遊戲室 · 350 ㎡（海洋海盜船）",
+      "crowdLevel": "high",
+      "crowdNote": "全港超搶手免費室內場！週末及雨天須提早 30 分鐘排隊攞籌，平日上午輕鬆入節",
+      "facilities": [
+        "全免冷氣室內",
+        "海盜船攀爬網",
+        "燈塔滑梯＋軟墊丘",
+        "落地玻璃採光",
+        "育嬰室及洗手間",
+        "須著襪進場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 820,
+      "googleMapsQuery": "Tsing Yi Southwest Sports Centre 青衣西南體育館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-tsing-yi-sw-playroom-1.jpg",
+        "./place-photos/place-tsing-yi-sw-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "全港最大級三百五十平方米海洋海盜船主題，免費任玩仲有攀爬區，小朋友玩到癲。",
+        "極度搶手，假日建議開節前至少半個鐘到場排隊拎籌，大人細路都要著襪入場。",
+        "留意每月第二及第四個星期一朝早保養，同棟有暖水泳池同自修空間，育嬰室好新淨。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-po-wing-road-playroom",
+      "name": "上水 保榮路體育館 免費兒童遊戲室（全港最大級 370 ㎡ 太空主題）",
+      "nameEn": "Po Wing Road Sports Centre Free Playroom (Sheung Shui)",
+      "category": "indoor",
+      "district": "粉嶺／上水",
+      "region": "新界",
+      "lat": 22.4958,
+      "lng": 114.1318,
+      "address": "上水百和路 19 號保榮路體育館地下",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "370㎡全港最大級",
+        "太空主題"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘派籌；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵上水站 A3／B2 出口步行約 10 分鐘，或乘 270A／273B 巴士至保榮路體育館站即達",
+      "parking": "保榮路體育館附設收費公眾停車場（車位方便）或上水中心停車場",
+      "highlights": "全港面積最大級（約 370 平方米）免費室內兒童遊戲室！以「小小世界／太空歷險」為主題，有超闊軟墊跑跳空間、太空艙滑梯、攀爬小屋，北區落雨天必去放電王者。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "large",
+      "sizeLabel": "特大型免費遊戲室 · 370 ㎡（全港最大級）",
+      "crowdLevel": "high",
+      "crowdNote": "假日及雨天每節前 20–30 分鐘派籌易滿，平日上午人流輕鬆好多",
+      "facilities": [
+        "全免冷氣室內",
+        "370 ㎡ 超闊空間",
+        "太空歷險滑梯攀爬",
+        "幼兒安全軟墊",
+        "育嬰室",
+        "附設停車場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 680,
+      "googleMapsQuery": "Po Wing Road Sports Centre 保榮路體育館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-po-wing-road-playroom-1.jpg"
+      ],
+      "parentComments": [
+        "全港數一數二大嘅三百七十平方米太空主題遊戲室，有巨型火箭滑梯，北區必去。",
+        "每節四十五分鐘免費派籌，假日人流好旺建議早三十分鐘排隊，入場必須著襪。",
+        "留意每月第一及第三個星期一朝早係保養日，場內育嬰室同泊 BB 車位都好充足。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-ma-on-shan-playroom",
+      "name": "馬鞍山體育館 免費兒童遊戲室（310 ㎡ 超人氣童話森林主題）",
+      "nameEn": "Ma On Shan Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "沙田",
+      "region": "新界",
+      "lat": 22.4242,
+      "lng": 114.2312,
+      "address": "沙田馬鞍山鞍駿街 14 號（馬鞍山公園及 MOSTown 旁）",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "310㎡童話森林",
+        "港鐵5分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘派籌；每月第二及第四個星期二 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵馬鞍山站 A 出口穿過馬鞍山廣場步行約 5 分鐘直達",
+      "parking": "MOSTown 新港城中心或馬鞍山廣場停車場（步行 3–5 分鐘）",
+      "highlights": "沙田／馬鞍山超人氣 310 平方米免費室內遊戲室！以童話森林與蘑菇樹屋為主題，色彩繽紛有城堡滑梯、軟墊攀爬及益智牆，好天仲可以順手玩埋隔離馬鞍山公園。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "large",
+      "sizeLabel": "大型免費遊戲室 · 310 ㎡（童話森林）",
+      "crowdLevel": "high",
+      "crowdNote": "全沙田最搶手免費遊戲室之一，週末及雨天須提早 30 分鐘排隊攞籌",
+      "facilities": [
+        "全免冷氣室內",
+        "童話城堡滑梯",
+        "軟墊攀爬區",
+        "鄰近馬鞍山公園及商場",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 910,
+      "googleMapsQuery": "Ma On Shan Sports Centre 馬鞍山體育館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-ma-on-shan-playroom-1.jpg",
+        "./place-photos/place-ma-on-shan-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "三百一十平方米童話森林主題超夢幻，免費場嚟講設施非常豐富，馬鞍山媽媽一致大讚。",
+        "週末超級搶手，開節前四十五分鐘就要去排隊拎籌，記得大人小朋友都要著襪。",
+        "留意每月第二及第四個星期二朝早保養，鄰近海濱長廊同商場，玩完食嘢好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-hang-hau-playroom",
+      "name": "坑口體育館 免費兒童遊戲室（226 ㎡ 奇妙水世界主題）",
+      "nameEn": "Hang Hau Sports Centre Free Playroom (Tseung Kwan O)",
+      "category": "indoor",
+      "district": "將軍澳",
+      "region": "新界",
+      "lat": 22.3176,
+      "lng": 114.2686,
+      "address": "將軍澳培成路 38 號西貢將軍澳政府綜合大樓 2 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "海洋主題",
+        "港鐵3分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵坑口站 B2 出口步行約 3–4 分鐘直達",
+      "parking": "東港城、連理街或蔚藍灣畔停車場（步行 3–5 分鐘）",
+      "highlights": "將軍澳區新淨好玩嘅 226 平方米免費室內遊戲室！「奇妙水世界」海洋主題配軟墊攀爬船、滑梯同互動牆，行去隔離仲係坑口文曲里公園同東港城商場，雨天晴天都百搭。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 226 ㎡（水世界主題）",
+      "crowdLevel": "high",
+      "crowdNote": "調景嶺以外將軍澳第二個熱門免費室內場，週末提早 20–30 分鐘拎籌較穩陣",
+      "facilities": [
+        "全免冷氣室內",
+        "奇妙水世界軟墊區",
+        "攀爬滑梯",
+        "鄰近東港城食肆",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 520,
+      "googleMapsQuery": "Hang Hau Sports Centre 坑口體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-hang-hau-playroom-1.jpg",
+        "./place-photos/place-hang-hau-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "二百二十六平方米奇妙水世界主題夠色彩繽紛，免費入場又多軟墊，好啱幼兒爬行。",
+        "坑口站行過去唔使十分鐘，每節四十五分鐘派籌，記得帶襪同留意星期一保養日。",
+        "同大樓有將軍澳政府合署設施，附近東港城同連理街食肆林立，帶細路補給超方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-sham-shui-po-playroom",
+      "name": "深水埗體育館 免費兒童遊戲室（新淨漁村碼頭主題）",
+      "nameEn": "Sham Shui Po Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍",
+      "lat": 22.3324,
+      "lng": 114.1565,
+      "address": "深水埗深旺道 38 號深水埗康樂文化大樓 2 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "新淨場館",
+        "碼頭主題",
+        "鄰近圖書館"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵南昌站 A1 出口步行約 6 分鐘，或長沙灣站 A1 出口步行約 8 分鐘",
+      "parking": "V Walk 停車場（步行約 6 分鐘）或深旺道一帶商場泊車",
+      "highlights": "深水埗康樂文化大樓內新淨企理嘅免費冷氣兒童遊戲室！以舊深水埗碼頭為主題，同棟仲有全新深水埗公共圖書館（超靚兒童館），落雨一日睇書＋放電一條龍搞掂！",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型新淨免費遊戲室 · 同棟連新圖書館",
+      "crowdLevel": "high",
+      "crowdNote": "場館極新淨人氣高，週末提早 20–30 分鐘派籌；等入場時可以先落新圖書館睇繪本",
+      "facilities": [
+        "全免冷氣室內",
+        "漁村碼頭主題遊具",
+        "同棟連全新兒童圖書館",
+        "育嬰室",
+        "鄰近 V Walk",
+        "須著襪進場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 390,
+      "googleMapsQuery": "Sham Shui Po Sports Centre 深水埗體育館",
+      "starTier": 5,
+      "images": [
+        "./place-photos/place-sham-shui-po-playroom-1.jpg",
+        "./place-photos/place-sham-shui-po-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "近年新落成非常新淨，漁村碼頭主題設計有特色，軟墊同攀爬架乾淨度贏晒舊場。",
+        "每節四十五分鐘免費派籌，大人細路都要著襪，留意每月第二及第四個星期一保養。",
+        "同棟有深水埗公共圖書館同全新育嬰室，南昌站或長沙灣站行過去都算就腳。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-lai-chi-kok-playroom",
+      "name": "荔枝角公園體育館 免費兒童遊戲室（森林動物主題＋嶺南之風旁）",
+      "nameEn": "Lai Chi Kok Park Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍",
+      "lat": 22.3396,
+      "lng": 114.1394,
+      "address": "美孚荔灣道 1 號荔枝角公園體育館（港鐵美孚站旁）",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "港鐵3分鐘",
+        "森林動物",
+        "連嶺南之風"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵美孚站 C1／D 出口步行約 3 分鐘直達",
+      "parking": "美孚新邨萬事達廣場時租停車場或荔枝角公園泳池旁咪錶",
+      "highlights": "美孚站出閘 3 分鐘即達嘅免費室內冷氣遊戲室！森林動物軟墊佈置啱 1–6 歲放電，隔離就係超大嘅荔枝角公園、嶺南之風園林同戶外兒童遊樂場，好天雨天都方便。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 美孚站 3 分鐘",
+      "crowdLevel": "medium",
+      "crowdNote": "相比深水埗新館人潮溫和少少，平日上午好易即入，週末宜提早 15–20 分鐘排隊",
+      "facilities": [
+        "全免冷氣室內",
+        "動物森林軟墊遊具",
+        "美孚站 3 分鐘",
+        "旁連嶺南之風及戶外公園",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.3,
+      "googleReviews": 460,
+      "googleMapsQuery": "Lai Chi Kok Park Sports Centre 荔枝角公園體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-lai-chi-kok-playroom-1.jpg"
+      ],
+      "parentComments": [
+        "森林動物主題親切溫馨，規模適中好睇實幼兒，美孚站行五分鐘就到落雨好救星。",
+        "每節四十五分鐘先到先得或派籌，大人細路記得著襪，留意每月第一及第三星期一保養。",
+        "隔離就係嶺南之風同荔枝角公園，天氣好可以室內放電完再出去公園散步餵龜。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-hk-park-playroom",
+      "name": "香港公園體育館 免費兒童遊戲室（金鐘市中心冷氣救星）",
+      "nameEn": "Hong Kong Park Sports Centre Free Playroom (Admiralty)",
+      "category": "indoor",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2764,
+      "lng": 114.1604,
+      "address": "中環紅棉路 29 號香港公園體育館",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "中西區",
+        "連香港公園"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵金鐘站 C1 出口經太古廣場步行約 6 分鐘直達",
+      "parking": "太古廣場停車場或紅棉路／花園道停車場",
+      "highlights": "中西區最方便嘅免費冷氣室內遊戲室！行香港公園或者去金鐘食飯突然落大雨／太曬，行入嚟免費嘆冷氣玩軟墊滑梯 45 分鐘，細路開心大人叉電。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "compact",
+      "sizeLabel": "中小型免費遊戲室 · 金鐘市中心冷氣點",
+      "crowdLevel": "medium",
+      "crowdNote": "平日清靜好易入；週末及雨天較多家庭，建議提前 15–20 分鐘排隊",
+      "facilities": [
+        "全免冷氣室內",
+        "軟墊滑梯及積木區",
+        "連香港公園及觀鳥園",
+        "鄰近太古廣場育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 410,
+      "googleMapsQuery": "Hong Kong Park Sports Centre 香港公園體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-hk-park-playroom-1.jpg",
+        "./place-photos/place-hk-park-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "金鐘市中心超難得免費冷氣放電點，行完香港公園戶外遊樂場入嚟歎冷氣一流。",
+        "空間唔算超大但勝在地點無敵，假日容易滿額要早啲到，大人細路必須著襪入場。",
+        "留意每月第二及第四個星期一朝早保養，金鐘太古廣場行過去約八分鐘推車方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-island-east-playroom",
+      "name": "港島東體育館 免費兒童遊戲室（西灣河森林主題＋泳池旁）",
+      "nameEn": "Island East Sports Centre Free Playroom (Sai Wan Ho)",
+      "category": "indoor",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2836,
+      "lng": 114.2225,
+      "address": "西灣河鯉景道 52 號港島東體育館",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "落雨首選",
+        "港島東",
+        "蘇豪東旁"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵西灣河站 A 出口步行約 5 分鐘直達",
+      "parking": "嘉亨灣或鯉景灣（蘇豪東）停車場（步行約 3–4 分鐘）",
+      "highlights": "港島東人氣免費室內兒童遊戲室！森林動物主題配軟墊攀爬區，隔離就係鯉景灣蘇豪東海濱餐廳群同海濱公園，落雨日放電兼嘆海景 Lunch 好寫意。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 港島東西灣河",
+      "crowdLevel": "medium",
+      "crowdNote": "平日鬆動；週末雨天較多人須提前 15–20 分鐘排隊，玩完行出鯉景灣食飯超方便",
+      "facilities": [
+        "全免冷氣室內",
+        "森林主題軟墊攀爬",
+        "同館設室內恆溫泳池",
+        "鄰近蘇豪東海濱食肆",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 530,
+      "googleMapsQuery": "Island East Sports Centre 港島東體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-island-east-playroom-1.jpg",
+        "./place-photos/place-island-east-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "西灣河森林主題好可愛，軟墊滑梯啱晒二至六歲小朋友，平日嚟玩人少好舒服。",
+        "每節四十五分鐘免費入場，記得大人小朋友都要著襪，每月第一、三個星期一朝早保養。",
+        "西灣河站行五分鐘就到，同場有室內泳池，附近太安樓同蘇豪東搵食超多選擇。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-ap-lei-chau-playroom",
+      "name": "鴨脷洲體育館 免費兒童遊戲室（港島南漁村海洋主題）",
+      "nameEn": "Ap Lei Chau Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.244,
+      "lng": 114.1552,
+      "address": "鴨脷洲洪聖街 8 號鴨脷洲市政大廈 1 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": false,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "港島南",
+        "海洋漁村主題",
+        "港鐵5分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵利東站 A1 出口步行約 5 分鐘直達",
+      "parking": "鴨脷洲大街附近車位較少，建議乘南港島綫至利東站",
+      "highlights": "南區最受歡迎免費冷氣兒童遊戲室！海洋漁村佈置有滑梯、爬架同軟墊，同棟仲有公共圖書館，行出門口即係鴨脷洲公園海濱長廊，南區家庭必收。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 南區海洋主題",
+      "crowdLevel": "low",
+      "crowdNote": "相比九龍及新界大型遊戲室易排好多！平日經常唔使等直入",
+      "facilities": [
+        "全免冷氣室內",
+        "漁村海洋主題滑梯",
+        "同棟設公共圖書館",
+        "門外即鴨脷洲海濱公園",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.3,
+      "googleReviews": 310,
+      "googleMapsQuery": "Ap Lei Chau Sports Centre 鴨脷洲體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-ap-lei-chau-playroom-1.jpg"
+      ],
+      "parentComments": [
+        "港島南漁村海洋主題夠本地特色，人流比市區大場少啲，假日相對容易拎到籌。",
+        "利東站行過去只需幾分鐘，大人細路都要著襪，留意每月第二、四個星期一朝早保養。",
+        "市政大廈樓下有街市熟食中心同圖書館，帶小朋友放電完順便食午餐好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-kowloon-park-playroom",
+      "name": "九龍公園體育館 免費兒童遊戲室（尖沙咀站 2 分鐘落雨救星）",
+      "nameEn": "Kowloon Park Sports Centre Free Playroom (Tsim Sha Tsui)",
+      "category": "indoor",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍",
+      "lat": 22.3016,
+      "lng": 114.1695,
+      "address": "尖沙咀柯士甸道 22 號九龍公園體育館",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "尖沙咀",
+        "落雨救星",
+        "港鐵2分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵尖沙咀站 A1 出口穿過九龍公園步行約 3–4 分鐘",
+      "parking": "海港城、美麗華廣場或中港城停車場（步行約 5 分鐘）",
+      "highlights": "尖沙咀核心地帶唯一康文署免費室內兒童遊戲室！行海港城／九龍公園睇完紅鶴如果突然落雨或者太熱，即刻閃入嚟免費冷氣放電 45 分鐘。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "compact",
+      "sizeLabel": "中小型免費遊戲室 · 尖沙咀市中心",
+      "crowdLevel": "medium",
+      "crowdNote": "地點超方便，假日及雨天較多人，宜提早 15 分鐘到櫃檯登記排隊",
+      "facilities": [
+        "全免冷氣室內",
+        "幼兒軟墊遊具",
+        "連九龍公園紅鶴鳥湖",
+        "鄰近尖沙咀商場食肆",
+        "須著襪進場"
+      ],
+      "googleRating": 4.3,
+      "googleReviews": 520,
+      "googleMapsQuery": "Kowloon Park Sports Centre 九龍公園體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-kowloon-park-playroom-1.jpg",
+        "./place-photos/place-kowloon-park-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "尖沙咀站行兩分鐘即到，行街行到攰或者突然落大雨嘅免費冷氣救星，位置無得輸。",
+        "場地偏小巧但五臟俱全，假日好易爆滿要提早排隊，入場大人細路一定要著襪。",
+        "留意每月第一及第三個星期一朝早保養，出面就係九龍公園睇紅鶴同泳池好充實。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-po-kong-village-playroom",
+      "name": "蒲崗村道體育館 免費兒童遊戲室（黃大仙區冷氣放電）",
+      "nameEn": "Po Kong Village Road Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "黃大仙",
+      "region": "九龍",
+      "lat": 22.3456,
+      "lng": 114.2036,
+      "address": "黃大仙慈雲山道 120 號蒲崗村道體育館",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "黃大仙",
+        "落雨首選",
+        "單車公園旁"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵黃大仙站或鑽石山站轉乘 33M／37M 小巴至蒲崗村道體育館即達",
+      "parking": "蒲崗村道公園公眾停車場（步行 2 分鐘）或慈雲山中心停車場",
+      "highlights": "黃大仙區高質免費冷氣兒童遊戲室！場內乾淨寬敞，行過馬路就係蒲崗村道單車公園，晴天踩車、雨天入遊戲室完美無縫切換。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 連蒲崗村道單車公園",
+      "crowdLevel": "low",
+      "crowdNote": "比市區商場附近體育館少人得多，平日輕鬆即玩，週末亦好少大排長龍",
+      "facilities": [
+        "全免冷氣室內",
+        "軟墊攀爬及滑梯",
+        "對面即單車公園",
+        "育嬰室",
+        "鄰近公眾停車場",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 340,
+      "googleMapsQuery": "Po Kong Village Road Sports Centre 蒲崗村道體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-po-kong-village-playroom-1.jpg"
+      ],
+      "parentComments": [
+        "黃大仙區好實用嘅免費室內放電點，冷氣夠凍空間整潔，平日下晝嚟玩唔算迫。",
+        "每節四十五分鐘入場必須著襪，留意每月第一及第三個星期一朝早係例行保養時段。",
+        "鑽石山或慈雲山搭車好快到，體育館門外有泊車位，附近亦有公園可以順便行下。"
+      ],
+      "playFunctions": [
+        "cycling",
+        "slides"
+      ]
+    },
+    {
+      "id": "place-siu-lun-playroom",
+      "name": "屯門 兆麟體育館 免費兒童遊戲室（海洋世界主題＋輕鐵 2 分鐘）",
+      "nameEn": "Siu Lun Sports Centre Free Playroom (Tuen Mun)",
+      "category": "indoor",
+      "district": "屯門",
+      "region": "新界",
+      "lat": 22.3845,
+      "lng": 113.9788,
+      "address": "屯門兆麟街 19 號屯門兆麟政府綜合大樓 2 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": false,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "屯門新館",
+        "海洋主題",
+        "落雨首選"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘派籌；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "輕鐵「兆麟站」步行約 2 分鐘即達；或由港鐵屯門站轉乘輕鐵 505／507 僅 3 個站",
+      "parking": "兆麟綜合大樓附近安定／友愛商場停車場或兆麟街公眾咪錶",
+      "highlights": "屯門區新淨企理嘅免費冷氣兒童遊戲室！以繽紛海洋世界為主題，設多款攀爬軟墊、小滑梯及互動牆，係屯門公園玩完落雨或者酷熱天最佳室內後備。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型新淨免費遊戲室 · 屯門海洋主題",
+      "crowdLevel": "medium",
+      "crowdNote": "屯門區人氣雨天放電場，週末提早 20 分鐘拎籌較穩陣，平日輕鬆入節",
+      "facilities": [
+        "全免冷氣室內",
+        "海洋主題攀爬軟墊",
+        "同棟設多項康體設施",
+        "育嬰室",
+        "輕鐵 2 分鐘",
+        "須著襪進場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 380,
+      "googleMapsQuery": "Siu Lun Sports Centre 兆麟體育館 屯門",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-siu-lun-playroom-1.jpg",
+        "./place-photos/place-siu-lun-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "屯門新淨免費遊戲室，海洋太空造型好吸引小朋友，有火箭滑梯同攀爬設施好放電。",
+        "輕鐵兆麟站行兩分鐘就到，假日要早半個鐘排籌，大人細路都要著襪先入得場。",
+        "留意每月第二及第四個星期一朝早保養，大樓內育嬰室企理又闊落，推 BB 車好方便。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-tsuen-wan-sports-playroom",
+      "name": "荃灣體育館 免費兒童遊戲室（荃灣西海洋主題＋海之戀旁）",
+      "nameEn": "Tsuen Wan Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "荃灣",
+      "region": "新界",
+      "lat": 22.3688,
+      "lng": 114.1112,
+      "address": "荃灣永順街 53 號荃灣體育館 1 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "荃灣西",
+        "海洋主題",
+        "港鐵5分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘派籌；每月第二及第四個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵荃灣西站 D 出口步行約 5 分鐘直達",
+      "parking": "海之戀商場、如心廣場或荃灣廣場停車場（步行 5–7 分鐘）",
+      "highlights": "荃灣西新淨高樓底免費室內遊戲室！海洋與海濱設計感強，行去隔離即係荃灣公園、荃灣廣場空中樂園同海之戀商場，落雨天零難度即時轉場！",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型新淨免費遊戲室 · 荃灣西站 5 分鐘",
+      "crowdLevel": "high",
+      "crowdNote": "荃灣西親子集中地，週末及雨天經常滿籌，建議提前 25 分鐘排隊",
+      "facilities": [
+        "全免冷氣室內",
+        "海洋主題攀爬滑梯",
+        "旁連荃灣公園及大商場",
+        "育嬰室",
+        "港鐵 5 分鐘",
+        "須著襪進場"
+      ],
+      "googleRating": 4.5,
+      "googleReviews": 620,
+      "googleMapsQuery": "Tsuen Wan Sports Centre 荃灣體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tsuen-wan-sports-playroom-1.jpg",
+        "./place-photos/place-tsuen-wan-sports-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "荃灣西海洋主題設計好靚又新淨，落地大玻璃採光充足，係新界西超人氣免費場。",
+        "假日非常搶手要開節前早三十分鐘排籌，記得帶襪，留意每月第二、四星期一朝早保養。",
+        "正對海之戀商場同荃灣公園，玩完遊戲室過對面食飯行街或者海旁踩單車一流。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
+    },
+    {
+      "id": "place-tung-chung-playroom",
+      "name": "東涌文東路體育館 免費兒童遊戲室（東薈城旁落雨放電）",
+      "nameEn": "Tung Chung Man Tung Road Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "離島",
+      "region": "新界",
+      "lat": 22.2908,
+      "lng": 113.9445,
+      "address": "大嶼山東涌文東路 39 號東涌市政大樓 1 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "東涌",
+        "東薈城旁",
+        "港鐵6分鐘"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵東涌站 C 出口穿過東薈城步行約 6 分鐘直達",
+      "parking": "東薈城名店倉大型停車場（步行 5 分鐘）或文東路附近泊車位",
+      "highlights": "離島東涌區最方便免費室內遊戲室！同棟有東涌公共圖書館、門外即係文東路公園，去東薈城 Outlet 行街食飯或者搭完昂坪 360 順便畀小朋友嘆冷氣放電超正。",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 東涌市政大樓",
+      "crowdLevel": "low",
+      "crowdNote": "人流明顯比市區體育館鬆動好多！平日基本上隨到隨玩",
+      "facilities": [
+        "全免冷氣室內",
+        "軟墊攀爬遊樂區",
+        "同棟設東涌公共圖書館",
+        "鄰近東薈城名店倉",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 430,
+      "googleMapsQuery": "Tung Chung Man Tung Road Sports Centre 東涌文東路體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tung-chung-playroom-1.jpg"
+      ],
+      "parentComments": [
+        "東薈城行過去大約五分鐘，去完昂坪或者行 Outlet 前後帶小朋友免費放電一流。",
+        "地方整潔冷氣夠凍，每節四十五分鐘記得著襪入場，留意每月第一、三星期一朝早保養。",
+        "同棟有東涌公共圖書館，排隊等下一節或者玩完可以帶小朋友上樓睇故事書。"
+      ],
+      "playFunctions": []
+    },
+    {
+      "id": "place-tai-po-hui-playroom",
+      "name": "大埔墟體育館 免費兒童遊戲室（大埔熟食中心同棟一條龍）",
+      "nameEn": "Tai Po Hui Sports Centre Free Playroom",
+      "category": "indoor",
+      "district": "大埔",
+      "region": "新界",
+      "lat": 22.4454,
+      "lng": 114.1674,
+      "address": "大埔鄉事會街 8 號大埔綜合大樓 6 樓",
+      "isFree": true,
+      "isIndoor": true,
+      "mtrDirect": true,
+      "easyParking": true,
+      "tags": [
+        "免費",
+        "室內冷氣",
+        "大埔",
+        "熟食中心同棟",
+        "落雨首選"
+      ],
+      "hours": "每日 08:30–20:30（每節 45 分鐘；每月第一及第三個星期一 07:00–13:00 保養）",
+      "admission": "免費入場（4–9 歲身高 ≤142cm，4 歲以下須家長陪同，須著襪）",
+      "transit": "港鐵大埔墟站 A2 出口步行約 8 分鐘直達大埔綜合大樓",
+      "parking": "寶鄉街／鄉事會街公眾停車場或新達廣場停車場（步行 6–8 分鐘）",
+      "highlights": "大埔區超高便利度免費室內遊戲室！樓下 2 樓就係全港最出名嘅大埔墟熟食中心，食完豬扒麵／滑蛋飯直接搭𨋢上 6 樓嘆冷氣免費放電，行去香港鐵路博物館亦只需 5 分鐘！",
+      "url": "https://www.lcsd.gov.hk/tc/facilities/facilitieslist/childrenplayroom.html",
+      "sizeTier": "medium",
+      "sizeLabel": "中型免費遊戲室 · 大埔綜合大樓 6 樓",
+      "crowdLevel": "medium",
+      "crowdNote": "週末午市熟食中心人多，建議先上 6 樓攞遊戲室籌再落樓食飯最慳時間",
+      "facilities": [
+        "全免冷氣室內",
+        "軟墊攀爬及滑梯",
+        "樓下即大埔墟熟食中心",
+        "鄰近鐵路博物館",
+        "育嬰室",
+        "須著襪進場"
+      ],
+      "googleRating": 4.4,
+      "googleReviews": 410,
+      "googleMapsQuery": "Tai Po Hui Sports Centre 大埔墟體育館",
+      "starTier": 4,
+      "images": [
+        "./place-photos/place-tai-po-hui-playroom-1.jpg",
+        "./place-photos/place-tai-po-hui-playroom-2.jpg"
+      ],
+      "parentComments": [
+        "大埔綜合大樓同棟有熟食中心同圖書館，玩完四十五分鐘即刻落去醫肚一條龍超方便。",
+        "場地免費又有冷氣，軟墊設施適合學行寶寶至幼童，大人細路記得一定要著襪入場。",
+        "留意每月第一及第三個星期一朝早係保養日，大埔墟站行過去大約八分鐘平路好推車。"
+      ],
+      "playFunctions": [
+        "slides"
+      ]
     }
   ]
 }
