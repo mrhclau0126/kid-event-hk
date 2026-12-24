@@ -63,7 +63,7 @@
   ],
   "headers": [
     {
-      "source": "/(index.html|version.json|app.js|styles.css|parser.js|events-data.js|events-data.json|events-guides.json|lists.json|events-en.js|i18n.js|admin|admin.html|admin.js|admin.css)",
+      "source": "/(index.html|version.json|app.js|styles.css|parser.js|events-data.js|events-data.json|events-guides.json|places-data.json|lists.json|events-en.js|i18n.js|admin|admin.html|admin.js|admin.css)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="097d99329d">
+  <meta name="gokids-build" content="9ba503ca91">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=097d99329d">
+  <link rel="stylesheet" href="./styles.css?v=9ba503ca91">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1457,10 +1457,35 @@
         </div>
       </div>
       <div class="map-head">
-        <div class="segmented map-scope" role="group" aria-label="地圖日子範圍">
+        <div class="segmented map-mode-switch" role="group" aria-label="地圖模式">
+          <button type="button" class="seg-btn is-active" data-map-mode="events" aria-pressed="true">活動地圖</button>
+          <button type="button" class="seg-btn" data-map-mode="places" aria-pressed="false">固定好去處（公園・農莊・博物館）</button>
+        </div>
+        <div class="segmented map-scope" id="mapEventControls" role="group" aria-label="地圖日子範圍">
           <button type="button" class="seg-btn is-active" data-map-scope="today" aria-pressed="true">今日</button>
           <button type="button" class="seg-btn" data-map-scope="weekend" aria-pressed="false">今個週末</button>
           <button type="button" class="seg-btn" data-map-scope="fortnight" aria-pressed="false">未來 14 日</button>
+        </div>
+      </div>
+      <div class="map-places-controls" id="mapPlaceControls" hidden>
+        <div class="place-filter-row" role="group" aria-label="好去處類別">
+          <button type="button" class="place-chip is-active" data-place-cat="all" aria-pressed="true">全部好去處</button>
+          <button type="button" class="place-chip" data-place-cat="park" aria-pressed="false">公園／遊樂場</button>
+          <button type="button" class="place-chip" data-place-cat="farm" aria-pressed="false">親子農莊</button>
+          <button type="button" class="place-chip" data-place-cat="museum" aria-pressed="false">博物館／展覽館</button>
+          <button type="button" class="place-chip" data-place-cat="indoor" aria-pressed="false">室內／圖書館</button>
+          <button type="button" class="place-chip" data-place-cat="nature" aria-pressed="false">郊遊／海灘／離島</button>
+        </div>
+        <div class="place-subfilter-row">
+          <div class="place-trait-group" role="group" aria-label="好去處條件">
+            <button type="button" class="place-chip is-trait" data-place-trait="free" aria-pressed="false">免費</button>
+            <button type="button" class="place-chip is-trait" data-place-trait="indoor" aria-pressed="false">室內／落雨</button>
+            <button type="button" class="place-chip is-trait" data-place-trait="parking" aria-pressed="false">易泊車</button>
+            <button type="button" class="place-chip is-trait" data-place-trait="mtr" aria-pressed="false">港鐵直達</button>
+          </div>
+          <label class="place-search-wrap" aria-label="搜尋固定好去處">
+            <input type="search" id="placeSearchInput" class="place-search-input" placeholder="搜尋公園、農莊、博物館、地區、泊車…">
+          </label>
         </div>
       </div>
       <div class="map-workbench">
@@ -1474,10 +1499,17 @@
             </button>
             <span class="map-focus-title" id="mapFocusTitle"></span>
           </div>
-          <div class="map-legend" aria-label="地圖圖例">
+          <div class="map-legend" id="mapLegendEvents" aria-label="地圖圖例">
             <span class="legend-item"><span class="map-pin is-limited is-legend">12/5</span>限定活動</span>
             <span class="legend-item"><span class="map-pin is-session is-legend">12/5</span>特別場次</span>
             <span class="legend-item"><span class="map-pin is-ongoing is-legend">長駐</span>長駐展覽</span>
+          </div>
+          <div class="map-legend" id="mapLegendPlaces" aria-label="好去處圖例" hidden>
+            <span class="legend-item"><span class="map-pin is-place-park is-legend">公園</span>公園／遊樂場</span>
+            <span class="legend-item"><span class="map-pin is-place-farm is-legend">農莊</span>親子農莊</span>
+            <span class="legend-item"><span class="map-pin is-place-museum is-legend">博物館</span>博物館</span>
+            <span class="legend-item"><span class="map-pin is-place-indoor is-legend">室內</span>室內／圖書館</span>
+            <span class="legend-item"><span class="map-pin is-place-nature is-legend">郊遊</span>郊遊／海灘</span>
           </div>
           <p class="map-status" id="mapStatus" hidden></p>
         </div>
@@ -1992,10 +2024,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=097d99329d"></script>
-  <script src="./events-data.js?v=097d99329d"></script>
-  <script src="./events-en.js?v=097d99329d"></script>
-  <script src="./i18n.js?v=097d99329d"></script>
-  <script src="./app.js?v=097d99329d"></script>
+  <script src="./parser.js?v=9ba503ca91"></script>
+  <script src="./events-data.js?v=9ba503ca91"></script>
+  <script src="./events-en.js?v=9ba503ca91"></script>
+  <script src="./i18n.js?v=9ba503ca91"></script>
+  <script src="./app.js?v=9ba503ca91"></script>
 </body>
 </html>
