@@ -68,11 +68,16 @@ async function searchKeyword(q) {
   const params = new URLSearchParams({
     q,
     search_type: 'RECENT',
-    fields: 'id,text,media_type,media_url,permalink,timestamp,username,is_reply',
-    access_token: ACCESS_TOKEN
+    fields: 'id,text,media_type,media_url,permalink,timestamp,username',
+    limit: '25'
   });
   const url = `https://graph.threads.net/v1.0/keyword_search?${params.toString()}`;
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const res = await fetch(url, {
+    headers: {
+      Accept: 'application/json',
+      Authorization: `Bearer ${ACCESS_TOKEN}`
+    }
+  });
   const body = await res.json();
   if (!res.ok || body.error) {
     throw new Error(body.error ? `${body.error.message} (code ${body.error.code})` : `HTTP ${res.status}`);
@@ -138,11 +143,14 @@ async function main() {
   }
 
   if (TEST_MODE) {
-    console.log('Testing Meta Threads Keyword Search API with query "香港親子活動"...');
-    const items = await searchKeyword('香港親子活動');
-    console.log(`Success! Returned ${items.length} public post(s).`);
-    if (items[0]) {
-      console.log('Sample:', JSON.stringify(items[0], null, 2));
+    console.log('Testing Meta Threads Keyword Search API with query "親子"...');
+    const items = await searchKeyword('親子');
+    const external = items.filter((p) => (p.username || '').toLowerCase() !== 'hkgokids');
+    console.log(`Success! Returned ${items.length} post(s) (${external.length} from third-party public accounts).`);
+    if (external[0]) {
+      console.log('Sample external post:', JSON.stringify(external[0], null, 2));
+    } else if (items.length > 0) {
+      console.log('WARNING: Only returned @hkgokids own posts -> Meta App is still in Development Mode (switch App to Live / Publish in Meta App Dashboard).');
     }
     return;
   }
@@ -158,7 +166,8 @@ async function main() {
     try {
       const posts = await searchKeyword(kw);
       for (const p of posts) {
-        if (!p.id || seenSet.has(p.id) || p.is_reply) continue;
+        if (!p.id || seenSet.has(p.id)) continue;
+        if ((p.username || '').toLowerCase() === 'hkgokids') continue;
         const ts = p.timestamp ? Date.parse(p.timestamp) : Date.now();
         if (ts < cutoffMs) continue;
         const text = (p.text || '').trim();
