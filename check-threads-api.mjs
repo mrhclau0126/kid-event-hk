@@ -51,10 +51,12 @@ const KEYWORDS = [
   '親子義工 香港'
 ];
 
-// Exclude spam, tutoring, political/natedu noise (aligned with SKILL.md Hard Rule #7)
-const EXCLUDE_RE = /(補習|呈分試|升中面試|Phonics班|股票|加密貨幣|代購|減肥|醫美|明德親子|民建聯|工聯會|新民黨|經民聯|同鄉社團|關愛隊|國安教育|國民教育|區議員辦事處)/i;
+// Exclude spam, tutoring, political/natedu, and non-HK (Taiwan/Japan/Mainland/Overseas) noise
+const EXCLUDE_RE = /(補習|呈分試|升中面試|Phonics班|股票|加密貨幣|代購|減肥|醫美|明德親子|民建聯|工聯會|新民黨|經民聯|同鄉社團|關愛隊|國安教育|國民教育|區議員辦事處|台北|臺北|新北|桃園|台中|臺中|台南|臺南|高雄|南投|彰化|屏東|新竹|苗栗|嘉義|宜蘭|花蓮|台東|台灣|臺灣|LINE\s*@|札幌|北海道|沖繩|東京|大阪|京都|福岡|滑雪學校|北上|深圳|廣州|珠海|中山|佛山|惠州|澳門|澳洲|英國遊學|海外遊學|門票團購|團購優惠)/i;
+// Require explicit Hong Kong location/locale cue so Taiwan/overseas posts never pollute the list
+const HK_LOCALE_RE = /(香港|港島|九龍|新界|中環|金鐘|上環|銅鑼灣|灣仔|天后|北角|太古|柴灣|堅尼地城|赤柱|香港仔|黃竹坑|尖沙咀|佐敦|油麻地|旺角|太子|奧運|深水埗|長沙灣|荔枝角|石硤尾|九龍塘|紅磡|黃埔|土瓜灣|九龍灣|觀塘|啟德|西九|將軍澳|調景嶺|康城|沙田|大圍|馬鞍山|火炭|大埔|林村|粉嶺|上水|元朗|錦田|天水圍|屯門|荃灣|葵芳|葵涌|青衣|西貢|馬灣|長洲|愉景灣|大嶼山|東涌|南丫島|港鐵|MTR|K11|PMQ|JCCAC|AIRSIDE|M\+|HKG|HK\b)/i;
 // Positive HK family workshop / event cues
-const HK_EVENT_RE = /(報名|留位|DM|WhatsApp|日期|時間|免費|名額|工作坊|嘉年華|開放日|市集|農莊|體驗|導賞|Playgroup|屯門|大埔|元朗|深水埗|銅鑼灣|西九|尖沙咀|沙田|荃灣|觀塘|將軍澳|港島|香港)/i;
+const HK_EVENT_RE = /(報名|留位|WhatsApp|日期|時間|免費|名額|工作坊|嘉年華|開放日|市集|農莊|體驗|導賞|Playgroup|展覽|音樂會|劇場|露營|親子營|同樂日|打卡|市集)/i;
 
 function loadJson(p, fallback) {
   try {
@@ -173,6 +175,7 @@ async function main() {
         const text = (p.text || '').trim();
         if (text.length < 18) continue;
         if (EXCLUDE_RE.test(text)) continue;
+        if (!HK_LOCALE_RE.test(text) && !/hk/i.test(p.username || '')) continue;
         if (!HK_EVENT_RE.test(text)) continue;
 
         seenSet.add(p.id);
