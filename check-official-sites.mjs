@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -159,6 +160,11 @@ const WATCH_SOURCES = [
   { id: 'cityplaza', tier: 'official', kind: 'html', name: '太古城中心 Cityplaza', url: 'https://www.cityplaza.com/zh-hk/' },
   { id: 'harbournorth', tier: 'official', kind: 'html', name: '北角匯 Harbour North', url: 'https://www.harbournorth.com.hk/zh/happenings-tc/' },
   { id: 'fortunemalls', tier: 'official', kind: 'html', name: '置富 Malls (+WOO 嘉湖等)', url: 'https://www.fortunemalls.com.hk/tc/events/' },
+  { id: 'eastpointcity', tier: 'official', kind: 'html', name: '將軍澳東港城 East Point City', url: 'https://www.eastpointcity.com.hk/shk_promotion/' },
+  { id: 'metroplaza', tier: 'official', kind: 'html', name: '葵芳新都會廣場 Metroplaza', url: 'https://www.metroplaza.com.hk/tc/happenings/' },
+  { id: 'horsebackarchery', tier: 'official', kind: 'html', name: '中國香港騎射總會（騎馬射箭親子訓練營）', url: 'https://horsebackarchery.org.hk/' },
+  { id: 'had_tsuenwan', tier: 'official', kind: 'html', name: '民政事務總署 荃灣區活動頁（防火應急教育日／同樂日）', url: 'https://www.had.gov.hk/tc/18_districts/my_map_16_activities.htm' },
+  { id: 'had_north', tier: 'official', kind: 'html', name: '民政事務總署 北區活動頁（花鳥蟲魚展／社區嘉年華）', url: 'https://www.had.gov.hk/tc/18_districts/my_map_11_activities.htm' },
 
   // --- Aggregator & HK Parenting Media Radars (0-Token, NO IG Login Required; Bot MUST verify official poster/page) ---
   { id: 'playwhat_radar', tier: 'radar', kind: 'sitemap', name: 'Playwhat 活動線索雷達（須反查官網／單張核實）', url: 'https://playwhat.hk/sitemap.xml' },
@@ -341,6 +347,22 @@ async function main() {
 
   fs.writeFileSync(REPORT_PATH, lines.join('\n') + '\n', 'utf8');
   console.log(`Official+Radar monitor: ${okCount}/${WATCH_SOURCES.length} reachable, ${changedOfficial.length} official + ${changedRadar.length} radar site(s) with new links.`);
+
+  // Also run official Meta Threads Keyword Search API radar automatically when token is configured
+  const skipThreads = process.argv.includes('--no-threads');
+  const userThreadsEnv = path.join(process.env.USERPROFILE || process.env.HOME || '', '.gokids', 'threads.env');
+  const localEnv = path.join(__dirname, '.env');
+  if (!skipThreads && (fs.existsSync(userThreadsEnv) || fs.existsSync(localEnv))) {
+    try {
+      execFileSync(process.execPath, [path.join(__dirname, 'check-threads-api.mjs')], {
+        cwd: __dirname,
+        stdio: 'inherit',
+        timeout: 60000
+      });
+    } catch (err) {
+      console.warn(`[Official+Radar monitor] Threads API radar skipped/failed: ${err.message}`);
+    }
+  }
 }
 
 main();

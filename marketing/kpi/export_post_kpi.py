@@ -473,6 +473,35 @@ def main() -> int:
     except Exception:
         pass
 
+    radar_info = {
+        "web_sources_total": 133,
+        "web_last_checked": None,
+        "threads_api_live": False,
+        "threads_keywords_total": 14,
+        "threads_last_checked": None,
+        "threads_latest_leads": 0,
+        "threads_seen_total": 0,
+    }
+    try:
+        web_state_path = REPO_DIR / "official-watch-state.json"
+        if web_state_path.exists():
+            ws = json.loads(web_state_path.read_text(encoding="utf-8"))
+            radar_info["web_last_checked"] = ws.get("checkedAt")
+            if isinstance(ws.get("sites"), dict) and ws["sites"]:
+                radar_info["web_sources_total"] = len(ws["sites"])
+        th_state_path = REPO_DIR / "threads-watch-state.json"
+        if th_state_path.exists():
+            ts = json.loads(th_state_path.read_text(encoding="utf-8"))
+            radar_info["threads_api_live"] = True
+            radar_info["threads_last_checked"] = ts.get("checkedAt")
+            radar_info["threads_seen_total"] = len(ts.get("seenIds") or [])
+        th_report_path = REPO_DIR / "待查Threads新線索.md"
+        if th_report_path.exists():
+            txt = th_report_path.read_text(encoding="utf-8", errors="ignore")
+            radar_info["threads_latest_leads"] = txt.count("\n### @")
+    except Exception:
+        pass
+
     today_row = daily_list[-1]["site"] if daily_list else {}
     office_board = {
         "updated_at_hkt": now_hkt.strftime("%Y-%m-%d %H:%M HKT"),
@@ -482,6 +511,7 @@ def main() -> int:
         "active_events": active_events_count,
         "total_members": total_members_all_time,
         "install_total": total_install_all_time,
+        "radar": radar_info,
         "last_7d": {
             "range": [last_7[0]["date_hkt"], last_7[-1]["date_hkt"]] if last_7 else [],
             "mobile_open_uv": sum_site(last_7, "mobile_open_uv"),
