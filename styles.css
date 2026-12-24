@@ -5147,6 +5147,8 @@ a:hover {
   scroll-snap-align: start;
   background-color: var(--surface-raised, #f2eadf);
   border: 1px solid var(--border);
+  padding: 0;
+  cursor: zoom-in;
   display: block;
 }
 
@@ -5340,6 +5342,107 @@ a:hover {
 
 .places-toolbar {
   margin-top: var(--space-3);
+}
+
+.places-toolbar .filter-selects.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Single-row clickable category pills on the Parks map legend */
+.map-legend.map-legend-places {
+  right: var(--space-3);
+  max-width: calc(100% - 24px);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  padding: 6px 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-legend.map-legend-places::-webkit-scrollbar {
+  display: none;
+}
+
+.legend-btn {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 6px;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.legend-btn:active {
+  transform: scale(0.95);
+}
+
+.legend-btn.is-active .map-pin.is-legend {
+  box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--ink);
+}
+
+.legend-btn.is-dimmed {
+  opacity: 0.42;
+}
+
+/* Spacious overlay drawer layout for Fixed Places */
+.place-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px 28px;
+}
+
+.place-drawer-gallery {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.place-drawer-gallery .place-pop-photo-wrap {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md, 12px);
+}
+
+#lightboxClose {
+  margin-left: auto;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .lightbox-zoom-controls {
+    display: none;
+  }
+}
+
+.place-drawer-addr {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: -6px;
+}
+
+.place-drawer-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.place-drawer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.place-drawer-actions .btn {
+  justify-content: center;
+  min-height: 42px;
 }
 
 .place-fac-list,
@@ -6711,7 +6814,7 @@ body.has-lightbox {
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     background-color: var(--surface);
     border-top: 1px solid var(--border);
     padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));

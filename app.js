@@ -271,6 +271,7 @@
     daySheet: null,
     mapLimitedOnly: false,
     activeEventId: null,
+    activePlaceId: null,
     user: null,
     favCounts: {},
     hiddenCounts: {}, // how many parents marked each event 我不感興趣
@@ -1079,7 +1080,7 @@
       const el = document.getElementById(id);
       if (el && !el.hidden) return true;
     }
-    if (state.activeEventId || state.daySheet) return true;
+    if (state.activeEventId || state.activePlaceId || state.daySheet) return true;
     return false;
   }
   // Option 1 (Gilbert 2026-12-24): SEO-safe post-interaction install popup (after detail / after save / after 8s).
@@ -7289,9 +7290,38 @@
     const content = document.getElementById('detailContent');
     if (!backdrop || !drawer || !topMeta || !content) return;
 
-    if (!state.activeEventId) {
+    if (!state.activeEventId && !state.activePlaceId) {
       backdrop.hidden = true;
       drawer.hidden = true;
+      return;
+    }
+
+    if (state.activePlaceId) {
+      const p = ((state.placesData && state.placesData.places) || []).find((x) => x.id === state.activePlaceId);
+      if (!p) {
+        state.activePlaceId = null;
+        backdrop.hidden = true;
+        drawer.hidden = true;
+        return;
+      }
+      const meta = PLACE_CAT_META[p.category] || { label: '好去處', cls: 'place-park' };
+      const isNewPlace = drawer.hidden || content.dataset.placeId !== p.id;
+      topMeta.innerHTML = `
+        <span class="place-cat-pill is-${meta.cls}">${esc(meta.label)}</span>
+        ${p.starTier === 5 ? '<span class="tag tag-star5-place">人氣必去</span>' : ''}
+        ${p.isNew2024_2026 ? '<span class="tag tag-new-place">新公園</span>' : ''}
+        <span class="tag">${esc(p.district)}</span>
+      `;
+      content.innerHTML = renderFixedPlaceDrawerBody(p);
+      delete content.dataset.eventId;
+      content.dataset.placeId = p.id;
+      backdrop.hidden = false;
+      drawer.hidden = false;
+      if (isNewPlace) {
+        requestAnimationFrame(() => {
+          content.scrollTop = 0;
+        });
+      }
       return;
     }
 
@@ -7304,6 +7334,7 @@
     }
 
     // A newly opened event always starts at the top (re-renders of the same event keep the scroll).
+    delete content.dataset.placeId;
     const isNewEvent = drawer.hidden || content.dataset.eventId !== ev.id;
     backdrop.hidden = false;
     drawer.hidden = false;
@@ -7811,6 +7842,96 @@
     return `★ ${r}${rev}`;
   }
 
+  function renderFixedPlaceDrawerBody(p) {
+    const crowd = PLACE_CROWD_META[p.crowdLevel] || null;
+    const ratingText = formatPlaceRating(p);
+    const facs = Array.isArray(p.facilities) ? p.facilities : [];
+    const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+    const comments = Array.isArray(p.parentComments) ? p.parentComments.filter(Boolean) : [];
+    const visit = getPlaceVisit(p.id);
+    const myRating = visit ? (visit.rating || 0) : 0;
+    const starBtns = [1, 2, 3, 4, 5].map((n) => `
+      <button type="button" class="place-rate-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-label="評 ${n} 粒星" title="評 ${n} 粒星">★</button>
+    `).join('');
+    return `
+      <div class="place-drawer-body" data-place-pop-id="${esc(p.id)}">
+        ${imgs.length ? `
+          <div class="place-pop-gallery place-drawer-gallery${imgs.length > 1 ? ' is-multi' : ''}">
+            ${imgs.map((src, i) => `
+              <button type="button" class="place-pop-photo-wrap" data-zoom-place-photo="${i}" title="點擊放大・左右掃睇相">
+                <img class="place-pop-photo" src="${esc(src)}" alt="${esc(p.name)} 實景圖 ${i + 1}" loading="lazy" decoding="async" onerror="this.closest('.place-pop-photo-wrap').style.display='none'">
+                ${imgs.length > 1 ? `<span class="place-photo-idx">${i + 1}/${imgs.length}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <div class="place-visit-box${visit ? ' is-stamped' : ''}">
+          <button type="button" class="place-stamp-btn${visit ? ' is-stamped' : ''}" data-toggle-place-visit="${esc(p.id)}" aria-pressed="${visit ? 'true' : 'false'}">
+            ${visit ? `<span class="place-stamp-ink">已去</span><span class="place-stamp-date">${esc((visit.visitedAt || '').replace(/-/g, '/'))}</span>` : '<span>蓋「已去」印章</span>'}
+          </button>
+          <div class="place-rate-wrap" role="group" aria-label="我嘅評分">
+            <span class="place-rate-label">${myRating ? `我評 ${myRating}★` : '我嘅評分'}</span>
+            <span class="place-rate-stars">${starBtns}</span>
+          </div>
+        </div>
+
+        <div class="place-pop-badges">
+          <span class="tag ${p.isFree ? 'tag-free' : 'tag-paid'}">${p.isFree ? '免費' : '收費'}</span>
+          ${p.isIndoor ? '<span class="tag">室內／落雨</span>' : ''}
+          ${p.easyParking ? '<span class="tag">易泊車</span>' : ''}
+          ${p.mtrDirect ? '<span class="tag">港鐵直達</span>' : ''}
+          ${ratingText ? `<span class="place-rating-pill" title="Google 參考評分">${esc(ratingText)}</span>` : ''}
+          ${crowd ? `<span class="place-crowd-pill ${crowd.cls}">${esc(crowd.label)}</span>` : ''}
+        </div>
+
+        <h2 class="detail-title" id="detailTitle">${esc(p.name)}</h2>
+        <div class="place-drawer-addr">${esc(p.district)} · ${esc(p.address)}</div>
+        <p class="place-drawer-desc">${esc(p.highlights)}</p>
+
+        ${(p.sizeLabel || facs.length || p.crowdNote) ? `
+          <div class="place-analysis-box">
+            ${p.sizeLabel ? `<div class="place-analysis-row"><strong>場地大細：</strong><span>${esc(p.sizeLabel)}</span></div>` : ''}
+            ${p.crowdNote ? `<div class="place-analysis-row"><strong>人潮分析：</strong><span>${esc(p.crowdNote)}</span></div>` : ''}
+            ${facs.length ? `<div class="place-fac-list">${facs.map((f) => `<span class="place-fac-chip">${esc(f)}</span>`).join('')}</div>` : ''}
+          </div>
+        ` : ''}
+
+        ${comments.length ? `
+          <div class="place-comments-box">
+            <div class="place-comments-head">家長實評／貼士</div>
+            <ul class="place-comments-list">
+              ${comments.map((c) => `<li>${esc(c)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        <div class="place-pop-info">
+          <div><strong>開放：</strong>${esc(p.hours)}</div>
+          <div><strong>收費：</strong>${esc(p.admission)}</div>
+          <div><strong>坐車：</strong>${esc(p.transit)}</div>
+          <div><strong>泊車：</strong>${esc(p.parking)}</div>
+        </div>
+
+        <div class="place-drawer-actions">
+          <a class="btn btn-primary" href="${esc(fixedPlaceMapsUrl(p, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>搭車路線</span></a>
+          <a class="btn btn-secondary" href="${esc(fixedPlaceMapsUrl(p, 'driving'))}" target="_blank" rel="noopener noreferrer">${ICONS.car}<span>揸車導航</span></a>
+          <a class="btn btn-secondary" href="${esc(fixedPlaceGoogleUrl(p))}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>Google 即時人潮／評價</span></a>
+          ${p.url ? `<a class="btn btn-quiet" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方網頁</span></a>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function openPlaceDetail(placeId) {
+    if (!placeId) return;
+    const wasOpen = Boolean(state.activeEventId || state.activePlaceId);
+    state.activeEventId = null;
+    state.activePlaceId = placeId;
+    if (!wasOpen) pushAppHistory('detail', { placeId });
+    renderDetailDrawer();
+  }
+
   function renderFixedPlacePopup(p) {
     const meta = PLACE_CAT_META[p.category] || { label: '好去處', cls: 'place-park' };
     const crowd = PLACE_CROWD_META[p.crowdLevel] || null;
@@ -8025,7 +8146,8 @@
         zIndexOffset: p.id === placesMapView.focusPlaceId ? 2400 : (p.starTier === 5 ? 1600 : 1200),
         keyboard: true
       });
-      marker.bindPopup(renderFixedPlacePopup(p), popupOpts);
+      // Open the full overlay detail drawer directly — no tiny cramped popup or jarring page jumps.
+      marker.on('click', () => openPlaceDetail(p.id));
       marker.addTo(placesMapView.layer);
       placesMapView.markers.set(p.id, marker);
     };
@@ -8071,29 +8193,17 @@
     updatePlacesFocusBar();
   }
 
-  function enterPlacesFocus(districtKey, opts = {}) {
+  function enterPlacesFocus(districtKey) {
     const L = placesMapView.L;
     const cluster = placesMapView.clusters.find((c) => c.key === districtKey);
     if (!L || !placesMapView.map || !cluster) return;
     if (!isPlacesMapFocused()) pushAppHistory('placesFocus');
     placesMapView.focusDistricts = new Set([districtKey]);
-    placesMapView.focusPlaceId = opts.placeId || '';
+    placesMapView.focusPlaceId = '';
     placesMapView.userLoc = null;
     placesMapView.focusLabel = `${districtKey}｜${cluster.items.length} 個好去處`;
     renderFixedPlaceMarkers();
-    renderFixedPlaceList(cluster.items);
-    revealPlacesMapBox();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (opts.placeId) {
-      const target = cluster.items.find((x) => x.id === opts.placeId);
-      const marker = placesMapView.markers.get(opts.placeId);
-      if (target) {
-        if (reduce) placesMapView.map.setView([target.lat, target.lng], 15);
-        else placesMapView.map.flyTo([target.lat, target.lng], 15, { duration: 0.55 });
-        if (marker) placesMapView.map.once('moveend', () => marker.openPopup());
-      }
-      return;
-    }
     const bounds = L.latLngBounds(cluster.items.map((p) => [p.lat, p.lng]));
     const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15 };
     if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
@@ -8106,20 +8216,15 @@
     placesMapView.focusPlaceId = '';
     placesMapView.userLoc = null;
     placesMapView.focusLabel = '';
-    placesMapView.map?.closePopup();
     renderFixedPlaceMarkers();
-    renderFixedPlaceList(placesMapView.fixedPlaces);
-    revealPlacesMapBox();
     fitPlacesOverview(true);
     if (!opts.fromPop) popAppHistoryLayer('placesFocus');
     return true;
   }
 
   function focusFixedPlace(id) {
-    const p = placesMapView.fixedPlaces.find((x) => x.id === id);
-    if (!p || !placesMapView.map) return;
-    const distKey = p.district || p.region || '其他';
-    enterPlacesFocus(distKey, { placeId: id });
+    // Full list opens the overlay detail drawer directly without jumping up to the map.
+    openPlaceDetail(id);
   }
 
   function locateNearbyPlaces() {
@@ -8171,6 +8276,13 @@
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     });
+    document.querySelectorAll('[data-place-cat-toggle]').forEach((b) => {
+      const active = state.placeCat === b.dataset.placeCatToggle;
+      const dimmed = state.placeCat !== 'all' && !active;
+      b.classList.toggle('is-active', active);
+      b.classList.toggle('is-dimmed', dimmed);
+      b.setAttribute('aria-pressed', String(active));
+    });
     document.querySelectorAll('[data-place-trait]').forEach((b) => {
       const active = state.placeTraits.has(b.dataset.placeTrait);
       b.classList.toggle('is-active', active);
@@ -8196,10 +8308,8 @@
       }
     }
 
-    const listPlaces = isPlacesMapFocused() && placesMapView.focusDistricts.size
-      ? fixedPlaces.filter((p) => placesMapView.focusDistricts.has(p.district || p.region || '其他'))
-      : fixedPlaces;
-    renderFixedPlaceList(listPlaces);
+    // Full list below always reflects all filtered places cleanly (independent of map zoom).
+    renderFixedPlaceList(fixedPlaces);
 
     const statusEl = document.getElementById('placesMapStatus');
     let L;
@@ -8966,7 +9076,7 @@
       renderPlacesView();
     }
     if (state.daySheet) renderDaySheet(filtered);
-    if (state.activeEventId) {
+    if (state.activeEventId || state.activePlaceId) {
       renderDetailDrawer();
     }
     scheduleZeroFilterCheck(filtered);
@@ -9156,11 +9266,25 @@
         return;
       }
 
+      const legendCatBtn = e.target.closest('[data-place-cat-toggle]');
+      if (legendCatBtn) {
+        const cat = legendCatBtn.dataset.placeCatToggle;
+        state.placeCat = state.placeCat === cat ? 'all' : cat;
+        placesMapView.focusDistricts = new Set();
+        placesMapView.focusPlaceId = '';
+        placesMapView.focusLabel = '';
+        placesMapView.fitKey = '';
+        renderAll();
+        return;
+      }
+
       const placeCatBtn = e.target.closest('[data-place-cat]');
       if (placeCatBtn) {
         state.placeCat = placeCatBtn.dataset.placeCat || 'all';
+        placesMapView.focusDistricts = new Set();
+        placesMapView.focusPlaceId = '';
+        placesMapView.focusLabel = '';
         placesMapView.fitKey = '';
-        placesMapView.map?.closePopup();
         renderAll();
         return;
       }
@@ -9203,6 +9327,7 @@
         e.stopPropagation();
         const pid = placeStampBtn.dataset.togglePlaceVisit;
         togglePlaceVisit(pid);
+        if (state.activePlaceId === pid) renderDetailDrawer();
         renderPlacesView();
         return;
       }
@@ -9210,7 +9335,9 @@
       const placeRateBtn = e.target.closest('[data-rate-place]');
       if (placeRateBtn && !e.target.closest('.leaflet-popup')) {
         e.stopPropagation();
-        setPlaceRating(placeRateBtn.dataset.ratePlace, Number(placeRateBtn.dataset.rateVal));
+        const pid = placeRateBtn.dataset.ratePlace;
+        setPlaceRating(pid, Number(placeRateBtn.dataset.rateVal));
+        if (state.activePlaceId === pid) renderDetailDrawer();
         renderPlacesView();
         return;
       }
@@ -10067,8 +10194,17 @@
       if (rail) rail.scrollBy({ left: 400, behavior: 'smooth' });
     });
 
-    // Open the full-size viewer from the detail photo.
+    // Open the full-size swipeable viewer from either Event or Fixed Place detail photos.
     document.addEventListener('click', (e) => {
+      const placeZoomBtn = e.target.closest?.('[data-zoom-place-photo]');
+      if (placeZoomBtn) {
+        const p = ((state.placesData && state.placesData.places) || []).find((x) => x.id === state.activePlaceId);
+        if (!p) return;
+        const photos = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+        const idx = Number(placeZoomBtn.dataset.zoomPlacePhoto) || 0;
+        openLightbox(photos, idx, p.name);
+        return;
+      }
       const zoomBtn = e.target.closest?.('[data-zoom-photo]');
       if (!zoomBtn) return;
       const ev = getAllEventsIncludingArchived().find((item) => item.id === state.activeEventId);
@@ -10158,7 +10294,13 @@
     });
 
     const closeDetail = (opts = {}) => {
-      if (!state.activeEventId) return false;
+      if (!state.activeEventId && !state.activePlaceId) return false;
+      if (state.activePlaceId) {
+        state.activePlaceId = null;
+        renderDetailDrawer();
+        if (!opts.fromPop) popAppHistoryLayer('detail');
+        return true;
+      }
       const viewedMs = detailSession ? Date.now() - detailSession.openedAt : 0;
       flushDetailBounce();
       state.activeEventId = null;
@@ -10327,7 +10469,7 @@
       if (e.key === 'Escape') {
         if (closeMiniCal()) return;
         if (closeLightbox()) return;
-        if (state.activeEventId) {
+        if (state.activeEventId || state.activePlaceId) {
           closeDetail();
           return;
         }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="gokids-build" content="5f7b884b99">
+  <meta name="gokids-build" content="907690e215">
   <script>
     // The app is updated often. When a newer build is live (on opening, on returning to
     // the tab/app, or when the phone restores an old page), reload once to pick it up.
@@ -904,7 +904,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5f7b884b99">
+  <link rel="stylesheet" href="./styles.css?v=907690e215">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
@@ -1524,82 +1524,82 @@
               </button>
               <span class="map-focus-title" id="placesFocusTitle"></span>
             </div>
-            <div class="map-legend" id="mapLegendPlaces" aria-label="好去處圖例">
-              <span class="legend-item"><span class="map-pin is-place-park is-legend">公園</span>公園／遊樂場</span>
-              <span class="legend-item"><span class="map-pin is-place-mallpark is-legend">商場公園</span>商場公園</span>
-              <span class="legend-item"><span class="map-pin is-place-farm is-legend">農莊</span>親子農莊</span>
-              <span class="legend-item"><span class="map-pin is-place-museum is-legend">博物館</span>博物館</span>
-              <span class="legend-item"><span class="map-pin is-place-indoor is-legend">室內</span>室內／圖書館</span>
-              <span class="legend-item"><span class="map-pin is-place-nature is-legend">郊遊</span>郊遊／海灘</span>
+            <div class="map-legend map-legend-places" id="mapLegendPlaces" role="group" aria-label="按類別篩選好去處">
+              <button type="button" class="legend-btn" data-place-cat-toggle="park" aria-pressed="false"><span class="map-pin is-place-park is-legend">公園</span></button>
+              <button type="button" class="legend-btn" data-place-cat-toggle="mallpark" aria-pressed="false"><span class="map-pin is-place-mallpark is-legend">商場公園</span></button>
+              <button type="button" class="legend-btn" data-place-cat-toggle="farm" aria-pressed="false"><span class="map-pin is-place-farm is-legend">農莊</span></button>
+              <button type="button" class="legend-btn" data-place-cat-toggle="museum" aria-pressed="false"><span class="map-pin is-place-museum is-legend">博物館</span></button>
+              <button type="button" class="legend-btn" data-place-cat-toggle="indoor" aria-pressed="false"><span class="map-pin is-place-indoor is-legend">室內</span></button>
+              <button type="button" class="legend-btn" data-place-cat-toggle="nature" aria-pressed="false"><span class="map-pin is-place-nature is-legend">郊遊</span></button>
             </div>
             <p class="map-status" id="placesMapStatus" hidden></p>
           </div>
           <div class="map-toolbar-slot" id="placesToolbarSlot">
             <section class="toolbar is-in-map places-toolbar" id="placesToolbar" aria-label="搜尋及篩選全港好去處">
               <div class="toolbar-inner">
-                <label class="search-field" for="placeSearchInput">
+                <div class="search-field">
                   <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-search"></use></svg>
-                  <input type="search" id="placeSearchInput" placeholder="搜尋公園、滑梯、沙池、風箏、單車、地區…" autocomplete="off">
-                </label>
-
-                <div class="select-group">
-                  <select id="placeDistrictSelect" class="select-input" aria-label="按地區篩選好去處">
-                    <option value="all">全部地區</option>
-                  </select>
-                  <select id="placeCrowdSelect" class="select-input" aria-label="按人潮及推薦程度篩選">
-                    <option value="all">全部人潮／規模</option>
-                    <option value="star5">人氣必去（5★ 大場）</option>
-                    <option value="new">2024–26 新場／新翻新</option>
-                    <option value="large">大型公園／超闊放電</option>
-                    <option value="quiet">少人鬆動（避人潮）</option>
-                  </select>
+                  <label for="placeSearchInput" class="sr-only">搜尋好去處</label>
+                  <input type="search" id="placeSearchInput" class="search-input" placeholder="搜尋公園、滑梯、沙池、風箏、單車、地區…" autocomplete="off">
                 </div>
 
-                <div class="filter-strip-wrap">
-                  <div class="filter-strip" role="group" aria-label="篩選條件">
-                    <span class="filter-row-label">篩選</span>
-                    <button type="button" class="chip" data-place-trait="visited" aria-pressed="false"><span>已去印章</span><span class="chip-count" data-place-trait-count="visited"></span></button>
-                    <button type="button" class="chip" data-place-trait="unvisited" aria-pressed="false"><span>未去過</span><span class="chip-count" data-place-trait-count="unvisited"></span></button>
-                    <span class="filter-row-sep" aria-hidden="true"></span>
-                    <button type="button" class="chip" data-place-trait="free" aria-pressed="false"><span>免費</span><span class="chip-count" data-place-trait-count="free"></span></button>
-                    <button type="button" class="chip" data-place-trait="indoor" aria-pressed="false"><span>室內／落雨</span><span class="chip-count" data-place-trait-count="indoor"></span></button>
-                    <button type="button" class="chip" data-place-trait="quiet" aria-pressed="false"><span>少人鬆動</span><span class="chip-count" data-place-trait-count="quiet"></span></button>
-                    <span class="filter-row-sep" aria-hidden="true"></span>
-                    <button type="button" class="chip" data-place-trait="parking" aria-pressed="false"><span>易泊車</span><span class="chip-count" data-place-trait-count="parking"></span></button>
-                    <button type="button" class="chip" data-place-trait="mtr" aria-pressed="false"><span>港鐵直達</span><span class="chip-count" data-place-trait-count="mtr"></span></button>
-                    <button type="button" class="chip chip-reset" id="placeResetBtn" data-reset-place-filters aria-label="重設好去處篩選" hidden>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
-                      <span>重設</span>
-                    </button>
+                <div class="filter-controls-row">
+                  <div class="filter-selects is-single">
+                    <div class="district-control">
+                      <label for="placeDistrictSelect" class="sr-only">地區</label>
+                      <select id="placeDistrictSelect" class="select-input district-select" aria-label="按地區篩選好去處">
+                        <option value="all">全部地區</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
 
-                <div class="filter-strip-wrap">
-                  <div class="filter-strip" role="group" aria-label="公園玩樂功能">
-                    <span class="filter-row-label">玩樂</span>
-                    <button type="button" class="chip chip-special" data-place-trait="star5" aria-pressed="false"><span>人氣必去</span><span class="chip-count" data-place-trait-count="star5"></span></button>
-                    <button type="button" class="chip" data-place-trait="large" aria-pressed="false"><span>大公園</span><span class="chip-count" data-place-trait-count="large"></span></button>
-                    <button type="button" class="chip" data-place-trait="new" aria-pressed="false"><span>2024–26 新場</span><span class="chip-count" data-place-trait-count="new"></span></button>
-                    <span class="filter-row-sep" aria-hidden="true"></span>
-                    <button type="button" class="chip" data-place-trait="lawn" aria-pressed="false"><span>大草地</span><span class="chip-count" data-place-trait-count="lawn"></span></button>
-                    <button type="button" class="chip" data-place-trait="kite" aria-pressed="false"><span>風箏場</span><span class="chip-count" data-place-trait-count="kite"></span></button>
-                    <button type="button" class="chip" data-place-trait="cycling" aria-pressed="false"><span>單車徑</span><span class="chip-count" data-place-trait-count="cycling"></span></button>
-                    <button type="button" class="chip" data-place-trait="watersand" aria-pressed="false"><span>玩水玩沙</span><span class="chip-count" data-place-trait-count="watersand"></span></button>
-                    <button type="button" class="chip" data-place-trait="slides" aria-pressed="false"><span>長滑梯／彈床</span><span class="chip-count" data-place-trait-count="slides"></span></button>
-                    <button type="button" class="chip" data-place-trait="trail" aria-pressed="false"><span>1★親子徑</span><span class="chip-count" data-place-trait-count="trail"></span></button>
+                <div class="filter-rows-stack">
+                  <div class="filter-strip-wrap">
+                    <div class="filter-strip" role="group" aria-label="精選及條件篩選">
+                      <span class="filter-row-label">篩選</span>
+                      <button type="button" class="chip chip-special" data-place-trait="star5" aria-pressed="false"><span>人氣</span><span class="chip-count" data-place-trait-count="star5"></span></button>
+                      <button type="button" class="chip" data-place-trait="new" aria-pressed="false"><span>新公園</span><span class="chip-count" data-place-trait-count="new"></span></button>
+                      <button type="button" class="chip" data-place-trait="large" aria-pressed="false"><span>大型場</span><span class="chip-count" data-place-trait-count="large"></span></button>
+                      <button type="button" class="chip" data-place-trait="quiet" aria-pressed="false"><span>少人鬆動</span><span class="chip-count" data-place-trait-count="quiet"></span></button>
+                      <span class="filter-row-sep" aria-hidden="true"></span>
+                      <button type="button" class="chip" data-place-trait="visited" aria-pressed="false"><span>已去印章</span><span class="chip-count" data-place-trait-count="visited"></span></button>
+                      <button type="button" class="chip" data-place-trait="unvisited" aria-pressed="false"><span>未去過</span><span class="chip-count" data-place-trait-count="unvisited"></span></button>
+                      <span class="filter-row-sep" aria-hidden="true"></span>
+                      <button type="button" class="chip" data-place-trait="free" aria-pressed="false"><span>免費</span><span class="chip-count" data-place-trait-count="free"></span></button>
+                      <button type="button" class="chip" data-place-trait="parking" aria-pressed="false"><span>易泊車</span><span class="chip-count" data-place-trait-count="parking"></span></button>
+                      <button type="button" class="chip" data-place-trait="mtr" aria-pressed="false"><span>港鐵直達</span><span class="chip-count" data-place-trait-count="mtr"></span></button>
+                      <button type="button" class="chip chip-reset" id="placeResetBtn" data-reset-place-filters aria-label="重設好去處篩選" hidden>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-reset"></use></svg>
+                        <span>重設</span>
+                      </button>
+                    </div>
                   </div>
-                </div>
 
-                <div class="filter-strip-wrap">
-                  <div class="filter-strip" role="group" aria-label="好去處類別">
-                    <span class="filter-row-label">類別</span>
-                    <button type="button" class="chip is-active" data-place-cat="all" aria-pressed="true"><span>全部類別</span><span class="chip-count" data-place-cat-count="all"></span></button>
-                    <button type="button" class="chip" data-place-cat="park" aria-pressed="false"><span>公園／遊樂場</span><span class="chip-count" data-place-cat-count="park"></span></button>
-                    <button type="button" class="chip" data-place-cat="mallpark" aria-pressed="false"><span>商場公園</span><span class="chip-count" data-place-cat-count="mallpark"></span></button>
-                    <button type="button" class="chip" data-place-cat="farm" aria-pressed="false"><span>親子農莊</span><span class="chip-count" data-place-cat-count="farm"></span></button>
-                    <button type="button" class="chip" data-place-cat="museum" aria-pressed="false"><span>博物館</span><span class="chip-count" data-place-cat-count="museum"></span></button>
-                    <button type="button" class="chip" data-place-cat="indoor" aria-pressed="false"><span>室內／圖書館</span><span class="chip-count" data-place-cat-count="indoor"></span></button>
-                    <button type="button" class="chip" data-place-cat="nature" aria-pressed="false"><span>郊遊／海灘</span><span class="chip-count" data-place-cat-count="nature"></span></button>
+                  <div class="filter-strip-wrap">
+                    <div class="filter-strip" role="group" aria-label="公園玩樂功能">
+                      <span class="filter-row-label">玩樂</span>
+                      <button type="button" class="chip" data-place-trait="lawn" aria-pressed="false"><span>大草地</span><span class="chip-count" data-place-trait-count="lawn"></span></button>
+                      <button type="button" class="chip" data-place-trait="kite" aria-pressed="false"><span>風箏場</span><span class="chip-count" data-place-trait-count="kite"></span></button>
+                      <button type="button" class="chip" data-place-trait="cycling" aria-pressed="false"><span>單車徑</span><span class="chip-count" data-place-trait-count="cycling"></span></button>
+                      <button type="button" class="chip" data-place-trait="watersand" aria-pressed="false"><span>玩水玩沙</span><span class="chip-count" data-place-trait-count="watersand"></span></button>
+                      <button type="button" class="chip" data-place-trait="slides" aria-pressed="false"><span>長滑梯／彈床</span><span class="chip-count" data-place-trait-count="slides"></span></button>
+                      <button type="button" class="chip" data-place-trait="trail" aria-pressed="false"><span>1★親子徑</span><span class="chip-count" data-place-trait-count="trail"></span></button>
+                      <button type="button" class="chip" data-place-trait="indoor" aria-pressed="false"><span>室內／落雨</span><span class="chip-count" data-place-trait-count="indoor"></span></button>
+                    </div>
+                  </div>
+
+                  <div class="filter-strip-wrap">
+                    <div class="filter-strip" role="group" aria-label="好去處類別">
+                      <span class="filter-row-label">類別</span>
+                      <button type="button" class="chip is-active" data-place-cat="all" aria-pressed="true"><span>全部類別</span><span class="chip-count" data-place-cat-count="all"></span></button>
+                      <button type="button" class="chip" data-place-cat="park" aria-pressed="false"><span>公園／遊樂場</span><span class="chip-count" data-place-cat-count="park"></span></button>
+                      <button type="button" class="chip" data-place-cat="mallpark" aria-pressed="false"><span>商場公園</span><span class="chip-count" data-place-cat-count="mallpark"></span></button>
+                      <button type="button" class="chip" data-place-cat="farm" aria-pressed="false"><span>親子農莊</span><span class="chip-count" data-place-cat-count="farm"></span></button>
+                      <button type="button" class="chip" data-place-cat="museum" aria-pressed="false"><span>博物館</span><span class="chip-count" data-place-cat-count="museum"></span></button>
+                      <button type="button" class="chip" data-place-cat="indoor" aria-pressed="false"><span>室內／圖書館</span><span class="chip-count" data-place-cat-count="indoor"></span></button>
+                      <button type="button" class="chip" data-place-cat="nature" aria-pressed="false"><span>郊遊／海灘</span><span class="chip-count" data-place-cat-count="nature"></span></button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2121,10 +2121,10 @@
     </button>
   </div>
 
-  <script src="./parser.js?v=5f7b884b99"></script>
-  <script src="./events-data.js?v=5f7b884b99"></script>
-  <script src="./events-en.js?v=5f7b884b99"></script>
-  <script src="./i18n.js?v=5f7b884b99"></script>
-  <script src="./app.js?v=5f7b884b99"></script>
+  <script src="./parser.js?v=907690e215"></script>
+  <script src="./events-data.js?v=907690e215"></script>
+  <script src="./events-en.js?v=907690e215"></script>
+  <script src="./i18n.js?v=907690e215"></script>
+  <script src="./app.js?v=907690e215"></script>
 </body>
 </html>
