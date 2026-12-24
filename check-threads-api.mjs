@@ -28,7 +28,8 @@ const BLOCKED_RADAR_HOSTS = new Set([
   'bit.ly', 'tinyurl.com', 'linktr.ee', 'linkin.bio', 'beacons.ai', 'forms.gle', 'docs.google.com', 'drive.google.com',
   'google.com', 'maps.app.goo.gl', 'goo.gl', 'apple.com', 'gokids-hk.com',
   'playwhat.hk', 'timable.com', 'klook.com', 'kkday.com', 'eventbrite.hk', 'eventbrite.com',
-  'art-mate.net', 'popticket.hk', 'hk01.com', 'sundaykiss.com', 'weekendhk.com', 'superpama.hk',
+  'art-mate.net', 'popticket.hk', 'urbtix.hk', 'cityline.com', 'hkticketing.com', 'ticketflap.com', 'apply.hk',
+  'hk01.com', 'sundaykiss.com', 'weekendhk.com', 'superpama.hk',
   'ulifestyle.com.hk', 'ufood.com.hk', 'hket.com', 'etnet.com.hk', 'am730.com.hk', 'orientaldaily.on.cc',
   'stheadline.com', 'mingpao.com', 'scmp.com', 'passiontimes.hk', 'lihkg.com'
 ]);
@@ -90,7 +91,12 @@ function extractCandidateOfficialUrls(text) {
       if (BLOCKED_RADAR_HOSTS.has(host) || [...BLOCKED_RADAR_HOSTS].some((b) => host.endsWith('.' + b))) return;
       // Only auto-add genuine HK official/org/venue/school sites (.hk or hk-branded domain)
       if (!/(\.hk$|hk\.(org|com|net|edu)$|hongkong)/i.test(host)) return;
-      const cleanUrl = `${parsed.protocol}//${parsed.hostname}${parsed.pathname === '/' ? '/' : parsed.pathname}`;
+      // Normalize deep single-article/item paths (e.g. /tc/news/index_id_1204.html) to their parent listing page
+      let normPath = parsed.pathname || '/';
+      if (/\/(index_id_\d+|event-detail\/\d+|post\/[^/]+|article\/[^/]+|p\/\d+)/i.test(normPath)) {
+        normPath = normPath.replace(/\/[^/]+$/, '/');
+      }
+      const cleanUrl = `${parsed.protocol}//${parsed.hostname}${normPath}`;
       if (!seen.has(host)) {
         seen.add(host);
         out.push({ host, url: cleanUrl });
@@ -126,6 +132,7 @@ async function verifyReachableHtml(url) {
     const html = await res.text();
     const titleM = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
     const pageTitle = titleM ? titleM[1].replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    if (!pageTitle || /placeholder|domain for sale|not found|404|coming soon|access denied/i.test(pageTitle)) return null;
     return { finalUrl: res.url || url, title: pageTitle };
   } catch (_) {
     return null;
