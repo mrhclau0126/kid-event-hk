@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:30:00+08:00",
+  "updatedAt": "2026-12-24T16:30:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -321,6 +321,24 @@
         "official-photos/soho-mills-newyear-market-2027.jpg",
         "official-photos/heritage-museum-longevity-2027.jpg",
         "official-photos/wwf-maipo-walkathon-2027.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "theme": "聖誕後到除夕 8 個新節目（2 個免費；海港城煙花專區 12/30 前早鳥）｜FB Reel dec24-boxing-day-to-nye 18:00；Threads 測試週冇出，IG 已停用 Buffer",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-24T18:00:00+08:00",
+      "images": [
+        "official-photos/ywam-gateway-christmas-concert-2026.jpg",
+        "official-photos/saiyuen-surviving-2026.jpg",
+        "official-photos/20261218-npac-xmas-playday.jpg",
+        "official-photos/noahs-ark-nye-stargazing-2026.jpg",
+        "official-photos/20261221-harbourcity-nycd-2027.jpg",
+        "official-photos/citywalk-nye-countdown-2027.jpg",
+        "official-photos/hkscm-earth-science-jan-2027.jpg",
+        "official-photos/kfbg-animal-encounters-2027.jpg"
       ]
     }
   ]
