@@ -4878,6 +4878,8 @@ a:hover {
 /* Fixed-place category pins (distinct from event pins) */
 .map-pin.is-place-park { background-color: #2f7d4b; color: #fff; }
 .map-pin.is-place-park::after { border-top-color: #2f7d4b; }
+.map-pin.is-place-mallpark { background-color: #d95d39; color: #fff; }
+.map-pin.is-place-mallpark::after { border-top-color: #d95d39; }
 .map-pin.is-place-farm { background-color: #b4691e; color: #fff; }
 .map-pin.is-place-farm::after { border-top-color: #b4691e; }
 .map-pin.is-place-museum { background-color: #36598a; color: #fff; }
@@ -4906,6 +4908,7 @@ a:hover {
 }
 
 .map-place-badge.is-place-park { background-color: #2f7d4b; }
+.map-place-badge.is-place-mallpark { background-color: #d95d39; }
 .map-place-badge.is-place-farm { background-color: #b4691e; }
 .map-place-badge.is-place-museum { background-color: #36598a; }
 .map-place-badge.is-place-indoor { background-color: #7c4d8a; }
@@ -4948,6 +4951,7 @@ a:hover {
   color: #fff;
 }
 .place-cat-pill.is-place-park { background-color: #2f7d4b; }
+.place-cat-pill.is-place-mallpark { background-color: #d95d39; }
 .place-cat-pill.is-place-farm { background-color: #b4691e; }
 .place-cat-pill.is-place-museum { background-color: #36598a; }
 .place-cat-pill.is-place-indoor { background-color: #7c4d8a; }

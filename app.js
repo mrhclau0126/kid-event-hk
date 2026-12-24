@@ -7583,6 +7583,7 @@
   const MAP_KIND_ORDER = { limited: 0, session: 1, ongoing: 2 };
   const PLACE_CAT_META = {
     park: { short: '公園', label: '公園／遊樂場', cls: 'place-park' },
+    mallpark: { short: '商場公園', label: '商場公園', cls: 'place-mallpark' },
     farm: { short: '農莊', label: '親子農莊', cls: 'place-farm' },
     museum: { short: '博物館', label: '博物館／展覽館', cls: 'place-museum' },
     indoor: { short: '室內', label: '室內／圖書館', cls: 'place-indoor' },

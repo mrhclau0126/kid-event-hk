@@ -226,6 +226,7 @@
     '公園、農莊、博物館、室內遊戲室同沙灘獨立分類（唔同限定活動撈埋），附坐車同泊車資訊': 'Parks, farms, museums, indoor playrooms & beaches (kept separate from events), with transit & parking info',
     '全部好去處': 'All places',
     '公園／遊樂場': 'Parks & Playgrounds',
+    '商場公園': 'Mall Parks',
     '親子農莊': 'Family Farms',
     '博物館／展覽館': 'Museums',
     '室內／圖書館': 'Indoor & Libraries',
