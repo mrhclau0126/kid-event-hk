@@ -438,3 +438,14 @@
 - **資料庫有誤（要主管改）**：GO PARK 聖誕多元運動營 $1,350 係 6 日套票（12/21–23＋12/28–30），唔係 3 日；報名位只見 12/28。今次冇用。挪亞方舟「12/30 中午截止」海報冇寫，未核實。
 - 多人合照海報裁圖：裁到有人半塊面就用底色蓋走嗰格；contain 縮到 0.76 避開右下 Smiley 遮名牌。
 - 下次可用嘅未出過帖素材：MegaBox Kids Kids Playhouse、EpicLand 啟德、CHILDLIKE 童心樂園、長洲明暉營跨年營、PAPABUBBLE 糖果工作坊、KidsFest! 六套（banner 要 contain）、女童軍 2 月親子營 3 個、寵物節 2/18–21、M+ 定格動畫工作坊、兩套 2 月親子電影。
+
+## 2026-12-25 16:00 巡檢（Fable 記）
+
+- 今日出：只出 FB Reel `dec26-sat-boxing-day-new-finds`（星期五 → 聽日星期六 Highlight，20:00；交 Neon 排）。今朝 `80b4776` 新上架 17 個，揀 8 個未出過帖：荃灣區防火應急教育日（12/26 一日，免費）、圓方 Steiff 泰迪熊客廳（免費，至 12/27）、The ANGLE 聖誕玩具嘉年華（免費，至 1/2）、PAWS AT THE PIER（至 12/27）、故宮《天馬凌雲》、Momoland、浩海立方・探游館、GO PARK 深涌原野 BBQ（12/30，要報名）。3 個免費、5 個室內；MD5 8/8 唔同相。文案喺 `marketing/posts-1225/`，build script `ig-ready/v2-packs/build_dec25_pack.py`。
+- 官方核實：消防處海報 PDF、圓方、故宮、GO PARK（$520、12 位剩 8）、01 空間（Momoland、浩海立方票價）一致；The ANGLE 官網係 JS 空頁，封街派對照新假期新聞稿報道；**PAWS 官網冇列票價 → 卡同文案唔寫銀碼，只寫「要買飛」**。
+- 線 B：7 日內冇新嘅未出過帖截止項（YMCA 模擬飛行 12/31 截已出過）。
+- 直幅有字海報（消防處）：裁上面 60%（標題＋圖示＋日期框），contain 縮到 0.74 再向上移 55px，避開左上 logo 同底部漸變；橫幅 banner 縮到 0.72–0.76 再向左上移少少避開右下 Smiley。
+- **渲染卡死點處理**：`render_html_to_png` 冇 timeout，今日 `_ov_5.png` 卡咗 10 分鐘。搵返 parent 係 build script 嗰個 `chrome.exe --screenshot=…` 殺走再重跑。`chrome-headless-shell.exe` 係 T3 preview 瀏覽器，唔好殺。
+- 今朝新上架仲未用：GO PARK 紅樹林獨木舟 12/31、科學館「全息水世界」1/1、聖約翰座堂新年崇拜 1/3、鞍山旮旯墟 1/17、鞍山草地露營 1/22、校際合唱節 1/17＋1/23、Marketoo 年宵 1/29 起、寶寶愛音樂 2/13–14、旅遊博覽 2/26–28。
+- 數據（Buffer Sent，Neon 讀）：FB Reel 12/24 **6 Imp・5 Reach**、12/23 **26 Imp・25 Reach**、12/22 **8 Imp・7 Reach**，全部 Clicks 0、0 互動；Threads 12/23 帖 259 views、12/22 帖 40 views・2 留言；IG 12/22 之後冇帖。Queue 三個渠道排程前 0、冇失敗卡；FB Reel 已排 12/25 20:00（Neon 核對 Queue：1 篇、Reel、只有 FB）。Drafts 3（1 篇 IG Overdue）、Community 21 則未回覆。
+- **FB 判斷**：12/24 嗰條首句冇地區＋免費數（講「聖誕後到除夕」），得 6 Imp；12/23「聖誕假＋荃灣＋7 個免費」26 Imp。連續 4 日全部 0 Click → FB 日更帶唔到入站，已達 12/23 定嘅「低過 10 就檢討」線，交一日 5 轉流程同主管決定要唔要減做每週 3–4 篇。

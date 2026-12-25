@@ -114,14 +114,14 @@ window.__KID_EVENTS_DATA__ = {
         "count": 15
       },
       {
-        "name": "新增-2026-12-23.md",
-        "updated": "2026年12月23日",
-        "count": 20
-      },
-      {
         "name": "新增-2026-12-21.md",
         "updated": "2026年12月21日",
         "count": 23
+      },
+      {
+        "name": "新增-2026-12-23.md",
+        "updated": "2026年12月23日",
+        "count": 20
       },
       {
         "name": "新增-2026-12-25.md",
@@ -134,7 +134,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-25T02:12:52.925Z"
+    "syncedAt": "2026-12-25T11:00:13.119Z"
   },
   "events": [
     {
@@ -21735,1080 +21735,6 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://space.hk01.com/event/66cd900bfb6db781f5068a2b/papabubble-%E8%A5%BF%E7%8F%AD%E7%89%99%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C%E5%B7%A5%E4%BD%9C%E5%9D%8A01%E7%8D%A8%E5%AE%B6%E5%8D%8A%E5%83%B9-%E4%BA%BA%E5%9D%87162%E8%B5%B7-%E9%99%90%E5%AE%9A%E8%81%96%E8%AA%95%E7%AF%80%E9%80%A0%E5%9E%8B%E4%B8%BB%E9%A1%8C%E8%8B%B1%E6%96%87%E5%AD%97%E6%AF%8D%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C-%E5%85%A8%E5%A4%A9%E7%84%B6%E9%A3%9F%E6%9D%903%E6%AD%B2%E8%B5%B7%E6%8E%A8%E5%BB%A3%E7%A2%BC%E4%BA%AB88%E6%8A%98"
     },
     {
-      "id": "西沙-go-park-sports-asia-adventure-sport-2026-聖誕多元運動營-戶外球類-森林學校及體能挑戰",
-      "title": "西沙 GO PARK Sports：《Asia Adventure Sport 2026 聖誕多元運動營》（戶外球類、森林學校及體能挑戰）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "工作坊",
-        "要報名／預約",
-        "幼稚園"
-      ],
-      "dateText": "2026年12月28日 08:30–11:30；2026年12月29日 08:30–11:30；2026年12月30日 08:30–11:30",
-      "location": "大埔西沙海映路 9 號 GO PARK Sports（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴直達）",
-      "district": "大埔",
-      "region": "新界東",
-      "lat": 22.4508,
-      "lng": 114.1642,
-      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
-      "parkingLevel": "confirmed",
-      "parkingShort": "有車場（$20/小時）",
-      "costAge": "單日 $500、三日整週 $1,350，適合 3–12 歲小朋友（分 3–5 歲幼兒班及 6–12 歲小童班）",
-      "costSummary": "$500–$1,350",
-      "summary": "把握聖誕假期走出課室，於西沙 GO PARK Sports 戶外場地進行曲棍球、籃球、森林學校探索、欖球、樂樂棒球、躲避盤及創意手作等多元運動挑戰，每日 3 小時盡情放電兼建立團隊合作精神。",
-      "links": [
-        {
-          "label": "GO PARK Sports 官方報名頁",
-          "url": "https://goparksports.hk/event-booking/EVT-01M957NTYN5Y56067QS21RVW5X9907"
-        }
-      ],
-      "sourceLabel": "GO PARK Sports 官方報名頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "08:30–11:30",
-      "imageUrl": "./official-photos/gopark-aas-multisports-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M957NTYN5Y56067QS21RVW5X9907",
-      "imageGallery": [
-        "./official-photos/gopark-aas-multisports-schedule-2026.jpg"
-      ]
-    },
-    {
-      "id": "北角油街實現-oi-感知譯站-sensing-interchange-免費數碼互動藝術展",
-      "title": "北角油街實現 Oi!：《感知譯站 Sensing Interchange》免費數碼互動藝術展",
-      "tags": [
-        "免費",
-        "展覽",
-        "文藝",
-        "不限"
-      ],
-      "dateText": "即日至2027年1月31日（星期一 14:00–20:00；星期二至日 10:00–20:00；平安夜提前至 17:00 閉館）",
-      "location": "港島東北角油街 12 號油街實現油街倉庫 2（港鐵炮台山站 A 出口步行約 5 分鐘）",
-      "district": "港島東",
-      "region": "港島",
-      "lat": 22.2882,
-      "lng": 114.2121,
-      "parking": "油街實現不設公眾停車場，駕車可泊鄰近北角匯、友邦廣場或城市花園時租停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場，無須預約；適合 0–12 歲及一家大小",
-      "costSummary": "免費",
-      "summary": "康文署油街實現最新免費室內互動藝術展，將倉庫化身為由公眾共同創作嘅《社區大腦》數碼裝置，小朋友可親手用平板電腦選擇色彩與感受，創作獨一無二嘅「感知細胞」即時投射至巨幕，落雨或寒冬都適合靜態放電。",
-      "links": [
-        {
-          "label": "油街實現 Oi! 官方展覽頁",
-          "url": "https://www.apo.hk/tc/web/apo/oi_sensing_interchange.html"
-        }
-      ],
-      "sourceLabel": "油街實現 Oi! 官方展覽頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-01-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "14:00–20:00",
-      "imageUrl": "./official-photos/oi-sensing-interchange-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.apo.hk/tc/web/apo/oi_sensing_interchange.html"
-    },
-    {
-      "id": "荃灣-三棟屋博物館-香港非遺中心-師傅到-系列-香港記憶-生活傳承-12-月至-1-月免費非遺示範",
-      "title": "荃灣 三棟屋博物館（香港非遺中心）：《「師傅到！」系列：香港記憶．生活傳承》（12 月至 1 月免費非遺示範）",
-      "tags": [
-        "免費",
-        "人文",
-        "工作坊",
-        "不限"
-      ],
-      "dateText": "2026年12月27日 14:00–16:00（豉油釀製技藝）；2027年1月2日 14:30–16:30（客家茶粿製作技藝）；2027年1月3日 14:30–16:30（客家茶粿製作技藝）；2027年1月9日 14:30–16:30（養豬有方）；2027年1月16日 14:30–16:30（品味粵菜）；2027年1月17日 14:30–16:30（品味粵菜）；2027年1月23日 14:30–16:30（雞鳴四起）；2027年1月30日 14:30–16:30（潮州滷水製作技藝）；2027年1月31日 14:30–16:30（潮州滷水製作技藝）",
-      "location": "荃灣古屋里 2 號三棟屋博物館香港非物質文化遺產中心導覽室 2（港鐵荃灣站 E 出口步行約 5 分鐘）",
-      "district": "荃灣",
-      "region": "青衣／荃灣",
-      "lat": 22.3713,
-      "lng": 114.1135,
-      "parking": "博物館不設公眾停車場，駕車可泊鄰近綠楊坊、荃灣千色匯或南豐中心時租停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場，無須報名（活動前 15 分鐘開放入場，先到先得）；適合 0–12 歲及一家大小",
-      "costSummary": "免費",
-      "summary": "由非物質文化遺產辦事處主辦，請來本地老字號醬油廠傳人、西貢鹽田梓茶粿師傅、資深粵菜名廚及老牌潮州酒家第三代傳人現場分享及示範傳統手藝，順道參觀逾 200 年歷史客家圍村古蹟三棟屋。",
-      "links": [
-        {
-          "label": "非物質文化遺產辦事處官方活動頁",
-          "url": "https://www.icho.hk/tc/web/icho/meet_the_masters.html"
-        }
-      ],
-      "sourceLabel": "非物質文化遺產辦事處官方活動頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-27",
-        "2027-01-02",
-        "2027-01-03",
-        "2027-01-09",
-        "2027-01-16",
-        "2027-01-17",
-        "2027-01-23",
-        "2027-01-30",
-        "2027-01-31"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "14:00–16:00",
-      "imageUrl": "./official-photos/icho-meet-the-masters-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.icho.hk/tc/web/icho/meet_the_masters.html"
-    },
-    {
-      "id": "荃灣南豐紗廠-chat-六廠-飛越溫暖牌-香港童年布藝-免費懷舊玩具及兒童服飾展",
-      "title": "荃灣南豐紗廠 CHAT 六廠：《飛越溫暖牌：香港童年布藝》免費懷舊玩具及兒童服飾展",
-      "tags": [
-        "免費",
-        "展覽",
-        "文藝",
-        "人文",
-        "不限"
-      ],
-      "dateText": "即日至2027年2月21日 11:00–19:00（逢星期二休館）",
-      "location": "荃灣白田壩街 45 號南豐紗廠 CHAT 六廠陳廷驊基金會展廳（港鐵荃灣站 A3 出口步行約 8 分鐘，或乘免費穿梭巴士）",
-      "district": "荃灣",
-      "region": "青衣／荃灣",
-      "lat": 22.3713,
-      "lng": 114.1135,
-      "parking": "南豐紗廠停車場，$25/小時（只收八達通）；平日消費滿 $200 換 1 小時、週末滿 $300 換 1 小時免費泊車",
-      "parkingLevel": "confirmed",
-      "parkingShort": "有車場（$25/小時）",
-      "costAge": "免費入場；適合 0–12 歲及一家大小",
-      "costSummary": "免費",
-      "summary": "匯集 1930 至 2020 年代香港童年紡織品、傳統背兒帶、手工布偶及經典懷舊玩具，並設有親子互動體驗區，帶小朋友穿梭沒有螢幕嘅年代，感受本地手工布藝溫度。",
-      "links": [
-        {
-          "label": "CHAT 六廠官方展覽頁",
-          "url": "https://www.mill6chat.org/zh-hant/event/snuggle-and-stitch-childhood-textiles-of-hong-kong"
-        }
-      ],
-      "sourceLabel": "CHAT 六廠官方展覽頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-01-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [
-        2
-      ],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:00–19:00",
-      "imageUrl": "./official-photos/chat-childhood-textiles-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.mill6chat.org/zh-hant/event/snuggle-and-stitch-childhood-textiles-of-hong-kong"
-    },
-    {
-      "id": "荃灣南豐紗廠-soho-market-new-year-market-新年-寵愛生活-手作市集",
-      "title": "荃灣南豐紗廠：《SOHO MARKET New Year Market》新年「寵愛生活」手作市集",
-      "tags": [
-        "免費",
-        "商場活動",
-        "市集",
-        "不限"
-      ],
-      "dateText": "2027年1月1日 12:00–20:00；2027年1月2日 12:00–20:00；2027年1月3日 12:00–20:00；2027年1月16日 12:00–20:00；2027年1月17日 12:00–20:00",
-      "location": "荃灣白田壩街 45 號南豐紗廠 The Mills 1/F 走廊（港鐵荃灣站 A3 出口步行約 8 分鐘）",
-      "district": "荃灣",
-      "region": "青衣／荃灣",
-      "lat": 22.3713,
-      "lng": 114.1135,
-      "parking": "南豐紗廠停車場，$25/小時（只收八達通）；週末及公眾假期消費滿 $300 換 1 小時、$500 換 2 小時免費泊車",
-      "parkingLevel": "confirmed",
-      "parkingShort": "有車場（$25/小時）",
-      "costAge": "免費入場；適合 0–12 歲及一家大小（寵物友善）",
-      "costSummary": "免費",
-      "summary": "以「寵愛生活」為主題嘅室內元旦及一月週末手作市集，匯聚寵物好物、原創布藝花藝、烘焙糕點及生活雜貨，冷暖氣室內走廊不怕寒風下雨，亦可帶埋毛孩同小朋友一齊尋寶。",
-      "links": [
-        {
-          "label": "U GO 活動介紹",
-          "url": "https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills"
-        }
-      ],
-      "sourceLabel": "U GO 活動介紹",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-01",
-        "2027-01-02",
-        "2027-01-03",
-        "2027-01-16",
-        "2027-01-17"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "12:00–20:00",
-      "imageUrl": "./official-photos/soho-mills-newyear-market-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills"
-    },
-    {
-      "id": "荃灣-荃新天地-1-期-joy-from-the-stars-除夕倒數-迎接-2027-跨年音樂派對",
-      "title": "荃灣 荃新天地 1 期：《Joy From The Stars 除夕倒數‧迎接 2027》跨年音樂派對",
-      "tags": [
-        "免費",
-        "商場活動",
-        "文藝",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "2026年12月31日 21:30–2027年1月1日 00:15",
-      "location": "荃灣楊屋道 1 號荃新天地 1 期中庭（港鐵荃灣西站 D 出口或荃灣站步行約 8 分鐘）",
-      "district": "荃灣",
-      "region": "青衣／荃灣",
-      "lat": 22.3713,
-      "lng": 114.1135,
-      "parking": "荃新天地停車場，設時租及 S⁺ REWARDS 會員消費免費泊車優惠",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "S⁺ REWARDS 會員憑 20 點數於 App 換領入場證（憑證包特調飲品及指定現金券，換完即止）；適合一家大小（夜間倒數活動）",
-      "costSummary": "免費",
-      "summary": "由樂隊晚安莉莉、歌手曾傲棐 ARVIN、樂隊 TELLER 及 DJ SimonGirl 輪番現場演出，喺室內商場舒適氣氛下與全場熱鬧倒數迎接 2027 新一年。",
-      "links": [
-        {
-          "label": "U GO 活動介紹",
-          "url": "https://ugo-hk.com/event/21760/%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%8AJoy-From-The-Stars%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8%E2%80%A7%E8%BF%8E%E6%8E%A52027"
-        }
-      ],
-      "sourceLabel": "U GO 活動介紹",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-31",
-        "2027-01-01"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "",
-      "imageUrl": "./official-photos/citywalk-nye-countdown-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://ugo-hk.com/event/21760/%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%8AJoy-From-The-Stars%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8%E2%80%A7%E8%BF%8E%E6%8E%A52027"
-    },
-    {
-      "id": "西九文化區-自由空間大盒-鄧樹榮戲劇工作室-那一年-打轉教室-無對白合家歡動作喜劇",
-      "title": "西九文化區 自由空間大盒：鄧樹榮戲劇工作室《那一年，打轉教室》無對白合家歡動作喜劇",
-      "tags": [
-        "收費活動",
-        "文藝",
-        "要報名／預約",
-        "幼稚園"
-      ],
-      "dateText": "2026年12月25日 20:00–21:10；2026年12月26日 15:00–16:10 及 20:00–21:10；2026年12月27日 15:00–16:10；2027年1月1日 15:00–16:10 及 20:00–21:10；2027年1月2日 15:00–16:10 及 20:00–21:10；2027年1月3日 15:00–16:10 及 20:00–21:10；2027年1月7日 20:00–21:10；2027年1月8日 20:00–21:10；2027年1月9日 15:00–16:10 及 20:00–21:10；2027年1月10日 15:00–16:10",
-      "location": "西九龍西九文化區博物館道 18 號自由空間大盒（港鐵九龍站 E4／E5 出口步行約 10 分鐘）",
-      "district": "西九龍／九龍站",
-      "region": "九龍西",
-      "lat": 22.3044,
-      "lng": 114.1617,
-      "parking": "西九文化區藝術公園地下時租停車場（假日車位緊張，建議乘港鐵或文化區循環巴士）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "$480、$680、$880（於 POPTICKET 購票）；不設年齡限制，建議 3 歲或以上小朋友及一家大小欣賞",
-      "costSummary": "$480–$880",
-      "summary": "鄧樹榮執導嘅經典無對白動作喜劇強勢回歸，由小薯茄成員程人富、肥蚊、阿 J 及嘉盈夥拍「蜘蛛女」鄭麗莎合演，全劇約 70 分鐘靠生動肢體語言與節奏爆發笑料，小朋友無語言門檻都睇得捧腹大笑。",
-      "links": [
-        {
-          "label": "POPTICKET 撲飛官方購票頁",
-          "url": "https://www.popticket.hk/event/detention-class"
-        }
-      ],
-      "sourceLabel": "POPTICKET 撲飛官方購票頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-25",
-        "2026-12-26",
-        "2026-12-27",
-        "2027-01-01",
-        "2027-01-02",
-        "2027-01-03",
-        "2027-01-07",
-        "2027-01-08",
-        "2027-01-09",
-        "2027-01-10"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "20:00–21:10",
-      "imageUrl": "./official-photos/westk-detention-class-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.popticket.hk/event/detention-class"
-    },
-    {
-      "id": "中環-pmq-元創方-2027-學生市集-教大年宵-逾-50-攤位中小學及大學師生新春市集",
-      "title": "中環 PMQ 元創方：《2027 學生市集 – 教大年宵》（逾 50 攤位中小學及大學師生新春市集）",
-      "tags": [
-        "免費",
-        "市集",
-        "人文",
-        "不限"
-      ],
-      "dateText": "2027年1月23日 11:00–20:00；2027年1月24日 11:00–20:00",
-      "location": "中環鴨巴甸街 35 號 PMQ 元創方地面廣場（港鐵上環站 E2 出口或中環站 C 出口步行約 10 分鐘）",
-      "district": "中環／金鐘",
-      "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
-      "parking": "PMQ 元創方停車場（鴨巴甸街入口，設時租車位；週末建議乘港鐵前往）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場；適合 0–12 歲及一家大小",
-      "costSummary": "免費",
-      "summary": "香港教育大學主辦嘅新春大型學生年宵市集，集結逾 50 個由教大師生、校友及本地中小學、特殊學校團隊主理嘅創意年貨及手作攤位，同場設有精彩 Busking 表演及新春紀念品，充滿熱鬧年味。",
-      "links": [
-        {
-          "label": "PMQ 元創方官方活動頁",
-          "url": "https://www.pmq.org.hk/event/2027-student-fair-eduhk-lunar-new-year-fair/?lang=ch"
-        }
-      ],
-      "sourceLabel": "PMQ 元創方官方活動頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-23",
-        "2027-01-24"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:00–20:00",
-      "imageUrl": "./official-photos/pmq-eduhk-lny-fair-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.pmq.org.hk/event/2027-student-fair-eduhk-lunar-new-year-fair/?lang=ch"
-    },
-    {
-      "id": "沙田-香港文化博物館-福壽無疆-館藏賀壽文物展-免費特展-重置傳統酒樓龍鳳大禮堂",
-      "title": "沙田 香港文化博物館：《福壽無疆——館藏賀壽文物展》（免費特展・重置傳統酒樓龍鳳大禮堂）",
-      "tags": [
-        "免費",
-        "展覽",
-        "人文",
-        "不限"
-      ],
-      "dateText": "即日至2027年7月26日（星期一、三至五 10:00–18:00；週末及公眾假期 10:00–19:00；逢星期二休館）",
-      "location": "沙田文林路 1 號香港文化博物館一樓專題展覽館三及四（港鐵車公廟站 A 出口步行約 5 分鐘）",
-      "district": "沙田",
-      "region": "新界東",
-      "lat": 22.3818,
-      "lng": 114.1887,
-      "parking": "香港文化博物館附設公眾時租停車場（假日車位緊張，亦可泊鄰近沙田新城市廣場）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場；適合 0–12 歲及一家大小",
-      "costSummary": "免費",
-      "summary": "展出約百件明清瓷器、壽幛、粵劇服飾及神誕慶典珍藏，並配以多媒體互動節目及重置香港昔日經典酒樓「龍鳳大禮堂」打卡場景，可與同館「兒童探知館」串連成免費室內親子半日遊。",
-      "links": [
-        {
-          "label": "香港文化博物館官方展覽頁",
-          "url": "https://hk.heritage.museum/tc/exhibitions/Birthday_Celebration.html"
-        }
-      ],
-      "sourceLabel": "香港文化博物館官方展覽頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-07-26"
-      },
-      "specialDates": [],
-      "closedWeekdays": [
-        2
-      ],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:00–18:00",
-      "imageUrl": "./official-photos/heritage-museum-longevity-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://hk.heritage.museum/tc/exhibitions/Birthday_Celebration.html"
-    },
-    {
-      "id": "第-55-屆香港藝術節-香港大會堂-曾韻-韋子健-圓號與鋼琴的童話歷險記-親子之選音樂會",
-      "title": "第 55 屆香港藝術節（香港大會堂）：曾韻 × 韋子健《圓號與鋼琴的童話歷險記》（親子之選音樂會）",
-      "tags": [
-        "收費活動",
-        "文藝",
-        "要報名／預約",
-        "幼稚園"
-      ],
-      "dateText": "2027年2月28日 15:00–16:15",
-      "location": "中環愛丁堡廣場 5 號香港大會堂音樂廳（港鐵中環站 K 出口或香港站 A 出口步行約 7 分鐘）",
-      "district": "中環／金鐘",
-      "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
-      "parking": "香港大會堂停車場（愛丁堡廣場地庫時租車位）或鄰近天星碼頭多層停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "本地全日制學生優惠票 $100、$130、$160、$190，正價票 $200、$260、$320、$380（城市售票網發售）；適合 3 歲或以上親子家庭欣賞",
-      "costSummary": "$100–$380",
-      "summary": "柏林愛樂首席圓號曾韻聯同國際鋼琴冠軍韋子健炮製嘅香港藝術節「親子之選」音樂會，現場對比無閥鍵自然圓號與現代圓號音色，以輕巧生動樂章演繹格林童話《糖果屋》與《金蛇狂舞》，更設演後藝人談。",
-      "links": [
-        {
-          "label": "第 55 屆香港藝術節官方節目頁",
-          "url": "https://www.hk.artsfestival.org/tc/programme/Horn-and-Piano-Fairytale-Adventure/index.html"
-        }
-      ],
-      "sourceLabel": "第 55 屆香港藝術節官方節目頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-02-28"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "15:00–16:15",
-      "imageUrl": "./official-photos/hkaf-horn-piano-fairytale-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hk.artsfestival.org/tc/programme/Horn-and-Piano-Fairytale-Adventure/index.html"
-    },
-    {
-      "id": "元朗-米埔自然保護區-wwf-和記港口-和記港口米埔慈善行-2027-4-公里濕地步行-自然教育嘉年華",
-      "title": "元朗 米埔自然保護區 WWF × 和記港口：《和記港口米埔慈善行 2027》（4 公里濕地步行＋自然教育嘉年華）",
-      "tags": [
-        "免費",
-        "戶外",
-        "大自然",
-        "NGO／社區",
-        "要報名／預約",
-        "小學"
-      ],
-      "dateText": "2027年3月7日 09:00–16:00（4 公里慈善行 09:00–11:00；米埔嘉年華 11:00–16:00〔官方海報寫至 16:00，新聞稿另寫至 16:30〕）",
-      "location": "元朗米埔自然保護區（大會設免費穿梭巴士往返港鐵元朗站及保護區，須於登記時預約座位）",
-      "district": "元朗",
-      "region": "新界西",
-      "lat": 22.4445,
-      "lng": 114.0347,
-      "parking": "米埔自然保護區不設公眾停車場，建議乘搭港鐵至元朗站轉乘大會免費穿梭巴士",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費參加（須預先網上登記，名額 600 名，先到先得）；適合 5 歲或以上（16 歲以下須由成人陪同）",
-      "costSummary": "免費",
-      "summary": "由和記港口與 WWF 香港分會合辦，沿米埔 4 公里生態綠道觀鳥賞濕地並暢玩自然教育嘉年華，完成登記參加者更可獲贈限量版「黑臉琵鷺／歐亞水獺迷你數碼相機」及神奇種子名牌紀念品包（數量有限，送完即止）。",
-      "links": [
-        {
-          "label": "WWF 香港官方活動報名頁",
-          "url": "https://apps.wwf.org.hk/cf/hpwalk27"
-        }
-      ],
-      "sourceLabel": "WWF 香港官方活動報名頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-03-07"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "09:00–16:00",
-      "imageUrl": "./official-photos/wwf-maipo-walkathon-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://apps.wwf.org.hk/cf/hpwalk27"
-    },
-    {
-      "id": "大埔-嘉道理農場暨植物園-動物全接觸-2027-年-1-至-2-月近距離認識哺乳動物-竹節蟲-蟒蛇及猛禽",
-      "title": "大埔 嘉道理農場暨植物園：《動物全接觸》（2027 年 1 至 2 月近距離認識哺乳動物、竹節蟲、蟒蛇及猛禽）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "大自然",
-        "工作坊",
-        "不限"
-      ],
-      "dateText": "2027年1月10日 11:30–15:45；2027年1月17日 11:30–15:45；2027年2月7日 11:30–15:45；2027年2月14日 11:30–15:45；2027年2月21日 11:30–15:45",
-      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
-      "district": "大埔",
-      "region": "新界東",
-      "lat": 22.4508,
-      "lng": 114.1642,
-      "parking": "設有訪客停車場（車位有限，須預先於官網預約車位）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "每節活動費 $40（另須繳付入園費；10:30 起於接待處旁即場登記，每節名額 20 人先到先得）；適合 0–12 歲及一家大小",
-      "costSummary": "$40",
-      "summary": "由資深動物護理員帶領四場主題導賞——11:30 本土哺乳動物、13:15 竹節蟲、14:15 蟒蛇及 15:15 猛禽知多 D，讓小朋友近距離觀察獲救「動物大使」並認識自然保育知識。",
-      "links": [
-        {
-          "label": "嘉道理農場暨植物園官方活動頁",
-          "url": "https://www.kfbg.org/tc/events/animal-encounters"
-        }
-      ],
-      "sourceLabel": "嘉道理農場暨植物園官方活動頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-10",
-        "2027-01-17",
-        "2027-02-07",
-        "2027-02-14",
-        "2027-02-21"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:30–15:45",
-      "imageUrl": "./official-photos/kfbg-animal-encounters-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.kfbg.org/tc/events/animal-encounters"
-    },
-    {
-      "id": "港島南-新德倫山莊-香港女童軍總會-愛家人齊分享-親子觀星及大潭水塘生態遊-2-日-1-夜露營",
-      "title": "港島南 新德倫山莊（香港女童軍總會）：《愛家人齊分享》親子觀星及大潭水塘生態遊（2 日 1 夜露營）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "大自然",
-        "NGO／社區",
-        "要報名／預約",
-        "小學"
-      ],
-      "dateText": "2027年2月13日–2027年2月14日（2月13日 15:00 營地集合至 2月14日 12:00 解散）",
-      "location": "港島南淺水灣鄰近黃泥涌峽道 141 號新德倫山莊（乘城巴 6 號至黃泥涌水塘公園下車步行前往）",
-      "district": "港島南",
-      "region": "港島",
-      "lat": 22.2484,
-      "lng": 114.1552,
-      "parking": "營地不設公眾泊車位，建議於市區乘搭城巴 6 號或的士前往（鄰近黃泥涌水塘公園少量咪錶車位）",
-      "parkingLevel": "unknown",
-      "parkingShort": "視乎場地安排",
-      "costAge": "$150／位（已包營費、晚餐、早餐及教練費；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
-      "costSummary": "$150",
-      "summary": "兩日一夜港島山林親子露營體驗，包括親自紮營、原野烹飪、夜間觀星及探索大潭水塘百年古蹟與生態，價錢相宜且由專業教練帶領（2027 年 1 月 31 日截止報名）。",
-      "links": [
-        {
-          "label": "香港女童軍總會營地及產業部官網",
-          "url": "https://www.hkggacnp.org/programme-public"
-        }
-      ],
-      "sourceLabel": "香港女童軍總會營地及產業部官網",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-02-14"
-      },
-      "specialDates": [
-        {
-          "date": "2027-02-13",
-          "note": "27年2月14日（2月13日 15:00 營地集合至 2月14日…／港島南 新德倫山莊…"
-        },
-        {
-          "date": "2027-02-14",
-          "note": "港島南 新德倫山莊…"
-        }
-      ],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "",
-      "imageUrl": "./official-photos/hkgga-sandilands-stargazing-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
-    },
-    {
-      "id": "元朗屏山-香港女童軍總會-賽馬會元朗康樂中心-愛家人齊分享-親子鄉郊歷史屏山遊-日營連午餐",
-      "title": "元朗屏山 香港女童軍總會 賽馬會元朗康樂中心：《愛家人齊分享》親子鄉郊歷史屏山遊（日營連午餐）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "人文",
-        "NGO／社區",
-        "要報名／預約",
-        "小學"
-      ],
-      "dateText": "2027年2月14日 09:30–17:00",
-      "location": "元朗屏山屏山里賽馬會元朗康樂中心（港鐵天水圍站 E 出口或輕鐵屏山／坑尾村站步行前往）",
-      "district": "元朗",
-      "region": "新界西",
-      "lat": 22.4445,
-      "lng": 114.0347,
-      "parking": "營地不設訪客泊車位，駕車可泊鄰近天盛商場或屏山一帶時租停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "$100／位（已包營費、精美飯盒午餐、飲品及教練費；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
-      "costSummary": "$100",
-      "summary": "充實一日親子歷史文化日營，結合營地互動團隊遊戲與走訪元朗屏山文物徑古蹟群，讓小朋友邊玩邊認識香港傳統圍村文化（2027 年 1 月 31 日截止報名）。",
-      "links": [
-        {
-          "label": "香港女童軍總會營地及產業部官網",
-          "url": "https://www.hkggacnp.org/programme-public"
-        }
-      ],
-      "sourceLabel": "香港女童軍總會營地及產業部官網",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-02-14"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "09:30–17:00",
-      "imageUrl": "./official-photos/hkgga-ylrc-pingshan-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
-    },
-    {
-      "id": "北區上水古洞-香港女童軍總會-賽馬會碧溪莊-愛家人齊分享-大自然歷奇體驗營-2-日-1-夜雙人套房-bbq-宿營",
-      "title": "北區上水古洞 香港女童軍總會 賽馬會碧溪莊：《愛家人齊分享》大自然歷奇體驗營（2 日 1 夜雙人套房＋BBQ 宿營）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "大自然",
-        "NGO／社區",
-        "要報名／預約",
-        "小學"
-      ],
-      "dateText": "2027年2月27日–2027年2月28日（2月27日 15:00 營地集合至 2月28日 12:00 解散）",
-      "location": "北區上水古洞坑頭路 110 號賽馬會碧溪莊（由港鐵上水站轉乘專線小巴 51B 或的士前往；回程包旅遊巴返上水站）",
-      "district": "北區",
-      "region": "新界東",
-      "lat": 22.4947,
-      "lng": 114.1381,
-      "parking": "營地不設公眾泊車位，建議乘港鐵至上水站轉乘小巴或的士（活動已包翌日回程旅遊巴至上水站）",
-      "parkingLevel": "unknown",
-      "parkingShort": "視乎場地安排",
-      "costAge": "$150／位（已包雙人套房住宿、燒烤晚會、輕食早餐、教練費及回程旅遊巴至上水站；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
-      "costSummary": "$150",
-      "summary": "入住環境清幽嘅碧溪莊雙人套房，透過光、風、動力等大自然元素進行親子歷奇解難挑戰，夜晚歎溫馨燒烤晚會，超高性價比家庭小旅行（2027 年 2 月 13 日截止報名）。",
-      "links": [
-        {
-          "label": "香港女童軍總會營地及產業部官網",
-          "url": "https://www.hkggacnp.org/programme-public"
-        }
-      ],
-      "sourceLabel": "香港女童軍總會營地及產業部官網",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-02-28"
-      },
-      "specialDates": [
-        {
-          "date": "2027-02-27",
-          "note": "27年2月28日（2月27日 15:00 營地集合至 2月28日…／北區上水古洞 香港女童軍總會…"
-        },
-        {
-          "date": "2027-02-28",
-          "note": "北區上水古洞 香港女童軍總會…"
-        }
-      ],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "",
-      "imageUrl": "./official-photos/hkgga-br-nature-adventure-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
-    },
-    {
-      "id": "九龍灣-megabox-kids-kids-playhouse-16-000-呎-24-大主題室內遊樂場-from-klook",
-      "title": "九龍灣 MegaBox：《Kids Kids Playhouse》16,000 呎 24 大主題室內遊樂場〔from Klook〕",
-      "tags": [
-        "收費活動",
-        "商場活動",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "即日至2027年3月31日（星期一至五 11:00–20:00；週末及公眾假期 10:30–20:30）",
-      "location": "觀塘／九龍灣宏照道 38 號 MegaBox L9 2–21 號舖（港鐵九龍灣站 A 出口轉乘免費穿梭巴士）",
-      "district": "觀塘／九龍灣",
-      "region": "九龍東",
-      "lat": 22.3155,
-      "lng": 114.2175,
-      "parking": "MegaBox 停車場，設時租及商場消費泊車優惠",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "平日 1 大 1 小 $108 起、週末及假期 $144 起，經 Klook 預訂（from Klook）；適合 1–12 歲小朋友及家長（大小均須穿防滑襪入場）",
-      "costSummary": "$108–$144",
-      "summary": "九龍灣 MegaBox 9 樓 16,000 呎旗艦室內親子樂園（from Klook），雲集 5 米高魔鬼滑梯、高空滑索、AR 互動投影波波池、《建築學園》、《汽車維修站》及消防局／公主屋等 24 大主題區，落雨天最強室內放電據點。",
-      "links": [
-        {
-          "label": "Klook 官方購票頁（from Klook）",
-          "url": "https://www.klook.com/zh-HK/activity/82820-kidskidscar-indoorkidscar-playground/"
-        }
-      ],
-      "sourceLabel": "Klook 官方購票頁（from Klook）",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-24",
-        "end": "2027-03-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:00–20:00",
-      "imageUrl": "./official-photos/megabox-kids-kids-playhouse-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.megabox.com.hk/shop_detail.php?mid=4&smc=E&scid=46&sid=373"
-    },
-    {
-      "id": "親子電影-冰河世紀-熔岩大爆發-ice-age-boiling-point-2027-賀歲檔合家歡冒險動畫",
-      "title": "【親子電影】《冰河世紀：熔岩大爆發》（Ice Age: Boiling Point，2027 賀歲檔合家歡冒險動畫）",
-      "tags": [
-        "收費活動",
-        "文藝",
-        "幼稚園"
-      ],
-      "dateText": "2027年2月5日至2027年3月14日（按全港主要戲院公映場次）",
-      "location": "尖沙咀／全港各大主要戲院（百老匯院線、英皇戲院、MCL、嘉禾及影藝戲院等）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "視乎所選戲院商場停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "小童戲票約 $45–$65、成人約 $80–$120（按院線及時段而定）；適合 3 歲或以上小朋友及一家大小",
-      "costSummary": "$45–$120",
-      "summary": "2027 農曆新年賀歲檔（年廿九開畫）爆笑回歸大銀幕！長毛象文輝、樹獺森仔、劍齒虎大阿哥與松鼠仔小叻勇闖恐龍橫行嘅火山熔岩禁域護送恐龍蛋，片長 103 分鐘節奏明快，新年拜年兼歎冷氣必睇合家歡動畫。",
-      "links": [
-        {
-          "label": "WMOOV 電影專頁",
-          "url": "https://wmoov.com/movie/details/72222"
-        }
-      ],
-      "sourceLabel": "WMOOV 電影專頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2027-02-05",
-        "end": "2027-03-14"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "",
-      "imageUrl": "./official-photos/movie-ice-age-boiling-point-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://wmoov.com/movie/details/72222"
-    },
-    {
-      "id": "親子電影-cocomelon大電影-cocomelon-the-movie-人氣幼兒音樂動畫首登大銀幕",
-      "title": "【親子電影】《CoComelon大電影》（CoComelon: The Movie，人氣幼兒音樂動畫首登大銀幕）",
-      "tags": [
-        "收費活動",
-        "文藝",
-        "幼稚園"
-      ],
-      "dateText": "2027年2月18日至2027年3月31日（按全港主要戲院公映場次）",
-      "location": "尖沙咀／全港各大主要戲院（百老匯院線、英皇戲院、MCL 及影藝戲院等）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "視乎所選戲院商場停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "小童戲票約 $45–$65、成人約 $80–$120（按院線及時段而定）；適合 3 歲或以上幼兒及親子家庭",
-      "costSummary": "$45–$120",
-      "summary": "風靡全球幼兒家庭嘅 CoComelon 首次躍上大銀幕！講述 JJ 首日返幼稚園為尋回毛絨熊波巴與好友闖入「不准唱歌」嘅魔法國度，全片收錄 10 首全新歡樂歌曲，最適合作為小朋友嘅人生第一場電影院體驗。",
-      "links": [
-        {
-          "label": "WMOOV 電影專頁",
-          "url": "https://wmoov.com/movie/details/73044"
-        }
-      ],
-      "sourceLabel": "WMOOV 電影專頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2027-02-18",
-        "end": "2027-03-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "",
-      "imageUrl": "./official-photos/movie-cocomelon-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://wmoov.com/movie/details/73044"
-    },
-    {
-      "id": "長沙灣-阡陌社區浸信會-尋人-啟示-2026-平安夜免費音樂佈道會-音樂劇-詩歌",
-      "title": "長沙灣 阡陌社區浸信會：《尋人‧啟示》2026 平安夜免費音樂佈道會（音樂劇＋詩歌）",
-      "tags": [
-        "免費",
-        "文藝",
-        "人文",
-        "教會",
-        "小學"
-      ],
-      "dateText": "2026年12月24日 19:45–21:45",
-      "location": "九龍長沙灣道 681 號貿易廣場 1 樓 102 室阡陌社區浸信會大禮堂（港鐵長沙灣站 B 出口步行約 5 分鐘）",
-      "district": "九龍塘／長沙灣",
-      "region": "九龍西",
-      "lat": 22.3372,
-      "lng": 114.1746,
-      "parking": "鄰近貿易廣場周邊、長沙灣廣場或億京廣場時租停車場（乘港鐵長沙灣站最方便）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場，無須報名（座位有限，先到先得）；適合 6 歲或以上家庭及大小朋友（現場不設兒童託管）",
-      "costSummary": "免費",
-      "summary": "由教會歌詠詩班與敬拜隊呈獻嘅平安夜音樂佈道會，結合原創音樂劇、聖誕詩歌及信息分享，讓區內家庭喺溫馨歌聲中歡度平安夜。",
-      "links": [
-        {
-          "label": "阡陌社區浸信會官方活動頁",
-          "url": "https://www.ccbc.org.hk/events/33-event/1418-events-552"
-        }
-      ],
-      "sourceLabel": "阡陌社區浸信會官方活動頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-24"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "19:45–21:45",
-      "imageUrl": "./official-photos/ccbc-xmas-eve-concert-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.ccbc.org.hk/events/33-event/1418-events-552"
-    },
-    {
-      "id": "中環堅道-香港浸信教會-平安夜親子崇拜-以馬內利-從應許到同在-聖誕日崇拜-設-6-樓兒童聚會",
-      "title": "中環堅道 香港浸信教會：平安夜親子崇拜《以馬內利：從應許到同在》＆ 聖誕日崇拜（設 6 樓兒童聚會）",
-      "tags": [
-        "免費",
-        "人文",
-        "教會",
-        "不限"
-      ],
-      "dateText": "2026年12月24日 18:00–19:30（平安夜親子崇拜）；2026年12月25日 09:00–10:30 及 11:00–12:30（聖誕崇拜暨 6 樓兒童聚會）",
-      "location": "中環半山堅道 50 號香港浸信教會一樓禮堂（港鐵中環站 D2 出口經半山自動扶梯步行約 10 分鐘）",
-      "district": "中環／金鐘",
-      "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
-      "parking": "教會不設公眾泊車位，駕車可泊鄰近堅道／亞畢諾道周邊時租停車場或乘公共交通前往",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場；適合 0–12 歲及一家大小（聖誕日 6 樓兒童聚會 3 歲或以下須家長陪同）",
-      "costSummary": "免費",
-      "summary": "平安夜傍晚 6 時特設合家歡親子崇拜，方便帶同小朋友一家大細同慶聖誕；聖誕日早午兩堂崇拜亦於 6 樓同步安排專屬兒童聚會，跨代家庭皆宜。",
-      "links": [
-        {
-          "label": "香港浸信教會官方最新消息頁",
-          "url": "https://www5.hkbaptistchurch.org.hk/ministry/author/news/"
-        }
-      ],
-      "sourceLabel": "香港浸信教會官方最新消息頁",
-      "sourceFile": "新增-2026-12-23.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-24",
-        "2026-12-25"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "18:00–19:30",
-      "imageUrl": "./official-photos/hkbc-xmas-eve-family-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www5.hkbaptistchurch.org.hk/ministry/author/news/"
-    },
-    {
       "id": "香港旅遊發展局-中銀香港-2027-香港跨年倒數-維港煙花音樂匯演-歷來最大規模-15-分鐘",
       "title": "香港旅遊發展局：《中銀香港 2027 香港跨年倒數》維港煙花音樂匯演（歷來最大規模・15 分鐘）",
       "tags": [
@@ -24020,6 +22946,1080 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/20261221-hk-cny-fireworks-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.info.gov.hk/gia/general/202609/07/P2026090700276.htm"
+    },
+    {
+      "id": "西沙-go-park-sports-asia-adventure-sport-2026-聖誕多元運動營-戶外球類-森林學校及體能挑戰",
+      "title": "西沙 GO PARK Sports：《Asia Adventure Sport 2026 聖誕多元運動營》（戶外球類、森林學校及體能挑戰）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "工作坊",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月28日 08:30–11:30；2026年12月29日 08:30–11:30；2026年12月30日 08:30–11:30",
+      "location": "大埔西沙海映路 9 號 GO PARK Sports（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴直達）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "單日 $500、三日整週 $1,350，適合 3–12 歲小朋友（分 3–5 歲幼兒班及 6–12 歲小童班）",
+      "costSummary": "$500–$1,350",
+      "summary": "把握聖誕假期走出課室，於西沙 GO PARK Sports 戶外場地進行曲棍球、籃球、森林學校探索、欖球、樂樂棒球、躲避盤及創意手作等多元運動挑戰，每日 3 小時盡情放電兼建立團隊合作精神。",
+      "links": [
+        {
+          "label": "GO PARK Sports 官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M957NTYN5Y56067QS21RVW5X9907"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports 官方報名頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "08:30–11:30",
+      "imageUrl": "./official-photos/gopark-aas-multisports-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M957NTYN5Y56067QS21RVW5X9907",
+      "imageGallery": [
+        "./official-photos/gopark-aas-multisports-schedule-2026.jpg"
+      ]
+    },
+    {
+      "id": "北角油街實現-oi-感知譯站-sensing-interchange-免費數碼互動藝術展",
+      "title": "北角油街實現 Oi!：《感知譯站 Sensing Interchange》免費數碼互動藝術展",
+      "tags": [
+        "免費",
+        "展覽",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月31日（星期一 14:00–20:00；星期二至日 10:00–20:00；平安夜提前至 17:00 閉館）",
+      "location": "港島東北角油街 12 號油街實現油街倉庫 2（港鐵炮台山站 A 出口步行約 5 分鐘）",
+      "district": "港島東",
+      "region": "港島",
+      "lat": 22.2882,
+      "lng": 114.2121,
+      "parking": "油街實現不設公眾停車場，駕車可泊鄰近北角匯、友邦廣場或城市花園時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，無須預約；適合 0–12 歲及一家大小",
+      "costSummary": "免費",
+      "summary": "康文署油街實現最新免費室內互動藝術展，將倉庫化身為由公眾共同創作嘅《社區大腦》數碼裝置，小朋友可親手用平板電腦選擇色彩與感受，創作獨一無二嘅「感知細胞」即時投射至巨幕，落雨或寒冬都適合靜態放電。",
+      "links": [
+        {
+          "label": "油街實現 Oi! 官方展覽頁",
+          "url": "https://www.apo.hk/tc/web/apo/oi_sensing_interchange.html"
+        }
+      ],
+      "sourceLabel": "油街實現 Oi! 官方展覽頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–20:00",
+      "imageUrl": "./official-photos/oi-sensing-interchange-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.apo.hk/tc/web/apo/oi_sensing_interchange.html"
+    },
+    {
+      "id": "荃灣-三棟屋博物館-香港非遺中心-師傅到-系列-香港記憶-生活傳承-12-月至-1-月免費非遺示範",
+      "title": "荃灣 三棟屋博物館（香港非遺中心）：《「師傅到！」系列：香港記憶．生活傳承》（12 月至 1 月免費非遺示範）",
+      "tags": [
+        "免費",
+        "人文",
+        "工作坊",
+        "不限"
+      ],
+      "dateText": "2026年12月27日 14:00–16:00（豉油釀製技藝）；2027年1月2日 14:30–16:30（客家茶粿製作技藝）；2027年1月3日 14:30–16:30（客家茶粿製作技藝）；2027年1月9日 14:30–16:30（養豬有方）；2027年1月16日 14:30–16:30（品味粵菜）；2027年1月17日 14:30–16:30（品味粵菜）；2027年1月23日 14:30–16:30（雞鳴四起）；2027年1月30日 14:30–16:30（潮州滷水製作技藝）；2027年1月31日 14:30–16:30（潮州滷水製作技藝）",
+      "location": "荃灣古屋里 2 號三棟屋博物館香港非物質文化遺產中心導覽室 2（港鐵荃灣站 E 出口步行約 5 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "博物館不設公眾停車場，駕車可泊鄰近綠楊坊、荃灣千色匯或南豐中心時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，無須報名（活動前 15 分鐘開放入場，先到先得）；適合 0–12 歲及一家大小",
+      "costSummary": "免費",
+      "summary": "由非物質文化遺產辦事處主辦，請來本地老字號醬油廠傳人、西貢鹽田梓茶粿師傅、資深粵菜名廚及老牌潮州酒家第三代傳人現場分享及示範傳統手藝，順道參觀逾 200 年歷史客家圍村古蹟三棟屋。",
+      "links": [
+        {
+          "label": "非物質文化遺產辦事處官方活動頁",
+          "url": "https://www.icho.hk/tc/web/icho/meet_the_masters.html"
+        }
+      ],
+      "sourceLabel": "非物質文化遺產辦事處官方活動頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-27",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–16:00",
+      "imageUrl": "./official-photos/icho-meet-the-masters-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.icho.hk/tc/web/icho/meet_the_masters.html"
+    },
+    {
+      "id": "荃灣南豐紗廠-chat-六廠-飛越溫暖牌-香港童年布藝-免費懷舊玩具及兒童服飾展",
+      "title": "荃灣南豐紗廠 CHAT 六廠：《飛越溫暖牌：香港童年布藝》免費懷舊玩具及兒童服飾展",
+      "tags": [
+        "免費",
+        "展覽",
+        "文藝",
+        "人文",
+        "不限"
+      ],
+      "dateText": "即日至2027年2月21日 11:00–19:00（逢星期二休館）",
+      "location": "荃灣白田壩街 45 號南豐紗廠 CHAT 六廠陳廷驊基金會展廳（港鐵荃灣站 A3 出口步行約 8 分鐘，或乘免費穿梭巴士）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "南豐紗廠停車場，$25/小時（只收八達通）；平日消費滿 $200 換 1 小時、週末滿 $300 換 1 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$25/小時）",
+      "costAge": "免費入場；適合 0–12 歲及一家大小",
+      "costSummary": "免費",
+      "summary": "匯集 1930 至 2020 年代香港童年紡織品、傳統背兒帶、手工布偶及經典懷舊玩具，並設有親子互動體驗區，帶小朋友穿梭沒有螢幕嘅年代，感受本地手工布藝溫度。",
+      "links": [
+        {
+          "label": "CHAT 六廠官方展覽頁",
+          "url": "https://www.mill6chat.org/zh-hant/event/snuggle-and-stitch-childhood-textiles-of-hong-kong"
+        }
+      ],
+      "sourceLabel": "CHAT 六廠官方展覽頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-01-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–19:00",
+      "imageUrl": "./official-photos/chat-childhood-textiles-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.mill6chat.org/zh-hant/event/snuggle-and-stitch-childhood-textiles-of-hong-kong"
+    },
+    {
+      "id": "荃灣南豐紗廠-soho-market-new-year-market-新年-寵愛生活-手作市集",
+      "title": "荃灣南豐紗廠：《SOHO MARKET New Year Market》新年「寵愛生活」手作市集",
+      "tags": [
+        "免費",
+        "商場活動",
+        "市集",
+        "不限"
+      ],
+      "dateText": "2027年1月1日 12:00–20:00；2027年1月2日 12:00–20:00；2027年1月3日 12:00–20:00；2027年1月16日 12:00–20:00；2027年1月17日 12:00–20:00",
+      "location": "荃灣白田壩街 45 號南豐紗廠 The Mills 1/F 走廊（港鐵荃灣站 A3 出口步行約 8 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "南豐紗廠停車場，$25/小時（只收八達通）；週末及公眾假期消費滿 $300 換 1 小時、$500 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$25/小時）",
+      "costAge": "免費入場；適合 0–12 歲及一家大小（寵物友善）",
+      "costSummary": "免費",
+      "summary": "以「寵愛生活」為主題嘅室內元旦及一月週末手作市集，匯聚寵物好物、原創布藝花藝、烘焙糕點及生活雜貨，冷暖氣室內走廊不怕寒風下雨，亦可帶埋毛孩同小朋友一齊尋寶。",
+      "links": [
+        {
+          "label": "U GO 活動介紹",
+          "url": "https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills"
+        }
+      ],
+      "sourceLabel": "U GO 活動介紹",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-16",
+        "2027-01-17"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–20:00",
+      "imageUrl": "./official-photos/soho-mills-newyear-market-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills"
+    },
+    {
+      "id": "荃灣-荃新天地-1-期-joy-from-the-stars-除夕倒數-迎接-2027-跨年音樂派對",
+      "title": "荃灣 荃新天地 1 期：《Joy From The Stars 除夕倒數‧迎接 2027》跨年音樂派對",
+      "tags": [
+        "免費",
+        "商場活動",
+        "文藝",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月31日 21:30–2027年1月1日 00:15",
+      "location": "荃灣楊屋道 1 號荃新天地 1 期中庭（港鐵荃灣西站 D 出口或荃灣站步行約 8 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "荃新天地停車場，設時租及 S⁺ REWARDS 會員消費免費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "S⁺ REWARDS 會員憑 20 點數於 App 換領入場證（憑證包特調飲品及指定現金券，換完即止）；適合一家大小（夜間倒數活動）",
+      "costSummary": "免費",
+      "summary": "由樂隊晚安莉莉、歌手曾傲棐 ARVIN、樂隊 TELLER 及 DJ SimonGirl 輪番現場演出，喺室內商場舒適氣氛下與全場熱鬧倒數迎接 2027 新一年。",
+      "links": [
+        {
+          "label": "U GO 活動介紹",
+          "url": "https://ugo-hk.com/event/21760/%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%8AJoy-From-The-Stars%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8%E2%80%A7%E8%BF%8E%E6%8E%A52027"
+        }
+      ],
+      "sourceLabel": "U GO 活動介紹",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/citywalk-nye-countdown-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ugo-hk.com/event/21760/%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%8AJoy-From-The-Stars%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8%E2%80%A7%E8%BF%8E%E6%8E%A52027"
+    },
+    {
+      "id": "西九文化區-自由空間大盒-鄧樹榮戲劇工作室-那一年-打轉教室-無對白合家歡動作喜劇",
+      "title": "西九文化區 自由空間大盒：鄧樹榮戲劇工作室《那一年，打轉教室》無對白合家歡動作喜劇",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月25日 20:00–21:10；2026年12月26日 15:00–16:10 及 20:00–21:10；2026年12月27日 15:00–16:10；2027年1月1日 15:00–16:10 及 20:00–21:10；2027年1月2日 15:00–16:10 及 20:00–21:10；2027年1月3日 15:00–16:10 及 20:00–21:10；2027年1月7日 20:00–21:10；2027年1月8日 20:00–21:10；2027年1月9日 15:00–16:10 及 20:00–21:10；2027年1月10日 15:00–16:10",
+      "location": "西九龍西九文化區博物館道 18 號自由空間大盒（港鐵九龍站 E4／E5 出口步行約 10 分鐘）",
+      "district": "西九龍／九龍站",
+      "region": "九龍西",
+      "lat": 22.3044,
+      "lng": 114.1617,
+      "parking": "西九文化區藝術公園地下時租停車場（假日車位緊張，建議乘港鐵或文化區循環巴士）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$480、$680、$880（於 POPTICKET 購票）；不設年齡限制，建議 3 歲或以上小朋友及一家大小欣賞",
+      "costSummary": "$480–$880",
+      "summary": "鄧樹榮執導嘅經典無對白動作喜劇強勢回歸，由小薯茄成員程人富、肥蚊、阿 J 及嘉盈夥拍「蜘蛛女」鄭麗莎合演，全劇約 70 分鐘靠生動肢體語言與節奏爆發笑料，小朋友無語言門檻都睇得捧腹大笑。",
+      "links": [
+        {
+          "label": "POPTICKET 撲飛官方購票頁",
+          "url": "https://www.popticket.hk/event/detention-class"
+        }
+      ],
+      "sourceLabel": "POPTICKET 撲飛官方購票頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09",
+        "2027-01-10"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–21:10",
+      "imageUrl": "./official-photos/westk-detention-class-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.popticket.hk/event/detention-class"
+    },
+    {
+      "id": "中環-pmq-元創方-2027-學生市集-教大年宵-逾-50-攤位中小學及大學師生新春市集",
+      "title": "中環 PMQ 元創方：《2027 學生市集 – 教大年宵》（逾 50 攤位中小學及大學師生新春市集）",
+      "tags": [
+        "免費",
+        "市集",
+        "人文",
+        "不限"
+      ],
+      "dateText": "2027年1月23日 11:00–20:00；2027年1月24日 11:00–20:00",
+      "location": "中環鴨巴甸街 35 號 PMQ 元創方地面廣場（港鐵上環站 E2 出口或中環站 C 出口步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "PMQ 元創方停車場（鴨巴甸街入口，設時租車位；週末建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場；適合 0–12 歲及一家大小",
+      "costSummary": "免費",
+      "summary": "香港教育大學主辦嘅新春大型學生年宵市集，集結逾 50 個由教大師生、校友及本地中小學、特殊學校團隊主理嘅創意年貨及手作攤位，同場設有精彩 Busking 表演及新春紀念品，充滿熱鬧年味。",
+      "links": [
+        {
+          "label": "PMQ 元創方官方活動頁",
+          "url": "https://www.pmq.org.hk/event/2027-student-fair-eduhk-lunar-new-year-fair/?lang=ch"
+        }
+      ],
+      "sourceLabel": "PMQ 元創方官方活動頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-23",
+        "2027-01-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/pmq-eduhk-lny-fair-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.pmq.org.hk/event/2027-student-fair-eduhk-lunar-new-year-fair/?lang=ch"
+    },
+    {
+      "id": "沙田-香港文化博物館-福壽無疆-館藏賀壽文物展-免費特展-重置傳統酒樓龍鳳大禮堂",
+      "title": "沙田 香港文化博物館：《福壽無疆——館藏賀壽文物展》（免費特展・重置傳統酒樓龍鳳大禮堂）",
+      "tags": [
+        "免費",
+        "展覽",
+        "人文",
+        "不限"
+      ],
+      "dateText": "即日至2027年7月26日（星期一、三至五 10:00–18:00；週末及公眾假期 10:00–19:00；逢星期二休館）",
+      "location": "沙田文林路 1 號香港文化博物館一樓專題展覽館三及四（港鐵車公廟站 A 出口步行約 5 分鐘）",
+      "district": "沙田",
+      "region": "新界東",
+      "lat": 22.3818,
+      "lng": 114.1887,
+      "parking": "香港文化博物館附設公眾時租停車場（假日車位緊張，亦可泊鄰近沙田新城市廣場）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場；適合 0–12 歲及一家大小",
+      "costSummary": "免費",
+      "summary": "展出約百件明清瓷器、壽幛、粵劇服飾及神誕慶典珍藏，並配以多媒體互動節目及重置香港昔日經典酒樓「龍鳳大禮堂」打卡場景，可與同館「兒童探知館」串連成免費室內親子半日遊。",
+      "links": [
+        {
+          "label": "香港文化博物館官方展覽頁",
+          "url": "https://hk.heritage.museum/tc/exhibitions/Birthday_Celebration.html"
+        }
+      ],
+      "sourceLabel": "香港文化博物館官方展覽頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-07-26"
+      },
+      "specialDates": [],
+      "closedWeekdays": [
+        2
+      ],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–18:00",
+      "imageUrl": "./official-photos/heritage-museum-longevity-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.heritage.museum/tc/exhibitions/Birthday_Celebration.html"
+    },
+    {
+      "id": "第-55-屆香港藝術節-香港大會堂-曾韻-韋子健-圓號與鋼琴的童話歷險記-親子之選音樂會",
+      "title": "第 55 屆香港藝術節（香港大會堂）：曾韻 × 韋子健《圓號與鋼琴的童話歷險記》（親子之選音樂會）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2027年2月28日 15:00–16:15",
+      "location": "中環愛丁堡廣場 5 號香港大會堂音樂廳（港鐵中環站 K 出口或香港站 A 出口步行約 7 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "香港大會堂停車場（愛丁堡廣場地庫時租車位）或鄰近天星碼頭多層停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "本地全日制學生優惠票 $100、$130、$160、$190，正價票 $200、$260、$320、$380（城市售票網發售）；適合 3 歲或以上親子家庭欣賞",
+      "costSummary": "$100–$380",
+      "summary": "柏林愛樂首席圓號曾韻聯同國際鋼琴冠軍韋子健炮製嘅香港藝術節「親子之選」音樂會，現場對比無閥鍵自然圓號與現代圓號音色，以輕巧生動樂章演繹格林童話《糖果屋》與《金蛇狂舞》，更設演後藝人談。",
+      "links": [
+        {
+          "label": "第 55 屆香港藝術節官方節目頁",
+          "url": "https://www.hk.artsfestival.org/tc/programme/Horn-and-Piano-Fairytale-Adventure/index.html"
+        }
+      ],
+      "sourceLabel": "第 55 屆香港藝術節官方節目頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-02-28"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "15:00–16:15",
+      "imageUrl": "./official-photos/hkaf-horn-piano-fairytale-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hk.artsfestival.org/tc/programme/Horn-and-Piano-Fairytale-Adventure/index.html"
+    },
+    {
+      "id": "元朗-米埔自然保護區-wwf-和記港口-和記港口米埔慈善行-2027-4-公里濕地步行-自然教育嘉年華",
+      "title": "元朗 米埔自然保護區 WWF × 和記港口：《和記港口米埔慈善行 2027》（4 公里濕地步行＋自然教育嘉年華）",
+      "tags": [
+        "免費",
+        "戶外",
+        "大自然",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年3月7日 09:00–16:00（4 公里慈善行 09:00–11:00；米埔嘉年華 11:00–16:00〔官方海報寫至 16:00，新聞稿另寫至 16:30〕）",
+      "location": "元朗米埔自然保護區（大會設免費穿梭巴士往返港鐵元朗站及保護區，須於登記時預約座位）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "米埔自然保護區不設公眾停車場，建議乘搭港鐵至元朗站轉乘大會免費穿梭巴士",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參加（須預先網上登記，名額 600 名，先到先得）；適合 5 歲或以上（16 歲以下須由成人陪同）",
+      "costSummary": "免費",
+      "summary": "由和記港口與 WWF 香港分會合辦，沿米埔 4 公里生態綠道觀鳥賞濕地並暢玩自然教育嘉年華，完成登記參加者更可獲贈限量版「黑臉琵鷺／歐亞水獺迷你數碼相機」及神奇種子名牌紀念品包（數量有限，送完即止）。",
+      "links": [
+        {
+          "label": "WWF 香港官方活動報名頁",
+          "url": "https://apps.wwf.org.hk/cf/hpwalk27"
+        }
+      ],
+      "sourceLabel": "WWF 香港官方活動報名頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-03-07"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:00–16:00",
+      "imageUrl": "./official-photos/wwf-maipo-walkathon-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://apps.wwf.org.hk/cf/hpwalk27"
+    },
+    {
+      "id": "大埔-嘉道理農場暨植物園-動物全接觸-2027-年-1-至-2-月近距離認識哺乳動物-竹節蟲-蟒蛇及猛禽",
+      "title": "大埔 嘉道理農場暨植物園：《動物全接觸》（2027 年 1 至 2 月近距離認識哺乳動物、竹節蟲、蟒蛇及猛禽）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "不限"
+      ],
+      "dateText": "2027年1月10日 11:30–15:45；2027年1月17日 11:30–15:45；2027年2月7日 11:30–15:45；2027年2月14日 11:30–15:45；2027年2月21日 11:30–15:45",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "設有訪客停車場（車位有限，須預先於官網預約車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "每節活動費 $40（另須繳付入園費；10:30 起於接待處旁即場登記，每節名額 20 人先到先得）；適合 0–12 歲及一家大小",
+      "costSummary": "$40",
+      "summary": "由資深動物護理員帶領四場主題導賞——11:30 本土哺乳動物、13:15 竹節蟲、14:15 蟒蛇及 15:15 猛禽知多 D，讓小朋友近距離觀察獲救「動物大使」並認識自然保育知識。",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園官方活動頁",
+          "url": "https://www.kfbg.org/tc/events/animal-encounters"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園官方活動頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-10",
+        "2027-01-17",
+        "2027-02-07",
+        "2027-02-14",
+        "2027-02-21"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:30–15:45",
+      "imageUrl": "./official-photos/kfbg-animal-encounters-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/animal-encounters"
+    },
+    {
+      "id": "港島南-新德倫山莊-香港女童軍總會-愛家人齊分享-親子觀星及大潭水塘生態遊-2-日-1-夜露營",
+      "title": "港島南 新德倫山莊（香港女童軍總會）：《愛家人齊分享》親子觀星及大潭水塘生態遊（2 日 1 夜露營）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年2月13日–2027年2月14日（2月13日 15:00 營地集合至 2月14日 12:00 解散）",
+      "location": "港島南淺水灣鄰近黃泥涌峽道 141 號新德倫山莊（乘城巴 6 號至黃泥涌水塘公園下車步行前往）",
+      "district": "港島南",
+      "region": "港島",
+      "lat": 22.2484,
+      "lng": 114.1552,
+      "parking": "營地不設公眾泊車位，建議於市區乘搭城巴 6 號或的士前往（鄰近黃泥涌水塘公園少量咪錶車位）",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$150／位（已包營費、晚餐、早餐及教練費；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
+      "costSummary": "$150",
+      "summary": "兩日一夜港島山林親子露營體驗，包括親自紮營、原野烹飪、夜間觀星及探索大潭水塘百年古蹟與生態，價錢相宜且由專業教練帶領（2027 年 1 月 31 日截止報名）。",
+      "links": [
+        {
+          "label": "香港女童軍總會營地及產業部官網",
+          "url": "https://www.hkggacnp.org/programme-public"
+        }
+      ],
+      "sourceLabel": "香港女童軍總會營地及產業部官網",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-02-14"
+      },
+      "specialDates": [
+        {
+          "date": "2027-02-13",
+          "note": "27年2月14日（2月13日 15:00 營地集合至 2月14日…／港島南 新德倫山莊…"
+        },
+        {
+          "date": "2027-02-14",
+          "note": "港島南 新德倫山莊…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/hkgga-sandilands-stargazing-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
+    },
+    {
+      "id": "元朗屏山-香港女童軍總會-賽馬會元朗康樂中心-愛家人齊分享-親子鄉郊歷史屏山遊-日營連午餐",
+      "title": "元朗屏山 香港女童軍總會 賽馬會元朗康樂中心：《愛家人齊分享》親子鄉郊歷史屏山遊（日營連午餐）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "人文",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年2月14日 09:30–17:00",
+      "location": "元朗屏山屏山里賽馬會元朗康樂中心（港鐵天水圍站 E 出口或輕鐵屏山／坑尾村站步行前往）",
+      "district": "元朗",
+      "region": "新界西",
+      "lat": 22.4445,
+      "lng": 114.0347,
+      "parking": "營地不設訪客泊車位，駕車可泊鄰近天盛商場或屏山一帶時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "$100／位（已包營費、精美飯盒午餐、飲品及教練費；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
+      "costSummary": "$100",
+      "summary": "充實一日親子歷史文化日營，結合營地互動團隊遊戲與走訪元朗屏山文物徑古蹟群，讓小朋友邊玩邊認識香港傳統圍村文化（2027 年 1 月 31 日截止報名）。",
+      "links": [
+        {
+          "label": "香港女童軍總會營地及產業部官網",
+          "url": "https://www.hkggacnp.org/programme-public"
+        }
+      ],
+      "sourceLabel": "香港女童軍總會營地及產業部官網",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-02-14"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "09:30–17:00",
+      "imageUrl": "./official-photos/hkgga-ylrc-pingshan-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
+    },
+    {
+      "id": "北區上水古洞-香港女童軍總會-賽馬會碧溪莊-愛家人齊分享-大自然歷奇體驗營-2-日-1-夜雙人套房-bbq-宿營",
+      "title": "北區上水古洞 香港女童軍總會 賽馬會碧溪莊：《愛家人齊分享》大自然歷奇體驗營（2 日 1 夜雙人套房＋BBQ 宿營）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "NGO／社區",
+        "要報名／預約",
+        "小學"
+      ],
+      "dateText": "2027年2月27日–2027年2月28日（2月27日 15:00 營地集合至 2月28日 12:00 解散）",
+      "location": "北區上水古洞坑頭路 110 號賽馬會碧溪莊（由港鐵上水站轉乘專線小巴 51B 或的士前往；回程包旅遊巴返上水站）",
+      "district": "北區",
+      "region": "新界東",
+      "lat": 22.4947,
+      "lng": 114.1381,
+      "parking": "營地不設公眾泊車位，建議乘港鐵至上水站轉乘小巴或的士（活動已包翌日回程旅遊巴至上水站）",
+      "parkingLevel": "unknown",
+      "parkingShort": "視乎場地安排",
+      "costAge": "$150／位（已包雙人套房住宿、燒烤晚會、輕食早餐、教練費及回程旅遊巴至上水站；公眾可註冊 OCRS 會員報名），適合 6–12 歲兒童及家長",
+      "costSummary": "$150",
+      "summary": "入住環境清幽嘅碧溪莊雙人套房，透過光、風、動力等大自然元素進行親子歷奇解難挑戰，夜晚歎溫馨燒烤晚會，超高性價比家庭小旅行（2027 年 2 月 13 日截止報名）。",
+      "links": [
+        {
+          "label": "香港女童軍總會營地及產業部官網",
+          "url": "https://www.hkggacnp.org/programme-public"
+        }
+      ],
+      "sourceLabel": "香港女童軍總會營地及產業部官網",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-02-28"
+      },
+      "specialDates": [
+        {
+          "date": "2027-02-27",
+          "note": "27年2月28日（2月27日 15:00 營地集合至 2月28日…／北區上水古洞 香港女童軍總會…"
+        },
+        {
+          "date": "2027-02-28",
+          "note": "北區上水古洞 香港女童軍總會…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/hkgga-br-nature-adventure-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkggacnp.org/programme-public"
+    },
+    {
+      "id": "九龍灣-megabox-kids-kids-playhouse-16-000-呎-24-大主題室內遊樂場-from-klook",
+      "title": "九龍灣 MegaBox：《Kids Kids Playhouse》16,000 呎 24 大主題室內遊樂場〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年3月31日（星期一至五 11:00–20:00；週末及公眾假期 10:30–20:30）",
+      "location": "觀塘／九龍灣宏照道 38 號 MegaBox L9 2–21 號舖（港鐵九龍灣站 A 出口轉乘免費穿梭巴士）",
+      "district": "觀塘／九龍灣",
+      "region": "九龍東",
+      "lat": 22.3155,
+      "lng": 114.2175,
+      "parking": "MegaBox 停車場，設時租及商場消費泊車優惠",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "平日 1 大 1 小 $108 起、週末及假期 $144 起，經 Klook 預訂（from Klook）；適合 1–12 歲小朋友及家長（大小均須穿防滑襪入場）",
+      "costSummary": "$108–$144",
+      "summary": "九龍灣 MegaBox 9 樓 16,000 呎旗艦室內親子樂園（from Klook），雲集 5 米高魔鬼滑梯、高空滑索、AR 互動投影波波池、《建築學園》、《汽車維修站》及消防局／公主屋等 24 大主題區，落雨天最強室內放電據點。",
+      "links": [
+        {
+          "label": "Klook 官方購票頁（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/82820-kidskidscar-indoorkidscar-playground/"
+        }
+      ],
+      "sourceLabel": "Klook 官方購票頁（from Klook）",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-24",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/megabox-kids-kids-playhouse-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.megabox.com.hk/shop_detail.php?mid=4&smc=E&scid=46&sid=373"
+    },
+    {
+      "id": "親子電影-冰河世紀-熔岩大爆發-ice-age-boiling-point-2027-賀歲檔合家歡冒險動畫",
+      "title": "【親子電影】《冰河世紀：熔岩大爆發》（Ice Age: Boiling Point，2027 賀歲檔合家歡冒險動畫）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "幼稚園"
+      ],
+      "dateText": "2027年2月5日至2027年3月14日（按全港主要戲院公映場次）",
+      "location": "尖沙咀／全港各大主要戲院（百老匯院線、英皇戲院、MCL、嘉禾及影藝戲院等）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "視乎所選戲院商場停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "小童戲票約 $45–$65、成人約 $80–$120（按院線及時段而定）；適合 3 歲或以上小朋友及一家大小",
+      "costSummary": "$45–$120",
+      "summary": "2027 農曆新年賀歲檔（年廿九開畫）爆笑回歸大銀幕！長毛象文輝、樹獺森仔、劍齒虎大阿哥與松鼠仔小叻勇闖恐龍橫行嘅火山熔岩禁域護送恐龍蛋，片長 103 分鐘節奏明快，新年拜年兼歎冷氣必睇合家歡動畫。",
+      "links": [
+        {
+          "label": "WMOOV 電影專頁",
+          "url": "https://wmoov.com/movie/details/72222"
+        }
+      ],
+      "sourceLabel": "WMOOV 電影專頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2027-02-05",
+        "end": "2027-03-14"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/movie-ice-age-boiling-point-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/72222"
+    },
+    {
+      "id": "親子電影-cocomelon大電影-cocomelon-the-movie-人氣幼兒音樂動畫首登大銀幕",
+      "title": "【親子電影】《CoComelon大電影》（CoComelon: The Movie，人氣幼兒音樂動畫首登大銀幕）",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "幼稚園"
+      ],
+      "dateText": "2027年2月18日至2027年3月31日（按全港主要戲院公映場次）",
+      "location": "尖沙咀／全港各大主要戲院（百老匯院線、英皇戲院、MCL 及影藝戲院等）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "視乎所選戲院商場停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "小童戲票約 $45–$65、成人約 $80–$120（按院線及時段而定）；適合 3 歲或以上幼兒及親子家庭",
+      "costSummary": "$45–$120",
+      "summary": "風靡全球幼兒家庭嘅 CoComelon 首次躍上大銀幕！講述 JJ 首日返幼稚園為尋回毛絨熊波巴與好友闖入「不准唱歌」嘅魔法國度，全片收錄 10 首全新歡樂歌曲，最適合作為小朋友嘅人生第一場電影院體驗。",
+      "links": [
+        {
+          "label": "WMOOV 電影專頁",
+          "url": "https://wmoov.com/movie/details/73044"
+        }
+      ],
+      "sourceLabel": "WMOOV 電影專頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2027-02-18",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "",
+      "imageUrl": "./official-photos/movie-cocomelon-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://wmoov.com/movie/details/73044"
+    },
+    {
+      "id": "長沙灣-阡陌社區浸信會-尋人-啟示-2026-平安夜免費音樂佈道會-音樂劇-詩歌",
+      "title": "長沙灣 阡陌社區浸信會：《尋人‧啟示》2026 平安夜免費音樂佈道會（音樂劇＋詩歌）",
+      "tags": [
+        "免費",
+        "文藝",
+        "人文",
+        "教會",
+        "小學"
+      ],
+      "dateText": "2026年12月24日 19:45–21:45",
+      "location": "九龍長沙灣道 681 號貿易廣場 1 樓 102 室阡陌社區浸信會大禮堂（港鐵長沙灣站 B 出口步行約 5 分鐘）",
+      "district": "九龍塘／長沙灣",
+      "region": "九龍西",
+      "lat": 22.3372,
+      "lng": 114.1746,
+      "parking": "鄰近貿易廣場周邊、長沙灣廣場或億京廣場時租停車場（乘港鐵長沙灣站最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場，無須報名（座位有限，先到先得）；適合 6 歲或以上家庭及大小朋友（現場不設兒童託管）",
+      "costSummary": "免費",
+      "summary": "由教會歌詠詩班與敬拜隊呈獻嘅平安夜音樂佈道會，結合原創音樂劇、聖誕詩歌及信息分享，讓區內家庭喺溫馨歌聲中歡度平安夜。",
+      "links": [
+        {
+          "label": "阡陌社區浸信會官方活動頁",
+          "url": "https://www.ccbc.org.hk/events/33-event/1418-events-552"
+        }
+      ],
+      "sourceLabel": "阡陌社區浸信會官方活動頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "19:45–21:45",
+      "imageUrl": "./official-photos/ccbc-xmas-eve-concert-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.ccbc.org.hk/events/33-event/1418-events-552"
+    },
+    {
+      "id": "中環堅道-香港浸信教會-平安夜親子崇拜-以馬內利-從應許到同在-聖誕日崇拜-設-6-樓兒童聚會",
+      "title": "中環堅道 香港浸信教會：平安夜親子崇拜《以馬內利：從應許到同在》＆ 聖誕日崇拜（設 6 樓兒童聚會）",
+      "tags": [
+        "免費",
+        "人文",
+        "教會",
+        "不限"
+      ],
+      "dateText": "2026年12月24日 18:00–19:30（平安夜親子崇拜）；2026年12月25日 09:00–10:30 及 11:00–12:30（聖誕崇拜暨 6 樓兒童聚會）",
+      "location": "中環半山堅道 50 號香港浸信教會一樓禮堂（港鐵中環站 D2 出口經半山自動扶梯步行約 10 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "教會不設公眾泊車位，駕車可泊鄰近堅道／亞畢諾道周邊時租停車場或乘公共交通前往",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場；適合 0–12 歲及一家大小（聖誕日 6 樓兒童聚會 3 歲或以下須家長陪同）",
+      "costSummary": "免費",
+      "summary": "平安夜傍晚 6 時特設合家歡親子崇拜，方便帶同小朋友一家大細同慶聖誕；聖誕日早午兩堂崇拜亦於 6 樓同步安排專屬兒童聚會，跨代家庭皆宜。",
+      "links": [
+        {
+          "label": "香港浸信教會官方最新消息頁",
+          "url": "https://www5.hkbaptistchurch.org.hk/ministry/author/news/"
+        }
+      ],
+      "sourceLabel": "香港浸信教會官方最新消息頁",
+      "sourceFile": "新增-2026-12-23.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "18:00–19:30",
+      "imageUrl": "./official-photos/hkbc-xmas-eve-family-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www5.hkbaptistchurch.org.hk/ministry/author/news/"
     },
     {
       "id": "啟德郵輪碼頭-paws-at-the-pier-聖誕人寵嘉年華-渣打銀行呈獻-from-klook",

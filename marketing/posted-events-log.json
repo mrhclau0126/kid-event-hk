@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T16:30:00+08:00",
+  "updatedAt": "2026-12-25T16:30:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -339,6 +339,24 @@
         "official-photos/citywalk-nye-countdown-2027.jpg",
         "official-photos/hkscm-earth-science-jan-2027.jpg",
         "official-photos/kfbg-animal-encounters-2027.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "theme": "Saturday Highlight — 聽日拆禮物日（12/26 六）8 個新去處（3 個免費、5 個室內；深涌 BBQ 12/30 要報名）｜FB Reel dec26-sat-boxing-day-new-finds 20:00；Threads 測試週冇出，IG 已停用 Buffer",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-25T20:00:00+08:00",
+      "images": [
+        "official-photos/tsuen-wan-fire-safety-2026.jpg",
+        "official-photos/elements-steiff-xmas-2026.jpg",
+        "official-photos/the-angle-takara-tomy-2026.jpg",
+        "official-photos/paws-at-the-pier-2026.jpg",
+        "official-photos/hkpm-heavenly-horses-2027.jpg",
+        "official-photos/momoland-playhouse-hk.jpg",
+        "official-photos/cube-o-discovery-park-hk.jpg",
+        "official-photos/gopark-sham-chung-bbq-2026.jpg"
       ]
     }
   ]
