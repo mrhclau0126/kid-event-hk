@@ -8182,7 +8182,7 @@
         const wanted = isPlaceWanted(p.id);
         const myRating = visit ? (visit.rating || 0) : 0;
         const inlineStars = visit
-          ? `<div class="place-card-inline-rate" role="group" aria-label="我嘅評分"><span class="place-inline-rate-lbl">${myRating ? `我評 ${myRating}★` : '評粒星：'}</span><span class="place-inline-stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="place-inline-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-pressed="${n === myRating}" aria-label="評 ${n} 粒星">★</button>`).join('')}</span></div>`
+          ? `<span class="place-card-inline-rate" role="group" aria-label="我嘅評分">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="place-inline-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-pressed="${n === myRating}" aria-label="評 ${n} 粒星">★</button>`).join('')}</span>`
           : '';
         // Max 3 clean badges per card for airy scanability
         const badgePills = [];
@@ -8192,33 +8192,37 @@
         if (crowd && badgePills.length < 3) badgePills.push(`<span class="place-crowd-pill ${crowd.cls}">${esc(crowd.label)}</span>`);
         return `
           <article class="map-list-row map-place-row${thumb ? ' has-thumb' : ''}${visit ? ' is-visited' : ''} is-${meta.cls}">
-            ${thumb ? `
-              <span class="map-place-thumb-wrap">
-                <img class="map-place-thumb" src="${esc(thumb)}" alt="" width="88" height="88" loading="lazy" decoding="async" data-place-thumb>
-                <span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>
-                ${visit ? `<span class="place-thumb-stamp">已去${visit.rating ? ` ${visit.rating}★` : ''}</span>` : (photoCount > 1 ? `<span class="map-place-photocnt">${photoCount}相</span>` : '')}
-              </span>
-            ` : `<span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>`}
-            <div class="map-list-copy">
-              <div class="ev-kind-row">
-                ${badgePills.join('')}
-                <span class="map-place-dist">${esc(p.district)}</span>
-                <span class="place-card-actions">
-                  <button type="button" class="place-mini-want-btn${wanted ? ' is-wanted' : ''}" aria-pressed="${wanted ? 'true' : 'false'}" data-toggle-place-want="${esc(p.id)}" title="${wanted ? '已加入想去（撳一下取消）' : '加入想去，之後喺我的行程排期'}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg><span>${wanted ? '已想去' : '想去'}</span></button>
-                  <button type="button" class="place-mini-stamp-btn${visit ? ' is-stamped' : ''}" aria-pressed="${visit ? 'true' : 'false'}" data-toggle-place-visit="${esc(p.id)}" title="${visit ? '已去（撳一下取消）' : '標記已去'}">${visit ? `已去${visit.rating ? ` ${visit.rating}★` : ' ✓'}` : '+ 去過'}</button>
+            <div class="place-card-top${thumb ? ' has-thumb' : ''}">
+              ${thumb ? `
+                <span class="map-place-thumb-wrap">
+                  <img class="map-place-thumb" src="${esc(thumb)}" alt="" width="80" height="80" loading="lazy" decoding="async" data-place-thumb>
+                  <span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>
+                  ${visit ? `<span class="place-thumb-stamp">已去${visit.rating ? ` ${visit.rating}★` : ''}</span>` : (photoCount > 1 ? `<span class="map-place-photocnt">${photoCount}相</span>` : '')}
                 </span>
+              ` : `<span class="map-place-badge is-${meta.cls}">${esc(meta.short)}</span>`}
+              <div class="place-card-head-copy">
+                <button type="button" class="place-card-hit" data-place-focus="${esc(p.id)}">${esc(placeName(p))}</button>
+                <div class="ev-kind-row">
+                  ${badgePills.join('')}
+                  <span class="map-place-dist">${esc(p.district)}</span>
+                </div>
+                ${(ratingText || p.sizeLabel) ? `
+                  <span class="place-list-stats">
+                    ${ratingText ? `<span class="place-rating-pill">${esc(ratingText)}</span>` : ''}
+                    ${p.sizeLabel ? `<span class="place-size-pill">${esc(p.sizeLabel)}</span>` : ''}
+                  </span>
+                ` : ''}
               </div>
-              ${inlineStars}
-              <button type="button" class="place-card-hit" data-place-focus="${esc(p.id)}">${esc(placeName(p))}</button>
-              ${(ratingText || p.sizeLabel) ? `
-                <span class="place-list-stats">
-                  ${ratingText ? `<span class="place-rating-pill">${esc(ratingText)}</span>` : ''}
-                  ${p.sizeLabel ? `<span class="place-size-pill">${esc(p.sizeLabel)}</span>` : ''}
-                </span>
-              ` : ''}
+            </div>
+            <div class="place-card-body">
               ${facs.length ? `<span class="place-fac-mini">${facs.map((f) => `<span class="place-fac-chip">${esc(f)}</span>`).join('')}</span>` : ''}
               ${firstComment ? `<span class="map-place-comment"><span class="map-place-comment-text">「${esc(firstComment)}」</span></span>` : ''}
               <span class="map-place-mini"><strong>坐車：</strong>${esc(p.transit)}</span>
+            </div>
+            <div class="place-card-foot">
+              <button type="button" class="place-mini-want-btn${wanted ? ' is-wanted' : ''}" aria-pressed="${wanted ? 'true' : 'false'}" data-toggle-place-want="${esc(p.id)}" title="${wanted ? '已加入想去（撳一下取消）' : '加入想去，之後喺我的行程排期'}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg><span>${wanted ? '已想去' : '想去'}</span></button>
+              <button type="button" class="place-mini-stamp-btn${visit ? ' is-stamped' : ''}" aria-pressed="${visit ? 'true' : 'false'}" data-toggle-place-visit="${esc(p.id)}" title="${visit ? '已去（撳一下取消）' : '標記已去'}">${visit ? `已去${visit.rating ? ` ${visit.rating}★` : ' ✓'}` : '+ 去過'}</button>
+              ${inlineStars}
             </div>
           </article>
         `;
