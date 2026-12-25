@@ -2970,6 +2970,11 @@
       return false;
     }
 
+    // 去咗 (visited): hide from main calendars, rails & map unless explicitly searching.
+    if (state.filter !== 'hidden' && isVisited(ev.id) && !state.search.trim()) {
+      return false;
+    }
+
     // Several chips can be on at once: chips in the same group widen the list (市集 or 工作坊),
     // chips in different groups narrow it (收費 and 戶外).
     if (state.filter !== 'all' && state.filter !== 'hidden') {
@@ -3287,7 +3292,7 @@
     ];
 
     for (const item of items) {
-      const ev = allMap.get(item.eventId);
+      const ev = resolvePlanTarget(item.eventId, allMap);
       if (!ev) continue;
       const dtCompact = item.date.replace(/-/g, '');
       const nextCompact = addDays(item.date, 1).replace(/-/g, '');
@@ -5741,9 +5746,9 @@
     const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     const end = days[6];
     const plans = signedIn
-      ? state.plans.filter((p) => allMap.has(p.eventId))
+      ? state.plans.filter((p) => Boolean(resolvePlanTarget(p.eventId, allMap)))
       : [];
-    // Visited (已去) plans stay on the calendar, drawn faded.
+    // Visited (去咗) events and places are hidden from the calendar rows and live in 已去／已結束 below.
     const isDonePlan = (p) => p.done || isVisited(p.eventId);
 
     const rows = days
@@ -5752,12 +5757,12 @@
         const isToday = d === today;
         const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
         const items = plans
-          .filter((p) => p.date === d)
+          .filter((p) => p.date === d && !isDonePlan(p))
           .sort((a, b) => (a.time || '99').localeCompare(b.time || '99'))
           .map((p) => {
-            const ev = allMap.get(p.eventId);
-            const done = isDonePlan(p);
-            return `<button type="button" class="pc-item ${isOwnEvent(ev) ? 'is-own' : 'is-plan'}${done ? ' is-done' : ''}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(done ? '已去' : formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
+            const ev = resolvePlanTarget(p.eventId, allMap);
+            const itemCls = ev.isPlace ? 'is-place' : (isOwnEvent(ev) ? 'is-own' : 'is-plan');
+            return `<button type="button" class="pc-item ${itemCls}" data-plan-open="${esc(p.id)}"><span class="pc-item-time">${esc(formatPlanTime(p) || '全日')}</span><span class="pc-item-title">${esc(ev.title)}</span></button>`;
           });
         return `
           <div class="pc-day${isToday ? ' is-today' : ''}${items.length ? '' : ' is-empty'}" data-pc-date="${d}">
@@ -5771,23 +5776,38 @@
       })
       .join('');
 
-    // Unscheduled saved events stay out of the day rows (avoiding multi-day spam) in one clean tray below.
-    const plannedEventIds = new Set(plans.map((p) => p.eventId));
-    const unscheduledEvents = Array.from(state.savedIds)
+    // Unscheduled wanted events & parks stay out of the day rows in one clean tray below for easy scheduling.
+    const plannedEventIds = new Set(plans.filter((p) => !isDonePlan(p)).map((p) => p.eventId));
+    const unscheduledItems = Array.from(state.savedIds)
       .filter((id) => !plannedEventIds.has(id) && !isVisited(id))
-      .map((id) => allMap.get(id))
-      .filter((ev) => ev && !isEventExpired(ev, today));
+      .map((id) => resolvePlanTarget(id, allMap))
+      .filter((ev) => ev && (ev.isPlace || !isEventExpired(ev, today)));
 
-    const unschedHtml = unscheduledEvents.length
+    const unschedHtml = unscheduledItems.length
       ? `
         <div class="pc-unscheduled">
           <div class="pc-unsched-head">
-            <span class="pc-unsched-title">未定日期（${unscheduledEvents.length} 項已收藏）</span>
+            <span class="pc-unsched-title">未定日期（${unscheduledItems.length} 項想去／收藏）</span>
             <span class="pc-unsched-hint">揀日子即自動入時間</span>
           </div>
           <div class="pc-unsched-list">
-            ${unscheduledEvents
+            ${unscheduledItems
               .map((ev) => {
+                if (ev.isPlace) {
+                  const meta = PLACE_CAT_META[ev.place.category] || { short: '好去處', cls: 'place-park' };
+                  const hrsShort = ev.place.hours ? ev.place.hours.slice(0, 22) : '隨時開放';
+                  return `
+                    <div class="pc-unsched-row">
+                      <div class="pc-unsched-name-wrap">
+                        <span class="pc-unsched-kind map-place-badge is-${meta.cls}">${esc(meta.short)}</span>
+                        <button type="button" class="pc-unsched-name" data-place-focus="${esc(ev.placeId)}">${esc(ev.title)}</button>
+                      </div>
+                      <div class="pc-unsched-actions">
+                        <button type="button" class="pc-unsched-chip" data-plan-schedule="${esc(ev.id)}" data-date="${esc(today)}">揀日子（${esc(hrsShort)}）</button>
+                      </div>
+                    </div>
+                  `;
+                }
                 const upcoming = getUpcomingEventDates(ev, today);
                 let actionsHtml = '';
                 if (upcoming.length >= 1 && upcoming.length <= 3) {
@@ -6061,11 +6081,21 @@
   let scheduleCtx = null;
 
   function isVisited(eventId) {
+    if (isPlacePlanId(eventId)) {
+      return Boolean(getPlaceVisit(extractPlaceId(eventId))) || state.plans.some((p) => p.eventId === eventId && p.done);
+    }
     return state.plans.some((p) => p.eventId === eventId && p.done);
   }
 
-  // Mark or unmark 已去. With no plan yet, a plan for today carries the mark (auto, removed again on undo).
+  // Mark or unmark 去咗. With no plan yet, an auto plan record carries the mark (removed again on undo).
   function toggleVisited(eventId) {
+    if (isPlacePlanId(eventId)) {
+      const pid = extractPlaceId(eventId);
+      const res = togglePlaceVisit(pid);
+      syncPlaceVisitInDrawer(pid, Boolean(res));
+      renderAll();
+      return;
+    }
     const visited = isVisited(eventId);
     const mine = state.plans.filter((p) => p.eventId === eventId);
     if (visited) {
@@ -6091,7 +6121,8 @@
     }
     savePlans();
     renderAll();
-    showToast(visited ? '已改返未去' : '已標記「已去」，收咗去最底');
+    if (state.activeEventId === eventId) renderDetailDrawer();
+    showToast(visited ? '已改返未去' : '已標記「去咗」，唔再喺日曆顯示');
   }
   let openEventHook = null; // set where the detail drawer opener lives
 
@@ -6152,7 +6183,7 @@
     }
     const plan = planId ? state.plans.find((p) => p.id === planId) : null;
     const evId = plan ? plan.eventId : eventId;
-    const ev = getAllEventsIncludingArchived().find((x) => x.id === evId);
+    const ev = resolvePlanTarget(evId);
     if (!ev) return;
     const today = getTodayIso();
     const defaultDate =
@@ -6168,12 +6199,14 @@
     };
     const name = document.getElementById('scheduleEventName');
     if (name) name.textContent = ev.title;
+    const detailBtnSpan = document.querySelector('#scheduleDetailBtn span');
+    if (detailBtnSpan) detailBtnSpan.textContent = ev.isPlace ? '好去處詳情' : '活動詳情';
     const route = document.getElementById('scheduleRouteLink');
-    if (route) route.href = googleMapsUrl(ev);
+    if (route) route.href = ev.isPlace ? fixedPlaceMapsUrl(ev.place, 'transit') : googleMapsUrl(ev);
     const visitedLabel = document.querySelector('#scheduleVisitedBtn span');
     if (visitedLabel) visitedLabel.textContent = isVisited(evId) ? '改返未去' : '已去';
     set('scheduleDate', activeDate);
-    const hours = getEventTimeRange(ev, activeDate);
+    const hours = ev.isPlace ? { start: '', end: '' } : getEventTimeRange(ev, activeDate);
     set('scheduleTime', (plan && plan.time) ? plan.time : hours.start);
     set('scheduleEndTime', (plan && plan.time) ? (plan.endTime || '') : hours.end);
     set('scheduleNote', plan ? plan.note : note || '');
@@ -6296,8 +6329,8 @@
         }
         const oldDate = plan.date;
         plan.date = date;
-        const ev = getAllEventsIncludingArchived().find((x) => x.id === plan.eventId);
-        if (ev) {
+        const ev = resolvePlanTarget(plan.eventId);
+        if (ev && !ev.isPlace) {
           const oldHrs = getEventTimeRange(ev, oldDate);
           const newHrs = getEventTimeRange(ev, date);
           if (newHrs.start && (!plan.time || plan.time === oldHrs.start)) {
@@ -6415,7 +6448,10 @@
         const evId = scheduleCtx.eventId;
         closeScheduleModal();
         // Let the sheet's history step settle before the detail drawer adds its own.
-        setTimeout(() => openEventHook && openEventHook(evId), 250);
+        setTimeout(() => {
+          if (isPlacePlanId(evId)) openPlaceDetail(extractPlaceId(evId));
+          else if (openEventHook) openEventHook(evId);
+        }, 250);
         return;
       }
       const nav = e.target.closest('[data-plan-cal-nav]');
@@ -6511,30 +6547,38 @@
     const container = document.getElementById('planContainer');
     if (!container) return;
 
+    // Ensure places-data.json is loaded if user has any wanted or scheduled parks
+    const hasSavedOrPlannedPlaces = Array.from(state.savedIds).some(isPlacePlanId) || state.plans.some((p) => isPlacePlanId(p.eventId));
+    if (hasSavedOrPlannedPlaces && !state.placesData) {
+      loadFixedPlaces().then((d) => {
+        if (d && state.view === 'plan') renderPlanView();
+      });
+    }
+
     const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
     renderPlanCalendar(allMap);
-    const savedEvents = Array.from(state.savedIds)
-      .map((id) => allMap.get(id))
+    const savedItems = Array.from(state.savedIds)
+      .map((id) => resolvePlanTarget(id, allMap))
       .filter(Boolean);
 
-    if (!state.user && savedEvents.length === 0) {
+    if (!state.user && savedItems.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
-          <p class="empty-title">撳心心就收藏到，唔使登入</p>
-          <p>收藏會留喺呢部手機；想手機同電腦同步，先至免費登入。</p>
+          <p class="empty-title">撳心心／想去就收藏到，唔使登入</p>
+          <p>想去嘅活動同公園會留喺呢部手機；想手機同電腦同步、排入「我的行程」，先至免費登入。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
       return;
     }
 
-    if (state.plans.length === 0 && savedEvents.length === 0) {
+    if (state.plans.length === 0 && savedItems.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
-          <p class="empty-title">暫時未有收藏活動</p>
-          <p>喺「月曆」或「活動」撳心心收藏，就會喺呢度出現；再撳「排時間」就會放入上面嘅日曆。</p>
+          <p class="empty-title">暫時未有收藏活動或想去好去處</p>
+          <p>喺「活動」撳心心收藏，或者喺「公園・好去處」撳「想去」，都會喺呢度出現；再撳「排時間」就會放入上面嘅日曆。</p>
           <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
         </div>
       `;
@@ -6544,62 +6588,98 @@
     const today = getTodayIso();
 
     let savedHtml = '';
-    if (savedEvents.length > 0) {
+    if (savedItems.length > 0) {
       const renderSavedRow = (ev) => {
+        if (ev.isPlace) {
+          const p = ev.place;
+          const meta = PLACE_CAT_META[p.category] || { short: '好去處', cls: 'place-park' };
           const planned = isPlanned(ev.id);
-          const defaultDate =
-            (ev.dates && ev.dates.find((d) => d >= today)) ||
-            (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
-            state.selectedDate ||
-            today;
-          const firstLink = ev.links && ev.links[0];
-          const expired = isEventExpired(ev, today);
           const visited = isVisited(ev.id);
+          const thumb = p.thumb || (Array.isArray(p.images) && p.images[0]) || '';
           return `
             <div class="plan-row">
               <div class="plan-left">
-                ${renderEventThumbnail(ev, 'plan-thumb-btn')}
+                ${thumb ? `<img class="plan-place-thumb" src="${esc(thumb)}" alt="" width="68" height="68" loading="lazy" data-place-focus="${esc(p.id)}" data-place-thumb>` : ''}
                 <div class="dir-col-stack">
-                  <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                  <button type="button" class="item-title-btn" data-place-focus="${esc(p.id)}">${esc(ev.title)}</button>
                   <div class="item-badges">
-                    ${expired ? '<span class="tag tag-archived">已結束</span>' : ''}
+                    <span class="place-cat-pill is-${meta.cls}">${esc(meta.short)}</span>
                     ${visited ? '<span class="tag tag-visited">已去</span>' : ''}
                     ${planned ? '<span class="tag tag-free">已排入行程</span>' : ''}
-                    ${praiseTag(ev)}
-                    ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
-                    ${ev.dateText ? `<span class="tag">${esc(ev.dateText.slice(0, 32))}${ev.dateText.length > 32 ? '…' : ''}</span>` : ''}
+                    ${p.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+                    <span class="tag">${esc(p.district)}</span>
                   </div>
                   <div class="item-meta-strip">
-                    <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
-                    <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+                    <span class="meta-cell">${ICONS.mapPin}<span>${esc(p.transit || p.address || p.district)}</span></span>
+                    ${p.parking ? `<span class="meta-cell">${ICONS.car}<span>${esc(p.parking.slice(0, 26))}${p.parking.length > 26 ? '…' : ''}</span></span>` : ''}
                   </div>
                 </div>
               </div>
-              <div class="dir-actions${expired ? '' : ' saved-actions'}">
-                ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入 ${formatShortDate(defaultDate)}`}</span></button>`}
-                ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>`}
-                ${renderSaveIconButton(ev)}
-                <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
-                ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
-                ${renderShareIconButton(ev)}
+              <div class="dir-actions saved-actions">
+                <button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(today)}">${ICONS.clock}<span>${planned ? '改時間' : '排入行程'}</span></button>
+                <button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>
+                <button type="button" class="icon-btn save-icon-btn is-saved" data-toggle-place-want="${esc(p.id)}" aria-pressed="true" aria-label="取消想去" title="取消想去">${ICONS.heart}</button>
+                <a class="btn btn-sm btn-quiet${p.url ? '' : ' span-2'}" href="${esc(fixedPlaceMapsUrl(p, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
+                ${p.url ? `<a class="btn btn-sm btn-quiet" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
               </div>
             </div>
           `;
+        }
+        const planned = isPlanned(ev.id);
+        const defaultDate =
+          (ev.dates && ev.dates.find((d) => d >= today)) ||
+          (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
+          state.selectedDate ||
+          today;
+        const firstLink = ev.links && ev.links[0];
+        const expired = isEventExpired(ev, today);
+        const visited = isVisited(ev.id);
+        return `
+          <div class="plan-row">
+            <div class="plan-left">
+              ${renderEventThumbnail(ev, 'plan-thumb-btn')}
+              <div class="dir-col-stack">
+                <button type="button" class="item-title-btn" data-open-event="${esc(ev.id)}">${esc(ev.title)}</button>
+                <div class="item-badges">
+                  ${expired ? '<span class="tag tag-archived">已結束</span>' : ''}
+                  ${visited ? '<span class="tag tag-visited">已去</span>' : ''}
+                  ${planned ? '<span class="tag tag-free">已排入行程</span>' : ''}
+                  ${praiseTag(ev)}
+                  ${ev.isFree ? '<span class="tag tag-free">免費</span>' : ''}
+                  ${ev.dateText ? `<span class="tag">${esc(ev.dateText.slice(0, 32))}${ev.dateText.length > 32 ? '…' : ''}</span>` : ''}
+                </div>
+                <div class="item-meta-strip">
+                  <span class="meta-cell">${ICONS.mapPin}<span>${esc(ev.location || ev.district)}</span></span>
+                  <span class="meta-cell">${ICONS.car}<span>${esc(ev.parkingShort)}</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="dir-actions${expired ? '' : ' saved-actions'}">
+              ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入 ${formatShortDate(defaultDate)}`}</span></button>`}
+              ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>`}
+              ${renderSaveIconButton(ev)}
+              <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
+              ${firstLink ? `<a class="btn btn-sm btn-quiet" href="${esc(firstLink.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
+              ${renderShareIconButton(ev)}
+            </div>
+          </div>
+        `;
       };
-      // Ended events sit in a collapsed group at the bottom so the live ones stay on top.
-      const isDoneWith = (ev) => isEventExpired(ev, today) || isVisited(ev.id);
-      const endedEvents = savedEvents.filter(isDoneWith);
-      const liveEvents = savedEvents.filter((ev) => !isDoneWith(ev));
+      // Visited and ended items sit in a collapsed group at the bottom so active ones stay on top.
+      const isDoneWith = (ev) => (!ev.isPlace && isEventExpired(ev, today)) || isVisited(ev.id);
+      const endedItems = savedItems.filter(isDoneWith);
+      const liveItems = savedItems.filter((ev) => !isDoneWith(ev));
+      const hasShareableEvents = liveItems.some((ev) => !ev.isPlace);
       const savedRows =
-        liveEvents.map(renderSavedRow).join('') +
-        (endedEvents.length
+        liveItems.map(renderSavedRow).join('') +
+        (endedItems.length
           ? `
             <details class="plan-ended" data-plan-ended${state.planEndedOpen ? ' open' : ''}>
               <summary class="plan-ended-summary">
-                <span>已去／已結束 ${endedEvents.length} 項</span>
+                <span>已去／已結束 ${endedItems.length} 項</span>
                 <svg class="plan-ended-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
               </summary>
-              ${endedEvents.map(renderSavedRow).join('')}
+              ${endedItems.map(renderSavedRow).join('')}
             </details>
           `
           : '');
@@ -6607,10 +6687,10 @@
       savedHtml = `
         <div class="plan-day-group plan-saved-group">
           <div class="plan-day-head">
-            <span class="plan-day-title"><span class="plan-saved-head-icon">${ICONS.heart}</span><span>已收藏心水活動</span></span>
-            <span class="mono-stat">${liveEvents.length} 項收藏</span>
+            <span class="plan-day-title"><span class="plan-saved-head-icon">${ICONS.heart}</span><span>已收藏／想去清單</span></span>
+            <span class="mono-stat">${liveItems.length} 項</span>
           </div>
-          ${liveEvents.length ? `<div class="saved-share-row"><span>夾屋企人去邊個？一條連結 send 晒你揀嘅活動。</span><button type="button" class="btn btn-sm btn-secondary" data-share-saved>${ICONS.share}<span>Share 畀屋企人</span></button></div>` : ''}
+          ${hasShareableEvents ? `<div class="saved-share-row"><span>夾屋企人去邊個？一條連結 send 晒你揀嘅活動。</span><button type="button" class="btn btn-sm btn-secondary" data-share-saved>${ICONS.share}<span>Share 畀屋企人</span></button></div>` : ''}
           ${savedRows}
         </div>
       `;
@@ -7373,6 +7453,7 @@
       sourceLinks.unshift({ url: ev.imageSourceUrl, label: '官網相片來源' });
     }
 
+    const visitedEv = isVisited(ev.id);
     content.innerHTML = `
       ${renderZoomableHero(ev)}
       ${renderEventGallery(ev)}
@@ -7383,6 +7464,10 @@
           ${ICONS.heart}
           <span>${saved ? '已收藏' : window.GK_I18N && window.GK_I18N.lang === 'en' ? 'Save' : '收藏'}</span>
           ${favCount > 0 ? `<span class="fav-count">${favCount}</span>` : ''}
+        </button>
+        <button type="button" class="btn btn-secondary visited-btn${visitedEv ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visitedEv}" aria-label="${visitedEv ? '改返未去' : '標記去咗，唔再喺日曆顯示'}">
+          ${ICONS.check}
+          <span>${visitedEv ? '已去' : '去咗'}</span>
         </button>
         <button type="button" class="btn btn-secondary hide-btn" data-toggle-hide="${esc(ev.id)}" aria-pressed="${Boolean(state.user) && state.hiddenIds.has(ev.id)}" aria-label="${state.user ? (state.hiddenIds.has(ev.id) ? '取消不感興趣' : '我不感興趣') : '我不感興趣（會員功能，登入後可用）'}">${ICONS.eyeOff}<span>${state.user && state.hiddenIds.has(ev.id) ? '已收埋' : '不感興趣'}</span>${ICONS.memberLock}</button>
       </div>
@@ -7610,7 +7695,7 @@
   // Primary: Esri World Street Map (no API key required, crisp bilingual Traditional Chinese + English HK labels);
   // Automatic fallback: OpenStreetMap (a different provider, so one outage cannot take out both; CARTO tiles need an API key since 2026-09-25).
   const MAP_PRIMARY_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
-  const MAP_PRIMARY_ATTR = 'Tiles &copy; Esri &mdash; Sources: Esri, HERE, Garmin, OpenStreetMap contributors';
+  const MAP_PRIMARY_ATTR = '&copy; Esri, OSM';
   const MAP_FALLBACK_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const MAP_FALLBACK_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
   const MAP_KIND_ORDER = { limited: 0, session: 1, ongoing: 2 };
@@ -7644,6 +7729,70 @@
     return mapView.placesPromise;
   }
 
+  const PLACE_PLAN_PREFIX = 'gkplace:';
+  function placePlanId(placeId) {
+    return `${PLACE_PLAN_PREFIX}${placeId}`;
+  }
+  function isPlacePlanId(id) {
+    return typeof id === 'string' && id.startsWith(PLACE_PLAN_PREFIX);
+  }
+  function extractPlaceId(id) {
+    return isPlacePlanId(id) ? id.slice(PLACE_PLAN_PREFIX.length) : '';
+  }
+  function findFixedPlace(placeId) {
+    if (!placeId) return null;
+    const all = (state.placesData && state.placesData.places) || [];
+    return all.find((x) => x.id === placeId) || null;
+  }
+  function placeToPlanEvent(p) {
+    if (!p) return null;
+    return {
+      id: placePlanId(p.id),
+      placeId: p.id,
+      isPlace: true,
+      title: placeName(p),
+      location: p.address || p.district || '',
+      district: p.district || '',
+      parking: p.parking || '',
+      parkingShort: p.parking ? p.parking.slice(0, 22) : '',
+      dateText: p.hours || '隨時開放',
+      costAge: p.admission || (p.isFree ? '免費' : '收費'),
+      isFree: Boolean(p.isFree),
+      scheduleType: 'ongoing',
+      dates: [],
+      specialDates: [],
+      links: p.url ? [{ url: p.url, label: '官方網頁' }] : [],
+      place: p
+    };
+  }
+  function resolvePlanTarget(id, eventMap) {
+    if (!id) return null;
+    if (isPlacePlanId(id)) {
+      return placeToPlanEvent(findFixedPlace(extractPlaceId(id)));
+    }
+    if (eventMap) return eventMap.get(id) || null;
+    return getAllEventsIncludingArchived().find((x) => x.id === id) || null;
+  }
+  function isPlaceWanted(placeId) {
+    return Boolean(placeId) && state.savedIds.has(placePlanId(placeId));
+  }
+  function togglePlaceWanted(placeId) {
+    if (!placeId) return false;
+    const key = placePlanId(placeId);
+    const wasWanted = state.savedIds.has(key);
+    if (wasWanted) {
+      state.savedIds.delete(key);
+      pendingSaveEdits.set(key, false);
+      showToast('已移出「想去」');
+    } else {
+      state.savedIds.add(key);
+      pendingSaveEdits.set(key, true);
+      showToast('已加入「想去」，可喺「收藏／我的行程」排日子');
+    }
+    saveBookmarks();
+    return !wasWanted;
+  }
+
   const PLACE_VISITS_KEY = 'gokids_place_visits_v1';
   function savePlaceVisits() {
     try {
@@ -7657,11 +7806,23 @@
     const v = state.placeVisits && state.placeVisits[placeId];
     return v && v.visited ? v : null;
   }
+  function syncPlacePlanDone(placeId, done) {
+    const key = placePlanId(placeId);
+    let touched = false;
+    for (const pl of state.plans) {
+      if (pl.eventId === key && Boolean(pl.done) !== done) {
+        pl.done = done;
+        touched = true;
+      }
+    }
+    if (touched) savePlans();
+  }
   function togglePlaceVisit(placeId) {
     if (!state.placeVisits) state.placeVisits = {};
     const cur = state.placeVisits[placeId];
     if (cur && cur.visited) {
       state.placeVisits[placeId] = { ...cur, visited: false };
+      syncPlacePlanDone(placeId, false);
       if (!savePlaceVisits()) {
         showToast('儲存失敗（瀏覽器空間已滿），請清理空間再試');
       } else {
@@ -7671,6 +7832,7 @@
     }
     const next = { visited: true, visitedAt: cur?.visitedAt || getTodayIso(), rating: cur?.rating || 0 };
     state.placeVisits[placeId] = next;
+    syncPlacePlanDone(placeId, true);
     if (!savePlaceVisits()) {
       showToast('儲存失敗（瀏覽器空間已滿），請清理空間再試');
     } else {
@@ -7685,6 +7847,7 @@
     const cur = state.placeVisits[placeId];
     const next = { visited: true, visitedAt: cur?.visitedAt || getTodayIso(), rating: val };
     state.placeVisits[placeId] = next;
+    syncPlacePlanDone(placeId, true);
     if (!savePlaceVisits()) {
       showToast('儲存失敗（瀏覽器空間已滿），請清理空間再試');
     } else {
@@ -7708,6 +7871,7 @@
     if (cat !== 'all' && p.category !== cat) return false;
     if (dist !== 'all' && p.district !== dist) return false;
 
+    if (traits.has('wanted') && !isPlaceWanted(p.id)) return false;
     if (traits.has('visited') && !getPlaceVisit(p.id)) return false;
     if (traits.has('unvisited') && getPlaceVisit(p.id)) return false;
     if (traits.has('star5') && p.starTier !== 5) return false;
@@ -7825,9 +7989,9 @@
     if ((state.placeSearch || '').trim()) activeLabels.push(`「${state.placeSearch.trim()}」`);
     const TRAIT_NAMES = {
       star5: '人氣', new: '新公園', large: '大型場', quiet: '少人鬆動',
-      visited: '已去印章', unvisited: '未去過', free: '免費', parking: '易泊車',
+      wanted: '想去', visited: '已去印章', unvisited: '未去過', free: '免費', parking: '易泊車',
       mtr: '港鐵直達', lawn: '大草地', kite: '風箏場', cycling: '單車徑',
-      watersand: '玩水玩沙', slides: '長滑梯／彈床', trail: '1★親子徑', indoor: '室內／落雨'
+      watersand: '玩水玩沙', slides: '長滑梯／彈床', trail: '親子郊遊徑', indoor: '室內／落雨'
     };
     for (const tr of state.placeTraits) activeLabels.push(TRAIT_NAMES[tr] || tr);
     if (activeBar) {
@@ -7864,6 +8028,8 @@
 
   function renderPlaceVisitBoxHtml(p, justStamped = false) {
     const visit = getPlaceVisit(p.id);
+    const wanted = isPlaceWanted(p.id);
+    const planned = isPlanned(placePlanId(p.id));
     const myRating = visit ? (visit.rating || 0) : 0;
     const starBtns = [1, 2, 3, 4, 5].map((n) => `
       <button type="button" class="place-rate-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-pressed="${n === myRating}" aria-label="評 ${n} 粒星" title="評 ${n} 粒星">★</button>
@@ -7880,11 +8046,21 @@
     `;
     return `
       <div class="place-visit-box${visit ? ' is-stamped' : ''}">
-        <button type="button" class="place-stamp-btn${visit ? ' is-stamped' : ''}" data-toggle-place-visit="${esc(p.id)}" aria-pressed="${visit ? 'true' : 'false'}">
-          ${visit
-            ? `${stampSvg}<span class="place-stamp-copy"><span class="place-stamp-ink">已蓋印章</span><span class="place-stamp-date">${esc((visit.visitedAt || '').replace(/-/g, '/'))}</span></span>`
-            : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-stamp"></use></svg><span>蓋「已去」印章</span>`}
-        </button>
+        <div class="place-visit-actions">
+          <button type="button" class="place-want-btn${wanted ? ' is-wanted' : ''}" data-toggle-place-want="${esc(p.id)}" aria-pressed="${wanted ? 'true' : 'false'}">
+            ${ICONS.heart}
+            <span>${wanted ? '已想去' : '想去'}</span>
+          </button>
+          <button type="button" class="place-stamp-btn${visit ? ' is-stamped' : ''}" data-toggle-place-visit="${esc(p.id)}" aria-pressed="${visit ? 'true' : 'false'}">
+            ${visit
+              ? `${stampSvg}<span class="place-stamp-copy"><span class="place-stamp-ink">已蓋印章</span><span class="place-stamp-date">${esc((visit.visitedAt || '').replace(/-/g, '/'))}</span></span>`
+              : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-stamp"></use></svg><span>蓋「已去」印章</span>`}
+          </button>
+          <button type="button" class="place-sched-btn" data-plan-schedule="${esc(placePlanId(p.id))}" data-date="${esc(getTodayIso())}">
+            ${ICONS.clock}
+            <span>${planned ? '改行程時間' : '排入行程'}</span>
+          </button>
+        </div>
         <div class="place-rate-wrap" role="group" aria-label="我嘅評分">
           <span class="place-rate-label">${myRating ? `我評 ${myRating}★` : '我嘅評分'}</span>
           <span class="place-rate-stars">${starBtns}</span>
@@ -8003,6 +8179,11 @@
         const photoCount = Array.isArray(p.images) ? p.images.length : 0;
         const firstComment = Array.isArray(p.parentComments) && p.parentComments[0] ? p.parentComments[0] : '';
         const visit = getPlaceVisit(p.id);
+        const wanted = isPlaceWanted(p.id);
+        const myRating = visit ? (visit.rating || 0) : 0;
+        const inlineStars = visit
+          ? `<div class="place-card-inline-rate" role="group" aria-label="我嘅評分"><span class="place-inline-rate-lbl">${myRating ? `我評 ${myRating}★` : '評粒星：'}</span><span class="place-inline-stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="place-inline-star${n <= myRating ? ' is-lit' : ''}" data-rate-place="${esc(p.id)}" data-rate-val="${n}" aria-pressed="${n === myRating}" aria-label="評 ${n} 粒星">★</button>`).join('')}</span></div>`
+          : '';
         // Max 3 clean badges per card for airy scanability
         const badgePills = [];
         if (p.starTier === 5) badgePills.push('<span class="tag tag-star5-place">5★必去</span>');
@@ -8022,8 +8203,12 @@
               <div class="ev-kind-row">
                 ${badgePills.join('')}
                 <span class="map-place-dist">${esc(p.district)}</span>
-                <button type="button" class="place-mini-stamp-btn${visit ? ' is-stamped' : ''}" aria-pressed="${visit ? 'true' : 'false'}" data-toggle-place-visit="${esc(p.id)}" title="${visit ? '已去（撳一下取消）' : '標記已去'}">${visit ? `已去${visit.rating ? ` ${visit.rating}★` : ' ✓'}` : '+ 去過'}</button>
+                <span class="place-card-actions">
+                  <button type="button" class="place-mini-want-btn${wanted ? ' is-wanted' : ''}" aria-pressed="${wanted ? 'true' : 'false'}" data-toggle-place-want="${esc(p.id)}" title="${wanted ? '已加入想去（撳一下取消）' : '加入想去，之後喺我的行程排期'}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-heart"></use></svg><span>${wanted ? '已想去' : '想去'}</span></button>
+                  <button type="button" class="place-mini-stamp-btn${visit ? ' is-stamped' : ''}" aria-pressed="${visit ? 'true' : 'false'}" data-toggle-place-visit="${esc(p.id)}" title="${visit ? '已去（撳一下取消）' : '標記已去'}">${visit ? `已去${visit.rating ? ` ${visit.rating}★` : ' ✓'}` : '+ 去過'}</button>
+                </span>
               </div>
+              ${inlineStars}
               <button type="button" class="place-card-hit" data-place-focus="${esc(p.id)}">${esc(placeName(p))}</button>
               ${(ratingText || p.sizeLabel) ? `
                 <span class="place-list-stats">
@@ -8032,7 +8217,7 @@
                 </span>
               ` : ''}
               ${facs.length ? `<span class="place-fac-mini">${facs.map((f) => `<span class="place-fac-chip">${esc(f)}</span>`).join('')}</span>` : ''}
-              ${firstComment ? `<span class="map-place-comment">「${esc(firstComment)}」</span>` : ''}
+              ${firstComment ? `<span class="map-place-comment"><span class="map-place-comment-text">「${esc(firstComment)}」</span></span>` : ''}
               <span class="map-place-mini"><strong>坐車：</strong>${esc(p.transit)}</span>
             </div>
           </article>
@@ -8157,18 +8342,60 @@
     placesMapView.layer.clearLayers();
     const narrow = window.matchMedia('(max-width: 768px)').matches;
 
+    const shortPlacePinName = (p) => {
+      let s = placeName(p) || '';
+      if (window.GK_I18N && window.GK_I18N.lang === 'en') {
+        s = s.replace(/\s*\([^)]*\)/g, '').split(/\s*[&|–—-]\s*/)[0].trim();
+        return s.length <= 14 ? s : `${s.slice(0, 13).trim()}…`;
+      }
+      const mOut = /(?:對出|直連|旁|上蓋)[「『]([^」』]+)[」』]/.exec(s);
+      if (mOut) {
+        s = mOut[1];
+      } else {
+        s = s.replace(/[（(「『].*$/, '').replace(/\s+(?:[＆&＋+]|和|及)\s*.*$/, '').replace(/[＆&].*$/, '');
+      }
+      const distStripped = s.replace(/^(?:天水圍|元朗|屯門|葵芳|葵興|荃灣|青衣|沙田|大圍|馬鞍山|大埔|粉嶺|上水|西貢|將軍澳南|將軍澳|西沙|東涌|離島|旺角|尖沙咀|紅磡|九龍灣|九龍塘|觀塘|啟德|深水埗|長沙灣|荔枝角|黃大仙|南昌|中環|西環|灣仔|銅鑼灣|北角|太古|港島東|港島南|香港仔|薄扶林|赤柱|愉景灣)\s+/, '');
+      if (distStripped && distStripped !== s && !/^(?:海濱公園|公園|遊樂場|體育館|兒童遊戲室|公共圖書館|海濱長廊)$/.test(distStripped)) {
+        s = distStripped;
+      }
+      s = s
+        .replace(/\s+(?:L\d|MALL\s*I*|Sai Sha|OC Commons|新世紀廣場|凱匯平台公園|2\s*期|1\s*期|OIKOS).*$/i, '')
+        .replace(/共融遊樂場$/, '')
+        .replace(/海濱公園$/, '海濱')
+        .replace(/海濱長廊$/, '海濱')
+        .replace(/上蓋公園$/, '公園')
+        .replace(/歷史博物館$/, '歷史館')
+        .replace(/文化博物館$/, '文化館')
+        .replace(/鐵路博物館$/, '鐵路館')
+        .replace(/海事博物館$/, '海事館')
+        .replace(/故宮文化博物館$/, '故宮')
+        .replace(/自然教育中心$/, '自然中心')
+        .replace(/暨植物園$/, '')
+        .replace(/基金有機農場$/, '農莊')
+        .replace(/有機生態園$/, '生態園')
+        .replace(/商場$/, '')
+        .replace(/^香港(?=科學館|太空館|歷史館|文化館|鐵路館|海事館|單車館|故宮)/, '')
+        .replace(/^維多利亞公園$/, '維園')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (/^[A-Za-z0-9@·+.\s-]+$/.test(s)) {
+        return s.length <= 10 ? s : s.split(/\s+/)[0].slice(0, 10);
+      }
+      return s.length <= 6 ? s : s.slice(0, 6);
+    };
+
     const showIndividual = (p) => {
       const meta = PLACE_CAT_META[p.category] || { short: '地點', cls: 'place-park' };
-      const shortName = placeName(p).replace(/（.*$/, '').replace(/\s*＆.*$/, '').slice(0, 9);
+      const shortName = shortPlacePinName(p);
       const visit = getPlaceVisit(p.id);
       const stampBadge = visit ? `<span class="map-pin-visited">✓${visit.rating ? visit.rating : ''}</span>` : '';
       const marker = L.marker([p.lat, p.lng], {
         icon: L.divIcon({
           className: `map-marker is-${meta.cls} is-spread`,
-          html: `<span class="map-pin is-${meta.cls}">${esc(meta.short)}<span class="map-pin-name">${esc(shortName)}</span>${stampBadge}</span>`,
+          html: `<span class="map-pin is-${meta.cls} is-place-leaf">${esc(shortName)}${stampBadge}</span>`,
           iconSize: null
         }),
-        title: placeName(p),
+        title: `${meta.short}｜${placeName(p)}`,
         zIndexOffset: p.starTier === 5 ? 1600 : 1200,
         keyboard: true
       });
@@ -9390,13 +9617,23 @@
         return;
       }
 
+      const placeWantBtn = e.target.closest('[data-toggle-place-want]');
+      if (placeWantBtn) {
+        e.stopPropagation();
+        const pid = placeWantBtn.dataset.togglePlaceWant;
+        togglePlaceWanted(pid);
+        syncPlaceVisitInDrawer(pid, false);
+        renderAll();
+        return;
+      }
+
       const placeStampBtn = e.target.closest('[data-toggle-place-visit]');
       if (placeStampBtn && !e.target.closest('.leaflet-popup')) {
         e.stopPropagation();
         const pid = placeStampBtn.dataset.togglePlaceVisit;
         const res = togglePlaceVisit(pid);
         syncPlaceVisitInDrawer(pid, Boolean(res));
-        renderPlacesView();
+        renderAll();
         return;
       }
 
@@ -9406,7 +9643,7 @@
         const pid = placeRateBtn.dataset.ratePlace;
         setPlaceRating(pid, Number(placeRateBtn.dataset.rateVal));
         syncPlaceVisitInDrawer(pid, false);
-        renderPlacesView();
+        renderAll();
         return;
       }
 
@@ -10583,7 +10820,12 @@
     if (!hasPendingAuthCallbackInUrl()) {
       initAppHistoryGuard();
     }
-    await Promise.all([pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList(), loadEventGuides()]);
+    const startupTasks = [pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList(), loadEventGuides()];
+    if (Array.from(state.savedIds).some(isPlacePlanId) || state.plans.some((p) => isPlacePlanId(p.eventId))) {
+      startupTasks.push(loadFixedPlaces());
+    }
+    await Promise.all(startupTasks);
+    if (state.view === 'plan') renderPlanView();
   }
 
   if (document.readyState === 'loading') {
