@@ -8432,12 +8432,18 @@
       }
     };
 
-    // Two-tier overview on narrow phones: 3 clean non-overlapping Regions -> Districts -> Individual Parks
-    const useMobileRegions = narrow && !isPlacesMapFocused() && state.placeDistrict === 'all' && placesMapView.fixedPlaces.length > 20;
-    const useRegionDistricts = Boolean(placesMapView.focusRegion) && placesMapView.focusDistricts.size === 0 && !placesMapView.nearIds;
-    const useDesktopClusters = !narrow && !isPlacesMapFocused() && placesMapView.fixedPlaces.length > 15 && state.placeDistrict === 'all';
+    const zoom = placesMapView.map.getZoom();
+    // Zoom-aware clustering: pinch-zooming in automatically unpacks Regions -> Districts (z12) -> Individual Parks (z13+)
+    const mode = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds || state.placeDistrict !== 'all' || zoom >= 13)
+      ? 'leaf'
+      : (placesMapView.focusRegion || zoom >= 12)
+        ? 'district'
+        : (narrow && placesMapView.fixedPlaces.length > 20)
+          ? 'region'
+          : (placesMapView.fixedPlaces.length > 15 ? 'district' : 'leaf');
+    placesMapView.renderMode = mode;
 
-    if (useMobileRegions) {
+    if (mode === 'region') {
       const regions = groupFixedPlacesByRegion(placesMapView.fixedPlaces);
       for (const rg of regions) {
         const marker = L.marker([rg.lat, rg.lng], {
@@ -8454,13 +8460,18 @@
         marker.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') enterPlacesRegion(rg.key); });
         marker.addTo(placesMapView.layer);
       }
-    } else if (useRegionDistricts) {
-      const regionPlaces = placesMapView.fixedPlaces.filter((p) => placeRegionGroup(p) === placesMapView.focusRegion);
-      showDistrictClusters(groupFixedPlacesByDistrict(regionPlaces));
-    } else if (useDesktopClusters) {
-      showDistrictClusters(placesMapView.clusters);
+    } else if (mode === 'district') {
+      if (placesMapView.focusRegion && zoom < 12) {
+        const regionPlaces = placesMapView.fixedPlaces.filter((p) => placeRegionGroup(p) === placesMapView.focusRegion);
+        showDistrictClusters(groupFixedPlacesByDistrict(regionPlaces));
+      } else {
+        showDistrictClusters(placesMapView.clusters);
+      }
     } else {
-      for (const p of placesInFocus()) showIndividual(p);
+      const leafItems = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds)
+        ? placesInFocus()
+        : placesMapView.fixedPlaces;
+      for (const p of leafItems) showIndividual(p);
     }
 
     if (placesMapView.userLoc) {
@@ -8487,7 +8498,7 @@
     renderFixedPlaceMarkers();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(items.map((p) => [p.lat, p.lng]));
-    const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 13 };
+    const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
     if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
     else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
   }
@@ -8520,7 +8531,7 @@
       if (placesMapView.L && placesMapView.map && items.length) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const bounds = placesMapView.L.latLngBounds(items.map((p) => [p.lat, p.lng]));
-        const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 13 };
+        const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
         if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
         else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
       }
@@ -8666,6 +8677,20 @@
         }
       });
       new LocateControl().addTo(placesMapView.map);
+      // Re-cluster smoothly whenever the user pinches / taps +/- across zoom tiers (Region <-> District <-> Individual Parks)
+      placesMapView.map.on('zoomend', () => {
+        if (state.view !== 'places' || !placesMapView.map) return;
+        const z = placesMapView.map.getZoom();
+        const isNarrow = window.matchMedia('(max-width: 768px)').matches;
+        const nextMode = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds || state.placeDistrict !== 'all' || z >= 13)
+          ? 'leaf'
+          : (placesMapView.focusRegion || z >= 12)
+            ? 'district'
+            : (isNarrow && placesMapView.fixedPlaces.length > 20)
+              ? 'region'
+              : (placesMapView.fixedPlaces.length > 15 ? 'district' : 'leaf');
+        if (nextMode !== placesMapView.renderMode) renderFixedPlaceMarkers();
+      });
     }
     if (!placesMapView.tiles) {
       let tileErrCount = 0;
