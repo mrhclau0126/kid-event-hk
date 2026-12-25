@@ -601,7 +601,8 @@ a:hover {
   height: 40px;
 }
 
-[data-toggle-save][aria-pressed="true"] {
+[data-toggle-save][aria-pressed="true"],
+.save-icon-btn.is-saved {
   color: var(--accent-ink);
   background-color: var(--accent-soft);
   border-color: var(--accent);
@@ -615,7 +616,8 @@ a:hover {
   }
 }
 
-[data-toggle-save][aria-pressed="true"] svg {
+[data-toggle-save][aria-pressed="true"] svg,
+.save-icon-btn.is-saved svg {
   fill: currentColor;
 }
 
@@ -4309,13 +4311,17 @@ a:hover {
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-sm);
   background-color: var(--ink);
   color: var(--surface);
   font-size: 14px;
   font-weight: 500;
+  text-align: center;
   box-shadow: var(--shadow-md);
+  pointer-events: none;
 }
 
 .toast[hidden] {
@@ -5278,15 +5284,6 @@ a:hover {
   color: var(--green);
 }
 
-.place-card-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: auto;
-  position: relative;
-  z-index: 2;
-}
-
 .place-mini-want-btn {
   display: inline-flex;
   align-items: center;
@@ -5351,8 +5348,13 @@ a:hover {
 
 .place-inline-star:hover,
 .place-inline-star.is-lit {
-  color: #e69d17;
+  color: #9a5800;
   transform: scale(1.12);
+}
+
+[data-theme="dark"] .place-inline-star:hover,
+[data-theme="dark"] .place-inline-star.is-lit {
+  color: #f0b43b;
 }
 
 .place-visit-box.is-stamped {
@@ -5471,8 +5473,13 @@ a:hover {
 
 .place-rate-star:hover,
 .place-rate-star.is-lit {
-  color: #e69d17;
+  color: #9a5800;
   transform: scale(1.12);
+}
+
+[data-theme="dark"] .place-rate-star:hover,
+[data-theme="dark"] .place-rate-star.is-lit {
+  color: #f0b43b;
 }
 
 .place-thumb-stamp {
@@ -5677,6 +5684,7 @@ a:hover {
 /* Single-row clickable category pills on the Parks map legend (generous touch target) */
 .map-legend.map-legend-places {
   right: var(--space-3);
+  bottom: 24px;
   max-width: calc(100% - 24px);
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -5803,9 +5811,21 @@ a:hover {
     width: 74px;
     height: 74px;
   }
+  .place-card-inline-rate {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .place-mini-want-btn,
+  .place-mini-stamp-btn,
   .place-inline-star {
-    min-width: 25px;
-    font-size: 17px;
+    min-height: 36px;
+  }
+  .place-inline-star {
+    min-width: 36px;
   }
 }
 
@@ -6678,6 +6698,12 @@ body.has-lightbox {
 .map-list-row {
   grid-template-columns: 48px minmax(0, 1fr) 56px;
   align-items: center;
+}
+
+.map-list-row.map-place-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .map-list-thumb {
@@ -8743,6 +8769,16 @@ body.has-lightbox {
 .schedule-links .btn {
   min-width: 0;
   padding-inline: var(--space-2);
+}
+
+@media (max-width: 380px) {
+  .schedule-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .schedule-links .btn {
+    flex: 1 1 120px;
+  }
 }
 
 /* Company line under the footer links (matches the Meta business record) */

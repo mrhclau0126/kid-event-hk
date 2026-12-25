@@ -52,6 +52,7 @@ as $$
   select elem as event_id, count(*)::bigint as fav_count
   from public.kid_user_state,
        lateral jsonb_array_elements_text(saved_ids) as elem
+  where elem not like 'gkplace:%'
   group by elem;
 $$;
 

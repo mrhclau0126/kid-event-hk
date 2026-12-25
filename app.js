@@ -1728,7 +1728,7 @@
       if (!fav.error && Array.isArray(fav.data)) {
         const next = {};
         for (const row of fav.data) {
-          if (row && row.event_id) next[row.event_id] = Math.max(0, Number(row.fav_count) || 0);
+          if (row && row.event_id && !isPlacePlanId(row.event_id)) next[row.event_id] = Math.max(0, Number(row.fav_count) || 0);
         }
         state.favCounts = next;
       }
@@ -3160,6 +3160,11 @@
     return `<span class="ev-kind-row"><span class="ev-kind">${KIND_LABEL[kind]}</span>${scarcity ? `<span class="ev-scarcity">${esc(scarcity)}</span>` : ''}</span>`;
   }
 
+  function scheduleBtnAttrs(eventId, dateIso) {
+    const plan = state.plans.find((p) => p.eventId === eventId && !p.done);
+    return plan ? `data-plan-open="${esc(plan.id)}"` : `data-plan-schedule="${esc(eventId)}" data-date="${esc(dateIso)}"`;
+  }
+
   function isPlanned(eventId, dateIso) {
     return state.plans.some((p) => p.eventId === eventId && !p.done && (!dateIso || p.date === dateIso));
   }
@@ -3207,7 +3212,7 @@
       if (rested && Date.now() - rested < 14 * 86400000) return;
     } catch (_) {}
     const text = document.getElementById('syncNudgeText');
-    if (text) text.textContent = `已收藏 ${state.savedIds.size} 個活動喺呢部手機`;
+    if (text) text.textContent = `已收藏 ${state.savedIds.size} 項活動／好去處喺呢部手機`;
     if (!bar.hidden) return;
     // Wait for the "saved" toast to clear; both sit in the same spot.
     clearTimeout(maybeShowSyncNudge._t);
@@ -3228,7 +3233,7 @@
     if (state.user || !state.savedIds.size) return '';
     return `
       <div class="sync-strip">
-        <p class="sync-strip-text"><strong>已收藏 ${state.savedIds.size} 個活動喺呢部手機</strong><span>免費登入就換機都睇到，仲可以幫活動排時間入「我的行程」。</span></p>
+        <p class="sync-strip-text"><strong>已收藏 ${state.savedIds.size} 項活動／好去處喺呢部手機</strong><span>免費登入就換機都睇到，仲可以排時間入「我的行程」。</span></p>
         <button type="button" class="btn btn-primary" data-open-auth-save>免費同步</button>
       </div>
     `;
@@ -3238,8 +3243,9 @@
     if (!eventId || state.savedIds.has(eventId)) return false;
     state.savedIds.add(eventId);
     pendingSaveEdits.set(eventId, true);
-    if (state.user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
     saveBookmarks();
+    if (isPlacePlanId(eventId)) return true;
+    if (state.user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
     trackFunnel(state.user ? 'save_member' : 'save_guest', eventId);
     return true;
   }
@@ -3862,7 +3868,7 @@
 
     const navPlanCount = document.getElementById('navPlanCount');
     if (navPlanCount) {
-      const activePlans = state.plans.filter((p) => !p.done && !isVisited(p.eventId));
+      const activePlans = state.plans.filter((p) => !p.done);
       const plannedEventIds = new Set(activePlans.map((p) => p.eventId));
       let extraSaved = 0;
       for (const id of state.savedIds) {
@@ -5749,7 +5755,7 @@
       ? state.plans.filter((p) => Boolean(resolvePlanTarget(p.eventId, allMap)))
       : [];
     // Visited (去咗) events and places are hidden from the calendar rows and live in 已去／已結束 below.
-    const isDonePlan = (p) => p.done || isVisited(p.eventId);
+    const isDonePlan = (p) => Boolean(p.done);
 
     const rows = days
       .map((d) => {
@@ -5783,12 +5789,13 @@
       .map((id) => resolvePlanTarget(id, allMap))
       .filter((ev) => ev && (ev.isPlace || !isEventExpired(ev, today)));
 
+    const hasUnschedPlaces = unscheduledItems.some((ev) => ev.isPlace);
     const unschedHtml = unscheduledItems.length
       ? `
         <div class="pc-unscheduled">
           <div class="pc-unsched-head">
             <span class="pc-unsched-title">未定日期（${unscheduledItems.length} 項想去／收藏）</span>
-            <span class="pc-unsched-hint">揀日子即自動入時間</span>
+            <span class="pc-unsched-hint">${hasUnschedPlaces ? '揀日子排入日曆' : '揀日子即自動入時間'}</span>
           </div>
           <div class="pc-unsched-list">
             ${unscheduledItems
@@ -6055,7 +6062,7 @@
     }
     const existing = state.plans.find((p) => p.eventId === eventId && p.date === date);
     if (existing) {
-      Object.assign(existing, { time, endTime, note: note || existing.note || '' });
+      Object.assign(existing, { time, endTime, note: note || existing.note || '', done: false, auto: false });
     } else {
       state.plans.push({
         id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -6091,9 +6098,9 @@
   function toggleVisited(eventId) {
     if (isPlacePlanId(eventId)) {
       const pid = extractPlaceId(eventId);
-      const res = togglePlaceVisit(pid);
+      const res = togglePlaceVisit(pid, !isVisited(eventId));
       syncPlaceVisitInDrawer(pid, Boolean(res));
-      renderAll();
+      refreshPlaceMarks();
       return;
     }
     const visited = isVisited(eventId);
@@ -6184,7 +6191,15 @@
     const plan = planId ? state.plans.find((p) => p.id === planId) : null;
     const evId = plan ? plan.eventId : eventId;
     const ev = resolvePlanTarget(evId);
-    if (!ev) return;
+    if (!ev) {
+      if (isPlacePlanId(evId) && !state.placesData) {
+        loadFixedPlaces().then((d) => {
+          if (d) openScheduleModal({ eventId, planId, date, note });
+          else showToast('好去處資料暫時載入唔到，請再試一次');
+        });
+      }
+      return;
+    }
     const today = getTodayIso();
     const defaultDate =
       date ||
@@ -6248,7 +6263,7 @@
     if (!plan && clash) plan = clash;
     else if (plan && clash) state.plans = state.plans.filter((p) => p !== clash);
     if (plan) {
-      Object.assign(plan, { date, time, endTime, note });
+      Object.assign(plan, { date, time, endTime, note, done: false, auto: false });
     } else {
       state.plans.push({
         id: `plan-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -6322,9 +6337,9 @@
       if (d.planId) {
         const plan = state.plans.find((p) => p.id === d.planId);
         if (!plan || plan.date === date) return;
-        const clash = state.plans.find((p) => p !== plan && p.eventId === plan.eventId && p.date === date);
+        const clash = state.plans.find((p) => p !== plan && !isDonePlan(p) && p.eventId === plan.eventId && p.date === date);
         if (clash) {
-          showToast('嗰日已經排咗呢個活動');
+          showToast('嗰日已經排咗呢個項目');
           return;
         }
         const oldDate = plan.date;
@@ -6549,17 +6564,27 @@
 
     // Ensure places-data.json is loaded if user has any wanted or scheduled parks
     const hasSavedOrPlannedPlaces = Array.from(state.savedIds).some(isPlacePlanId) || state.plans.some((p) => isPlacePlanId(p.eventId));
-    if (hasSavedOrPlannedPlaces && !state.placesData) {
+    const placesPending = hasSavedOrPlannedPlaces && !state.placesData;
+    if (placesPending && !state.placesLoadFailed) {
       loadFixedPlaces().then((d) => {
-        if (d && state.view === 'plan') renderPlanView();
+        state.placesLoadFailed = !d;
+        if (state.view === 'plan') renderPlanView();
       });
     }
+    const placesNote = !placesPending ? '' : state.placesLoadFailed
+      ? '<div class="empty-state"><p class="empty-title">好去處資料暫時載入唔到</p><button type="button" class="btn btn-sm" data-retry-places>再試一次</button></div>'
+      : '<div class="empty-state"><p class="empty-title">載入緊你想去嘅好去處…</p></div>';
 
     const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
     renderPlanCalendar(allMap);
-    const savedItems = Array.from(state.savedIds)
+    const listIds = new Set([...state.savedIds, ...state.plans.filter((p) => p.done).map((p) => p.eventId)]);
+    const savedItems = Array.from(listIds)
       .map((id) => resolvePlanTarget(id, allMap))
       .filter(Boolean);
+    if (!savedItems.length && placesNote) {
+      container.innerHTML = placesNote;
+      return;
+    }
 
     if (!state.user && savedItems.length === 0) {
       container.innerHTML = `
@@ -6616,9 +6641,9 @@
                 </div>
               </div>
               <div class="dir-actions saved-actions">
-                <button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(today)}">${ICONS.clock}<span>${planned ? '改時間' : '排入行程'}</span></button>
+                <button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" ${scheduleBtnAttrs(ev.id, today)}>${ICONS.clock}<span>${planned ? '改時間' : '排入行程'}</span></button>
                 <button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>
-                <button type="button" class="icon-btn save-icon-btn is-saved" data-toggle-place-want="${esc(p.id)}" aria-pressed="true" aria-label="取消想去" title="取消想去">${ICONS.heart}</button>
+                <button type="button" class="icon-btn save-icon-btn${isPlaceWanted(p.id) ? ' is-saved' : ''}" data-toggle-place-want="${esc(p.id)}" aria-pressed="${isPlaceWanted(p.id)}" aria-label="${isPlaceWanted(p.id) ? '取消想去' : '想去'}" title="${isPlaceWanted(p.id) ? '取消想去' : '想去'}">${ICONS.heart}</button>
                 <a class="btn btn-sm btn-quiet${p.url ? '' : ' span-2'}" href="${esc(fixedPlaceMapsUrl(p, 'transit'))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
                 ${p.url ? `<a class="btn btn-sm btn-quiet" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ICONS.ext}<span>官方頁</span></a>` : ''}
               </div>
@@ -6655,7 +6680,7 @@
               </div>
             </div>
             <div class="dir-actions${expired ? '' : ' saved-actions'}">
-              ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" data-plan-schedule="${esc(ev.id)}" data-date="${esc(defaultDate)}">${ICONS.clock}<span>${planned ? '改時間' : `排入 ${formatShortDate(defaultDate)}`}</span></button>`}
+              ${expired ? '' : `<button type="button" class="btn btn-sm btn-secondary btn-add-to-plan" ${scheduleBtnAttrs(ev.id, defaultDate)}>${ICONS.clock}<span>${planned ? '改時間' : `排入 ${formatShortDate(defaultDate)}`}</span></button>`}
               ${expired ? '' : `<button type="button" class="btn btn-sm btn-quiet${visited ? ' is-visited' : ''}" data-toggle-visited="${esc(ev.id)}" aria-pressed="${visited}">${ICONS.check}<span>${visited ? '改返未去' : '已去'}</span></button>`}
               ${renderSaveIconButton(ev)}
               <a class="btn btn-sm btn-quiet${firstLink ? '' : ' span-2'}" href="${esc(googleMapsUrl(ev))}" target="_blank" rel="noopener noreferrer">${ICONS.nav}<span>${esc(getRouteLabel())}</span></a>
@@ -6666,7 +6691,7 @@
         `;
       };
       // Visited and ended items sit in a collapsed group at the bottom so active ones stay on top.
-      const isDoneWith = (ev) => (!ev.isPlace && isEventExpired(ev, today)) || isVisited(ev.id);
+      const isDoneWith = (ev) => (!ev.isPlace && isEventExpired(ev, today)) || (isVisited(ev.id) && !isPlanned(ev.id));
       const endedItems = savedItems.filter(isDoneWith);
       const liveItems = savedItems.filter((ev) => !isDoneWith(ev));
       const hasShareableEvents = liveItems.some((ev) => !ev.isPlace);
@@ -6696,7 +6721,7 @@
       `;
     }
 
-    container.innerHTML = guestSyncStripHtml() + savedHtml;
+    container.innerHTML = guestSyncStripHtml() + savedHtml + placesNote;
     container.querySelector('[data-plan-ended]')?.addEventListener('toggle', (e) => {
       state.planEndedOpen = e.currentTarget.open;
     });
@@ -7707,8 +7732,8 @@
     indoor: { short: '室內', label: '室內／圖書館', cls: 'place-indoor' },
     nature: { short: '郊遊', label: '郊遊／海灘／離島', cls: 'place-nature' }
   };
-  const mapView = { promise: null, placesPromise: null, map: null, layer: null, tiles: null, tileFallbackUsed: false, markers: new Map(), fitKey: '', places: [], focusKeys: new Set(), focusLabel: '', userLoc: null, L: null };
-  const placesMapView = { map: null, layer: null, tiles: null, tileFallbackUsed: false, fitKey: '', fixedPlaces: [], clusters: [], focusRegion: '', focusDistricts: new Set(), nearIds: null, focusLabel: '', userLoc: null, L: null };
+  const mapView = { promise: null, placesPromise: null, map: null, layer: null, tiles: null, tileFallbackUsed: false, markers: new Map(), fitKey: '', places: [], focusKeys: new Set(), focusLabel: '', userLoc: null, userZoomed: false, overviewZoom: 11, L: null };
+  const placesMapView = { map: null, layer: null, tiles: null, tileFallbackUsed: false, fitKey: '', fixedPlaces: [], clusters: [], focusRegion: '', focusDistricts: new Set(), nearIds: null, userZoomed: false, programmaticMove: false, overviewZoom: 11, renderMode: '', focusLabel: '', userLoc: null, L: null };
 
   async function loadFixedPlaces() {
     if (state.placesData) return state.placesData;
@@ -7808,8 +7833,10 @@
   }
   function syncPlacePlanDone(placeId, done) {
     const key = placePlanId(placeId);
+    const today = getTodayIso();
     let touched = false;
     for (const pl of state.plans) {
+      if (done && pl.date > today) continue;
       if (pl.eventId === key && Boolean(pl.done) !== done) {
         pl.done = done;
         touched = true;
@@ -7817,10 +7844,10 @@
     }
     if (touched) savePlans();
   }
-  function togglePlaceVisit(placeId) {
+  function togglePlaceVisit(placeId, visited) {
     if (!state.placeVisits) state.placeVisits = {};
     const cur = state.placeVisits[placeId];
-    if (cur && cur.visited) {
+    if (!(visited ?? !(cur && cur.visited))) {
       state.placeVisits[placeId] = { ...cur, visited: false };
       syncPlacePlanDone(placeId, false);
       if (!savePlaceVisits()) {
@@ -8056,7 +8083,7 @@
               ? `${stampSvg}<span class="place-stamp-copy"><span class="place-stamp-ink">已蓋印章</span><span class="place-stamp-date">${esc((visit.visitedAt || '').replace(/-/g, '/'))}</span></span>`
               : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-stamp"></use></svg><span>蓋「已去」印章</span>`}
           </button>
-          <button type="button" class="place-sched-btn" data-plan-schedule="${esc(placePlanId(p.id))}" data-date="${esc(getTodayIso())}">
+          <button type="button" class="place-sched-btn" ${scheduleBtnAttrs(placePlanId(p.id), getTodayIso())}>
             ${ICONS.clock}
             <span>${planned ? '改行程時間' : '排入行程'}</span>
           </button>
@@ -8067,6 +8094,13 @@
         </div>
       </div>
     `;
+  }
+
+  // After 想去 / stamp / rating: counts, cards and pins only. The open drawer updates its own box.
+  function refreshPlaceMarks() {
+    renderHeaderAndStats(getFilteredEvents());
+    if (state.view === 'places') renderPlacesView();
+    else if (state.view === 'plan') renderPlanView();
   }
 
   function syncPlaceVisitInDrawer(placeId, justStamped = false) {
@@ -8261,7 +8295,7 @@
   }
 
   function isPlacesMapFocused() {
-    return placesMapView.focusDistricts.size > 0 || Boolean(placesMapView.focusRegion) || Boolean(placesMapView.nearIds);
+    return placesMapView.focusDistricts.size > 0 || Boolean(placesMapView.focusRegion) || Boolean(placesMapView.nearIds) || Boolean(placesMapView.userZoomed);
   }
 
   function placesInFocus() {
@@ -8277,6 +8311,7 @@
     placesMapView.focusRegion = '';
     placesMapView.focusDistricts = new Set();
     placesMapView.nearIds = null;
+    placesMapView.userZoomed = false;
     placesMapView.userLoc = null;
     placesMapView.fitKey = '';
     popAppHistoryLayer('placesFocus');
@@ -8298,7 +8333,8 @@
       if (!isPlacesMapFocused()) title.textContent = '';
       else if (placesMapView.nearIds) title.textContent = `你附近｜${placesInFocus().length} 個好去處`;
       else if (placesMapView.focusDistricts.size) title.textContent = `${[...placesMapView.focusDistricts][0]}｜${placesInFocus().length} 個好去處`;
-      else title.textContent = `${placesMapView.focusRegion}｜${placesInFocus().length} 個好去處`;
+      else if (placesMapView.focusRegion) title.textContent = `${placesMapView.focusRegion}｜${placesInFocus().length} 個好去處`;
+      else title.textContent = '已放大檢視';
     }
   }
 
@@ -8331,13 +8367,37 @@
     return out;
   }
 
+  function runPlacesProgrammaticMove(fn) {
+    if (!placesMapView.map) return;
+    placesMapView.programmaticMove = true;
+    clearTimeout(placesMapView._progTimer);
+    const done = () => {
+      clearTimeout(placesMapView._progTimer);
+      placesMapView.programmaticMove = false;
+    };
+    placesMapView.map.once('moveend', done);
+    placesMapView._progTimer = setTimeout(done, 900);
+    fn();
+  }
+
   function fitPlacesOverview(animate) {
     const L = placesMapView.L;
     if (!L || !placesMapView.map || !placesMapView.fixedPlaces.length) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(placesMapView.fixedPlaces.map((p) => [p.lat, p.lng]));
-    if (animate && !reduce) placesMapView.map.flyToBounds(bounds, { padding: [38, 38], maxZoom: 14, duration: 0.6 });
-    else placesMapView.map.fitBounds(bounds, { padding: [38, 38], maxZoom: 14 });
+    placesMapView.overviewZoom = Math.min(14, placesMapView.map.getBoundsZoom(bounds, false, L.point(76, 76)));
+    runPlacesProgrammaticMove(() => {
+      if (animate && !reduce) placesMapView.map.flyToBounds(bounds, { padding: [38, 38], maxZoom: 14, duration: 0.6 });
+      else placesMapView.map.fitBounds(bounds, { padding: [38, 38], maxZoom: 14 });
+    });
+  }
+
+  function placesRenderMode(z, narrow) {
+    const v = placesMapView;
+    if (v.focusDistricts.size || v.nearIds || state.placeDistrict !== 'all' || z >= 13) return 'leaf';
+    if (v.focusRegion) return 'district';
+    if (v.fixedPlaces.length <= 15) return 'leaf';
+    return z < 12 && narrow && v.fixedPlaces.length > 20 ? 'region' : 'district';
   }
 
   function renderFixedPlaceMarkers() {
@@ -8347,45 +8407,39 @@
     const narrow = window.matchMedia('(max-width: 768px)').matches;
 
     const shortPlacePinName = (p) => {
+      const en = window.GK_I18N && window.GK_I18N.lang === 'en';
       let s = placeName(p) || '';
-      if (window.GK_I18N && window.GK_I18N.lang === 'en') {
-        s = s.replace(/\s*\([^)]*\)/g, '').split(/\s*[&|–—-]\s*/)[0].trim();
+      if (en) {
+        s = s.replace(/\s*\([^)]*\)/g, '').split(/\s*[&|–—]\s*|\s+-\s+/)[0].trim();
         return s.length <= 14 ? s : `${s.slice(0, 13).trim()}…`;
       }
+      // 「對出／直連／旁／上蓋『XX公園』」 → 直接用個公園名
       const mOut = /(?:對出|直連|旁|上蓋)[「『]([^」』]+)[」』]/.exec(s);
-      if (mOut) {
-        s = mOut[1];
-      } else {
-        s = s.replace(/[（(「『].*$/, '').replace(/\s+(?:[＆&＋+]|和|及)\s*.*$/, '').replace(/[＆&].*$/, '');
-      }
-      const distStripped = s.replace(/^(?:天水圍|元朗|屯門|葵芳|葵興|荃灣|青衣|沙田|大圍|馬鞍山|大埔|粉嶺|上水|西貢|將軍澳南|將軍澳|西沙|東涌|離島|旺角|尖沙咀|紅磡|九龍灣|九龍塘|觀塘|啟德|深水埗|長沙灣|荔枝角|黃大仙|南昌|中環|西環|灣仔|銅鑼灣|北角|太古|港島東|港島南|香港仔|薄扶林|赤柱|愉景灣)\s+/, '');
-      if (distStripped && distStripped !== s && !/^(?:海濱公園|公園|遊樂場|體育館|兒童遊戲室|公共圖書館|海濱長廊)$/.test(distStripped)) {
-        s = distStripped;
+      if (mOut) s = mOut[1];
+      s = s.replace(/[（(「『].*$/, '').replace(/[＆&].*$/, '').replace(/ 免費.*$/, '').trim();
+      // 「地區 名稱」→ 用名稱；後半係樓層／期數／通稱就留返前半
+      const cut = s.indexOf(' ');
+      if (cut > 0 && !s.startsWith('M+')) {
+        const tail = s.slice(cut + 1).trim();
+        if (tail === '海濱公園') s = s.replace(' ', '');
+        else s = /^(?:L?[0-9]|OC )/.test(tail) ? s.slice(0, cut) : tail;
       }
       s = s
-        .replace(/\s+(?:L\d|MALL\s*I*|Sai Sha|OC Commons|新世紀廣場|凱匯平台公園|2\s*期|1\s*期|OIKOS).*$/i, '')
-        .replace(/共融遊樂場$/, '')
-        .replace(/海濱公園$/, '海濱')
-        .replace(/海濱長廊$/, '海濱')
-        .replace(/上蓋公園$/, '公園')
-        .replace(/歷史博物館$/, '歷史館')
-        .replace(/文化博物館$/, '文化館')
-        .replace(/鐵路博物館$/, '鐵路館')
-        .replace(/海事博物館$/, '海事館')
-        .replace(/故宮文化博物館$/, '故宮')
-        .replace(/自然教育中心$/, '自然中心')
-        .replace(/暨植物園$/, '')
-        .replace(/基金有機農場$/, '農莊')
+        .replace(/\s+(?:L\d|MALL|Sai Sha|OIKOS|歷奇王國|YM²|室內親子層|愉景新城|新世紀廣場).*$/, '')
+        .replace(/(?:共融遊樂場|主題區|大草坪|擴建海濱|暨植物園)$/, '')
+        .replace(/海濱(?:公園|長廊)$/, '海濱')
+        .replace(/^香港(?=科學館|太空館|歷史博物館|文化博物館|鐵路博物館|海事博物館|故宮)/, '')
+        .replace(/^故宮文化博物館$/, '故宮')
+        .replace(/(歷史|文化|鐵路|海事)博物館$/, '$1館')
+        .replace(/自然教育(中心|徑)$/, '自然$1')
+        .replace(/基金有機農莊$|有機農莊$|音樂農莊$/, '農莊')
         .replace(/有機生態園$/, '生態園')
         .replace(/商場$/, '')
-        .replace(/^香港(?=科學館|太空館|歷史館|文化館|鐵路館|海事館|單車館|故宮)/, '')
+        .replace(/^.*JCCAC$/, 'JCCAC')
+        .replace(/公共圖書館$/, '圖書館')
         .replace(/^維多利亞公園$/, '維園')
-        .replace(/\s+/g, ' ')
         .trim();
-      if (/^[A-Za-z0-9@·+.\s-]+$/.test(s)) {
-        return s.length <= 10 ? s : s.split(/\s+/)[0].slice(0, 10);
-      }
-      return s.length <= 6 ? s : s.slice(0, 6);
+      return s.length <= 8 ? s : `${s.slice(0, 7).trim()}…`;
     };
 
     const showIndividual = (p) => {
@@ -8434,13 +8488,7 @@
 
     const zoom = placesMapView.map.getZoom();
     // Zoom-aware clustering: pinch-zooming in automatically unpacks Regions -> Districts (z12) -> Individual Parks (z13+)
-    const mode = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds || state.placeDistrict !== 'all' || zoom >= 13)
-      ? 'leaf'
-      : (placesMapView.focusRegion || zoom >= 12)
-        ? 'district'
-        : (narrow && placesMapView.fixedPlaces.length > 20)
-          ? 'region'
-          : (placesMapView.fixedPlaces.length > 15 ? 'district' : 'leaf');
+    const mode = placesRenderMode(zoom, narrow);
     placesMapView.renderMode = mode;
 
     if (mode === 'region') {
@@ -8461,17 +8509,9 @@
         marker.addTo(placesMapView.layer);
       }
     } else if (mode === 'district') {
-      if (placesMapView.focusRegion && zoom < 12) {
-        const regionPlaces = placesMapView.fixedPlaces.filter((p) => placeRegionGroup(p) === placesMapView.focusRegion);
-        showDistrictClusters(groupFixedPlacesByDistrict(regionPlaces));
-      } else {
-        showDistrictClusters(placesMapView.clusters);
-      }
+      showDistrictClusters(placesMapView.focusRegion ? groupFixedPlacesByDistrict(placesInFocus()) : placesMapView.clusters);
     } else {
-      const leafItems = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds)
-        ? placesInFocus()
-        : placesMapView.fixedPlaces;
-      for (const p of leafItems) showIndividual(p);
+      for (const p of placesInFocus()) showIndividual(p);
     }
 
     if (placesMapView.userLoc) {
@@ -8493,31 +8533,37 @@
     placesMapView.focusRegion = regionKey;
     placesMapView.focusDistricts = new Set();
     placesMapView.nearIds = null;
+    placesMapView.userZoomed = false;
     placesMapView.userLoc = null;
     placesMapView.focusLabel = `${regionKey}｜${items.length} 個好去處`;
     renderFixedPlaceMarkers();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(items.map((p) => [p.lat, p.lng]));
     const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
-    if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
-    else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
+    runPlacesProgrammaticMove(() => {
+      if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
+      else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
+    });
   }
 
   function enterPlacesFocus(districtKey) {
     const L = placesMapView.L;
     const cluster = placesMapView.clusters.find((c) => c.key === districtKey);
     if (!L || !placesMapView.map || !cluster) return;
-    if (!placesMapView.focusDistricts.size) pushAppHistory('placesFocus');
+    if (!placesMapView.focusDistricts.size && !placesMapView.userZoomed) pushAppHistory('placesFocus');
     placesMapView.focusDistricts = new Set([districtKey]);
     placesMapView.nearIds = null;
+    placesMapView.userZoomed = false;
     placesMapView.userLoc = null;
     placesMapView.focusLabel = `${districtKey}｜${cluster.items.length} 個好去處`;
     renderFixedPlaceMarkers();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(cluster.items.map((p) => [p.lat, p.lng]));
     const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15 };
-    if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
-    else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
+    runPlacesProgrammaticMove(() => {
+      if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
+      else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
+    });
   }
 
   function exitPlacesFocus(opts = {}) {
@@ -8526,14 +8572,17 @@
     if (placesMapView.focusDistricts.size > 0 && placesMapView.focusRegion) {
       const reg = placesMapView.focusRegion;
       placesMapView.focusDistricts = new Set();
+      placesMapView.userZoomed = false;
       renderFixedPlaceMarkers();
       const items = placesMapView.fixedPlaces.filter((p) => placeRegionGroup(p) === reg);
       if (placesMapView.L && placesMapView.map && items.length) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const bounds = placesMapView.L.latLngBounds(items.map((p) => [p.lat, p.lng]));
         const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
-        if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
-        else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
+        runPlacesProgrammaticMove(() => {
+          if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
+          else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
+        });
       }
       if (!opts.fromPop) popAppHistoryLayer('placesFocus');
       return true;
@@ -8542,6 +8591,7 @@
     placesMapView.focusRegion = '';
     placesMapView.focusDistricts = new Set();
     placesMapView.nearIds = null;
+    placesMapView.userZoomed = false;
     placesMapView.userLoc = null;
     renderFixedPlaceMarkers();
     if (hadNear) renderFixedPlaceList(placesMapView.fixedPlaces);
@@ -8581,13 +8631,16 @@
         placesMapView.userLoc = { lat, lng };
         placesMapView.focusRegion = '';
         placesMapView.focusDistricts = new Set();
+        placesMapView.userZoomed = false;
         placesMapView.nearIds = new Set(showNear.map((r) => r.p.id));
         placesMapView.focusLabel = `你附近｜${showNear.length} 個好去處`;
         renderFixedPlaceMarkers();
         renderFixedPlaceList(showNear.map((r) => r.p));
         revealPlacesMapBox();
         const bounds = placesMapView.L.latLngBounds([[lat, lng], ...showNear.map((r) => [r.p.lat, r.p.lng])]);
-        placesMapView.map.flyToBounds(bounds, { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15, duration: 0.6 });
+        runPlacesProgrammaticMove(() => {
+          placesMapView.map.flyToBounds(bounds, { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15, duration: 0.6 });
+        });
         showToast(`已定位，附近有 ${showNear.length} 個公園／好去處`);
       },
       (err) => {
@@ -8677,18 +8730,24 @@
         }
       });
       new LocateControl().addTo(placesMapView.map);
-      // Re-cluster smoothly whenever the user pinches / taps +/- across zoom tiers (Region <-> District <-> Individual Parks)
+      // Re-cluster smoothly AND push Back-button focus state when user manually pinches / taps + past overview zoom
       placesMapView.map.on('zoomend', () => {
         if (state.view !== 'places' || !placesMapView.map) return;
         const z = placesMapView.map.getZoom();
+        if (!placesMapView.programmaticMove) {
+          const baseZ = placesMapView.overviewZoom || 11;
+          if (z > baseZ && !isPlacesMapFocused()) {
+            placesMapView.userZoomed = true;
+            pushAppHistory('placesFocus');
+            updatePlacesFocusBar();
+          } else if (z <= baseZ && placesMapView.userZoomed && !placesMapView.focusRegion && !placesMapView.focusDistricts.size && !placesMapView.nearIds) {
+            placesMapView.userZoomed = false;
+            popAppHistoryLayer('placesFocus');
+            updatePlacesFocusBar();
+          }
+        }
         const isNarrow = window.matchMedia('(max-width: 768px)').matches;
-        const nextMode = (placesMapView.focusDistricts.size > 0 || placesMapView.nearIds || state.placeDistrict !== 'all' || z >= 13)
-          ? 'leaf'
-          : (placesMapView.focusRegion || z >= 12)
-            ? 'district'
-            : (isNarrow && placesMapView.fixedPlaces.length > 20)
-              ? 'region'
-              : (placesMapView.fixedPlaces.length > 15 ? 'district' : 'leaf');
+        const nextMode = placesRenderMode(z, isNarrow);
         if (nextMode !== placesMapView.renderMode) renderFixedPlaceMarkers();
       });
     }
@@ -8949,6 +9008,19 @@
         }
       });
       new LocateControl().addTo(mapView.map);
+      // Same Back-button rule as the Parks map: pinched in past the overview = one step to undo.
+      mapView.map.on('zoomend', () => {
+        if (state.view !== 'map') return;
+        const z = mapView.map.getZoom();
+        if (z > mapView.overviewZoom && !isMapFocused()) {
+          mapView.userZoomed = true;
+          mapView.focusLabel = '已放大檢視';
+          pushAppHistory('mapFocus');
+          updateMapFocusBar();
+        } else if (z <= mapView.overviewZoom && mapView.userZoomed) {
+          clearMapUserZoom();
+        }
+      });
     }
     if (!mapView.tiles) {
       let tileErrCount = 0;
@@ -8991,12 +9063,21 @@
     const fitKey = `events|${state.mapScope}|${state.mapLimitedOnly}|${state.filter}|${state.district}|${state.search || ''}|${places.length}`;
     if (fitKey !== mapView.fitKey && places.length) {
       mapView.fitKey = fitKey;
+      clearMapUserZoom();
       if (!isMapFocused()) fitMapOverview(false);
     }
   }
 
+  function clearMapUserZoom() {
+    if (!mapView.userZoomed) return;
+    mapView.userZoomed = false;
+    mapView.focusLabel = '';
+    popAppHistoryLayer('mapFocus');
+    updateMapFocusBar();
+  }
+
   function isMapFocused() {
-    return mapView.focusKeys.size > 0 || Boolean(mapView.userLoc);
+    return mapView.focusKeys.size > 0 || Boolean(mapView.userLoc) || mapView.userZoomed;
   }
 
   function countFocusedEvents() {
@@ -9106,6 +9187,7 @@
     if (!L || !mapView.map || !mapView.places.length) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(mapView.places.map((p) => [p.lat, p.lng]));
+    mapView.overviewZoom = Math.min(14, mapView.map.getBoundsZoom(bounds, false, L.point(80, 80)));
     if (animate && !reduce) mapView.map.flyToBounds(bounds, { padding: [40, 40], maxZoom: 14, duration: 0.6 });
     else mapView.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
   }
@@ -9147,6 +9229,7 @@
     if (!isMapFocused()) pushAppHistory('mapFocus');
     mapView.focusKeys = new Set([key]);
     mapView.userLoc = null;
+    mapView.userZoomed = false;
     const first = place.entries[0].ev;
     mapView.focusLabel = `${first.district || first.location || '呢區'}｜${place.entries.length} 個活動`;
     renderMapMarkers();
@@ -9202,6 +9285,7 @@
         if (!near.length) near = ranked.slice(0, 2);
         if (!isMapFocused()) pushAppHistory('mapFocus');
         mapView.userLoc = { lat, lng };
+        mapView.userZoomed = false;
         mapView.focusKeys = new Set(near.map((r) => r.p.key));
         const total = countFocusedEvents();
         mapView.focusLabel = total ? `你附近｜${total} 個活動` : '你附近暫時冇活動';
@@ -9224,6 +9308,7 @@
     if (!isMapFocused()) return false;
     mapView.focusKeys = new Set();
     mapView.userLoc = null;
+    mapView.userZoomed = false;
     mapView.focusLabel = '';
     mapView.map?.closePopup();
     renderMapMarkers();
@@ -9249,6 +9334,7 @@
     if (!onMap && isMapFocused()) {
       mapView.focusKeys = new Set();
       mapView.userLoc = null;
+      mapView.userZoomed = false;
       mapView.fitKey = '';
     }
     if (state.view !== 'places' && isPlacesMapFocused()) {
@@ -9580,7 +9666,7 @@
           state.placeTraits.delete('unvisited');
           state.placeTraits.add('visited');
         }
-        placesMapView.fitKey = '';
+        if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
         renderPlacesView();
         return;
       }
@@ -9624,13 +9710,14 @@
           if (tr === 'unvisited') state.placeTraits.delete('visited');
           state.placeTraits.add(tr);
         }
-        placesMapView.fitKey = '';
+        if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
         renderPlacesView();
         return;
       }
 
       if (e.target.closest('[data-retry-places]')) {
-        renderPlacesView();
+        state.placesLoadFailed = false;
+        if (state.view === 'plan') renderPlanView(); else renderPlacesView();
         return;
       }
 
@@ -9652,7 +9739,7 @@
         const pid = placeWantBtn.dataset.togglePlaceWant;
         togglePlaceWanted(pid);
         syncPlaceVisitInDrawer(pid, false);
-        renderAll();
+        refreshPlaceMarks();
         return;
       }
 
@@ -9662,7 +9749,7 @@
         const pid = placeStampBtn.dataset.togglePlaceVisit;
         const res = togglePlaceVisit(pid);
         syncPlaceVisitInDrawer(pid, Boolean(res));
-        renderAll();
+        refreshPlaceMarks();
         return;
       }
 
@@ -9672,7 +9759,7 @@
         const pid = placeRateBtn.dataset.ratePlace;
         setPlaceRating(pid, Number(placeRateBtn.dataset.rateVal));
         syncPlaceVisitInDrawer(pid, false);
-        renderAll();
+        refreshPlaceMarks();
         return;
       }
 
@@ -10077,11 +10164,13 @@
         state.syncState = 'idle';
         state.savedIds = new Set();
         state.hiddenIds = new Set();
+        state.plans = [];
         pendingHideEdits.clear();
         pendingSaveEdits.clear();
         persistPendingEdits();
         state.customEvents = [];
         try {
+          localStorage.removeItem(STORAGE_KEYS.plans);
           localStorage.removeItem(STORAGE_KEYS.saved);
           localStorage.removeItem(STORAGE_KEYS.hidden);
           localStorage.removeItem(STORAGE_KEYS.customEvents);
@@ -10406,7 +10495,7 @@
         clearTimeout(placeSearchTimer);
         placeSearchTimer = setTimeout(() => {
           state.placeSearch = placeSearchInp.value;
-          placesMapView.fitKey = '';
+          if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
           renderPlacesView();
         }, 180);
       };
@@ -10600,33 +10689,6 @@
       if (state.view === 'map' || state.view === 'places') renderAll();
     });
 
-    document.getElementById('exportIcsBtn')?.addEventListener('click', () => {
-      if (state.plans.length > 0) {
-        exportSingleOrAllIcs(state.plans);
-        return;
-      }
-      if (state.savedIds.size > 0) {
-        const today = getTodayIso();
-        const allMap = new Map(getAllEventsIncludingArchived().map((e) => [e.id, e]));
-        const fallbackItems = Array.from(state.savedIds)
-          .map((id) => allMap.get(id))
-          .filter(Boolean)
-          .map((ev) => ({
-            id: `saved-${ev.id}`,
-            eventId: ev.id,
-            date:
-              (ev.dates && ev.dates.find((d) => d >= today)) ||
-              (ev.specialDates && ev.specialDates.find((s) => s.date && s.date >= today)?.date) ||
-              state.selectedDate ||
-              today,
-            note: ''
-          }));
-        exportSingleOrAllIcs(fallbackItems);
-        return;
-      }
-      exportSingleOrAllIcs([]);
-    });
-
     const closeDetail = (opts = {}) => {
       if (!state.activeEventId && !state.activePlaceId) return false;
       if (state.activePlaceId) {
@@ -10663,7 +10725,9 @@
         || (state.view === 'map' && exitMapFocus({ fromPop: true })) || (state.view === 'places' && exitPlacesFocus({ fromPop: true }));
       if (closed) {
         writeUrlState();
-        if (st.rootGuard) pushAppHistory('view', { view: state.view });
+        if (st.rootGuard || (st.view && st.view !== state.view)) {
+          pushAppHistory('view', { view: state.view });
+        }
         return;
       }
       if (!st.rootGuard) {
