@@ -166,6 +166,9 @@ const WATCH_SOURCES = [
   { id: 'horsebackarchery', tier: 'official', kind: 'html', name: '中國香港騎射總會（騎馬射箭親子訓練營）', url: 'https://horsebackarchery.org.hk/' },
   { id: 'had_tsuenwan', tier: 'official', kind: 'html', name: '民政事務總署 荃灣區活動頁（防火應急教育日／同樂日）', url: 'https://www.had.gov.hk/tc/18_districts/my_map_16_activities.htm' },
   { id: 'had_north', tier: 'official', kind: 'html', name: '民政事務總署 北區活動頁（花鳥蟲魚展／社區嘉年華）', url: 'https://www.had.gov.hk/tc/18_districts/my_map_11_activities.htm' },
+  { id: 'elchk_gyc', tier: 'official', kind: 'html', name: '馬鞍山鞍山探索館（基督教香港信義會恩青營・礦山生活節／露營）', url: 'https://gycgo.elchk.org.hk/event' },
+  { id: 'hkicf', tier: 'official', kind: 'html', name: '香港校際合唱節 HKICF（兒童及學校合唱音樂會）', url: 'https://hkicf.com/zh/events/' },
+  { id: 'elements', tier: 'official', kind: 'html', name: '九龍站 ELEMENTS 圓方推廣活動', url: 'https://www.elementshk.com/tch/elements/promotions' },
 
   // --- Aggregator & HK Parenting Media Radars (0-Token, NO IG Login Required; Bot MUST verify official poster/page) ---
   { id: 'playwhat_radar', tier: 'radar', kind: 'sitemap', name: 'Playwhat 活動線索雷達（須反查官網／單張核實）', url: 'https://playwhat.hk/sitemap.xml' },

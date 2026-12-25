@@ -605,25 +605,25 @@
     ]
   },
   "the-lohas-康城-聖誕奇妙寶藏屋": {
-    "hash": "39aafa8aa5e5",
-    "title": "The LOHAS \"Christmas Wonder Treasure House\"",
-    "summary": "A giant \"Dreamy Christmas Advent Calendar\" installation, with mall mascot \"Lok Lok\" in a festive outfit. One trip to Tseung Kwan O from Tsing Yi.",
-    "location": "The LOHAS, L3 Atrium, 1 Lohas Park Road, Tseung Kwan O",
-    "dateText": "20 Nov 2026 – 3 Jan 2027, 10:00–22:00, themed installation at L3 Atrium. Christmas surprise claw-machine gifts: Sat & Sun from 21 Nov to 20 Dec 14:00–18:00, plus 24 Dec 16:00–20:00 and 25–26 Dec 14:00–18:00, at L4 (outside 401 The Monster Lab). Christmas carol marathon today (29 Nov) 14:30–16:30. Shows on 5 Dec 14:00–16:00, 6 Dec 14:00–15:30 and 12 Dec 14:30–16:00. Meet Santa on 13 & 20 Dec 14:00–17:00, with balloon twisting 14:00–16:00 on the same days.",
-    "costAge": "The installation is free to visit. Claw machine: one free play with the \"LOHAS Little General\" e-pass (once for the whole promotion), or one play for a single same-day electronic payment of $500. The event page doesn't give admission or age limits for meeting Santa or the balloon twisting.",
-    "costSummary": "Free entry (some items from $500)",
-    "parking": "The LOHAS car park (the official visit page says 333 spaces; another page says 366, including EV charging). $22/hr every day, including public holidays. Same-day electronic spending of $200 gets 2 hours free; $400, or 2 same-day Emperor Cinemas tickets, gets 3 hours (MTR Mobile membership required; see the official free-parking page).",
-    "parkingShort": "Car park available ($22/hr)",
+    "hash": "512b8cdecbb9",
+    "title": "The LOHAS 'Christmas Wonder Treasure House'",
+    "summary": "A giant 'Dreamy Christmas Advent Calendar' installation, with mall mascot Lok Lok in festive costume. A trip to Tseung Kwan O from Tsing Yi.",
+    "location": "L3 Atrium, The LOHAS, 1 Lohas Park Road, Tseung Kwan O",
+    "dateText": "20 Nov 2026 – 3 Jan 2027, 10:00–22:00, themed installation at L3 Atrium. Christmas Surprise Gift Catcher: Sat & Sun from 21 Nov to 20 Dec, 14:00–18:00; also 24 Dec 16:00–20:00 and 25–26 Dec 14:00–18:00, at L4 (outside 401 The Monster Lab). Today (29 Nov) 14:30–16:30: Christmas Carol Marathon. Performances on 5 Dec 14:00–16:00, 6 Dec 14:00–15:30 and 12 Dec 14:30–16:00. Meet Santa on 13 and 20 Dec 14:00–17:00, with balloon twisting 14:00–16:00 on the same days",
+    "costAge": "Free to view the installation. Gift catcher: one free play with the 'LOHAS Little General' e-pass (once during the whole promotion), or one play with a single same-day e-payment spend of $500. The event page does not state fees or age limits for Meet Santa or balloon twisting",
+    "costSummary": "Free entry (some items from $500 spend)",
+    "parking": "The LOHAS car park (official visit page: 333 spaces in total; another page says 366 spaces, incl. EV charging). Hourly rate daily (incl. public holidays) $22/hr; same-day e-spend of $200 for 2 hrs free, $400 or 2 same-day Emperor Cinemas tickets for 3 hrs free (MTR Mobile membership required; see official free-parking page)",
+    "parkingShort": "Car park ($22/hr)",
     "notes": [
-      "Christmas carol marathon today (29 Nov) 14:30–16:30",
-      "14:00–16:00, 6 Dec 14:00–15:30 … +2 more",
-      "14:00–16:00, 6 Dec 14:00–15:30 … +2 more",
-      "14:00–16:00, 6 Dec 14:00–15:30 … +2 more",
-      "Character meet-and-greet 14:00–17:00",
-      "Character meet-and-greet 14:00–17:00",
-      "Christmas surprise claw-machine gifts: every Sat 21 Nov – 20 Dec … +4 more",
-      "Christmas surprise claw-machine gifts: every Sat 21 Nov – 20 Dec … +4 more",
-      "Christmas surprise claw-machine gifts: every Sat 21 Nov – 20 Dec … +4 more"
+      "Today (29 Nov) 14:30–16:30: Christmas Carol Marathon",
+      "14:00–16:00, 6 Dec 14:00–15:30 and more (3 in total)",
+      "14:00–16:00, 6 Dec 14:00–15:30 and more (3 in total)",
+      "14:00–16:00, 6 Dec 14:00–15:30 and more (3 in total)",
+      "Character meet-and-greet 14:00–17:00, 14:00–16:00",
+      "Character meet-and-greet 14:00–17:00, 14:00–16:00",
+      "Christmas Surprise Gift Catcher: Sat from 21 Nov to 20 Dec and more (5 in total)",
+      "Christmas Surprise Gift Catcher: Sat from 21 Nov to 20 Dec and more (5 in total)",
+      "Christmas Surprise Gift Catcher: Sat from 21 Nov to 20 Dec and more (5 in total)"
     ],
     "linkLabels": [
       "The LOHAS Christmas Wonder Treasure House (official)",
@@ -985,6 +985,21 @@
       "YWCA CLLE Christmas Rope Skipping Official Page"
     ]
   },
+  "中環-聖約翰座堂-香港聖公會香港島教區-2027-新年感恩及委身崇拜-兩大詩班頌歌-下午茶聚": {
+    "hash": "805033758944",
+    "title": "Central St John's Cathedral (HKSKH Diocese of Hong Kong Island): 2027 New Year Thanksgiving & Commitment Service (Carols by Two Choirs + Afternoon Tea)",
+    "summary": "A New Year thanksgiving service at St John's Cathedral in Central, a declared monument over 100 years old. Bishop Matthias Der preaches, and the St John's Cathedral Choir and the Christ Glory Church Choir lead the carols together. A relaxed tea gathering comes before the service, so the whole family can give thanks and share blessings for the new year.",
+    "location": "St John's Cathedral, 4–8 Garden Road, Central (about 5 min walk from MTR Central Station Exit J2)",
+    "dateText": "3 Jan 2027 16:00–18:30 (16:00 afternoon tea; 17:00 Evensong and Thanksgiving & Commitment Service)",
+    "costAge": "Free admission; the public and families are welcome (in Cantonese)",
+    "costSummary": "Free",
+    "parking": "No public parking at the cathedral. Drivers can use hourly car parks nearby at Cheung Kong Center, Bank of China Tower or around Murray Road",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "CMDA Christian music events official page"
+    ]
+  },
   "中環-金鐘-香港公園-香港觀鳥會-清晨觀鳥匯敘-逢星期三免費市區野鳥導賞": {
     "hash": "f9464734b5f3",
     "title": "Central/Admiralty, Hong Kong Park × Hong Kong Bird Watching Society: \"Early Morning Birdwatching\" (Free Urban Bird Tour Every Wednesday)",
@@ -1280,6 +1295,25 @@
       "Development Bureau × CIC official online registration"
     ]
   },
+  "九龍站-elements-圓方-steiff-the-fluffy-christmas-atelier-巨型泰迪熊客廳-聖誕老人見面會": {
+    "hash": "eb2c65808a81",
+    "title": "ELEMENTS, Kowloon Station × Steiff: The Fluffy Christmas Atelier – Giant Teddy Bear Living Room & Santa Meet-and-Greet",
+    "summary": "ELEMENTS teams up with Steiff, the German plush brand with over a century of history, for a storybook-style teddy bear holiday living room and Christmas gift workshop. Kids can take photos with giant Christmas Steiff bears. From 24 to 26 Dec, Santa makes surprise appearances for photos, and kids can build their own gift box and take sticker photos. The mall is indoors and air-conditioned, so it works in rain or cold weather.",
+    "location": "L1, Metal Zone, ELEMENTS, 1 Austin Road West, West Kowloon (direct access from MTR Kowloon Station)",
+    "dateText": "Now until 27 Dec 2026 11:00–20:00 (Santa meet-and-greet: 24 Dec 2026 14:00–14:40 & 15:15–16:00; 25 Dec 2026 14:00–14:40 & 15:15–16:00; 26 Dec 2026 14:00–14:40 & 15:15–16:00)",
+    "costAge": "Free entry and photo spots (DIY gift box sets and limited-edition Steiff items are sold separately); for ages 0–12 and the whole family",
+    "costSummary": "Free",
+    "parking": "ELEMENTS North and South car parks (hourly parking, with free parking offers for e-spending)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "Santa meet-and-greet 11:00–20:00, 14:00–14:40, 15:15–16:00",
+      "14:00–14:40 & 15:15–16:00",
+      "14:00–14:40 & 15:15–16:00)"
+    ],
+    "linkLabels": [
+      "ELEMENTS official event page"
+    ]
+  },
   "亞洲國際博覽館-awe-亞洲室內運動節-2027-年度品牌開倉節": {
     "hash": "bc07ebb6b529",
     "title": "AsiaWorld-Expo (AWE): \"Asia Indoor Sports Festival 2027 & Annual Brand Warehouse Sale\"",
@@ -1403,18 +1437,18 @@
     ]
   },
   "元朗-米埔自然保護區-wwf-和記港口-和記港口米埔慈善行-2027-4-公里濕地步行-自然教育嘉年華": {
-    "hash": "d2b7b681dfce",
-    "title": "Mai Po Nature Reserve, Yuen Long – WWF × Hutchison Ports: \"Hutchison Ports Mai Po Charity Walk 2027\" (4 km wetland walk + nature education carnival)",
-    "summary": "Co-organised by Hutchison Ports and WWF-Hong Kong. Walk the 4 km Mai Po eco-trail to watch birds and see the wetlands, then enjoy the nature education carnival. Registered participants who finish get a souvenir pack with a limited-edition black-faced spoonbill / Eurasian otter mini digital camera and a magic seed name tag (while stocks last).",
-    "location": "Mai Po Nature Reserve, Yuen Long (the organiser runs a free shuttle bus between Yuen Long MTR and the reserve; reserve a seat when registering)",
-    "dateText": "7 Mar 2027 09:00–16:30 (4 km charity walk 09:00–11:00; nature education carnival 11:00–16:30)",
-    "costAge": "Free (online registration required; 600 places, first come, first served); for ages 5+ (under 16 must be with an adult)",
+    "hash": "5b302341faa1",
+    "title": "Mai Po Nature Reserve, Yuen Long – WWF × Hutchison Ports: 'Hutchison Ports Mai Po Charity Walk 2027' (4km Wetland Walk + Nature Education Carnival)",
+    "summary": "Co-organised by Hutchison Ports and WWF-Hong Kong. Walk the 4km Mai Po eco-trail for birdwatching and wetland views, then enjoy the nature education carnival. Registered participants who finish receive a limited-edition 'Black-faced Spoonbill / Eurasian Otter mini digital camera' and a magic-seed name tag souvenir pack (while stocks last).",
+    "location": "Mai Po Nature Reserve, Yuen Long (free organiser shuttle bus between MTR Yuen Long Station and the reserve; book a seat when registering)",
+    "dateText": "7 Mar 2027 09:00–16:00 (4km charity walk 09:00–11:00; Mai Po Carnival 11:00–16:00 [official poster says until 16:00, press release says until 16:30])",
+    "costAge": "Free (online registration required, 600 places, first come first served); for ages 5 and above (under 16 must be accompanied by an adult)",
     "costSummary": "Free",
-    "parking": "No public car park at Mai Po Nature Reserve; take the MTR to Yuen Long and transfer to the organiser's free shuttle bus",
-    "parkingShort": "Mall/venue car park",
+    "parking": "Mai Po Nature Reserve has no public car park; take MTR to Yuen Long Station and transfer to the free organiser shuttle bus",
+    "parkingShort": "Mall/venue car park available",
     "notes": [],
     "linkLabels": [
-      "WWF-Hong Kong official registration page"
+      "WWF Hong Kong official registration page"
     ]
   },
   "元朗-錦田鄉村俱樂部-免費入場親子農莊-2026-冬日士多啤梨園-親親羊兔豬及花海": {
@@ -2443,6 +2477,22 @@
       "Hong Kong Science Museum Earth Science Workshops official schedule"
     ]
   },
+  "尖沙咀-香港科學館-遇見海洋-流動科學天地-全息水世界-元旦-2-月-3-月限定互動科普": {
+    "hash": "b2f418151ebd",
+    "title": "Hong Kong Science Museum, Tsim Sha Tsui: Meet the Ocean Mobile Science Corner – Holographic Water World (New Year's Day / Feb / Mar only)",
+    "summary": "A limited-run mobile science corner tied to Meet the Ocean, the Hong Kong Science Museum's first immersive light-and-art science exhibition. Kids explore a Holographic Water World through fun crafts and interactive holograms. Visitors can also catch Ocean of Life on the 180° giant screen and swim with whales. A great indoor pick for the New Year's Day public holiday.",
+    "location": "Special Exhibition Hall, G/F, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (about 10 min walk from MTR East Tsim Sha Tsui Station Exit P2 or Hung Hom Station Exit D1)",
+    "dateText": "1 Jan 2027 11:30–13:00; 10 Feb 2027 11:30–13:00; 24 Mar 2027 11:30–13:00",
+    "costAge": "A valid same-day Meet the Ocean special exhibition ticket is required (full-time students $15; concession for people with disabilities and ages 60+ $25; standard ticket on Wednesdays $30; standard ticket $50; free for Museum Pass holders and children under 4 accompanied by a ticketed adult); for families with kids aged 0–12, no booking needed",
+    "costSummary": "$15–$50",
+    "parking": "The museum has no public car park; drivers can use hourly car parks near Chinachem Golden Plaza, New East Ocean Centre or Centenary Garden in Tsim Sha Tsui East",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Science Museum Meet the Ocean official page",
+      "SundayKiss event round-up"
+    ]
+  },
   "尖沙咀-香港科學館-香港海事博物館-遇見海洋-免費繪本故事劇場-米亞與摩樂的太平洋奇遇": {
     "hash": "7fe790b4df8a",
     "title": "Hong Kong Science Museum × Hong Kong Maritime Museum, Tsim Sha Tsui: 'Meet the Ocean' free picture-book story theatre – Mya and Mora's Pacific Adventure",
@@ -2727,26 +2777,26 @@
     ]
   },
   "愉景灣-winter-wonderland-意式冬日慶典-及露天聖誕市集": {
-    "hash": "e43552231402",
-    "title": "Discovery Bay \"Winter Wonderland Italian Winter Celebration\" & Outdoor Christmas Market",
-    "summary": "This Italian winter celebration is themed on Murano glass craft. It has a giant Christmas tree, an immersive light tunnel, European handmade stalls and the Cocoa Christmas Village market. On selected weekends there's a free one-way ferry from Central, and kids can burn off energy at Tai Pak Beach. It feels like a holiday abroad. Outdoor waterfront, so weather-dependent.",
-    "location": "Outdoor plaza at DB Plaza, DB North Plaza, D'Deck and Tai Pak Beach, Discovery Bay, Lantau Island (take bus DB01R or DB03R from Tung Chung or Sunny Bay Station, or the ferry direct from the pier)",
-    "dateText": "Now – 3 Jan 2027. Handmade Hong Kong DB weekend outdoor market: 12 & 13 Dec 2026, 11:00–18:00. \"Cantopop Christmas Beach Adventure\": 19 & 20 Dec 2026, 12:00–21:30. \"DB Cocoa Christmas Village\" outdoor market: 25, 26 & 27 Dec 2026, 12:00–20:00. Meet Santa: 25 & 26 Dec 2026, 13:00–18:30 (designated sessions).",
-    "costAge": "Free entry to the light displays, outdoor markets, Christmas gift giveaways and Meet Santa sessions. Suitable for kids aged 0–12 and the whole family.",
+    "hash": "296963b6a0d2",
+    "title": "Discovery Bay 'Winter Wonderland Italian Winter Celebration' and Outdoor Christmas Market",
+    "summary": "Themed on Italian Murano glass craft, with a giant Christmas tree, immersive light tunnel, European handmade market and Cocoa Christmas Village market. Plus free weekend one-way ferries from Central and play space on Tai Pak Beach, for a holiday-abroad feel. Outdoor waterfront, weather-sensitive.",
+    "location": "DB Plaza open-air piazza, DB North Plaza, D'Deck and Tai Pak Beach, Discovery Bay, Lantau Island (MTR Tung Chung / Sunny Bay Station then bus DB01R / DB03R, or ferry direct from the pier)",
+    "dateText": "Now until 3 Jan 2027; Handmade Hong Kong DB Weekend Outdoor Market 12, 13 Dec 2026 11:00–18:00; 'Cantopop Christmas Beach Adventure' 19, 20 Dec 2026 12:00–21:30; 'DB Cocoa Christmas Village' outdoor market 25, 26, 27 Dec 2026 12:00–20:00; Meet Santa 25 Dec 2026 13:00–13:30 (DB Plaza), 15:00–15:30 (DB North Plaza and Amalfi sales gallery), 18:00–18:30 (DB North Plaza); Meet Santa 26 Dec 2026 13:00–18:30 (selected time slots)",
+    "costAge": "Free entry to the lights, outdoor markets, Christmas gift giveaway and Meet Santa; suitable for kids aged 0–12 and the whole family",
     "costSummary": "Free",
-    "parking": "Discovery Bay is car-free and private cars cannot enter. Drivers can park at Citygate in Tung Chung or at Sunny Bay, then take a DB bus. On selected weekends and public holidays, a free one-way ferry leaves Central Pier 3 at 11:30. Follow the official page for details. Entry is by Octopus gate, first come, first served.",
-    "parkingShort": "Mall/venue car park",
+    "parking": "Discovery Bay is a car-free community; private cars generally cannot enter. Driving families can park at Citygate in Tung Chung or Sunny Bay car park, then take the DB bus (on selected weekends and public holidays, a free 11:30 one-way ferry from Central Pier 3; follow the official page and tap Octopus to enter, first come first served)",
+    "parkingShort": "Mall/venue car park available",
     "notes": [
-      "Handmade Hong Kong DB weekend outdoor market…",
-      "Handmade Hong Kong DB weekend outdoor market…",
-      "\"Cantopop Christmas Beach Adventure\" 19 Dec 2026 + 1 more",
-      "\"Cantopop Christmas Beach Adventure\" 19 Dec 2026 + 1 more",
-      "\"DB Cocoa Christmas Village\" outdoor market 25 Dec, 26 Dec 2026 + 1 more / Character meet & greet 13:00–18:30",
-      "\"DB Cocoa Christmas Village\" outdoor market 25 Dec, 26 Dec 2026 + 1 more / Character meet & greet 13:00–18:30",
-      "\"DB Cocoa Christmas Village\" outdoor market 25 Dec, 26 Dec 2026 + 1 more"
+      "Handmade Hong Kong DB Weekend Outdoor Market…",
+      "Handmade Hong Kong DB Weekend Outdoor Market…",
+      "'Cantopop Christmas Beach Adventure' 19 Dec 2026 and more (2 in total)",
+      "'Cantopop Christmas Beach Adventure' 19 Dec 2026 and more (2 in total)",
+      "'DB Cocoa Christmas Village' outdoor market 25, 26 Dec 2026 and more (3 in total) / Meet Santa 13:00–13:30, 15:00–15:30, 18:00–18:30 (DB Plaza)",
+      "'DB Cocoa Christmas Village' outdoor market 25, 26 Dec 2026 and more (3 in total) / Meet Santa 13:00–18:30",
+      "'DB Cocoa Christmas Village' outdoor market 25, 26 Dec 2026 and more (3 in total)"
     ],
     "linkLabels": [
-      "Discovery Bay website",
+      "Discovery Bay official site",
       "Handmade Hong Kong"
     ]
   },
@@ -2828,6 +2878,21 @@
       "etnet (Christmas Carbs Freedom Fest)"
     ]
   },
+  "啟德-airside-荃灣南豐紗廠-marketoo-年宵新春-2027-雙場地大型手作年宵市集-設專用穿梭巴士": {
+    "hash": "4ac6b4bf8362",
+    "title": "Kai Tak AIRSIDE × Tsuen Wan The Mills: Marketoo Lunar New Year Fair 2027, Two-Venue Handmade CNY Market (Dedicated Shuttle Bus)",
+    "summary": "A must-visit two-venue Lunar New Year fair for CNY 2027, running at the same time at Kai Tak AIRSIDE and The Mills in Tsuen Wan. It brings together more than 100 local handmade brands, popular illustrators, festive creative gifts and limited-edition souvenirs. On Lunar New Year's Eve (5 Feb), it stays open until midnight (00:00). A free dedicated shuttle bus links the two venues.",
+    "location": "G/F outdoor plaza and L3 & L4 shopping corridors, AIRSIDE, 2 Concorde Road, Kai Tak (direct access from MTR Kai Tak Station Exit C; also running at The Mills, Tsuen Wan, L1 and M/F)",
+    "dateText": "29 Jan 2027 13:00–20:00; 30 Jan 2027 13:00–20:00; 31 Jan 2027 13:00–20:00; 1 Feb 2027 13:00–20:00; 2 Feb 2027 13:00–20:00; 3 Feb 2027 13:00–20:00; 4 Feb 2027 13:00–20:00; 5 Feb 2027 13:00–23:59",
+    "costAge": "Free admission (some popular illustrator/creator stalls will hand out tickets online); suitable for families with kids aged 0–12 and pet-friendly families",
+    "costSummary": "Free",
+    "parking": "AIRSIDE car park offers hourly parking and spending-based parking discounts. A dedicated shuttle bus runs between Kai Tak AIRSIDE and The Mills, Tsuen Wan during the event",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "U GO: Marketoo Lunar New Year Fair 2027 details"
+    ]
+  },
   "啟德-啟航1331-彩色跑道園區-東九龍海濱親子單車共融通道": {
     "hash": "1d991acc0e6d",
     "title": "Kai Tak \"Runway 1331\" Rainbow Track × Kowloon East Waterfront Family Cycling",
@@ -2842,6 +2907,22 @@
     "linkLabels": [
       "Runway 1331 Official Site",
       "CityHome Runway 1331 Access Guide"
+    ]
+  },
+  "啟德郵輪碼頭-paws-at-the-pier-聖誕人寵嘉年華-渣打銀行呈獻-from-klook": {
+    "hash": "358574a2358c",
+    "title": "Kai Tak Cruise Terminal: PAWS AT THE PIER Christmas Carnival for People & Pets (presented by Standard Chartered) [from Klook]",
+    "summary": "Kai Tak Cruise Terminal's first waterfront Christmas carnival for people and pets. The terminal apron is open to the public for the first time, with 180° Victoria Harbour views. Highlights include an 8m Rainbow Christmas Wishing Tree, five giant Paw Pad Crew inflatables, 50+ food and lifestyle market stalls, an off-leash pet play zone and music on the main stage. Free pet-friendly harbour ferries and open-top shuttle buses are provided (from Klook). The venue is outdoors by the sea, so dress warmly and expect wind.",
+    "location": "Kai Tak Cruise Terminal, 33 Shing Fung Road, Kai Tak (G/F Baggage Hall A and terminal apron; pet-friendly open-top and double-decker shuttle buses run direct from MTR Kai Tak Station; Citybus 20A/22S/20X, KMB 5R and green minibus 86 also serve the terminal)",
+    "dateText": "24 Dec 2026 12:00–22:00; 25 Dec 2026 12:00–22:00; 26 Dec 2026 12:00–22:00; 27 Dec 2026 12:00–22:00",
+    "costAge": "Concession ticket (ages 3–12 / full-time students / 60+) $48, standard ticket $88, family pack (2 adults + 1 child with welcome gift pack) $208, parking & play pack $348 (book via Klook [from Klook] or buy on site; free for pets and children under 3); for families with kids aged 0–12 and pets",
+    "costSummary": "$48–$348",
+    "parking": "Kai Tak Cruise Terminal has hourly public parking on a first-come, first-served basis. Drivers can also buy the $348 parking & play pack, which reserves a full-day space (70 packs per day). Pet-friendly harbour ferries run between Central Pier 4 and Kai Tak Cruise Terminal during the event.",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "PAWS AT THE PIER official website",
+      "Klook booking page (from Klook)"
     ]
   },
   "啟德雙子匯-2-期-三道-the-gundam-base-hong-kong-the-twins-1st-anniversary-展覽": {
@@ -3074,22 +3155,22 @@
     ]
   },
   "昂坪360-黑白-港味聖誕之旅": {
-    "hash": "2ffa94ec2015",
-    "title": "Ngong Ping 360 × Black & White® Hong Kong-Style Christmas Journey",
-    "summary": "Ngong Ping Village has four nostalgic Hong Kong-style Christmas scenes and themed cable cars. On selected festive days there are charity photos with Santa and free Hong Kong-style milk tea made on the spot by an intangible cultural heritage master.",
-    "location": "Ngong Ping Village, Lantau, and the full Ngong Ping 360 cable car line (board at Tung Chung Terminal)",
-    "dateText": "3 Nov 2026 – 10 Jan 2027, 10:00–18:00. Santa meet-and-greet: 19, 20, 24, 25, 26, 27 Dec, 12:00–15:45. Heritage milk tea demo and free giveaway (100 cups per session): 19, 25, 26 Dec",
-    "costAge": "Ngong Ping Village photo spots free; Ngong Ping 360 round trip Standard Cabin from about $84 (child) / $172 (adult) (Crystal Cabin from about $113 child / $201 adult; festive offers for HK residents)",
+    "hash": "596629acbee2",
+    "title": "Ngong Ping 360 × Black & White® HK-Style Christmas Journey",
+    "summary": "Ngong Ping Village features four nostalgic HK-style Christmas scenes and themed cable cars. On selected festive days there are charity photos with Santa, and intangible cultural heritage masters brew free HK-style milk tea on the spot.",
+    "location": "Ngong Ping Village, Lantau Island, and the full Ngong Ping 360 cable car line (board at Tung Chung Terminal)",
+    "dateText": "3 Nov 2026 – 10 Jan 2027, 10:00–18:00. Meet Santa: 19, 20, 24, 25, 26, 27 Dec, 12:00–15:45. Intangible cultural heritage HK-style milk tea demo and free giveaway (100 cups per session): 19, 25, 26 Dec",
+    "costAge": "Photo spots at Ngong Ping Village are free. Ngong Ping 360 cable car return, Standard Cabin: child from about $84, adult from about $172 (Crystal Cabin: child from about $113, adult from about $201; extra festive offers for HK residents)",
     "costSummary": "$84–$201",
-    "parking": "Citygate Outlets car park in Tung Chung or hourly car parks in Tung Chung town centre, then walk to Tung Chung cable car terminal",
-    "parkingShort": "Mall/venue car park",
+    "parking": "Citygate Outlets car park in Tung Chung or hourly car parks in Tung Chung town centre, then walk to Tung Chung Cable Car Terminal",
+    "parkingShort": "Mall/venue car park available",
     "notes": [
-      "Character meet-and-greet 12:00–15:45 / Heritage milk tea demo and free giveaway (100 cups per session): 19, 25 Dec + 1 more date",
-      "Character meet-and-greet 12:00–15:45",
-      "Character meet-and-greet 12:00–15:45",
-      "Character meet-and-greet 12:00–15:45 / Heritage milk tea demo and free giveaway (100 cups per session): 19, 25 Dec + 1 more date",
-      "Character meet-and-greet 12:00–15:45 / Heritage milk tea demo and free giveaway (100 cups per session): 19, 25 Dec + 1 more date",
-      "Character meet-and-greet 12:00–15:45"
+      "Meet Santa 12:00–15:45 / HK-style milk tea demo and free giveaway (100 cups per session): 19, 25 Dec and more (3 in total)",
+      "Meet Santa 12:00–15:45",
+      "Meet Santa 12:00–15:45",
+      "Meet Santa 12:00–15:45 / HK-style milk tea demo and free giveaway (100 cups per session): 19, 25 Dec and more (3 in total)",
+      "Meet Santa 12:00–15:45 / HK-style milk tea demo and free giveaway (100 cups per session): 19, 25 Dec and more (3 in total)",
+      "Meet Santa 12:00–15:45"
     ],
     "linkLabels": [
       "Ngong Ping 360 official site"
@@ -3810,6 +3891,21 @@
       "Exhibition Group Hong Kong Pet Festival 2027 official event page"
     ]
   },
+  "灣仔會展-hall-1cde-香港旅遊博覽會-2027-親子假期優惠-兒童音樂舞蹈匯演-互動遊戲": {
+    "hash": "110e82361f57",
+    "title": "Wan Chai HKCEC (Hall 1CDE): Hong Kong Travel Expo 2027 (Family Holiday Deals + Kids' Music & Dance Showcase + Interactive Games)",
+    "summary": "A large public travel expo organised by Exhibition Group and co-organised by the Travel Industry Council of Hong Kong. It has exclusive Easter and summer family deals on flights, cruises and theme parks around the world. There are also kids' music and dance performances and interactive games, so families can plan the year's trips while they explore.",
+    "location": "Hall 1CDE, Hong Kong Convention and Exhibition Centre, 1 Expo Drive, Wan Chai (about 8 min walk via footbridge from MTR Exhibition Centre Station Exit B3 / Wan Chai Station Exit A5)",
+    "dateText": "26 Feb 2027 11:00–20:00; 27 Feb 2027 11:00–20:00; 28 Feb 2027 11:00–20:00 (ticket sales and entry end 30 min before closing each day)",
+    "costAge": "Standard ticket $30 (free for children under 1 m tall, seniors aged 65+ and people with disabilities); suitable for families with kids aged 0–12",
+    "costSummary": "$30",
+    "parking": "HKCEC basement car park or nearby Central Plaza / Great Eagle Centre car parks (MTR to Exhibition Centre Station recommended during major exhibitions)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Exhibition Group: Hong Kong Travel Expo 2027 official page"
+    ]
+  },
   "灣仔會展-荷花集團-2027-bb春季購物節-暨-兒童成長教育展-逾-500-攤位-bb-爬行暨搬餅餅大賽": {
     "hash": "7c8b91552c1b",
     "title": "HKCEC Wan Chai, Eugene Group: 2027 BB Spring Expo & Children's Development and Education Expo (500+ booths, Baby Crawling & Cake-Lifting Contest)",
@@ -4208,6 +4304,22 @@
       "CHILDLIKE official prices and booking page"
     ]
   },
+  "荃灣-plaza-88-香港浩海立方-探游館-cube-o-discovery-park-水母實驗室-vr-mr-海洋探秘-兒童樂園-from-klook": {
+    "hash": "402ca79771fa",
+    "title": "Tsuen Wan Plaza 88: Cube O Discovery Park (Jellyfish Lab + VR/MR ocean adventure + kids' playground) [from Klook]",
+    "summary": "Hong Kong's first indoor ocean discovery centre to combine live marine life with interactive light displays. It has 18 themed zones, including a jellyfish kaleidoscope, a jellyfish lab, scheduled jellyfish feeding shows with eco-tours, interactive VR/MR ocean adventure games and an ocean-themed kids' playground. Kids learn science through play, which makes it a good indoor half-day family outing on rainy or cold days (from Klook).",
+    "location": "8/F, Plaza 88, 88 Yeung Uk Road, Tsuen Wan (about 6 min walk from MTR Tsuen Wan West Station Exit D)",
+    "dateText": "Now until 31 Mar 2027, 10:30–18:00 (four 2-hour sessions daily at 10:30, 12:00, 14:00 and 16:00)",
+    "costAge": "2-hour experience ticket offers: child (12 or under) $148 (was $168), students & seniors $151, adult $174 (was $198). All-day unlimited tickets $198–$228. Book via Klook (from Klook) or buy on 01 Space. For families with kids aged 0–12",
+    "costSummary": "$148–$228",
+    "parking": "Hourly parking at Plaza 88 or nearby Nina Mall / Citywalk 2",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Klook Cube O Discovery Park tickets (from Klook)",
+      "01 Space event details"
+    ]
+  },
   "荃灣-三棟屋博物館-香港非遺中心-師傅到-系列-香港記憶-生活傳承-12-月至-1-月免費非遺示範": {
     "hash": "a7bf45eb7547",
     "title": "Sam Tung Uk Museum (Hong Kong Intangible Cultural Heritage Centre), Tsuen Wan: \"Master Is Here!\" Series: Hong Kong Memories, Living Heritage (Free ICH Demonstrations, Dec to Jan)",
@@ -4299,18 +4411,36 @@
     ]
   },
   "荃灣南豐紗廠-soho-market-new-year-market-新年-寵愛生活-手作市集": {
-    "hash": "c65bc10dd328",
-    "title": "The Mills, Tsuen Wan: SOHO MARKET New Year Market – \"Pamper Your Life\" Handmade Market",
-    "summary": "An indoor handmade market on New Year's Day and on weekends in January, themed \"Pamper Your Life\". Stalls sell pet goods, original fabric crafts and floral pieces, baked treats and lifestyle items. The indoor corridor has air-con and heating, so cold wind and rain are no problem. Bring your pets and kids along to browse.",
-    "location": "1/F corridor, The Mills, 45 Pak Tin Par Street, Tsuen Wan (about 8 min walk from Tsuen Wan MTR Exit A3)",
-    "dateText": "1 Jan 2027 12:00–19:00; 2 Jan 2027 12:00–19:00; 3 Jan 2027 12:00–19:00; 16 Jan 2027 12:00–19:00; 17 Jan 2027 12:00–19:00",
-    "costAge": "Free admission; for ages 0–12 and the whole family (pet-friendly)",
+    "hash": "09eeeabb4ac0",
+    "title": "The Mills, Tsuen Wan: 'SOHO MARKET New Year Market' – 'Pampered Living' Handmade Market",
+    "summary": "An indoor handmade market on New Year's Day and January weekends themed 'Pampered Living', with pet goods, original fabric and floral crafts, baked treats and lifestyle items. Climate-controlled indoor corridor, so no worries about cold wind or rain; bring the kids and furry friends to hunt for treasures.",
+    "location": "1/F corridor, The Mills, 45 Pak Tin Par Street, Tsuen Wan (about 8 min walk from MTR Tsuen Wan Station Exit A3)",
+    "dateText": "1 Jan 2027 12:00–20:00; 2 Jan 2027 12:00–20:00; 3 Jan 2027 12:00–20:00; 16 Jan 2027 12:00–20:00; 17 Jan 2027 12:00–20:00",
+    "costAge": "Free entry; suitable for ages 0–12 and the whole family (pet-friendly)",
     "costSummary": "Free",
-    "parking": "The Mills car park, $25/hr (Octopus only); on weekends and public holidays, 1 free hour with $300 spend, or 2 free hours with $500 spend",
+    "parking": "The Mills car park, $25/hr (Octopus only); on weekends and public holidays, spend $300 for 1 hr or $500 for 2 hrs free parking",
     "parkingShort": "Car park ($25/hr)",
     "notes": [],
     "linkLabels": [
-      "U GO event details"
+      "U GO event info"
+    ]
+  },
+  "荃灣大會堂演奏廳-香港校際合唱節-2027-開幕禮暨大匯演音樂會-1-17-社區音樂盛會-1-23": {
+    "hash": "5a0f79943a9e",
+    "title": "Tsuen Wan Town Hall Auditorium: Hong Kong Inter-School Choral Festival 2027 Opening Ceremony & Gala Concert (17 Jan) & Community Music Concert (23 Jan)",
+    "summary": "The first two public concerts of 2027 from Hong Kong's largest school choral event. The Opening Gala on 17 Jan brings together 8 outstanding school choirs. The Community Music Concert on 23 Jan features the Hong Kong Inter-School Choir (upper primary), Yuen Long Children's Choir and a teachers' chamber choir. Kids can feel the power of live choral singing up close.",
+    "location": "Tsuen Wan Town Hall Auditorium, 72 Tai Ho Road, Tsuen Wan (about 5 min walk from MTR Tsuen Wan West Exit A2 / about 10 min from Tsuen Wan Station Exit A)",
+    "dateText": "17 Jan 2027 15:30–17:30 (Opening Ceremony & Gala Concert); 23 Jan 2027 19:30–21:30 (Community Music Concert)",
+    "costAge": "Tickets $120, $220 (on public sale through official ticketing platforms); suitable for families with kids aged 3+ who enjoy music and choirs",
+    "costSummary": "$120–$220",
+    "parking": "No public car park at the Town Hall. Drivers can use hourly car parks nearby at Tsuen Wan Plaza, OP Mall or Nina Tower",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "19:30–21:30 (Community Music Concert)"
+    ],
+    "linkLabels": [
+      "HK Inter-School Choral Festival Opening Ceremony & Gala Concert",
+      "HK Inter-School Choral Festival Community Music Concert"
     ]
   },
   "荃灣廣場-the-coolest-xmas-零度冰雪樂園": {
@@ -4325,6 +4455,37 @@
     "parkingShort": "Mall/venue car park available",
     "notes": [],
     "linkLabels": []
+  },
+  "荃灣沙咀道遊樂場-荃灣區防火應急教育日-2026-香港消防處消防車展覽-火警調查犬示範-兒童消防制服體驗": {
+    "hash": "bc3ff7d95a61",
+    "title": "Sha Tsui Road Playground, Tsuen Wan: Tsuen Wan District Fire Safety & Emergency Education Day 2026 (HKFSD Fire Engine Display + Fire Investigation Dog Demo + Kids' Firefighter Uniform Experience)",
+    "summary": "A large, free Boxing Day family carnival. It is organised by the Tsuen Wan District Fire Safety Committee and co-organised by the Fire Services Department, Tsuen Wan District Office and others. There are fire and ambulance vehicle and equipment displays, a fire investigation dog demo, a photo zone with kids' firefighter and ambulance uniforms, fire and ambulance drills, emergency-themed game booths and stage shows, so kids learn fire safety through play. The venue is outdoors, so check the weather.",
+    "location": "Sha Tsui Road Playground, 171–199 Sha Tsui Road, Tsuen Wan (about 8–10 min walk from MTR Tsuen Wan Station Exit A or Tsuen Wan West Station)",
+    "dateText": "26 Dec 2026 13:00–17:00",
+    "costAge": "Free entry, no registration needed (game coupons are handed out on site on the day, and prizes are available while stocks last); for ages 0–12 and young fire-engine fans",
+    "costSummary": "Free",
+    "parking": "The playground has no public car park; drivers can use the hourly car parks at nearby Citywalk, Nina Mall or Tsuen Wan Plaza",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Fire Services Department official event poster (PDF)"
+    ]
+  },
+  "荃灣西海之戀-北角匯-momoland-play-house-兒童室內遊樂場-方格大戰-忍者迷宮-4-5-米魔鬼滑梯-from-klook": {
+    "hash": "94c7a026bb7a",
+    "title": "Tsuen Wan West Ocean Pride / North Point Harbour North: Momoland Play House indoor playground (Grid Battle / Ninja Maze / 4.5m Devil Slide) [from Klook]",
+    "summary": "A hugely popular indoor playground for all ages, 7,000–12,000 sq ft. The Rainbow Island branch in Tsuen Wan West has Hong Kong's only Grid Battle, a 100m ninja maze, a 4.5m-high devil slide and a rainbow sandpit. The North Point flagship has a neon arena, ball pit, role-play area and a parents' lounge with Taiko no Tatsujin (from Klook). Fully indoor in an air-conditioned mall, a good pick for burning off energy on rainy days.",
+    "location": "Shops 2108–2115 & 2129A–2131, 2/F, Ocean Pride, 100 Tai Ho Road, Tsuen Wan (direct access from MTR Tsuen Wan West Station Exit E1). Second branch: Shops 212–213, 2/F, Harbour North Phase 2, 123 Java Road, North Point",
+    "dateText": "Now until 31 Mar 2027 (Mon–Fri 11:00–20:00; Sat, Sun & public holidays 10:30–20:00)",
+    "costAge": "1-hour package (1 adult + 1 child): Mon–Fri $150 (was $170), Sat, Sun & public holidays $200 (was $220). Book via Klook (from Klook) or buy on 01 Space. Grip socks required. For kids aged 0–16",
+    "costSummary": "$150–$220",
+    "parking": "Ocean Pride car park (hourly parking, with free parking offers for e-payment spending). For the North Point branch, park at Harbour North car park",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Klook Momoland Play House tickets (from Klook)",
+      "01 Space event details"
+    ]
   },
   "荷里活廣場-麵包超人-冬日星際之旅": {
     "hash": "45e77ee5e908",
@@ -4622,6 +4783,21 @@
       "Trip.com official ticketing platform"
     ]
   },
+  "西九文化區-香港故宮文化博物館-天馬凌雲-故宮博物院藏繪畫珍品-展廳-4-百件名家駿馬名畫": {
+    "hash": "cee9403b3cb1",
+    "title": "West Kowloon Cultural District Hong Kong Palace Museum: Heavenly Horses: Paintings from the Palace Museum (Gallery 4, about 100 masterpiece horse paintings)",
+    "summary": "Hong Kong's first major exhibition of Chinese paintings on the theme of horses. It runs until Mar 2027 to mark the Year of the Horse. On show are nearly 100 horse paintings, some of them national Grade-One cultural relics, by more than 60 masters from the Yuan dynasty to the 20th century, including Giuseppe Castiglione and Xu Beihong. Kids can learn about art and history through lively horse paintings. The indoor museum is comfortable to visit in any weather.",
+    "location": "Gallery 4, Hong Kong Palace Museum, 8 Museum Drive, West Kowloon Cultural District (10–15 min walk from MTR Kowloon Station Exit E4/E5, or take the free WestK shuttle bus)",
+    "dateText": "Now until 17 Mar 2027 (Mon, Wed, Thu, Sun 10:00–18:00; Fri, Sat & public holidays 10:00–20:00; closed Tue (except public holidays) and the 1st and 2nd days of Lunar New Year)",
+    "costAge": "Standard ticket (Galleries 1–7): concession (children 7–11 / full-time students / seniors) $35, adult $70 (flexible ticket: concession $45, adult $90; free for children aged 6 and under); suitable for families with kids aged 0–12",
+    "costSummary": "$35–$90",
+    "parking": "Hourly car parks at the WestK Art Park / basement of the Palace Museum",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Palace Museum official exhibition page"
+    ]
+  },
   "西九文化區-香港故宮文化博物館-雲光萬里-絲綢之路的文化交流與佛教藝術-特別展覽-展廳-8": {
     "hash": "ae25b7f7df5c",
     "title": "West Kowloon Cultural District, Hong Kong Palace Museum: Special Exhibition on Cultural Exchange and Buddhist Art Along the Silk Roads (Gallery 8)",
@@ -4683,6 +4859,21 @@
     "costAge": "$600/person. Includes return speedboat, seafood lunch on the fish raft and hand-line fishing gear. Ages 3 and up",
     "costSummary": "$600",
     "parking": "GO PARK Sai Sha car park: $20/hr on weekdays, $24/hr on weekends and public holidays. The Point members who spend $200 on a weekend get 1 hr free parking, or 2 hrs for $400",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports official registration page"
+    ]
+  },
+  "西沙-go-park-aqua-深涌日營套餐-原野-bbq-快艇往返大草地-營地燒烤-diy-雞蛋仔-三王來朝小堂導賞": {
+    "hash": "09fe67591506",
+    "title": "GO PARK Aqua, Sai Sha: Sham Chung Day Camp Package | Countryside BBQ (Speedboat to the Meadow + Campsite BBQ + DIY Egg Waffles + Epiphany Chapel Tour)",
+    "summary": "A 5-hour half-day trip to Sham Chung's hidden meadow. Families take a boat from GO PARK Aqua straight to the Sham Chung meadow, visit the century-old Epiphany Chapel and join a village tour. Then they enjoy a camp-style countryside BBQ in a day tent and make their own egg waffles. No gear is needed, making it an easy way to take kids into nature by the hills and sea. Pets are welcome (return boat fare is $60 extra per pet). The venue is outdoors, so wear light long sleeves, long trousers and sports shoes.",
+    "location": "Meet at GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po, for the trip to the Sham Chung meadow (bus or green minibus from MTR University or Wu Kai Sha Station to GO PARK Sai Sha, then about 6 min walk)",
+    "dateText": "30 Dec 2026 11:00–16:00",
+    "costAge": "$520 per person (includes return boat fare, BBQ food and stoves, 6-person day tent, camping tables and chairs, and DIY egg waffles); for families with kids aged 3+ (minimum 4 people, 12 places)",
+    "costSummary": "$520",
+    "parking": "GO PARK Sai Sha car park: $20/hr on weekdays, $24/hr on weekends and public holidays; The Point members get 1 hr free parking with $200 e-spending or 2 hrs with $400",
     "parkingShort": "Car park ($20/hr)",
     "notes": [],
     "linkLabels": [
@@ -4764,6 +4955,21 @@
       "GO PARK Sports (SUP Island Hopping)"
     ]
   },
+  "西沙-go-park-aqua-紅樹林獨木舟生態導賞-深涌-榕樹澳-烏洲-4-小時獨木舟親子探索": {
+    "hash": "125ca7a9da31",
+    "title": "GO PARK Aqua, Sai Sha: Mangrove Kayak Eco-Tour (4-hour Family Kayak Trip to Sham Chung / Yung Shue O / Wu Chau)",
+    "summary": "Professional coaches start with a 45-minute basic kayaking lesson. They then lead families to the mangrove areas around Sham Chung, Yung Shue O, Sam Pui Chau and Wu Chau, learning about coastal wildlife and conservation along the way. Beginners are welcome. Bring closed-toe, heel-strap water shoes, sun-protective clothing, a change of clothes and plenty of drinking water.",
+    "location": "Meet at GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po (bus or green minibus from MTR University or Wu Kai Sha Station to GO PARK Sai Sha, then about 6 min walk)",
+    "dateText": "31 Dec 2026 13:00–17:00",
+    "costAge": "$580 per person (includes professional coaching, kayak equipment and safety gear); ages 6+ (minimum 4 people, 24 places)",
+    "costSummary": "$580",
+    "parking": "GO PARK Sai Sha car park: $20/hr on weekdays, $24/hr on weekends and public holidays; The Point members get 1 hr free parking with $200 e-spending or 2 hrs with $400",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports official registration page"
+    ]
+  },
   "西沙-go-park-aqua-紅樹林獨木舟生態體驗-6-歲或以上": {
     "hash": "e8994591ac34",
     "title": "Sai Sha – GO PARK Aqua: \"Mangrove Kayak Eco Experience\" (ages 6+)",
@@ -4795,25 +5001,25 @@
     ]
   },
   "西沙-go-park-happy-go-ride-冬日歷險村": {
-    "hash": "44157ce67dcc",
-    "title": "GO PARK Sai Sha \"HAPPY GO RIDE Winter Adventure Village\"",
-    "summary": "The official page describes three wood-themed Christmas scenes for photos with the whole family and pets. One trip to Sai Sha from Tsing Yi.",
-    "location": "GO PARK Sai Sha Central Plaza, Sky Garden and GO PARK 2 (the event page doesn't give a street address)",
-    "dateText": "28 Nov 2026 – 3 Jan 2027, 10:00–22:00. START FROM ZERO \"GO FUN\" game booths run on weekends and holidays only, 12:00–18:00, at GO PARK Central Plaza. The official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec. The people-and-pets market, song-and-dance shows and Santa meet-and-greet all start on 18 Dec, after this window.",
-    "costAge": "The event page doesn't give admission, age or height limits",
+    "hash": "29fb70b7c67c",
+    "title": "Sai Sha GO PARK 'HAPPY GO RIDE Winter Adventure Village'",
+    "summary": "Officially described as three wood-themed Christmas scenes for families and their pets to take photos. A trip to Sai Sha from Tsing Yi.",
+    "location": "Central Plaza, Sky Garden and GO PARK 2, Sai Sha GO PARK (street address not listed on event page)",
+    "dateText": "28 Nov 2026 – 3 Jan 2027, 10:00–22:00. START FROM ZERO 'GO FUN' game booths on weekends and holidays only, 12:00–18:00, at GO PARK Central Plaza. Official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec. Pet-friendly market, song-and-dance shows and Meet Santa all start from 18 Dec, after this window",
+    "costAge": "Event page does not list entry fee, age or height limits",
     "costSummary": "Free",
-    "parking": "The event page doesn't mention parking. GO PARK Sai Sha official parking page: weekdays $20/hr; Sat, Sun & public holidays $24/hr. The Point members on weekends & public holidays (08:00–22:00) get 1 hour free for $200 spent or 2 hours for $400.",
+    "parking": "Event page does not list parking. Sai Sha GO PARK official parking page: weekdays $20/hr, Sat, Sun and public holidays $24/hr; The Point members on weekends and public holidays 08:00–22:00 get 1 hr free with $200 spend, 2 hrs with $400",
     "parkingShort": "No parking info listed",
     "notes": [
       "Official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec",
       "Official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec",
       "Official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec",
       "Official calendar shows Christmas workshops on 5, 6, 12 and 13 Dec",
-      "Character meet-and-greet"
+      "Meet Santa"
     ],
     "linkLabels": [
       "GO PARK HAPPY GO RIDE (official)",
-      "GO PARK Sai Sha parking"
+      "Sai Sha GO PARK parking"
     ]
   },
   "西沙-go-park-sports-asia-adventure-sport-2026-聖誕多元運動營-戶外球類-森林學校及體能挑戰": {
@@ -5152,6 +5358,25 @@
       "Heart-to-Heart Charity Concert Page"
     ],
     "notes": []
+  },
+  "觀塘-the-angle-takara-tomy-聖誕玩具嘉年華-tomica-plarail-鐵道樂園-beyblade-x-ania-森林合唱團": {
+    "hash": "1f1d12a2f9e4",
+    "title": "The ANGLE, Kwun Tong × TAKARA TOMY: Christmas Toy Carnival (TOMICA / PLARAIL Railway Park / BEYBLADE X / ANIA Forest Choir)",
+    "summary": "Kwun Tong's new mall The ANGLE teams up with four classic Japanese toy brands: TOMICA, PLARAIL, ANIA and BEYBLADE X. Highlights include a toy Christmas tree almost 6m tall, Hong Kong's first giant TOMICA NISSAN SILVIA car box, a PLARAIL creative railway city, a free-play BEYBLADE battle zone and the ANIA Forest Choir. On 25–26 Dec there is also a Christmas street food party with 26 stalls on How Ming Street.",
+    "location": "The ANGLE, 98 How Ming Street, Kwun Tong (G/F, L1 Atrium and L5 Atrium; about 5 min walk from MTR Kwun Tong Station Exit A1 or Ngau Tau Kok Station Exit A)",
+    "dateText": "Now until 2 Jan 2027 11:00–21:00 (How Ming Street outdoor Christmas food fest: 25 Dec 2026 15:00–23:59; 26 Dec 2026 12:00–20:00)",
+    "costAge": "Free entry, photo spots and free-play battle zone (the WHITE PLARAIL Wish Train DIY workshop requires a qualifying purchase or redemption with The Point points); for ages 0–12, especially young car and train fans",
+    "costSummary": "Free",
+    "parking": "Wilson Parking in The Millennity basement (nearly 400 spaces, entrance on How Ming Street). Same-day e-spending of $100 / $200 / $300 gets 1 / 2 / 3 hours of free parking. During the 25–26 Dec road closure, enter via Lai Yip Street and Wai Yip Street.",
+    "parkingShort": "Mall/venue car park",
+    "notes": [
+      "Now until 2 Jan 2027 11:00–21:00…",
+      "12:00–20:00)"
+    ],
+    "linkLabels": [
+      "The ANGLE official event page",
+      "New Monday on-site report"
+    ]
   },
   "觀塘-ym-裕民坊-kiztopia-聖誕築夢小鎮-室內遊樂城堡-from-klook": {
     "hash": "490a0a150bed",
@@ -5792,6 +6017,21 @@
       "HK Space Museum Dome Shows"
     ]
   },
+  "香港小交響樂團-寶寶愛音樂-good-music-for-babies-0-歲起嬰幼兒古典管弦樂音樂會-香港大會堂": {
+    "hash": "6904a18637e5",
+    "title": "Hong Kong Sinfonietta: Good Music for Babies (Classical Orchestral Concert for Babies Aged 0+, Hong Kong City Hall)",
+    "summary": "A rare live orchestral concert that welcomes babies from 0 years old. Hosted by Assistant Conductor Yip Wing-yuen, it runs about 1 hour with no interval. The programme features lively favourites: Beethoven's Pastoral, a Mozart divertimento, Debussy's Clair de Lune, Anderson's Sandpaper Ballet and The Blue Danube. It's a safe way for little ones to enjoy their first classical concert.",
+    "location": "Theatre, Hong Kong City Hall, 5 Edinburgh Place, Central (about 7 min walk from MTR Central Station Exit K / Hong Kong Station Exit A)",
+    "dateText": "13 Feb 2027 14:30–15:30 and 17:00–18:00; 14 Feb 2027 14:30–15:30 and 17:00–18:00",
+    "costAge": "Standard tickets $100–$420 (half price for children aged 3+ and full-time students; 10% off when buying 4 or more standard tickets; children of any age need a ticket; on sale at POPTICKET); designed for babies and toddlers aged 0–2 and their families",
+    "costSummary": "$100–$420",
+    "parking": "Hourly car park beneath Edinburgh Place at Hong Kong City Hall, or the nearby Star Ferry multi-storey car park",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "POPTICKET official ticketing page"
+    ]
+  },
   "香港小交響樂團-我的音樂日記-麥萊叔叔的超級玩具王國-合家歡音樂會-香港大會堂": {
     "hash": "0a13bb1cf51c",
     "title": "Hong Kong Sinfonietta \"My Musical Diary: Uncle Malloy's Super Toy Kingdom\" Family Concert (Hong Kong City Hall)",
@@ -6292,15 +6532,15 @@
     ]
   },
   "馬灣公園挪亞方舟-星河科研社-跨年觀星體驗營-32-吋望遠鏡觀星-海景晚餐-紮營迎曙光": {
-    "hash": "8962c03506a7",
-    "title": "Noah's Ark Hong Kong (Ma Wan Park) × 星河科研社: New Year's Eve Stargazing Camp (32-inch Telescope Stargazing + Sea-view Dinner + Camping for the First Sunrise)",
-    "summary": "An overnight New Year's Eve family astronomy camp away from the city crowds. The programme includes a sea-view dinner overlooking Tsing Ma Bridge at 豐盛閣, petting small animals and a Ma Wan eco tour, and a visit to the 3D planetarium. At the Ma Wan Park Solarium, families view planets and deep-sky objects through Hong Kong's largest 32-inch optical telescope and smart telescopes. Then camp out for the countdown, shoot star trails and watch the first sunrise of 2027. Places are limited. Registration closes at 12:00 noon on 30 Dec, or earlier when full.",
-    "location": "Noah's Ark Hong Kong and Ma Wan Park Solarium, 33 Pak Yan Road, Ma Wan, Tsuen Wan (take the Park Island bus from Tsuen Wan or Kwai Fong MTR Station, or the Noah's Ark shuttle direct from Grand Century Place, Mong Kok)",
-    "dateText": "31 Dec 2026, 18:00–23:59; 1 Jan 2027, 06:50–09:30",
-    "costAge": "$1,600 per person, $2,800 for 2, $4,200 for 3 (includes a sea-view dinner at 豐盛閣, light breakfast, stargazing equipment, a DIY astronomy souvenir and one Noah's Ark ticket); ages 3+ (under-18s must be accompanied by an adult)",
+    "hash": "9e0d37c0b88f",
+    "title": "Noah's Ark Hong Kong, Ma Wan Park × Galaxy Science Club: New Year's Eve Stargazing Camp (32-inch Telescope Stargazing + Sea-view Dinner + Camping for the First Sunrise)",
+    "summary": "An overnight New Year's Eve family astronomy camp away from the city crowds. It includes a dinner with Tsing Ma Bridge views at Fung Shing Pavilion, time with small animals and a guided Ma Wan eco-tour, a visit to the 3D planetarium, and viewing planets and deep-sky objects at Ma Wan Park Solar Hall through Hong Kong's largest 32-inch optical telescope and smart telescopes. Families then camp, count down, photograph star trails and watch the first sunrise of 2027. Places are limited and go on a first-come, first-served basis.",
+    "location": "Noah's Ark Hong Kong & Ma Wan Park Solar Hall, 33 Pak Yan Road, Ma Wan, Tsuen Wan (Park Island bus from MTR Tsuen Wan or Kwai Fong Station, or the direct Noah's Ark shuttle from Grand Century Place, Mong Kok)",
+    "dateText": "31 Dec 2026 18:00–23:59; 1 Jan 2027 06:50–09:30",
+    "costAge": "$1,600 per person, $2,800 for 2, $4,200 for 3 (includes sea-view dinner at Fung Shing Pavilion, light breakfast, stargazing equipment, DIY astronomy souvenir and one Noah's Ark admission ticket); ages 3+ (under 18s must be accompanied by an adult)",
     "costSummary": "$1,600–$4,200",
-    "parking": "Ma Wan is a restricted area and private cars generally cannot enter. Drivers can park at Maritime Square or a Tsuen Wan West mall car park, then take Park Island bus NR330/NR331/NR332 or the ferry (ferries to Park Island also run from Central Pier 2)",
-    "parkingShort": "Mall/venue car park available",
+    "parking": "Ma Wan is a restricted-access area and private cars generally cannot enter. Families who drive can park at Maritime Square or a Tsuen Wan West mall car park, then take Park Island bus NR330/NR331/NR332 or the ferry. Ferries to Park Island also run from Central Pier 2.",
+    "parkingShort": "Mall/venue car park",
     "notes": [],
     "linkLabels": [
       "Noah's Ark Hong Kong official event page"
@@ -6412,6 +6652,37 @@
       "YMCA 125th Anniversary \"Passing On Happiness\" Sports Market official details page"
     ]
   },
+  "馬鞍山-鞍山探索館-基督教香港信義會恩青營-自組草地露營-1-月份-兩手揈揈礦山星空親子露營": {
+    "hash": "4ca19b1d7867",
+    "title": "Ma On Shan Discovery Hall (ELCHK Yan Ching Camp): DIY Lawn Camping (January), Empty-Handed Starry-Sky Family Camping at the Mine",
+    "summary": "Great-value starry-sky camping on a hilltop lawn. The campsite has hot and cold showers, toilets and fridges. First-timers can choose the Empty-Handed package, which includes a tent, sleeping bags and stove. In the afternoon, you can arrive early for the Miners' Cafe and the mine history exhibition. After packing up the next day, you can store your luggage and go hiking.",
+    "location": "ELCHK Yan Ching Camp, 35 Sheung Tsuen, Ma On Shan Village (Ma On Shan Discovery Hall; from MTR Ma On Shan Station, take village bus NR84 from On Luk Street, G/F MOSTown Phase 4, to the Ma On Shan Village terminus)",
+    "dateText": "22 Jan 2027 16:00–23:59; 23 Jan 2027 07:00–10:15",
+    "costAge": "Bring your own gear $240/person; Empty-Handed beginner package (2- or 4-person tent, bedding, mat, sleeping bag and cooking stove) $290/person (15 places, first come first served); suitable for families with kids aged 3+ and first-time campers",
+    "costSummary": "$240–$290",
+    "parking": "No public parking at the Discovery Hall. Drivers can park at MOSTown car park, then take village bus NR84 (last NR84 at 19:00; about 100 steps to climb after getting off)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Ma On Shan Discovery Hall official registration page"
+    ]
+  },
+  "馬鞍山-鞍山探索館-基督教香港信義會恩青營-鞍山旮旯墟-礦山生活節-礦場遺址導賞-礦山泥陶藝-矮人掘金桌遊賽": {
+    "hash": "577b006d2445",
+    "title": "Ma On Shan Discovery Hall (ELCHK Yan Ching Camp): On Shan Nook Market Mining Life Festival (Mine Ruins Tour + Mine Clay Pottery + Dwarf Gold Rush Board Game Contest)",
+    "summary": "A hilltop mining-village carnival run by the ELCHK Ma On Shan Discovery Hall. Kids can visit the old Ma On Shan iron mine ruins and hear its history, carve tiles from the site's own mine clay and paint ceramic cups. There are also old-time mining-village games and a mining board game contest. The market and many stalls are free for the public to visit. Booking online in advance is recommended for some popular workshops.",
+    "location": "ELCHK Yan Ching Camp, 35 Sheung Tsuen, Ma On Shan Village (Ma On Shan Discovery Hall; from MTR Ma On Shan Station, take village bus NR84 from On Luk Street, G/F MOSTown Phase 4, to the Ma On Shan Village terminus)",
+    "dateText": "17 Jan 2027 10:30–16:30",
+    "costAge": "Paid items booked online: mine heritage guided tour $80/person, ceramic cup painting $180/person, ceramic tile carving workshop $300/person (on-site there are also nostalgic stalls, herbal plants, quick portrait sketching and the Dwarf Gold Rush mining board game contest); suitable for families with kids of all ages",
+    "costSummary": "$80–$300",
+    "parking": "No public parking at the Discovery Hall. Drivers can park at MOSTown car park, then take village bus NR84 (about 100 steps to climb after getting off)",
+    "parkingShort": "Mall/venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Ma On Shan Discovery Hall official event registration",
+      "SundayKiss event guide"
+    ]
+  },
   "馬鞍山大水坑-hk-forest-adventures-start-the-year-in-the-forest-2027-新年一日森林營-4-8-歲": {
     "hash": "a654b15d2763",
     "title": "HK Forest Adventures, Tai Shui Hang, Ma On Shan: \"Start the Year in the Forest\" 2027 New Year One-Day Forest Camp (ages 4–8)",
@@ -6473,19 +6744,19 @@
     ]
   },
   "黃埔天地-le-petit-prince-x-zu-and-pi-the-rose-tale": {
-    "hash": "dae825a85659",
+    "hash": "55647a0af61d",
     "title": "Whampoa Le Petit Prince X Zu and Pi: The Rose Tale",
-    "summary": "Official Christmas installation. A single trip from Tsing Yi to Hung Hom",
-    "location": "\"The Whampoa\" ship, Whampoa (event page gives only this name)",
-    "dateText": "Now until 3 Jan 2027, lights on 17:00–23:00. Santa meet-and-greets on 19, 20 and 25 Dec 18:00–20:00, after this window",
-    "costAge": "Event page doesn't mention admission fee or age limits",
+    "summary": "Official Christmas installation. Santa, reindeer and gingerbread man meet-and-greet at the stern of The Whampoa ship, 18:00–20:00 on Christmas Day.",
+    "location": "The Whampoa ship, Whampoa Garden, Hung Hom (meet-and-greet at the ship's stern)",
+    "dateText": "Now until 3 Jan 2027, lights on 17:00–23:00. Meet Santa (Santa + reindeer + gingerbread man, stern of The Whampoa): 19, 20 and 25 Dec 2026, 18:00–20:00",
+    "costAge": "Free entry to photo installation; no spending requirement listed officially for Meet Santa",
     "costSummary": "Free",
-    "parking": "Event page doesn't mention parking",
+    "parking": "Event page does not list parking",
     "parkingShort": "No parking info listed",
     "notes": [
-      "Character meet-and-greet 18:00–20:00",
-      "Character meet-and-greet 18:00–20:00",
-      "Character meet-and-greet 18:00–20:00"
+      "Meet Santa 18:00–20:00 (Santa + reindeer + gingerbread man, stern of The Whampoa)",
+      "Meet Santa 18:00–20:00 (Santa + reindeer + gingerbread man, stern of The Whampoa)",
+      "Meet Santa 18:00–20:00 (Santa + reindeer + gingerbread man, stern of The Whampoa)"
     ],
     "linkLabels": [
       "Whampoa official event page"
@@ -6535,14 +6806,14 @@
     "linkLabels": []
   },
   "黃金海岸商場-聖誕快樂研究所-及週末好物市集": {
-    "hash": "ea8d7ed36e8c",
-    "title": "Gold Coast Piazza Christmas Happiness Lab & Weekend Market",
-    "summary": "A 5m giant neon Christmas tree, tap-light and giant ball-machine interactive installations, plus a waterfront handmade craft market and music shows every weekend. Golden Beach is right next door for a walk.",
-    "location": "Atrium and waterfront, Gold Coast Piazza, 1 Castle Peak Road, Castle Peak Bay, Tuen Mun",
-    "dateText": "6 Nov 2026 – 3 Jan 2027, 10:00–22:00. Santa's Happy Market: 5, 6, 12, 13, 19, 20, 24, 25, 26, 27 Dec. Live music: 6, 13, 20, 27 Dec. Meet Santa: 24, 25 Dec, 14:00–16:00.",
-    "costAge": "Free entry for photos, the market and the meet-and-greet. Good for the whole family.",
+    "hash": "584695ad3944",
+    "title": "Gold Coast Piazza 'Christmas Happiness Lab' and Weekend Market",
+    "summary": "A 5m giant neon Christmas tree, tap-lights and a giant ball machine interactive installation. Weekend seaside handmade market and live music; you can also stroll over to Golden Beach next door.",
+    "location": "Atrium and waterfront, Gold Coast Piazza, 1 Castle Peak Road Castle Peak Bay, Tuen Mun",
+    "dateText": "6 Nov 2026 – 3 Jan 2027, 10:00–22:00. Santa's Happy Market: 5, 6, 12, 13, 19, 20, 24, 25, 26, 27 Dec; live music: 6, 13, 20, 27 Dec; Meet Santa: 24, 25 Dec 14:00–16:00",
+    "costAge": "Free entry for photos and the market; no spending requirement listed officially for Meet Santa; suitable for the whole family",
     "costSummary": "Free",
-    "parking": "Gold Coast Piazza car park (hourly parking; free parking with mall spending)",
+    "parking": "Gold Coast Piazza car park, hourly parking with free parking redemption for mall spending",
     "parkingShort": "Mall/venue car park available",
     "notes": [
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total)",
@@ -6551,13 +6822,13 @@
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Christmas music show 18:30–19:00",
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total)",
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Christmas music show 18:30–19:00",
-      "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Character meet-and-greet 14:00–16:00",
-      "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Character meet-and-greet 14:00–16:00",
+      "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Meet Santa 14:00–16:00",
+      "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Meet Santa 14:00–16:00",
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total)",
       "Santa's Happy Market: 5, 6, 12, 13 Dec and more (10 in total) / Christmas music show 18:30–19:00"
     ],
     "linkLabels": [
-      "Gold Coast Piazza official website"
+      "Gold Coast Piazza official site"
     ]
   }
 }
