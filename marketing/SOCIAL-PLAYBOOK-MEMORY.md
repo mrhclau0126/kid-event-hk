@@ -449,3 +449,13 @@
 - 今朝新上架仲未用：GO PARK 紅樹林獨木舟 12/31、科學館「全息水世界」1/1、聖約翰座堂新年崇拜 1/3、鞍山旮旯墟 1/17、鞍山草地露營 1/22、校際合唱節 1/17＋1/23、Marketoo 年宵 1/29 起、寶寶愛音樂 2/13–14、旅遊博覽 2/26–28。
 - 數據（Buffer Sent，Neon 讀）：FB Reel 12/24 **6 Imp・5 Reach**、12/23 **26 Imp・25 Reach**、12/22 **8 Imp・7 Reach**，全部 Clicks 0、0 互動；Threads 12/23 帖 259 views、12/22 帖 40 views・2 留言；IG 12/22 之後冇帖。Queue 三個渠道排程前 0、冇失敗卡；FB Reel 已排 12/25 20:00（Neon 核對 Queue：1 篇、Reel、只有 FB）。Drafts 3（1 篇 IG Overdue）、Community 21 則未回覆。
 - **FB 判斷**：12/24 嗰條首句冇地區＋免費數（講「聖誕後到除夕」），得 6 Imp；12/23「聖誕假＋荃灣＋7 個免費」26 Imp。連續 4 日全部 0 Click → FB 日更帶唔到入站，已達 12/23 定嘅「低過 10 就檢討」線，交一日 5 轉流程同主管決定要唔要減做每週 3–4 篇。
+
+## 2026-12-26 16:00 巡檢（Fable 記）
+
+- 今日出：只出 FB Reel `dec27-sun-last-day-picks`（星期六 → 聽日星期日 Highlight，20:00；Neon 排，Queue 核對：1 篇、Reel、只有 FB）。今日冇新活動上架（朝早兩個 commit 只係改資料同 `1227offline` 清單）。揀 8 個未出過帖、聽日去得嘅：東港城 MegaHouse 模型展（免費）、D2 Place 耶穌生日應援市集（免費，12/27 最後一日）、零碳天地聖誕精靈村（免費，工作坊要登記）、會展冬日美食節、JCCAC 親子 Magic 工作坊（12/27 最後一場）、HKCMT《百老匯之夜》（12/27 最後一日）、挪亞方舟《職趣童萌派對》（月球車工程師只到 12/27）、MegaBox Kids Kids Playhouse。3 個免費、5 個室內；MD5 8/8 唔同相。文案 `marketing/posts-1226/`，build script `ig-ready/v2-packs/build_dec26_pack.py`，相底圖 `make_contain_dec26.py`。
+- 官方核實：東港城、美食節（票價表圖證實 10:00–11:30 現場買飛半價）、art-mate（JCCAC）、HKCMT 官方時間表圖、挪亞方舟官網一致；Network J 官網被 Cloudflare 擋 → 讀官方海報核實；零碳天地只核實到經濟通報道（官方報名係 MS Forms，冇睇到剩位）；MegaBox 官網只有地點同設施 → 冇寫票價同時間。
+- **資料庫要主管跟**：YOHO 獅家樂園張相右上有 am730 水印（傳媒相，唔係官方相），「250 積分換入場證」官網設施頁核實唔到 → 今次冇用。鳳園官網有 JS 驗證，curl 讀唔到。
+- 小圖點用：闊度 700–750px 嘅官方圖（零碳天地 716、挪亞方舟 704、美食節 750）唔好鋪滿，放入 1420×1000 模糊底 contain（`make_contain_dec26.py`），卡上實際只放大約 1.1 倍，睇落清。contain 圖向左移 40–80px 避開右下 Smiley；`dy` 唔好負過 -40，否則頂部會俾卡裁走。
+- 線 B：7 日內冇新嘅未出過帖截止項；改用「聽日最後一日／最後一場」做提醒主線（4 個）。
+- 數據（Buffer Sent，Neon 讀）：FB Reel 12/25 20:01 顯示 **0 Imp**（Buffer 寫 Refreshed 20 hours ago，即係出帖前後嘅舊數，未更新，唔好當真）；12/24 **8 Imp・8 Reach**、0 Click。Threads 12/23 帖 262 views。Queue：FB 1（今晚 20:00）、Threads 2（12/26、12/27 20:30，冇郁）、IG 0；冇失敗卡；Drafts 3。
+- 下次可用嘅未出過帖素材：GO PARK 紅樹林獨木舟 12/31、聖約翰座堂新年崇拜 1/3、鞍山旮旯墟 1/17、Marketoo 年宵 1/29 起、EpicLand 啟德、CHILDLIKE 童心樂園、PAPABUBBLE、薄鳧林牧場、KidsFest!、女童軍 2 月親子營。

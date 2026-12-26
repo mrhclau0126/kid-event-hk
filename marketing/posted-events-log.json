@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:30:00+08:00",
+  "updatedAt": "2026-12-26T16:40:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -357,6 +357,24 @@
         "official-photos/momoland-playhouse-hk.jpg",
         "official-photos/cube-o-discovery-park-hk.jpg",
         "official-photos/gopark-sham-chung-bbq-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "theme": "Sunday Highlight — 聽日星期日（12/27）8 個親子去處（3 個免費、5 個室內、4 個聽日最後一日／最後一場）｜FB Reel dec27-sun-last-day-picks 20:00；Threads 由一日 5 轉流程出，IG 已停用 Buffer",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-26T20:00:00+08:00",
+      "images": [
+        "official-photos/20261221-eastpointcity-megahouse.jpg",
+        "official-photos/networkj-jesus-birthday-market-2026.jpg",
+        "official-photos/20261218-zcp-elf-village.jpg",
+        "official-photos/20261130-food-expo-24th.jpg",
+        "official-photos/20261218-jccac-magic-xmas.jpg",
+        "official-photos/hkcmt-broadway-express-2026.jpg",
+        "official-photos/noahsark-jobparty-2026.jpg",
+        "official-photos/megabox-kids-kids-playhouse-2026.jpg"
       ]
     }
   ]
