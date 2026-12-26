@@ -99,11 +99,6 @@ window.__KID_EVENTS_DATA__ = {
         "count": 16
       },
       {
-        "name": "新增-2026-12-16.md",
-        "updated": "2026年12月16日",
-        "count": 16
-      },
-      {
         "name": "新增-2026-12-18.md",
         "updated": "2026年12月18日",
         "count": 15
@@ -129,6 +124,11 @@ window.__KID_EVENTS_DATA__ = {
         "count": 21
       },
       {
+        "name": "新增-2026-12-16.md",
+        "updated": "2026年12月16日",
+        "count": 16
+      },
+      {
         "name": "新增-2026-12-25.md",
         "updated": "2026年12月25日",
         "count": 17
@@ -139,7 +139,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-26T05:06:32.749Z"
+    "syncedAt": "2026-12-26T10:42:57.989Z"
   },
   "events": [
     {
@@ -18866,889 +18866,6 @@ window.__KID_EVENTS_DATA__ = {
       "imageSourceUrl": "https://www.eugenebaby.com/bbexpo/"
     },
     {
-      "id": "中環-ifc商場-santa-s-christmas-airways-聖誕夢幻航空-節日限定現場音樂演出-sophy-王嘉儀及樂隊",
-      "title": "中環 ifc商場「Santa’s Christmas Airways 聖誕夢幻航空」節日限定現場音樂演出（Sophy 王嘉儀及樂隊）",
-      "tags": [
-        "免費",
-        "商場活動",
-        "文藝",
-        "不限"
-      ],
-      "dateText": "2026年12月19日 18:30–19:00（Nat Wan 與樂隊）；2026年12月20日 18:30–19:00（Nat Wan 與樂隊）；2026年12月24日 18:30–19:00（Athena Alba 與樂隊）；2026年12月25日 18:30–19:00（Sophy 王嘉儀夥拍 Bowen Li 及 Nelson Fung）",
-      "location": "中環金融街 8 號 ifc商場 1 樓橢圓中庭「聖誕中央客運大樓」（港鐵香港站 F 出口／中環站 A 出口直達）",
-      "district": "中環／金鐘",
-      "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
-      "parking": "ifc 商場一期／二期停車場（設時租及指定消費免費泊車優惠；聖誕期間中環車位緊張，建議乘港鐵直達）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費欣賞，適合一家大小及各年齡層小朋友",
-      "costSummary": "免費",
-      "summary": "ifc商場「聖誕中央客運大樓」12 月下旬加推四場節日限定現場音樂演出，平安夜由 Athena Alba 與樂隊獻唱聖誕金曲，聖誕正日更邀得唱作歌手 Sophy 王嘉儀夥拍鋼琴及低音提琴現場演繹原創及經典聖誕樂章，順道暢玩 11 大美式復古航空打卡位。室內場地，風雨不改。",
-      "links": [
-        {
-          "label": "ifc商場「Santa’s Christmas Airways」官方活動頁",
-          "url": "https://ifc.com.hk/xmas2026/tc"
-        }
-      ],
-      "sourceLabel": "ifc商場「Santa’s Christmas Airways」官方活動頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20",
-        "2026-12-24",
-        "2026-12-25"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "18:30–19:00",
-      "imageUrl": "./official-photos/ifc-xmas-live-music-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://ifc.com.hk/xmas2026/tc"
-    },
-    {
-      "id": "西沙-go-park-aqua-深涌日營套餐-深涌非遺客家文化滋味行-快艇接送-客家茶粿工作坊-客家午宴",
-      "title": "西沙 GO PARK Aqua：《深涌日營套餐》深涌非遺客家文化滋味行（快艇接送＋客家茶粿工作坊＋客家午宴）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "大自然",
-        "工作坊",
-        "人文",
-        "要報名／預約",
-        "幼稚園"
-      ],
-      "dateText": "2026年12月20日 10:00–13:30（約 3.5 小時；10:00 於 GO PARK Aqua 集合乘快艇往返深涌）",
-      "location": "大埔西沙海映路 9 號 GO PARK Aqua 集合出發前往深涌大草原（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）",
-      "district": "大埔",
-      "region": "新界東",
-      "lat": 22.4508,
-      "lng": 114.1642,
-      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
-      "parkingLevel": "confirmed",
-      "parkingShort": "有車場（$20/小時）",
-      "costAge": "收費活動。每位 $500（包來回快艇接送、非遺傳統客家茶粿工作坊、地道客家午宴、6 人天幕帳篷連桌椅及自製雞蛋仔體驗；適合 3 歲或以上小朋友及家長，4 人成團、上限 16 人）",
-      "costSummary": "$500",
-      "summary": "乘快艇直抵西貢半島深涌大草原，由導賞員介紹三級歷史建築「三王來朝小堂」及紅樹林濕地，大小朋友親手搓製非遺傳統客家茶粿兼歎客家燜豬肉、釀豆腐地道午宴，並於草地露營帳篷歎 DIY 雞蛋仔。戶外行程，天氣敏感。",
-      "links": [
-        {
-          "label": "GO PARK Sports《深涌非遺客家文化滋味行》官方報名頁",
-          "url": "https://goparksports.hk/event-booking/EVT-01M7541NKZ4E1X4V2XW3BK8ETH3C4E"
-        }
-      ],
-      "sourceLabel": "GO PARK Sports《深涌非遺客家文化滋味行》官方報名頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": true,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-20"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:00–13:30",
-      "imageUrl": "./official-photos/gopark-sham-chung-hakka-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M7541NKZ4E1X4V2XW3BK8ETH3C4E"
-    },
-    {
-      "id": "馬鞍山-烏溪沙青年新村-ymca-125周年-幸福傳承-運動市集-充氣城堡-新興運動體驗-親子工作坊",
-      "title": "馬鞍山 烏溪沙青年新村 YMCA 125周年《幸福傳承》運動市集（充氣城堡＋新興運動體驗＋親子工作坊）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "市集",
-        "工作坊",
-        "NGO／社區",
-        "不限"
-      ],
-      "dateText": "2026年12月19日 10:00–17:00（10:30 開幕典禮）；2026年12月20日 09:00–17:00",
-      "location": "馬鞍山鞍駿街 2 號香港中華基督教青年會烏溪沙青年新村（港鐵屯馬綫烏溪沙站 A1 出口步行約 5 分鐘）",
-      "district": "馬鞍山",
-      "region": "新界東",
-      "lat": 22.4246,
-      "lng": 114.2318,
-      "parking": "營地不設公眾泊車位，駕車可泊鄰近迎海薈或馬鞍山廣場時租停車場（乘港鐵烏溪沙站步行直達最方便）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。標準入場券 $20（6 歲以下幼童及 60 歲或以上長者免門票直接進場，毋須預先報名；適合一家大小及各年齡小朋友）",
-      "costSummary": "$20",
-      "summary": "YMCA 125 周年大型戶外親子週末市集！草地設充氣城堡及匹克球、地壺球、芬蘭木柱等新興運動體驗班，課室設多項親子工作坊，大禮堂有體能大挑戰，戶外籃球場亦有聖誕及運動市集攤檔與遊戲攤位。戶外及室內兼備，放電一流。",
-      "links": [
-        {
-          "label": "YMCA 125周年《幸福傳承》運動市集官方詳情頁",
-          "url": "https://ymca125.sportsoho.com/zh-hant/sports-blessed-fair-event/event-details"
-        }
-      ],
-      "sourceLabel": "YMCA 125周年《幸福傳承》運動市集官方詳情頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-19",
-        "2026-12-20"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:00–17:00",
-      "imageUrl": "./official-photos/ymca-125-sports-market-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://ymca125.sportsoho.com/zh-hant/sports-blessed-fair-event/event-details"
-    },
-    {
-      "id": "灣仔-愛群道浸信會-聖誕頌歌-喜樂佳音-平安夜晚會-設-k1-p6-兒童聚會-及聖誕節崇拜",
-      "title": "灣仔 愛群道浸信會：《聖誕頌歌・喜樂佳音》平安夜晚會（設 K1–P6 兒童聚會）及聖誕節崇拜",
-      "tags": [
-        "免費",
-        "教會",
-        "人文",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "2026年12月24日 18:00–21:00（18:00–19:15 美味茶點、19:30 平安夜晚會暨同步兒童聚會）；2026年12月25日 11:00–12:30（聖誕節崇拜暨同步兒童聚會）",
-      "location": "灣仔愛群道 36 號愛群道浸信會 1 樓禮堂（港鐵銅鑼灣站 A 出口或灣仔站 A3 出口步行約 8–10 分鐘）",
-      "district": "灣仔／銅鑼灣",
-      "region": "港島",
-      "lat": 22.2783,
-      "lng": 114.1795,
-      "parking": "教會不設公眾停車場，駕車可泊鄰近灣仔合和中心、伊利沙伯體育館或時代廣場時租停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費參與，歡迎一家大小（同步兒童聚會適合 K1 至小六小朋友，須經教會官網連結預先報名）",
-      "costSummary": "免費",
-      "summary": "愛群道浸信會 2026 平安夜以聖誕頌歌、免費茶點及佳音訊息迎接佳節，並於平安夜晚會及聖誕正日崇拜同場專設 K1–P6 兒童聚會，讓爸媽與小朋友各自投入溫馨聖誕時光。室內禮堂舉行，風雨不改。",
-      "links": [
-        {
-          "label": "愛群道浸信會《2026 平安夜晚會》官方活動頁",
-          "url": "https://oikwan.org.hk/%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%99%9A%E6%9C%832026/"
-        }
-      ],
-      "sourceLabel": "愛群道浸信會《2026 平安夜晚會》官方活動頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-24",
-        "2026-12-25"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "18:00–21:00",
-      "imageUrl": "./official-photos/oikwan-christmas-eve-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://oikwan.org.hk/%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%99%9A%E6%9C%832026/",
-      "imageGallery": [
-        "./official-photos/oikwan-christmas-eve-poster-2026.jpg"
-      ]
-    },
-    {
-      "id": "尖沙咀-香港文化中心音樂廳-new-hong-kong-philharmonia-四季-璀璨聖誕-巴洛克室樂音樂會",
-      "title": "尖沙咀 香港文化中心音樂廳 New Hong Kong Philharmonia：《四季・璀璨聖誕》巴洛克室樂音樂會",
-      "tags": [
-        "收費活動",
-        "文藝",
-        "要報名／預約",
-        "幼稚園"
-      ],
-      "dateText": "2026年12月25日 20:00–22:00",
-      "location": "尖沙咀梳士巴利道 10 號香港文化中心音樂廳（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "香港文化中心不設公眾停車場，駕車可泊鄰近星光行、海港城或 K11 MUSEA 時租停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。門票 $240、$360、$420、$600（適合 3 歲或以上小朋友及家長，3 歲以下恕不招待）",
-      "costSummary": "$240–$600",
-      "summary": "NHKP 巴洛克室樂團由譚泳佳指揮，聯同韓國小提琴家李宥珍及香港中提琴家馬倬琳，於聖誕夜獻演韋華第傳世名作《四季》、帕赫貝爾《D大調卡農》及巴赫《G弦上的詠嘆調》等經典耳熟能詳樂章，啟發小朋友古典音樂興趣。室內音樂廳，風雨不改。",
-      "links": [
-        {
-          "label": "art-mate《四季・璀璨聖誕》官方節目及購票頁",
-          "url": "https://www.art-mate.net/doc/101680"
-        }
-      ],
-      "sourceLabel": "art-mate《四季・璀璨聖誕》官方節目及購票頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-25"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "20:00–22:00",
-      "imageUrl": "./official-photos/nhkp-four-seasons-xmas-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.art-mate.net/doc/101680"
-    },
-    {
-      "id": "九龍公共圖書館-何文田-12-月免費-兒童故事時間-粵語-及小手工-4-12-歲",
-      "title": "九龍公共圖書館（何文田）：12 月免費《兒童故事時間（粵語）及小手工》（4–12 歲）",
-      "tags": [
-        "免費",
-        "工作坊",
-        "文藝",
-        "NGO／社區",
-        "幼稚園"
-      ],
-      "dateText": "2026年12月19日 10:30–11:30（當日 10:00 起於 4 樓派發入場券，先到先得）",
-      "location": "九龍何文田培正道 80 號九龍公共圖書館 4 樓（港鐵旺角東站步行約 10 分鐘／何文田站步行約 12 分鐘）",
-      "district": "旺角／奧運",
-      "region": "九龍西",
-      "lat": 22.3186,
-      "lng": 114.1686,
-      "parking": "圖書館不設訪客停車場，駕車可泊鄰近培正道或旺角 MOKO 新世紀廣場停車場",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費參加，適合 4–12 歲兒童（粵語講述，每位兒童限取入場券 1 張，先到先得不設候補）",
-      "costSummary": "免費",
-      "summary": "香港公共圖書館舉辦的週末免費粵語故事時間連小手工環節，館方備齊畫紙、輕黏土、毛絨條、棉花球及貼紙等素材，讓小朋友聽完精彩故事即場動手創作。全室內空間，落雨一樣去得。",
-      "links": [
-        {
-          "label": "香港公共圖書館《九龍公共圖書館兒童故事時間》官方活動頁",
-          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307102/storytelling-for-children-cantonese"
-        }
-      ],
-      "sourceLabel": "香港公共圖書館《九龍公共圖書館兒童故事時間》官方活動頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-19"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:30–11:30",
-      "imageUrl": "./official-photos/hkpl-kowloon-storytelling-dec-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307102/storytelling-for-children-cantonese"
-    },
-    {
-      "id": "中環天星碼頭-保誠-全-誠-萌寵巴士遊-免費寵物友善開篷觀光巴士-含聖誕夜遊及元旦班次",
-      "title": "中環天星碼頭 保誠《全「誠」萌寵巴士遊》免費寵物友善開篷觀光巴士（含聖誕夜遊及元旦班次）",
-      "tags": [
-        "免費",
-        "戶外",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "即日至2027年1月30日逢星期六、日 10:30–12:00 及 14:00–15:30（2026年12月25日至27日不設日班）；聖誕限定夜遊：2026年12月25日 18:00–19:30 及 21:00–22:30、2026年12月26日 18:00–19:30 及 21:00–22:30、2026年12月27日 18:00–19:30 及 21:00–22:30；元旦特別班次：2027年1月1日 10:30–12:00 及 14:00–15:30",
-      "location": "中環天星碼頭 5 號碼頭集合上落車（港鐵香港站 A2 出口／中環站 A 出口步行約 8 分鐘）",
-      "district": "中環／金鐘",
-      "region": "港島",
-      "lat": 22.2819,
-      "lng": 114.1588,
-      "parking": "鄰近中環 ifc 商場停車場或天星碼頭多層停車場（假日車位緊張，建議乘港鐵前往）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費報名（成功登記者須預繳港幣一百元按金，出席完成活動後全數退還；須透過「毛孩街 MoHiGuide」App 預先登記，每次登記包 1 位參加者及 1 隻愛犬，歡迎毛孩家庭及小朋友同行）",
-      "costSummary": "免費",
-      "summary": "保誠聯乘開篷觀光巴士打造 1.5 小時維港人寵同遊之旅，途經上環、添馬公園、灣仔海濱及尖沙咀梳士巴利道，聖誕夜更可帶埋狗狗與小朋友坐開篷車睇璀璨燈飾，中途於灣仔臨時海濱花園落車放電 30 分鐘，完成毛孩任務卡再送禮品包、即影即有及毛孩肖像個人化鎖匙扣。戶外開篷，注意保暖。",
-      "links": [
-        {
-          "label": "保誠《全「誠」萌寵巴士遊》官方新聞發布詳情",
-          "url": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=index&category=mediaoutreach&newsid=508258"
-        }
-      ],
-      "sourceLabel": "保誠《全「誠」萌寵巴士遊》官方新聞發布詳情",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-16",
-        "end": "2027-01-30"
-      },
-      "specialDates": [
-        {
-          "date": "2026-12-25",
-          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
-        },
-        {
-          "date": "2026-12-26",
-          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
-        },
-        {
-          "date": "2026-12-27",
-          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
-        },
-        {
-          "date": "2027-01-01",
-          "note": "元旦特別班次：2027年1月1日 10:30–12:00 及…"
-        }
-      ],
-      "closedWeekdays": [],
-      "onlyWeekdays": [
-        6,
-        0
-      ],
-      "needsConfirm": false,
-      "primaryTime": "10:30–12:00",
-      "imageUrl": "./official-photos/prudential-pet-bus-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=index&category=mediaoutreach&newsid=508258"
-    },
-    {
-      "id": "大埔-嘉道理農場暨植物園-森林童樂-自然為本親子遊樂小組-平日班-2027-年-1-月-b-班-2-3-歲",
-      "title": "大埔 嘉道理農場暨植物園：《森林童樂》自然為本親子遊樂小組（平日班 2027 年 1 月 B 班・2–3 歲）",
-      "tags": [
-        "收費活動",
-        "戶外",
-        "大自然",
-        "工作坊",
-        "要報名／預約",
-        "學前"
-      ],
-      "dateText": "2027年1月8日 10:00–13:00、2027年1月15日 10:00–13:00、2027年1月22日 10:00–13:00、2027年1月29日 10:00–13:00（B 班「嚴冬迎新」共 4 節，須於開課前最少兩星期提交網上申請）",
-      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
-      "district": "大埔",
-      "region": "新界東",
-      "lat": 22.4508,
-      "lng": 114.1642,
-      "parking": "設有訪客停車場（車位有限，須預先於嘉道理農場官網預約泊車位）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。$2,400 每對親子（共 4 節，已包本園入場費及導師費，恕不設單節報名；專為 2–3 歲／36 個月或以下幼兒及 1 位家長而設，名額 10 對親子，廣東話進行）",
-      "costSummary": "$2,400",
-      "summary": "華德福幼兒導師帶領 2–3 歲幼童於平日慢步大埔山林，透過五感探索冬日落葉、泥土樹皮、鳥鳴與昆蟲，配合自然故事、歌謠及天然素材手作，讓學前 BB 按自己節奏與大自然建立溫柔連結。戶外山林活動，請穿防滑鞋。",
-      "links": [
-        {
-          "label": "嘉道理農場暨植物園《森林童樂》平日親子小組官網",
-          "url": "https://www.kfbg.org/tc/events/forest-wondersnature-based-parent-child-playgroupweekdays-2026-27"
-        }
-      ],
-      "sourceLabel": "嘉道理農場暨植物園《森林童樂》平日親子小組官網",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-08",
-        "2027-01-15",
-        "2027-01-22",
-        "2027-01-29"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:00–13:00",
-      "imageUrl": "./official-photos/kfbg-forest-wonders-weekday-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.kfbg.org/tc/events/forest-wondersnature-based-parent-child-playgroupweekdays-2026-27"
-    },
-    {
-      "id": "灣仔會展-香港貿發局-潮玩館-pop-play-2027-逾-200-個潮玩-ip-爆旋陀螺-x-大賽-公眾免費登記",
-      "title": "灣仔會展 香港貿發局《潮玩館 Pop & Play 2027》（逾 200 個潮玩 IP・爆旋陀螺 X 大賽・公眾免費登記）",
-      "tags": [
-        "免費",
-        "展覽",
-        "市集",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "2027年1月10日 10:30–18:30；2027年1月11日 09:30–18:30；2027年1月12日 09:30–18:30；2027年1月13日 09:30–18:30",
-      "location": "灣仔博覽道 1 號香港會議展覽中心會議廳（港鐵會展站 B3 出口／灣仔站 A5 出口經天橋步行約 8 分鐘）",
-      "district": "灣仔／銅鑼灣",
-      "region": "港島",
-      "lat": 22.2783,
-      "lng": 114.1795,
-      "parking": "會展中心地庫停車場或鄰近中環廣場／鷹君中心停車場（展期週末車位緊張，建議乘港鐵會展站直達）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費入場（公眾須預先於貿發局官網完成網上登記領取免費門票；歡迎各年齡層公眾參觀，11 歲或以下小童須由持票成人陪同進場）",
-      "costSummary": "免費",
-      "summary": "香港玩具展同場唯一全面開放予公眾的「潮玩館」強勢回歸！雲集逾 200 個國際及香港原創潮玩 IP（含 B.Duck、Hot Toys 史迪仔、CATXMAN、限量盲盒），同場舉辦刺激「爆旋陀螺 X 大賽」、AI 潮玩人格拍照亭及設計師簽名會，室內場地全天候親子必逛。",
-      "links": [
-        {
-          "label": "香港貿發局《潮玩館 Pop & Play 2027》官方網站及登記頁",
-          "url": "https://www.hktdc.com/event/hktoyfair/tc/pop-play"
-        }
-      ],
-      "sourceLabel": "香港貿發局《潮玩館 Pop & Play 2027》官方網站及登記頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-10",
-        "2027-01-11",
-        "2027-01-12",
-        "2027-01-13"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "10:30–18:30",
-      "imageUrl": "./official-photos/hktdc-pop-and-play-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hktdc.com/event/hktoyfair/tc/pop_and_play_photo-gallery"
-    },
-    {
-      "id": "尖沙咀-香港科學館-地球科學工作坊-2027-年-1-月海洋危機-深海-床-寶-岩石先生-空氣發射器",
-      "title": "尖沙咀 香港科學館《地球科學工作坊》（2027 年 1 月海洋危機／深海「床」寶／岩石先生／空氣發射器）",
-      "tags": [
-        "收費活動",
-        "工作坊",
-        "大自然",
-        "展覽",
-        "小學"
-      ],
-      "dateText": "2027年1月3日 14:30–16:00（《海洋危機》）；2027年1月10日 14:30–16:00（《備災多面睇》）；2027年1月16日 14:30–16:00（《深海「床」寶》）；2027年1月20日 15:30–17:00（《幸會啊~岩石先生！》）；2027年1月23日 14:30–16:00（《奇妙空氣科學》DIY 空氣發射器）；2027年1月30日 14:30–16:00（《備災多面睇》）",
-      "location": "尖沙咀東部科學館道 2 號香港科學館一樓地球科學廳地球探知角（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。憑常設展覽門票即可即場參與工作坊（優惠票 $10、標準票 $20；粵語進行，每節名額有限先到先得；適合小學生及一家大小）",
-      "costSummary": "$10–$20",
-      "summary": "科學館地球科學廳 2027 年 1 月全新 6 天互動實驗工作坊，每日設兩節（每節 30 分鐘），聯同香港世界地質公園及紅十字會帶小朋友探索深海奧秘、香港岩石及親手 DIY 空氣發射器；註：逢星期三常設展免費入場，4 歲以下小童免常設展入場費，室內好去處。",
-      "links": [
-        {
-          "label": "香港科學館《地球科學工作坊》官方時間表",
-          "url": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
-        }
-      ],
-      "sourceLabel": "香港科學館《地球科學工作坊》官方時間表",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-03",
-        "2027-01-10",
-        "2027-01-16",
-        "2027-01-20",
-        "2027-01-23",
-        "2027-01-30"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "14:30–16:00",
-      "imageUrl": "./official-photos/hkscm-earth-science-jan-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
-    },
-    {
-      "id": "香港科學館-生物多樣性工作坊-2027-年-1-月香港鯨豚-蝙蝠-蝴蝶-麻鷹飛翔自然實驗室",
-      "title": "香港科學館《生物多樣性工作坊》（2027 年 1 月香港鯨豚／蝙蝠／蝴蝶／麻鷹飛翔自然實驗室）",
-      "tags": [
-        "收費活動",
-        "工作坊",
-        "大自然",
-        "展覽",
-        "幼稚園"
-      ],
-      "dateText": "2027年1月2日 14:00–15:30（《自然調色盤》）；2027年1月3日 14:00–15:30（《微觀微生物》）；2027年1月6日 14:00–15:30（《「蜂」狂建築家》）；2027年1月9日 14:00–15:30（《種子大長征》）；2027年1月10日 14:00–15:30（《香港鯨豚的健康檢查》）；2027年1月13日 14:00–15:30（《「蝠」爾摩斯》）；2027年1月16日 14:00–15:30（《蝴蝶生命揭祕》）；2027年1月17日 14:00–15:30（《一目「鳥」然》）；2027年1月20日 14:00–15:30（《萌趣「蝸」居》）；2027年1月23日 14:00–15:30（《微觀微生物》）；2027年1月24日 14:00–15:30（《「蜂」狂建築家》）；2027年1月27日 14:00–15:30（《蝴蝶生命揭祕》）；2027年1月30日 14:00–15:30（《「蝠」爾摩斯》）；2027年1月31日 14:00–15:30（《翱翔天際：與麻鷹飛》）",
-      "location": "尖沙咀東部科學館道 2 號香港科學館地下生物多樣性展廳自然實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。憑常設展覽門票即可即場參與工作坊（優惠票 $10、標準票 $20；粵語進行，每日設 14:00 及 15:00 兩節，先到先得；適合幼稚園至小學兒童及家長）",
-      "costSummary": "$10–$20",
-      "summary": "科學館自然實驗室 2027 年 1 月多達 14 日精彩生態工作坊，焦點包括城大合辦「香港鯨豚的健康檢查」（1/10）、香港觀鳥會合辦「與麻鷹飛」（1/31）以及蝴蝶標本觀察、獨居蜂之家與蝸牛手作；逢星期三常設展免費、4 歲以下免常設展門票，室內全天候放電。",
-      "links": [
-        {
-          "label": "香港科學館《生物多樣性工作坊》官方時間表",
-          "url": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
-        }
-      ],
-      "sourceLabel": "香港科學館《生物多樣性工作坊》官方時間表",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-02",
-        "2027-01-03",
-        "2027-01-06",
-        "2027-01-09",
-        "2027-01-10",
-        "2027-01-13",
-        "2027-01-16",
-        "2027-01-17",
-        "2027-01-20",
-        "2027-01-23",
-        "2027-01-24",
-        "2027-01-27",
-        "2027-01-30",
-        "2027-01-31"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "14:00–15:30",
-      "imageUrl": "./official-photos/hkscm-biodiversity-jan-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
-    },
-    {
-      "id": "亞洲國際博覽館-awe-浪琴香港國際馬術盛典-2027-五星級障礙賽-雪特蘭小馬大賽-狗狗挑戰賽-兒童專區",
-      "title": "亞洲國際博覽館（AWE）：《浪琴香港國際馬術盛典 2027》（五星級障礙賽、雪特蘭小馬大賽、狗狗挑戰賽＆兒童專區）",
-      "tags": [
-        "收費活動",
-        "展覽",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "2027年1月29日 17:15–22:00；2027年1月30日 13:00–15:50 及 18:00–21:45；2027年1月31日 12:00–15:40 及 17:30–21:30",
-      "location": "大嶼山赤鱲角航展道 1 號亞洲國際博覽館（港鐵機場快綫博覽館站直達，或由東涌站乘巴士 S1／X1 直達）",
-      "district": "東涌／大嶼山",
-      "region": "大嶼山",
-      "lat": 22.2893,
-      "lng": 113.9416,
-      "parking": "亞洲國際博覽館航天城大型公眾停車場（時租約 $24–$30；乘機場快綫直達場館最方便）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。3–17 歲優惠票快閃 8 折 $320 起（原價 $400–$800），成人票快閃 8 折 $600–$960（原價 $750–$1,200）；適合一家大小觀賞，3 歲以下幼童由成人抱坐不佔獨立座位可免票進場",
-      "costSummary": "$320–$1,200",
-      "summary": "香港年度五星級國際馬術盛事！雲集逾 30 國頂尖騎手角逐場地障礙賽，更設小朋友最愛的「雪特蘭小馬大賽」、狗狗障礙挑戰賽、音樂騎術表演及專設「兒童專區 Kids Zone」互動玩樂，全室內場館舒適觀賽。",
-      "links": [
-        {
-          "label": "浪琴香港國際馬術盛典 2027 官方網站",
-          "url": "https://www.hongkonghorseshow.com/TraditionalChinese/"
-        }
-      ],
-      "sourceLabel": "浪琴香港國際馬術盛典 2027 官方網站",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-01-29",
-        "2027-01-30",
-        "2027-01-31"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "17:15–22:00",
-      "imageUrl": "./official-photos/longines-hk-horse-show-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.hongkonghorseshow.com/TraditionalChinese/"
-    },
-    {
-      "id": "灣仔會展-hall-1-香港寵物節-2027-全港最大型公眾寵物博覽-毛孩與親子同樂",
-      "title": "灣仔會展（Hall 1）：《香港寵物節 2027》（全港最大型公眾寵物博覽・毛孩與親子同樂）",
-      "tags": [
-        "收費活動",
-        "展覽",
-        "市集",
-        "不限"
-      ],
-      "dateText": "2027年2月18日 12:00–21:00；2027年2月19日 12:00–21:00；2027年2月20日 12:00–21:00；2027年2月21日 12:00–20:00",
-      "location": "灣仔博覽道 1 號香港會議展覽中心 1 號展覽廳（港鐵會展站 B3 出口／灣仔站 A5 出口經天橋步行約 8 分鐘）",
-      "district": "灣仔／銅鑼灣",
-      "region": "港島",
-      "lat": 22.2783,
-      "lng": 114.1795,
-      "parking": "會展中心地庫停車場或鄰近中環廣場／鷹君中心停車場（大型展期車位緊張，建議乘港鐵會展站）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。門票 $30（身高 1 米以下小童、65 歲或以上長者、持傷殘人士證者及攜同寵物均免票進場；適合一家大小及愛寵家庭）",
-      "costSummary": "$30",
-      "summary": "被譽為「寵物界工展會」的全港最大型公眾寵物博覽，橫跨整個會展一號館逾千攤位，小朋友不但可以近距離認識各式可愛貓狗與小動物，現場更有寵物賽事、教育講座及多元毛孩用品與工作坊，全室內場地農曆新年假期必逛。",
-      "links": [
-        {
-          "label": "展覽集團《香港寵物節 2027》官方活動頁",
-          "url": "https://exhibitiongroup.com.hk/exhibitions/petshow2027?lang=zh_hk"
-        }
-      ],
-      "sourceLabel": "展覽集團《香港寵物節 2027》官方活動頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": false,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2027-02-18",
-        "2027-02-19",
-        "2027-02-20",
-        "2027-02-21"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "12:00–21:00",
-      "imageUrl": "./official-photos/hk-pet-festival-2027.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://exhibitiongroup.com.hk/exhibitions/petshow2027?lang=zh_hk"
-    },
-    {
-      "id": "啟德體育園-啟德零售館-2-epicland-歷奇王國-啟德館-2-萬呎室內歷奇遊樂場-from-klook",
-      "title": "啟德體育園（啟德零售館 2）：《EpicLand 歷奇王國（啟德館）》2 萬呎室內歷奇遊樂場〔from Klook〕",
-      "tags": [
-        "收費活動",
-        "Klook",
-        "商場活動",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "即日至2027年3月31日 11:00–20:00（每張門票包 2 小時遊玩時段，實際場次以 Klook 及官網預訂為準）",
-      "location": "啟德承啟道 38 號啟德體育園啟德零售館 2 號館 4 樓（港鐵啟德站 D 出口或宋皇臺站 D 出口步行約 10 分鐘）",
-      "district": "啟德／鑽石山",
-      "region": "九龍東",
-      "lat": 22.3316,
-      "lng": 114.1995,
-      "parking": "啟德體育園及啟德零售館停車場（設時租及商場電子消費免費泊車優惠）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動（from Klook）。額外成人陪同票 $98–$100，1–8 歲小童（包 1 位同行成人）或 9–17 歲門票 $258（包 2 小時遊玩；12 個月以下嬰兒由付費成人陪同免票；經 Klook 預訂，from Klook）",
-      "costSummary": "$98–$258",
-      "summary": "佔地高達 20,000 呎的 V 字型巨型室內歷奇王國！設冒險迷宮島、創意競技場、電力工廠挑戰區、空中樂園、彩虹大滑梯、攀石牆及大型波波池，大小朋友皆可落雨天全日放電（入場大小均須穿防滑襪，可自備或現場另購）。（from Klook）",
-      "links": [
-        {
-          "label": "Klook《EpicLand 歷奇王國（啟德館）》門票預訂頁（from Klook）",
-          "url": "https://www.klook.com/zh-HK/activity/144334-epicland-admission-ticket-kai-tak/"
-        }
-      ],
-      "sourceLabel": "Klook《EpicLand 歷奇王國（啟德館）》門票預訂頁（from Klook）",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-16",
-        "end": "2027-03-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:00–20:00",
-      "imageUrl": "./official-photos/epicland-kaitak-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.epiclandhk.com/zh-hk/"
-    },
-    {
-      "id": "荃灣-d-park-愉景新城-childlike-童心樂園-8-000-呎-18-大主題室內遊樂場-mr-互動體驗-水上漂流",
-      "title": "荃灣 D·PARK 愉景新城：《CHILDLIKE 童心樂園》8,000 呎 18 大主題室內遊樂場（MR 互動體驗＋水上漂流）",
-      "tags": [
-        "收費活動",
-        "商場活動",
-        "要報名／預約",
-        "不限"
-      ],
-      "dateText": "即日至2027年3月31日 11:00–20:30（設平日及週末 2 小時等預約時段，實際場次以官網預約為準）",
-      "location": "荃灣青山公路荃灣段 398 號愉景新城（D·PARK）L1 1029–1030 號舖（港鐵荃灣站 A3 出口經有蓋行人天橋步行約 8 分鐘）",
-      "district": "荃灣",
-      "region": "青衣／荃灣",
-      "lat": 22.3713,
-      "lng": 114.1135,
-      "parking": "D·PARK 愉景新城停車場（設時租及指定電子消費免費泊車優惠）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "收費活動。額外成人票 $50–$100；1 大 1 細 2 小時門票平日約 $210–$230、星期五至日及公眾假期約 $260–$280（適合 1–12 歲小朋友及家長，須穿防滑襪）",
-      "costSummary": "$50–$280",
-      "summary": "荃灣 D·PARK 佔地 8,000 呎的人氣室內親子放電王國，設 18 大主題遊樂區，包括全港獨有 MR 混合實境互動專區、小朋友最愛鴨仔水上小船漂流、大型波波池、沙池、跳彈床、迷宮及角色扮演舞台，全室內歎冷氣唔怕落雨。",
-      "links": [
-        {
-          "label": "CHILDLIKE 童心樂園官方價目及預約頁",
-          "url": "https://www.childlikekid.com.hk/tc/%E5%83%B9%E7%9B%AE%E8%A1%A8"
-        }
-      ],
-      "sourceLabel": "CHILDLIKE 童心樂園官方價目及預約頁",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": true,
-      "isFree": false,
-      "isPaid": true,
-      "needsBooking": true,
-      "isOutdoor": false,
-      "weatherSensitive": false,
-      "scheduleType": "ongoing",
-      "dates": [],
-      "ongoingRange": {
-        "start": "2026-12-16",
-        "end": "2027-03-31"
-      },
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "11:00–20:30",
-      "imageUrl": "./official-photos/childlike-dpark-2026.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://www.childlikekid.com.hk/tc/"
-    },
-    {
-      "id": "紅磡新海濱-尖沙咀海濱-2-000-架維港聖誕無人機光影展演-damoda",
-      "title": "紅磡新海濱／尖沙咀海濱：2,000 架維港聖誕無人機光影展演（DAMODA）",
-      "tags": [
-        "免費",
-        "戶外",
-        "不限"
-      ],
-      "dateText": "2026年12月17日 20:00–20:15（聖誕特別主題）；2026年12月23日 20:00–20:15（聖誕特別主題）；2026年12月30日 20:00–20:15；2027年1月1日 20:00–20:15（每場約 15 分鐘）",
-      "location": "紅磡紅鸞道紅磡新海濱長廊（起飛及觀賞區）及尖沙咀海濱花園（觀賞區）（港鐵紅磡站 C2／D1 出口步行約 10–12 分鐘、黃埔站 C2 出口步行約 8 分鐘，或尖東站 P1／J 出口直達尖沙咀海濱）",
-      "district": "尖沙咀／佐敦",
-      "region": "九龍西",
-      "lat": 22.2988,
-      "lng": 114.1722,
-      "parking": "紅磡海濱鄰近黃埔天地、置富都會或香港嘉里酒店時租停車場；尖沙咀海濱可泊 K11 MUSEA 或星光行停車場（演出時段海旁車位緊張，建議乘港鐵前往）",
-      "parkingLevel": "confirmed",
-      "parkingShort": "設商場／場地停車場",
-      "costAge": "免費於海濱長廊公眾觀賞，毋須門票或預約，適合 0–12 歲小朋友及一家大小",
-      "costSummary": "免費",
-      "summary": "高達 2,000 架無人機編隊於紅磡新海濱上空點亮維港夜空！12 月 17 日及 23 日兩場聖誕特別主題將拼出聖誕老人、禮物盒、雪花、薑餅人及巨型聖誕樹等節日圖案，兩岸海濱視野開揚推 BB 車亦方便。戶外演出受天氣及空域管控影響，出發前請留意主辦方當日最新公佈。",
-      "links": [
-        {
-          "label": "紅磡新海濱 12 月無人機展演官方日曆",
-          "url": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
-        },
-        {
-          "label": "香港無人機表演時間表（Victoria Waters）",
-          "url": "https://victoriawaters.com/sc/blog/hong-kong-drone-show-schedule-2026"
-        },
-        {
-          "label": "DAMODA 香港官網",
-          "url": "https://www.damodahk.com/"
-        }
-      ],
-      "sourceLabel": "紅磡新海濱 12 月無人機展演官方日曆、香港無人機表演時間表（Victoria Waters）、DAMODA 香港官網",
-      "sourceFile": "新增-2026-12-16.md",
-      "isAlert": false,
-      "nearHome": false,
-      "isFree": true,
-      "isPaid": false,
-      "needsBooking": false,
-      "isOutdoor": true,
-      "weatherSensitive": false,
-      "scheduleType": "dated",
-      "dates": [
-        "2026-12-17",
-        "2026-12-23",
-        "2026-12-30",
-        "2027-01-01"
-      ],
-      "ongoingRange": null,
-      "specialDates": [],
-      "closedWeekdays": [],
-      "onlyWeekdays": null,
-      "needsConfirm": false,
-      "primaryTime": "20:00–20:15",
-      "imageUrl": "./official-photos/20261216-hunghom-drone-show.jpg",
-      "imageKind": "official",
-      "imageSourceUrl": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
-    },
-    {
       "id": "尖沙咀-香港文物探知館-古物古蹟辦事處-見龍在田-聖誕悠藝日-恐龍工作坊-親子音樂會-魔術表演",
       "title": "尖沙咀 香港文物探知館（古物古蹟辦事處）：《見龍在田・聖誕悠藝日》（恐龍工作坊＋親子音樂會＋魔術表演）",
       "tags": [
@@ -25432,6 +24549,889 @@ window.__KID_EVENTS_DATA__ = {
       "imageUrl": "./official-photos/lcsd-skorc-nature-discovery-camp-2027.jpg",
       "imageKind": "official",
       "imageSourceUrl": "https://www.lcsd.gov.hk/tc/camp/p_skorc.html"
+    },
+    {
+      "id": "中環-ifc商場-santa-s-christmas-airways-聖誕夢幻航空-節日限定現場音樂演出-sophy-王嘉儀及樂隊",
+      "title": "中環 ifc商場「Santa’s Christmas Airways 聖誕夢幻航空」節日限定現場音樂演出（Sophy 王嘉儀及樂隊）",
+      "tags": [
+        "免費",
+        "商場活動",
+        "文藝",
+        "不限"
+      ],
+      "dateText": "2026年12月19日 18:30–19:00（Nat Wan 與樂隊）；2026年12月20日 18:30–19:00（Nat Wan 與樂隊）；2026年12月24日 18:30–19:00（Athena Alba 與樂隊）；2026年12月25日 18:30–19:00（Sophy 王嘉儀夥拍 Bowen Li 及 Nelson Fung）",
+      "location": "中環金融街 8 號 ifc商場 1 樓橢圓中庭「聖誕中央客運大樓」（港鐵香港站 F 出口／中環站 A 出口直達）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "ifc 商場一期／二期停車場（設時租及指定消費免費泊車優惠；聖誕期間中環車位緊張，建議乘港鐵直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費欣賞，適合一家大小及各年齡層小朋友",
+      "costSummary": "免費",
+      "summary": "ifc商場「聖誕中央客運大樓」12 月下旬加推四場節日限定現場音樂演出，平安夜由 Athena Alba 與樂隊獻唱聖誕金曲，聖誕正日更邀得唱作歌手 Sophy 王嘉儀夥拍鋼琴及低音提琴現場演繹原創及經典聖誕樂章，順道暢玩 11 大美式復古航空打卡位。室內場地，風雨不改。",
+      "links": [
+        {
+          "label": "ifc商場「Santa’s Christmas Airways」官方活動頁",
+          "url": "https://ifc.com.hk/xmas2026/tc"
+        }
+      ],
+      "sourceLabel": "ifc商場「Santa’s Christmas Airways」官方活動頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "18:30–19:00",
+      "imageUrl": "./official-photos/ifc-xmas-live-music-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ifc.com.hk/xmas2026/tc"
+    },
+    {
+      "id": "西沙-go-park-aqua-深涌日營套餐-深涌非遺客家文化滋味行-快艇接送-客家茶粿工作坊-客家午宴",
+      "title": "西沙 GO PARK Aqua：《深涌日營套餐》深涌非遺客家文化滋味行（快艇接送＋客家茶粿工作坊＋客家午宴）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "人文",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月20日 10:00–13:30（約 3.5 小時；10:00 於 GO PARK Aqua 集合乘快艇往返深涌）",
+      "location": "大埔西沙海映路 9 號 GO PARK Aqua 集合出發前往深涌大草原（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車",
+      "parkingLevel": "confirmed",
+      "parkingShort": "有車場（$20/小時）",
+      "costAge": "收費活動。每位 $500（包來回快艇接送、非遺傳統客家茶粿工作坊、地道客家午宴、6 人天幕帳篷連桌椅及自製雞蛋仔體驗；適合 3 歲或以上小朋友及家長，4 人成團、上限 16 人）",
+      "costSummary": "$500",
+      "summary": "乘快艇直抵西貢半島深涌大草原，由導賞員介紹三級歷史建築「三王來朝小堂」及紅樹林濕地，大小朋友親手搓製非遺傳統客家茶粿兼歎客家燜豬肉、釀豆腐地道午宴，並於草地露營帳篷歎 DIY 雞蛋仔。戶外行程，天氣敏感。",
+      "links": [
+        {
+          "label": "GO PARK Sports《深涌非遺客家文化滋味行》官方報名頁",
+          "url": "https://goparksports.hk/event-booking/EVT-01M7541NKZ4E1X4V2XW3BK8ETH3C4E"
+        }
+      ],
+      "sourceLabel": "GO PARK Sports《深涌非遺客家文化滋味行》官方報名頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": true,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–13:30",
+      "imageUrl": "./official-photos/gopark-sham-chung-hakka-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://goparksports.hk/event-booking/EVT-01M7541NKZ4E1X4V2XW3BK8ETH3C4E"
+    },
+    {
+      "id": "馬鞍山-烏溪沙青年新村-ymca-125周年-幸福傳承-運動市集-充氣城堡-新興運動體驗-親子工作坊",
+      "title": "馬鞍山 烏溪沙青年新村 YMCA 125周年《幸福傳承》運動市集（充氣城堡＋新興運動體驗＋親子工作坊）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "市集",
+        "工作坊",
+        "NGO／社區",
+        "不限"
+      ],
+      "dateText": "2026年12月19日 10:00–17:00（10:30 開幕典禮）；2026年12月20日 09:00–17:00",
+      "location": "馬鞍山鞍駿街 2 號香港中華基督教青年會烏溪沙青年新村（港鐵屯馬綫烏溪沙站 A1 出口步行約 5 分鐘）",
+      "district": "馬鞍山",
+      "region": "新界東",
+      "lat": 22.4246,
+      "lng": 114.2318,
+      "parking": "營地不設公眾泊車位，駕車可泊鄰近迎海薈或馬鞍山廣場時租停車場（乘港鐵烏溪沙站步行直達最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。標準入場券 $20（6 歲以下幼童及 60 歲或以上長者免門票直接進場，毋須預先報名；適合一家大小及各年齡小朋友）",
+      "costSummary": "$20",
+      "summary": "YMCA 125 周年大型戶外親子週末市集！草地設充氣城堡及匹克球、地壺球、芬蘭木柱等新興運動體驗班，課室設多項親子工作坊，大禮堂有體能大挑戰，戶外籃球場亦有聖誕及運動市集攤檔與遊戲攤位。戶外及室內兼備，放電一流。",
+      "links": [
+        {
+          "label": "YMCA 125周年《幸福傳承》運動市集官方詳情頁",
+          "url": "https://ymca125.sportsoho.com/zh-hant/sports-blessed-fair-event/event-details"
+        }
+      ],
+      "sourceLabel": "YMCA 125周年《幸福傳承》運動市集官方詳情頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–17:00",
+      "imageUrl": "./official-photos/ymca-125-sports-market-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://ymca125.sportsoho.com/zh-hant/sports-blessed-fair-event/event-details"
+    },
+    {
+      "id": "灣仔-愛群道浸信會-聖誕頌歌-喜樂佳音-平安夜晚會-設-k1-p6-兒童聚會-及聖誕節崇拜",
+      "title": "灣仔 愛群道浸信會：《聖誕頌歌・喜樂佳音》平安夜晚會（設 K1–P6 兒童聚會）及聖誕節崇拜",
+      "tags": [
+        "免費",
+        "教會",
+        "人文",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2026年12月24日 18:00–21:00（18:00–19:15 美味茶點、19:30 平安夜晚會暨同步兒童聚會）；2026年12月25日 11:00–12:30（聖誕節崇拜暨同步兒童聚會）",
+      "location": "灣仔愛群道 36 號愛群道浸信會 1 樓禮堂（港鐵銅鑼灣站 A 出口或灣仔站 A3 出口步行約 8–10 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "教會不設公眾停車場，駕車可泊鄰近灣仔合和中心、伊利沙伯體育館或時代廣場時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參與，歡迎一家大小（同步兒童聚會適合 K1 至小六小朋友，須經教會官網連結預先報名）",
+      "costSummary": "免費",
+      "summary": "愛群道浸信會 2026 平安夜以聖誕頌歌、免費茶點及佳音訊息迎接佳節，並於平安夜晚會及聖誕正日崇拜同場專設 K1–P6 兒童聚會，讓爸媽與小朋友各自投入溫馨聖誕時光。室內禮堂舉行，風雨不改。",
+      "links": [
+        {
+          "label": "愛群道浸信會《2026 平安夜晚會》官方活動頁",
+          "url": "https://oikwan.org.hk/%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%99%9A%E6%9C%832026/"
+        }
+      ],
+      "sourceLabel": "愛群道浸信會《2026 平安夜晚會》官方活動頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-24",
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "18:00–21:00",
+      "imageUrl": "./official-photos/oikwan-christmas-eve-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://oikwan.org.hk/%E5%B9%B3%E5%AE%89%E5%A4%9C%E6%99%9A%E6%9C%832026/",
+      "imageGallery": [
+        "./official-photos/oikwan-christmas-eve-poster-2026.jpg"
+      ]
+    },
+    {
+      "id": "尖沙咀-香港文化中心音樂廳-new-hong-kong-philharmonia-四季-璀璨聖誕-巴洛克室樂音樂會",
+      "title": "尖沙咀 香港文化中心音樂廳 New Hong Kong Philharmonia：《四季・璀璨聖誕》巴洛克室樂音樂會",
+      "tags": [
+        "收費活動",
+        "文藝",
+        "要報名／預約",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月25日 20:00–22:00",
+      "location": "尖沙咀梳士巴利道 10 號香港文化中心音樂廳（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "香港文化中心不設公眾停車場，駕車可泊鄰近星光行、海港城或 K11 MUSEA 時租停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。門票 $240、$360、$420、$600（適合 3 歲或以上小朋友及家長，3 歲以下恕不招待）",
+      "costSummary": "$240–$600",
+      "summary": "NHKP 巴洛克室樂團由譚泳佳指揮，聯同韓國小提琴家李宥珍及香港中提琴家馬倬琳，於聖誕夜獻演韋華第傳世名作《四季》、帕赫貝爾《D大調卡農》及巴赫《G弦上的詠嘆調》等經典耳熟能詳樂章，啟發小朋友古典音樂興趣。室內音樂廳，風雨不改。",
+      "links": [
+        {
+          "label": "art-mate《四季・璀璨聖誕》官方節目及購票頁",
+          "url": "https://www.art-mate.net/doc/101680"
+        }
+      ],
+      "sourceLabel": "art-mate《四季・璀璨聖誕》官方節目及購票頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-25"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–22:00",
+      "imageUrl": "./official-photos/nhkp-four-seasons-xmas-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.art-mate.net/doc/101680"
+    },
+    {
+      "id": "九龍公共圖書館-何文田-12-月免費-兒童故事時間-粵語-及小手工-4-12-歲",
+      "title": "九龍公共圖書館（何文田）：12 月免費《兒童故事時間（粵語）及小手工》（4–12 歲）",
+      "tags": [
+        "免費",
+        "工作坊",
+        "文藝",
+        "NGO／社區",
+        "幼稚園"
+      ],
+      "dateText": "2026年12月19日 10:30–11:30（當日 10:00 起於 4 樓派發入場券，先到先得）",
+      "location": "九龍何文田培正道 80 號九龍公共圖書館 4 樓（港鐵旺角東站步行約 10 分鐘／何文田站步行約 12 分鐘）",
+      "district": "旺角／奧運",
+      "region": "九龍西",
+      "lat": 22.3186,
+      "lng": 114.1686,
+      "parking": "圖書館不設訪客停車場，駕車可泊鄰近培正道或旺角 MOKO 新世紀廣場停車場",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費參加，適合 4–12 歲兒童（粵語講述，每位兒童限取入場券 1 張，先到先得不設候補）",
+      "costSummary": "免費",
+      "summary": "香港公共圖書館舉辦的週末免費粵語故事時間連小手工環節，館方備齊畫紙、輕黏土、毛絨條、棉花球及貼紙等素材，讓小朋友聽完精彩故事即場動手創作。全室內空間，落雨一樣去得。",
+      "links": [
+        {
+          "label": "香港公共圖書館《九龍公共圖書館兒童故事時間》官方活動頁",
+          "url": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307102/storytelling-for-children-cantonese"
+        }
+      ],
+      "sourceLabel": "香港公共圖書館《九龍公共圖書館兒童故事時間》官方活動頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-19"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–11:30",
+      "imageUrl": "./official-photos/hkpl-kowloon-storytelling-dec-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hkpl.gov.hk/tc/extension-activities/event-detail/307102/storytelling-for-children-cantonese"
+    },
+    {
+      "id": "中環天星碼頭-保誠-全-誠-萌寵巴士遊-免費寵物友善開篷觀光巴士-含聖誕夜遊及元旦班次",
+      "title": "中環天星碼頭 保誠《全「誠」萌寵巴士遊》免費寵物友善開篷觀光巴士（含聖誕夜遊及元旦班次）",
+      "tags": [
+        "免費",
+        "戶外",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年1月30日逢星期六、日 10:30–12:00 及 14:00–15:30（2026年12月25日至27日不設日班）；聖誕限定夜遊：2026年12月25日 18:00–19:30 及 21:00–22:30、2026年12月26日 18:00–19:30 及 21:00–22:30、2026年12月27日 18:00–19:30 及 21:00–22:30；元旦特別班次：2027年1月1日 10:30–12:00 及 14:00–15:30",
+      "location": "中環天星碼頭 5 號碼頭集合上落車（港鐵香港站 A2 出口／中環站 A 出口步行約 8 分鐘）",
+      "district": "中環／金鐘",
+      "region": "港島",
+      "lat": 22.2819,
+      "lng": 114.1588,
+      "parking": "鄰近中環 ifc 商場停車場或天星碼頭多層停車場（假日車位緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費報名（成功登記者須預繳港幣一百元按金，出席完成活動後全數退還；須透過「毛孩街 MoHiGuide」App 預先登記，每次登記包 1 位參加者及 1 隻愛犬，歡迎毛孩家庭及小朋友同行）",
+      "costSummary": "免費",
+      "summary": "保誠聯乘開篷觀光巴士打造 1.5 小時維港人寵同遊之旅，途經上環、添馬公園、灣仔海濱及尖沙咀梳士巴利道，聖誕夜更可帶埋狗狗與小朋友坐開篷車睇璀璨燈飾，中途於灣仔臨時海濱花園落車放電 30 分鐘，完成毛孩任務卡再送禮品包、即影即有及毛孩肖像個人化鎖匙扣。戶外開篷，注意保暖。",
+      "links": [
+        {
+          "label": "保誠《全「誠」萌寵巴士遊》官方新聞發布詳情",
+          "url": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=index&category=mediaoutreach&newsid=508258"
+        }
+      ],
+      "sourceLabel": "保誠《全「誠」萌寵巴士遊》官方新聞發布詳情",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-16",
+        "end": "2027-01-30"
+      },
+      "specialDates": [
+        {
+          "date": "2026-12-25",
+          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
+        },
+        {
+          "date": "2026-12-26",
+          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
+        },
+        {
+          "date": "2026-12-27",
+          "note": "即日至2027年1月30日逢星期六 等 2 項／聖誕限定夜遊：2026年12月25日 18:00–19:30 及…"
+        },
+        {
+          "date": "2027-01-01",
+          "note": "元旦特別班次：2027年1月1日 10:30–12:00 及…"
+        }
+      ],
+      "closedWeekdays": [],
+      "onlyWeekdays": [
+        6,
+        0
+      ],
+      "needsConfirm": false,
+      "primaryTime": "10:30–12:00",
+      "imageUrl": "./official-photos/prudential-pet-bus-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=index&category=mediaoutreach&newsid=508258"
+    },
+    {
+      "id": "大埔-嘉道理農場暨植物園-森林童樂-自然為本親子遊樂小組-平日班-2027-年-1-月-b-班-2-3-歲",
+      "title": "大埔 嘉道理農場暨植物園：《森林童樂》自然為本親子遊樂小組（平日班 2027 年 1 月 B 班・2–3 歲）",
+      "tags": [
+        "收費活動",
+        "戶外",
+        "大自然",
+        "工作坊",
+        "要報名／預約",
+        "學前"
+      ],
+      "dateText": "2027年1月8日 10:00–13:00、2027年1月15日 10:00–13:00、2027年1月22日 10:00–13:00、2027年1月29日 10:00–13:00（B 班「嚴冬迎新」共 4 節，須於開課前最少兩星期提交網上申請）",
+      "location": "大埔林錦公路嘉道理農場暨植物園（港鐵大埔墟站或太和站轉乘 64K 號巴士直達正門）",
+      "district": "大埔",
+      "region": "新界東",
+      "lat": 22.4508,
+      "lng": 114.1642,
+      "parking": "設有訪客停車場（車位有限，須預先於嘉道理農場官網預約泊車位）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。$2,400 每對親子（共 4 節，已包本園入場費及導師費，恕不設單節報名；專為 2–3 歲／36 個月或以下幼兒及 1 位家長而設，名額 10 對親子，廣東話進行）",
+      "costSummary": "$2,400",
+      "summary": "華德福幼兒導師帶領 2–3 歲幼童於平日慢步大埔山林，透過五感探索冬日落葉、泥土樹皮、鳥鳴與昆蟲，配合自然故事、歌謠及天然素材手作，讓學前 BB 按自己節奏與大自然建立溫柔連結。戶外山林活動，請穿防滑鞋。",
+      "links": [
+        {
+          "label": "嘉道理農場暨植物園《森林童樂》平日親子小組官網",
+          "url": "https://www.kfbg.org/tc/events/forest-wondersnature-based-parent-child-playgroupweekdays-2026-27"
+        }
+      ],
+      "sourceLabel": "嘉道理農場暨植物園《森林童樂》平日親子小組官網",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-08",
+        "2027-01-15",
+        "2027-01-22",
+        "2027-01-29"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:00–13:00",
+      "imageUrl": "./official-photos/kfbg-forest-wonders-weekday-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.kfbg.org/tc/events/forest-wondersnature-based-parent-child-playgroupweekdays-2026-27"
+    },
+    {
+      "id": "灣仔會展-香港貿發局-潮玩館-pop-play-2027-逾-200-個潮玩-ip-爆旋陀螺-x-大賽-公眾免費登記",
+      "title": "灣仔會展 香港貿發局《潮玩館 Pop & Play 2027》（逾 200 個潮玩 IP・爆旋陀螺 X 大賽・公眾免費登記）",
+      "tags": [
+        "免費",
+        "展覽",
+        "市集",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2027年1月10日 10:30–18:30；2027年1月11日 09:30–18:30；2027年1月12日 09:30–18:30；2027年1月13日 09:30–18:30",
+      "location": "灣仔博覽道 1 號香港會議展覽中心會議廳（港鐵會展站 B3 出口／灣仔站 A5 出口經天橋步行約 8 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "會展中心地庫停車場或鄰近中環廣場／鷹君中心停車場（展期週末車位緊張，建議乘港鐵會展站直達）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費入場（公眾須預先於貿發局官網完成網上登記領取免費門票；歡迎各年齡層公眾參觀，11 歲或以下小童須由持票成人陪同進場）",
+      "costSummary": "免費",
+      "summary": "香港玩具展同場唯一全面開放予公眾的「潮玩館」強勢回歸！雲集逾 200 個國際及香港原創潮玩 IP（含 B.Duck、Hot Toys 史迪仔、CATXMAN、限量盲盒），同場舉辦刺激「爆旋陀螺 X 大賽」、AI 潮玩人格拍照亭及設計師簽名會，室內場地全天候親子必逛。",
+      "links": [
+        {
+          "label": "香港貿發局《潮玩館 Pop & Play 2027》官方網站及登記頁",
+          "url": "https://www.hktdc.com/event/hktoyfair/tc/pop-play"
+        }
+      ],
+      "sourceLabel": "香港貿發局《潮玩館 Pop & Play 2027》官方網站及登記頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-10",
+        "2027-01-11",
+        "2027-01-12",
+        "2027-01-13"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "10:30–18:30",
+      "imageUrl": "./official-photos/hktdc-pop-and-play-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hktdc.com/event/hktoyfair/tc/pop_and_play_photo-gallery"
+    },
+    {
+      "id": "尖沙咀-香港科學館-地球科學工作坊-2027-年-1-月海洋危機-深海-床-寶-岩石先生-空氣發射器",
+      "title": "尖沙咀 香港科學館《地球科學工作坊》（2027 年 1 月海洋危機／深海「床」寶／岩石先生／空氣發射器）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "大自然",
+        "展覽",
+        "小學"
+      ],
+      "dateText": "2027年1月3日 14:30–16:00（《海洋危機》）；2027年1月10日 14:30–16:00（《備災多面睇》）；2027年1月16日 14:30–16:00（《深海「床」寶》）；2027年1月20日 15:30–17:00（《幸會啊~岩石先生！》）；2027年1月23日 14:30–16:00（《奇妙空氣科學》DIY 空氣發射器）；2027年1月30日 14:30–16:00（《備災多面睇》）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館一樓地球科學廳地球探知角（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。憑常設展覽門票即可即場參與工作坊（優惠票 $10、標準票 $20；粵語進行，每節名額有限先到先得；適合小學生及一家大小）",
+      "costSummary": "$10–$20",
+      "summary": "科學館地球科學廳 2027 年 1 月全新 6 天互動實驗工作坊，每日設兩節（每節 30 分鐘），聯同香港世界地質公園及紅十字會帶小朋友探索深海奧秘、香港岩石及親手 DIY 空氣發射器；註：逢星期三常設展免費入場，4 歲以下小童免常設展入場費，室內好去處。",
+      "links": [
+        {
+          "label": "香港科學館《地球科學工作坊》官方時間表",
+          "url": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
+        }
+      ],
+      "sourceLabel": "香港科學館《地球科學工作坊》官方時間表",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-03",
+        "2027-01-10",
+        "2027-01-16",
+        "2027-01-20",
+        "2027-01-23",
+        "2027-01-30"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:30–16:00",
+      "imageUrl": "./official-photos/hkscm-earth-science-jan-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/esg_workshop.html"
+    },
+    {
+      "id": "香港科學館-生物多樣性工作坊-2027-年-1-月香港鯨豚-蝙蝠-蝴蝶-麻鷹飛翔自然實驗室",
+      "title": "香港科學館《生物多樣性工作坊》（2027 年 1 月香港鯨豚／蝙蝠／蝴蝶／麻鷹飛翔自然實驗室）",
+      "tags": [
+        "收費活動",
+        "工作坊",
+        "大自然",
+        "展覽",
+        "幼稚園"
+      ],
+      "dateText": "2027年1月2日 14:00–15:30（《自然調色盤》）；2027年1月3日 14:00–15:30（《微觀微生物》）；2027年1月6日 14:00–15:30（《「蜂」狂建築家》）；2027年1月9日 14:00–15:30（《種子大長征》）；2027年1月10日 14:00–15:30（《香港鯨豚的健康檢查》）；2027年1月13日 14:00–15:30（《「蝠」爾摩斯》）；2027年1月16日 14:00–15:30（《蝴蝶生命揭祕》）；2027年1月17日 14:00–15:30（《一目「鳥」然》）；2027年1月20日 14:00–15:30（《萌趣「蝸」居》）；2027年1月23日 14:00–15:30（《微觀微生物》）；2027年1月24日 14:00–15:30（《「蜂」狂建築家》）；2027年1月27日 14:00–15:30（《蝴蝶生命揭祕》）；2027年1月30日 14:00–15:30（《「蝠」爾摩斯》）；2027年1月31日 14:00–15:30（《翱翔天際：與麻鷹飛》）",
+      "location": "尖沙咀東部科學館道 2 號香港科學館地下生物多樣性展廳自然實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。憑常設展覽門票即可即場參與工作坊（優惠票 $10、標準票 $20；粵語進行，每日設 14:00 及 15:00 兩節，先到先得；適合幼稚園至小學兒童及家長）",
+      "costSummary": "$10–$20",
+      "summary": "科學館自然實驗室 2027 年 1 月多達 14 日精彩生態工作坊，焦點包括城大合辦「香港鯨豚的健康檢查」（1/10）、香港觀鳥會合辦「與麻鷹飛」（1/31）以及蝴蝶標本觀察、獨居蜂之家與蝸牛手作；逢星期三常設展免費、4 歲以下免常設展門票，室內全天候放電。",
+      "links": [
+        {
+          "label": "香港科學館《生物多樣性工作坊》官方時間表",
+          "url": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
+        }
+      ],
+      "sourceLabel": "香港科學館《生物多樣性工作坊》官方時間表",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-06",
+        "2027-01-09",
+        "2027-01-10",
+        "2027-01-13",
+        "2027-01-16",
+        "2027-01-17",
+        "2027-01-20",
+        "2027-01-23",
+        "2027-01-24",
+        "2027-01-27",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "14:00–15:30",
+      "imageUrl": "./official-photos/hkscm-biodiversity-jan-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://hk.science.museum/tc/web/scm/event/bg_workshop.html"
+    },
+    {
+      "id": "亞洲國際博覽館-awe-浪琴香港國際馬術盛典-2027-五星級障礙賽-雪特蘭小馬大賽-狗狗挑戰賽-兒童專區",
+      "title": "亞洲國際博覽館（AWE）：《浪琴香港國際馬術盛典 2027》（五星級障礙賽、雪特蘭小馬大賽、狗狗挑戰賽＆兒童專區）",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "2027年1月29日 17:15–22:00；2027年1月30日 13:00–15:50 及 18:00–21:45；2027年1月31日 12:00–15:40 及 17:30–21:30",
+      "location": "大嶼山赤鱲角航展道 1 號亞洲國際博覽館（港鐵機場快綫博覽館站直達，或由東涌站乘巴士 S1／X1 直達）",
+      "district": "東涌／大嶼山",
+      "region": "大嶼山",
+      "lat": 22.2893,
+      "lng": 113.9416,
+      "parking": "亞洲國際博覽館航天城大型公眾停車場（時租約 $24–$30；乘機場快綫直達場館最方便）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。3–17 歲優惠票快閃 8 折 $320 起（原價 $400–$800），成人票快閃 8 折 $600–$960（原價 $750–$1,200）；適合一家大小觀賞，3 歲以下幼童由成人抱坐不佔獨立座位可免票進場",
+      "costSummary": "$320–$1,200",
+      "summary": "香港年度五星級國際馬術盛事！雲集逾 30 國頂尖騎手角逐場地障礙賽，更設小朋友最愛的「雪特蘭小馬大賽」、狗狗障礙挑戰賽、音樂騎術表演及專設「兒童專區 Kids Zone」互動玩樂，全室內場館舒適觀賽。",
+      "links": [
+        {
+          "label": "浪琴香港國際馬術盛典 2027 官方網站",
+          "url": "https://www.hongkonghorseshow.com/TraditionalChinese/"
+        }
+      ],
+      "sourceLabel": "浪琴香港國際馬術盛典 2027 官方網站",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-01-29",
+        "2027-01-30",
+        "2027-01-31"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "17:15–22:00",
+      "imageUrl": "./official-photos/longines-hk-horse-show-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.hongkonghorseshow.com/TraditionalChinese/"
+    },
+    {
+      "id": "灣仔會展-hall-1-香港寵物節-2027-全港最大型公眾寵物博覽-毛孩與親子同樂",
+      "title": "灣仔會展（Hall 1）：《香港寵物節 2027》（全港最大型公眾寵物博覽・毛孩與親子同樂）",
+      "tags": [
+        "收費活動",
+        "展覽",
+        "市集",
+        "不限"
+      ],
+      "dateText": "2027年2月18日 12:00–21:00；2027年2月19日 12:00–21:00；2027年2月20日 12:00–21:00；2027年2月21日 12:00–20:00",
+      "location": "灣仔博覽道 1 號香港會議展覽中心 1 號展覽廳（港鐵會展站 B3 出口／灣仔站 A5 出口經天橋步行約 8 分鐘）",
+      "district": "灣仔／銅鑼灣",
+      "region": "港島",
+      "lat": 22.2783,
+      "lng": 114.1795,
+      "parking": "會展中心地庫停車場或鄰近中環廣場／鷹君中心停車場（大型展期車位緊張，建議乘港鐵會展站）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。門票 $30（身高 1 米以下小童、65 歲或以上長者、持傷殘人士證者及攜同寵物均免票進場；適合一家大小及愛寵家庭）",
+      "costSummary": "$30",
+      "summary": "被譽為「寵物界工展會」的全港最大型公眾寵物博覽，橫跨整個會展一號館逾千攤位，小朋友不但可以近距離認識各式可愛貓狗與小動物，現場更有寵物賽事、教育講座及多元毛孩用品與工作坊，全室內場地農曆新年假期必逛。",
+      "links": [
+        {
+          "label": "展覽集團《香港寵物節 2027》官方活動頁",
+          "url": "https://exhibitiongroup.com.hk/exhibitions/petshow2027?lang=zh_hk"
+        }
+      ],
+      "sourceLabel": "展覽集團《香港寵物節 2027》官方活動頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": false,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2027-02-18",
+        "2027-02-19",
+        "2027-02-20",
+        "2027-02-21"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "12:00–21:00",
+      "imageUrl": "./official-photos/hk-pet-festival-2027.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://exhibitiongroup.com.hk/exhibitions/petshow2027?lang=zh_hk"
+    },
+    {
+      "id": "啟德體育園-啟德零售館-2-epicland-歷奇王國-啟德館-2-萬呎室內歷奇遊樂場-from-klook",
+      "title": "啟德體育園（啟德零售館 2）：《EpicLand 歷奇王國（啟德館）》2 萬呎室內歷奇遊樂場〔from Klook〕",
+      "tags": [
+        "收費活動",
+        "Klook",
+        "商場活動",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年3月31日 11:00–20:00（每張門票包 2 小時遊玩時段，實際場次以 Klook 及官網預訂為準）",
+      "location": "啟德承啟道 38 號啟德體育園啟德零售館 2 號館 4 樓（港鐵啟德站 D 出口或宋皇臺站 D 出口步行約 10 分鐘）",
+      "district": "啟德／鑽石山",
+      "region": "九龍東",
+      "lat": 22.3316,
+      "lng": 114.1995,
+      "parking": "啟德體育園及啟德零售館停車場（設時租及商場電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動（from Klook）。額外成人陪同票 $98–$100，1–8 歲小童（包 1 位同行成人）或 9–17 歲門票 $258（包 2 小時遊玩；12 個月以下嬰兒由付費成人陪同免票；經 Klook 預訂，from Klook）",
+      "costSummary": "$98–$258",
+      "summary": "佔地高達 20,000 呎的 V 字型巨型室內歷奇王國！設冒險迷宮島、創意競技場、電力工廠挑戰區、空中樂園、彩虹大滑梯、攀石牆及大型波波池，大小朋友皆可落雨天全日放電（入場大小均須穿防滑襪，可自備或現場另購）。（from Klook）",
+      "links": [
+        {
+          "label": "Klook《EpicLand 歷奇王國（啟德館）》門票預訂頁（from Klook）",
+          "url": "https://www.klook.com/zh-HK/activity/144334-epicland-admission-ticket-kai-tak/"
+        }
+      ],
+      "sourceLabel": "Klook《EpicLand 歷奇王國（啟德館）》門票預訂頁（from Klook）",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-16",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:00",
+      "imageUrl": "./official-photos/epicland-kaitak-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.epiclandhk.com/zh-hk/"
+    },
+    {
+      "id": "荃灣-d-park-愉景新城-childlike-童心樂園-8-000-呎-18-大主題室內遊樂場-mr-互動體驗-水上漂流",
+      "title": "荃灣 D·PARK 愉景新城：《CHILDLIKE 童心樂園》8,000 呎 18 大主題室內遊樂場（MR 互動體驗＋水上漂流）",
+      "tags": [
+        "收費活動",
+        "商場活動",
+        "要報名／預約",
+        "不限"
+      ],
+      "dateText": "即日至2027年3月31日 11:00–20:30（設平日及週末 2 小時等預約時段，實際場次以官網預約為準）",
+      "location": "荃灣青山公路荃灣段 398 號愉景新城（D·PARK）L1 1029–1030 號舖（港鐵荃灣站 A3 出口經有蓋行人天橋步行約 8 分鐘）",
+      "district": "荃灣",
+      "region": "青衣／荃灣",
+      "lat": 22.3713,
+      "lng": 114.1135,
+      "parking": "D·PARK 愉景新城停車場（設時租及指定電子消費免費泊車優惠）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "收費活動。額外成人票 $50–$100；1 大 1 細 2 小時門票平日約 $210–$230、星期五至日及公眾假期約 $260–$280（適合 1–12 歲小朋友及家長，須穿防滑襪）",
+      "costSummary": "$50–$280",
+      "summary": "荃灣 D·PARK 佔地 8,000 呎的人氣室內親子放電王國，設 18 大主題遊樂區，包括全港獨有 MR 混合實境互動專區、小朋友最愛鴨仔水上小船漂流、大型波波池、沙池、跳彈床、迷宮及角色扮演舞台，全室內歎冷氣唔怕落雨。",
+      "links": [
+        {
+          "label": "CHILDLIKE 童心樂園官方價目及預約頁",
+          "url": "https://www.childlikekid.com.hk/tc/%E5%83%B9%E7%9B%AE%E8%A1%A8"
+        }
+      ],
+      "sourceLabel": "CHILDLIKE 童心樂園官方價目及預約頁",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": true,
+      "isFree": false,
+      "isPaid": true,
+      "needsBooking": true,
+      "isOutdoor": false,
+      "weatherSensitive": false,
+      "scheduleType": "ongoing",
+      "dates": [],
+      "ongoingRange": {
+        "start": "2026-12-16",
+        "end": "2027-03-31"
+      },
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "11:00–20:30",
+      "imageUrl": "./official-photos/childlike-dpark-2026.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://www.childlikekid.com.hk/tc/"
+    },
+    {
+      "id": "紅磡新海濱-尖沙咀海濱-2-000-架維港聖誕無人機光影展演-damoda",
+      "title": "紅磡新海濱／尖沙咀海濱：2,000 架維港聖誕無人機光影展演（DAMODA）",
+      "tags": [
+        "免費",
+        "戶外",
+        "不限"
+      ],
+      "dateText": "2026年12月17日 20:00–20:15（聖誕特別主題）；2026年12月23日 20:00–20:15（聖誕特別主題）；2026年12月30日 20:00–21:15（加碼 5,000 架無人機，20:00 及 21:00 共兩場）；2027年1月1日 20:00–21:15（加碼 5,000 架無人機，20:00 首場另加 200 架煙火特效無人機、21:00 第二場）",
+      "location": "紅磡紅鸞道紅磡新海濱長廊（起飛及觀賞區）及尖沙咀海濱花園（觀賞區）（港鐵紅磡站 C2／D1 出口步行約 10–12 分鐘、黃埔站 C2 出口步行約 8 分鐘，或尖東站 P1／J 出口直達尖沙咀海濱）",
+      "district": "尖沙咀／佐敦",
+      "region": "九龍西",
+      "lat": 22.2988,
+      "lng": 114.1722,
+      "parking": "紅磡海濱鄰近黃埔天地、置富都會或香港嘉里酒店時租停車場；尖沙咀海濱可泊 K11 MUSEA 或星光行停車場（演出時段海旁車位緊張，建議乘港鐵前往）",
+      "parkingLevel": "confirmed",
+      "parkingShort": "設商場／場地停車場",
+      "costAge": "免費於海濱長廊公眾觀賞，毋須門票或預約，適合 0–12 歲小朋友及一家大小",
+      "costSummary": "免費",
+      "summary": "紅磡新海濱大型維港無人機光影展演！12 月 30 日（中華文化瑰寶）及 2027 年 1 月 1 日元旦（紫氣東來・盛世迎新）更重磅加碼至 5,000 架無人機，每晚 20:00 及 21:00 連演兩場（元旦 20:00 首場特別加入 200 架煙火特效無人機），兩岸海濱視野開揚推 BB 車亦方便。12 月 26–27 日及 31 日除夕夜不設演出；戶外表演受天氣及空域管控影響，出發前請留意主辦方當日最新公佈。",
+      "links": [
+        {
+          "label": "紅磡新海濱 12 月無人機展演官方日曆",
+          "url": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
+        },
+        {
+          "label": "香港無人機表演時間表（Victoria Waters）",
+          "url": "https://victoriawaters.com/sc/blog/hong-kong-drone-show-schedule-2026"
+        },
+        {
+          "label": "DAMODA 香港官網",
+          "url": "https://www.damodahk.com/"
+        }
+      ],
+      "sourceLabel": "紅磡新海濱 12 月無人機展演官方日曆、香港無人機表演時間表（Victoria Waters）、DAMODA 香港官網",
+      "sourceFile": "新增-2026-12-16.md",
+      "isAlert": false,
+      "nearHome": false,
+      "isFree": true,
+      "isPaid": false,
+      "needsBooking": false,
+      "isOutdoor": true,
+      "weatherSensitive": false,
+      "scheduleType": "dated",
+      "dates": [
+        "2026-12-17",
+        "2026-12-23",
+        "2026-12-30",
+        "2027-01-01"
+      ],
+      "ongoingRange": null,
+      "specialDates": [],
+      "closedWeekdays": [],
+      "onlyWeekdays": null,
+      "needsConfirm": false,
+      "primaryTime": "20:00–20:15",
+      "imageUrl": "./official-photos/20261216-hunghom-drone-show.jpg",
+      "imageKind": "official",
+      "imageSourceUrl": "https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html"
     },
     {
       "id": "啟德郵輪碼頭-paws-at-the-pier-聖誕人寵嘉年華-渣打銀行呈獻-from-klook",

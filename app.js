@@ -3022,6 +3022,8 @@
       if (/音樂會|劇場|舞台劇|木偶|偶劇|故事|合唱/.test(hay)) aliasParts.push('音樂會 劇場 舞台劇 表演 故事');
       if (/恐龍|dinosaur|科學館|太空館|博物館/.test(hay)) aliasParts.push('恐龍 dinosaur 博物館 展覽');
       if (/動物|馬仔|羊|羊駝|龜|雀鳥|觀鳥|海洋|水族/.test(hay)) aliasParts.push('動物 親親動物 觀鳥 生態');
+      if (/無人機|drone/.test(hay)) aliasParts.push('無人機 無人 drone 光影 匯演 表演');
+      if (/煙花|煙火|firework/.test(hay)) aliasParts.push('煙花 煙火 firework 倒數 跨年');
       if (ev.isFree) aliasParts.push('免費 free 唔使錢');
       if (matchesOneFilter(ev, 'indoor') || /室內|商場|博物館|圖書館|展覽廳/.test(hay)) aliasParts.push('室內 落雨 落雨好去處 indoor');
       const fullHay = aliasParts.length ? `${hay} ${aliasParts.join(' ')}` : hay;
@@ -4695,6 +4697,63 @@
     return allLimited.length >= 4 ? allLimited : [...allLimited, ...sortPicksNearestFirst(ongoing).slice(0, Math.max(0, 8 - allLimited.length))];
   }
 
+  function pickDecideSearchEvents(filteredEvents, skipIds) {
+    const today = getTodayIso();
+    const seen = new Set(skipIds);
+    const limited = [];
+    const ongoing = [];
+    for (const ev of filteredEvents) {
+      if (ev.isAlert || seen.has(ev.id)) continue;
+      if (ev.scheduleType === 'dated') {
+        const upcoming = getUpcomingEventDates(ev, today).filter((d) => d !== today || !isSessionExpiredOnDate(ev, d, { today }));
+        const nextDate = upcoming[0];
+        if (!nextDate) continue;
+        seen.add(ev.id);
+        const endsToday = nextDate === today && getEventLastDate(ev) === today;
+        const wd = WEEKDAYS_ZH[parseIso(nextDate).getDay()].replace('星期', '週');
+        limited.push({
+          ev,
+          featureDate: nextDate,
+          featureNote: '',
+          stamp: endsToday ? '今日截止' : (nextDate === today ? `今日 ${formatShortDate(nextDate)}` : `${formatShortDate(nextDate)} ${wd}`),
+          tone: endsToday || nextDate === today ? 'is-urgent' : '',
+          isSpecialOnOngoing: false
+        });
+      } else if (ev.scheduleType === 'ongoing') {
+        if (state.kindFilter === 'limited') {
+          const sp = (ev.specialDates || [])
+            .filter((s) => s && s.date && s.date >= today && (s.date !== today || !isSessionExpiredOnDate(ev, s.date, { today, specialOnly: true })))
+            .sort((a, b) => a.date.localeCompare(b.date))[0];
+          if (!sp) continue;
+          seen.add(ev.id);
+          const wd = WEEKDAYS_ZH[parseIso(sp.date).getDay()].replace('星期', '週');
+          limited.push({
+            ev,
+            featureDate: sp.date,
+            featureNote: sp.note || '',
+            stamp: sp.date === today ? `今日 ${formatShortDate(sp.date)}` : `${formatShortDate(sp.date)} ${wd}`,
+            tone: sp.date === today ? 'is-urgent' : '',
+            isSpecialOnOngoing: true
+          });
+        } else if (ev.ongoingRange && ev.ongoingRange.end >= today) {
+          seen.add(ev.id);
+          const startDate = ev.ongoingRange.start && ev.ongoingRange.start > today ? ev.ongoingRange.start : today;
+          const endsToday = ev.ongoingRange.end === today;
+          ongoing.push({
+            ev,
+            key: ev.ongoingRange.end || '9999-12-31',
+            featureDate: startDate,
+            featureNote: '',
+            stamp: endsToday ? '今日截止' : `長駐｜至 ${formatShortDate(ev.ongoingRange.end)}`,
+            tone: endsToday ? 'is-urgent' : 'is-ongoing',
+            isSpecialOnOngoing: false
+          });
+        }
+      }
+    }
+    return [...sortPicksNearestFirst(limited), ...sortPicksNearestFirst(ongoing)];
+  }
+
   function renderDecideBlock(filteredEvents, skipIds) {
     const block = document.getElementById('decideShowcase');
     const rail = document.getElementById('decideRail');
@@ -4707,15 +4766,24 @@
     const today = getTodayIso();
     const days = getDecideDays();
     const customDate = state.dateFilter && /^\d{4}-\d{2}-\d{2}$/.test(state.dateFilter) ? state.dateFilter : '';
+    const searchQuery = (state.search || '').trim();
+    const isSearchAllDates = Boolean(searchQuery && !customDate);
     if (!customDate && (!state.decideDay || !days.includes(state.decideDay))) state.decideDay = days[0] || today;
     const activeDay = customDate || state.decideDay || days[0] || today;
     const baseFiltered = customDate ? getFilteredEventsIgnoringDate().filter((ev) => !state.hiddenIds.has(ev.id)) : filteredEvents;
-    const picks = pickDecideEvents(filteredEvents, skipIds);
+    const picks = isSearchAllDates
+      ? pickDecideSearchEvents(filteredEvents, skipIds)
+      : pickDecideEvents(filteredEvents, skipIds);
     block.hidden = false;
     const wdLabels = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
     const decideTitle = document.getElementById('decideTitle');
     if (decideTitle) {
-      if (customDate) {
+      if (isSearchAllDates) {
+        decideTitle.textContent = `搜尋「${searchQuery}」結果（${picks.length} 項）`;
+      } else if (customDate && searchQuery) {
+        const wd = wdLabels[parseIso(customDate).getDay()] || '';
+        decideTitle.textContent = `搜尋「${searchQuery}」・${formatShortDate(customDate)}（${wd}）`;
+      } else if (customDate) {
         const wd = wdLabels[parseIso(customDate).getDay()] || '';
         decideTitle.textContent = `${formatShortDate(customDate)}（${wd}）親子活動`;
       } else {
@@ -4724,7 +4792,11 @@
     }
     const decideEmptyText = document.getElementById('decideEmptyText');
     if (decideEmptyText) {
-      decideEmptyText.textContent = `呢個組合 ${formatShortDate(activeDay)} 未有活動，試下切換日子或放寬一個條件。`;
+      if (isSearchAllDates) {
+        decideEmptyText.textContent = `搵唔到「${searchQuery}」相關活動，試下換個關鍵字或清除篩選。`;
+      } else {
+        decideEmptyText.textContent = `呢個組合 ${formatShortDate(activeDay)} 未有活動，試下切換日子或放寬一個條件。`;
+      }
     }
     rail.innerHTML = picks.length ? buildFeaturedBannersHtml(filteredEvents, picks) : '';
     rail.hidden = !picks.length;
@@ -4732,22 +4804,33 @@
     if (empty) empty.hidden = Boolean(picks.length);
     const dates = document.getElementById('decideDates');
     if (dates) {
-      const quickHtml = days.map((iso) => {
-        const count = getDayBucket(iso, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
-        const active = activeDay === iso;
-        const isToday = iso === today;
-        const wd = wdLabels[parseIso(iso).getDay()] || '';
-        return `<button type="button" class="featured-wk-chip is-day-tag${active ? ' is-active' : ''}" data-decide-day="${iso}" aria-pressed="${active}">${isToday ? '<span class="wk-today-badge">今日</span>' : ''}<time datetime="${iso}">${formatShortDate(iso)}</time><span>${wd} ${count} 場</span></button>`;
-      }).join('');
-      const isCustomOutsideQuick = Boolean(customDate && !days.includes(customDate));
-      const customCount = isCustomOutsideQuick
-        ? getDayBucket(customDate, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length
-        : 0;
-      const customWd = isCustomOutsideQuick ? (wdLabels[parseIso(customDate).getDay()] || '') : '';
-      const calChipHtml = isCustomOutsideQuick
-        ? `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger is-active" data-open-mini-cal aria-label="打開日曆揀其他日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><time datetime="${customDate}">${formatShortDate(customDate)}</time><span>${customWd} ${customCount} 場</span></button><button type="button" class="wk-cal-clear" data-clear-date-filter aria-label="清除指定日子">×</button>`
-        : `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger" data-open-mini-cal aria-label="打開日曆揀日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><span>揀日子</span></button>`;
-      dates.innerHTML = `${quickHtml}${calChipHtml}`;
+      if (isSearchAllDates) {
+        const calChipHtml = `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger" data-open-mini-cal aria-label="打開日曆揀日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><span>揀日子</span></button>`;
+        dates.innerHTML = `<span class="featured-wk-chip is-day-tag is-active"><span>全部日子 ${picks.length} 場</span></span>${calChipHtml}`;
+      } else if (searchQuery && customDate) {
+        const customWd = wdLabels[parseIso(customDate).getDay()] || '';
+        const customCount = picks.length;
+        const allDatesBtn = `<button type="button" class="featured-wk-chip is-day-tag" data-clear-date-filter><span>全部日子</span></button>`;
+        const calChipHtml = `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger is-active" data-open-mini-cal aria-label="打開日曆揀其他日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><time datetime="${customDate}">${formatShortDate(customDate)}</time><span>${customWd} ${customCount} 場</span></button><button type="button" class="wk-cal-clear" data-clear-date-filter aria-label="清除指定日子">×</button>`;
+        dates.innerHTML = `${allDatesBtn}${calChipHtml}`;
+      } else {
+        const quickHtml = days.map((iso) => {
+          const count = getDayBucket(iso, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length;
+          const active = activeDay === iso;
+          const isToday = iso === today;
+          const wd = wdLabels[parseIso(iso).getDay()] || '';
+          return `<button type="button" class="featured-wk-chip is-day-tag${active ? ' is-active' : ''}" data-decide-day="${iso}" aria-pressed="${active}">${isToday ? '<span class="wk-today-badge">今日</span>' : ''}<time datetime="${iso}">${formatShortDate(iso)}</time><span>${wd} ${count} 場</span></button>`;
+        }).join('');
+        const isCustomOutsideQuick = Boolean(customDate && !days.includes(customDate));
+        const customCount = isCustomOutsideQuick
+          ? getDayBucket(customDate, baseFiltered).dated.filter((e) => !e.event.isAlert && !skipIds.has(e.event.id)).length
+          : 0;
+        const customWd = isCustomOutsideQuick ? (wdLabels[parseIso(customDate).getDay()] || '') : '';
+        const calChipHtml = isCustomOutsideQuick
+          ? `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger is-active" data-open-mini-cal aria-label="打開日曆揀其他日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><time datetime="${customDate}">${formatShortDate(customDate)}</time><span>${customWd} ${customCount} 場</span></button><button type="button" class="wk-cal-clear" data-clear-date-filter aria-label="清除指定日子">×</button>`
+          : `<button type="button" class="featured-wk-chip is-day-tag is-cal-trigger" data-open-mini-cal aria-label="打開日曆揀日子"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-calendar"></use></svg><span>揀日子</span></button>`;
+        dates.innerHTML = `${quickHtml}${calChipHtml}`;
+      }
     }
     const from = document.getElementById('districtSelect');
     const sel = document.getElementById('decideDistrict');
@@ -9946,9 +10029,12 @@
         state.district = 'all';
         state.ageStage = 'all';
         state.decideDay = '';
+        state.search = '';
         state.showOngoingInAgenda = null;
         const dateInp = document.getElementById('dateFilterInput');
         if (dateInp) dateInp.value = '';
+        const searchInp = document.getElementById('searchInput');
+        if (searchInp) searchInp.value = '';
         renderAll();
         return;
       }
