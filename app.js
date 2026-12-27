@@ -959,6 +959,12 @@
     } catch (_) {
       urlObj = new URL('https://gokids-hk.com/');
     }
+    if (landingSource && landingSource.source && !urlObj.searchParams.has('utm_source')) {
+      urlObj.searchParams.set('utm_source', landingSource.source);
+      if (landingSource.campaign && !urlObj.searchParams.has('utm_campaign')) {
+        urlObj.searchParams.set('utm_campaign', landingSource.campaign);
+      }
+    }
     for (const [k, v] of Object.entries(extraParams || {})) {
       if (v != null && v !== '') urlObj.searchParams.set(k, String(v));
     }
@@ -1388,6 +1394,7 @@
         return;
       }
       if (e.target.closest('[data-install-now]')) {
+        trackFunnel('install_popup_click', getInstallPlatformTag());
         runInstallPrompt('modal');
         return;
       }
@@ -7895,6 +7902,7 @@
     } else {
       state.savedIds.add(key);
       pendingSaveEdits.set(key, true);
+      trackFunnel('place_want', placeId);
       showToast('已加入「想去」，可喺「收藏／我的行程」排日子');
     }
     saveBookmarks();
@@ -7943,6 +7951,7 @@
     const next = { visited: true, visitedAt: cur?.visitedAt || getTodayIso(), rating: cur?.rating || 0 };
     state.placeVisits[placeId] = next;
     syncPlacePlanDone(placeId, true);
+    trackFunnel('place_stamp', placeId);
     if (!savePlaceVisits()) {
       showToast('儲存失敗（瀏覽器空間已滿），請清理空間再試');
     } else {
@@ -7958,6 +7967,7 @@
     const next = { visited: true, visitedAt: cur?.visitedAt || getTodayIso(), rating: val };
     state.placeVisits[placeId] = next;
     syncPlacePlanDone(placeId, true);
+    trackFunnel('place_rate', `${placeId}:${val}`);
     if (!savePlaceVisits()) {
       showToast('儲存失敗（瀏覽器空間已滿），請清理空間再試');
     } else {
