@@ -5333,17 +5333,21 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  min-height: 30px;
+  min-width: 34px;
+  min-height: 36px;
   padding: 0;
   border: 0;
   background: transparent;
   font-size: 18px;
   line-height: 1;
-  color: var(--border-strong);
+  color: #735f50;
   cursor: pointer;
   border-radius: 6px;
   transition: transform 0.12s ease, color 0.12s ease;
+}
+
+[data-theme="dark"] .place-inline-star {
+  color: #a99480;
 }
 
 .place-inline-star:hover,
@@ -5458,17 +5462,21 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 40px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   padding: 0;
   font-size: 21px;
   line-height: 1;
-  color: var(--border-strong);
+  color: #735f50;
   cursor: pointer;
   border-radius: 8px;
   transition: transform 0.12s ease, color 0.12s ease;
+}
+
+[data-theme="dark"] .place-rate-star {
+  color: #a99480;
 }
 
 .place-rate-star:hover,
@@ -5822,10 +5830,10 @@ a:hover {
   .place-mini-want-btn,
   .place-mini-stamp-btn,
   .place-inline-star {
-    min-height: 36px;
+    min-height: 44px;
   }
   .place-inline-star {
-    min-width: 36px;
+    min-width: 40px;
   }
 }
 
@@ -9669,3 +9677,202 @@ body.is-plan-dragging {
 .map-place-row .ev-kind-row > * { flex-shrink: 0; white-space: nowrap; }
 
 .map-place-row { content-visibility: auto; contain-intrinsic-size: auto 235px; }
+
+/* --- AI Asset Library Tactile Motion & Alignment Polish (60fps.design / header.design / Alignment Rules) --- */
+@keyframes gkViewReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gkBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gkDrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gkDrawerSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gkPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gkStampSealPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.gk-view-enter {
+  animation: gkViewReveal 240ms var(--ease) backwards;
+}
+
+.drawer-backdrop:not([hidden]),
+.modal-backdrop:not([hidden]) {
+  animation: gkBackdropIn 180ms ease-out backwards;
+}
+
+.detail-drawer:not([hidden]) {
+  animation: gkDrawerSlideIn 240ms var(--ease) backwards;
+}
+
+@media (max-width: 768px) {
+  .detail-drawer:not([hidden]) {
+    animation: gkDrawerSheetIn 240ms var(--ease) backwards;
+  }
+}
+
+.modal-backdrop:not([hidden]) .modal-panel {
+  animation: gkPopoverIn 200ms var(--ease) backwards;
+}
+
+.place-stamp-seal.is-pop {
+  animation: gkStampSealPop 380ms var(--ease) both;
+}
+
+.places-passport-fill,
+#passportFill {
+  transition: width 420ms var(--ease);
+}
+
+/* Tactile press feedback (60fps.design: 94-96% press scale, crisp release) */
+.btn,
+.chip,
+.date-pill,
+.place-mini-want-btn,
+.place-mini-stamp-btn,
+.place-want-btn,
+.place-stamp-btn,
+.place-sched-btn,
+.place-rate-star,
+.place-inline-star,
+.bottom-nav-btn,
+.places-jump-btn {
+  transition: transform 140ms var(--ease), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 180ms ease;
+}
+
+.btn:active,
+.chip:active,
+.date-pill:active,
+.place-mini-want-btn:active,
+.place-mini-stamp-btn:active,
+.place-want-btn:active,
+.place-stamp-btn:active,
+.place-sched-btn:active,
+.place-rate-star:active,
+.place-inline-star:active,
+.places-jump-btn:active {
+  transform: scale(0.96);
+}
+
+/* Pointer-only card lift so touch devices never get stuck in hover state */
+@media (hover: hover) {
+  .hcard,
+  .ev-card,
+  .map-place-row {
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 160ms ease;
+  }
+  .hcard:hover,
+  .ev-card:hover,
+  .map-place-row:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Alignment Rule #3 (concentric radii) & Rule #5 (shared card footer baseline) */
+.map-place-row .place-card-foot {
+  margin-top: auto;
+}
+.map-place-row .map-place-thumb {
+  border-radius: calc(var(--radius-md) - 4px);
+}
+.place-pop-photo-wrap .place-pop-photo {
+  transition: transform 240ms var(--ease);
+}
+@media (hover: hover) {
+  .place-pop-photo-wrap:hover .place-pop-photo {
+    transform: scale(1.03);
+  }
+}
+
+/* Interactive mascot affordance without idle pulsing */
+.brand-logo-img,
+.featured-mascot,
+.section-mascot,
+.map-head-mascot {
+  cursor: pointer;
+}
+
+/* Respect user reduced-motion preference completely */
+@media (prefers-reduced-motion: reduce) {
+  .gk-view-enter,
+  .drawer-backdrop:not([hidden]),
+  .modal-backdrop:not([hidden]),
+  .detail-drawer:not([hidden]),
+  .modal-backdrop:not([hidden]) .modal-panel,
+  .place-stamp-seal.is-pop {
+    animation: none !important;
+  }
+  .places-passport-fill,
+  #passportFill,
+  .btn,
+  .chip,
+  .date-pill,
+  .place-mini-want-btn,
+  .place-mini-stamp-btn,
+  .place-want-btn,
+  .place-stamp-btn,
+  .place-sched-btn,
+  .place-rate-star,
+  .place-inline-star,
+  .bottom-nav-btn,
+  .places-jump-btn,
+  .hcard,
+  .ev-card,
+  .map-place-row,
+  .place-pop-photo-wrap .place-pop-photo {
+    transition: none !important;
+    transform: none !important;
+  }
+}

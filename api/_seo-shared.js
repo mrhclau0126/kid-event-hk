@@ -28,7 +28,7 @@ function copyEsc(str) {
 }
 
 function safeJsonLd(obj) {
-  return JSON.stringify(obj, null, 2).replace(/<\/script/gi, '<\\/script');
+  return JSON.stringify(obj, null, 2).replace(/</g, '\\u003c');
 }
 
 function getTodayHkIso() {
@@ -544,6 +544,8 @@ const ALL_HUBS = [...TOPIC_HUBS, ...AREA_HUBS];
 function renderHubNav(currentPath, isEn) {
   const links = [
     { path: '/events', label: isEn ? 'All Events' : '全部活動' },
+    { path: '/places', label: isEn ? 'Parks & Places' : '常駐公園・好去處' },
+    { path: '/indoor-playrooms', label: isEn ? 'Free Indoor Playrooms' : '免費室內遊戲室' },
     ...ALL_HUBS.map((h) => ({ path: h.path, label: isEn ? h.navEn : h.navZh }))
   ];
   return `<nav class="hub-pills" aria-label="${isEn ? 'Browse by topic or region' : '按主題及地區瀏覽'}">
@@ -714,6 +716,7 @@ a:focus-visible, button:focus-visible {
   background: var(--surface-raised);
   color: var(--ink-2);
 }
+a.badge { min-height: 36px; padding: 6px 12px; }
 a.badge:hover { text-decoration: none; border-color: var(--border-strong); filter: brightness(0.96); }
 .badge-limited { background: var(--accent-soft); color: var(--accent); }
 .badge-ongoing { background: var(--slate-soft); color: var(--slate); }
@@ -794,6 +797,7 @@ h1 {
   line-height: 1.35;
   text-wrap: balance;
 }
+section[id], h2[id], h3[id] { scroll-margin-top: 84px; }
 .event-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -809,9 +813,10 @@ h1 {
   border-radius: var(--radius-md);
   color: var(--ink);
   text-decoration: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
 }
-.event-card:hover { border-color: var(--border-strong); text-decoration: none; }
-.event-card:active { transform: translateY(1px); }
+.event-card:hover { border-color: var(--border-strong); text-decoration: none; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(48, 35, 28, 0.08); }
+.event-card:active { transform: scale(0.985); }
 .event-card-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -937,19 +942,23 @@ h1 {
 }
 .seo-install-close {
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   background: transparent;
   color: var(--ink-3);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1;
   cursor: pointer;
 }
 @media (max-width: 640px) {
   .card { padding: var(--space-4); }
   .topbar-inner { flex-wrap: wrap; }
-  .site-footer { padding-bottom: 88px; }
+  .site-footer { padding-bottom: 96px; }
+  section[id], h2[id], h3[id] { scroll-margin-top: 164px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-card, .btn, .hub-pill, .nav-link { transition: none !important; transform: none !important; }
 }`;
 
 function renderInstallBar(isEn) {

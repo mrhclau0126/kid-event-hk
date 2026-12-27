@@ -23,6 +23,7 @@ const {
   renderInstallBar,
   SHARED_CSS
 } = require('./_seo-shared');
+const { getDistrictForEvent } = require('./_places-seo');
 
 function findEvent(rawId) {
   if (!rawId) return null;
@@ -249,14 +250,17 @@ module.exports = (req, res) => {
         : '長駐展覽';
 
   const areaSlug = getAreaSlugForEvent(rawEv);
+  const distHub = getDistrictForEvent(rawEv);
   const langSuffix = isEn ? '?lang=en' : '';
   const badgesHtml = [
     `<span class="badge ${rawEv.scheduleType === 'dated' ? 'badge-limited' : 'badge-ongoing'}">${esc(kindLabel)}</span>`,
     rawEv.isFree ? `<a class="badge badge-free" href="/free${langSuffix}">${isEn ? 'Free' : '免費'}</a>` : '',
     rawEv.district
-      ? areaSlug
-        ? `<a class="badge" href="/area/${areaSlug}${langSuffix}">${esc(rawEv.district)}</a>`
-        : `<span class="badge">${esc(rawEv.district)}</span>`
+      ? distHub
+        ? `<a class="badge" href="/district/${distHub.slug}${langSuffix}">${esc(rawEv.district)}</a>`
+        : areaSlug
+          ? `<a class="badge" href="/area/${areaSlug}${langSuffix}">${esc(rawEv.district)}</a>`
+          : `<span class="badge">${esc(rawEv.district)}</span>`
       : '',
     isEnded ? `<span class="badge">${isEn ? 'Ended (Archived)' : '已結束（歸檔）'}</span>` : ''
   ]
@@ -327,6 +331,7 @@ ${safeJsonLd(jsonLd)}
         </div>
       </a>
       <nav class="top-links" aria-label="${isEn ? 'Navigation' : '主要導覽'}">
+        <a class="nav-link" href="${isEn ? '/places?lang=en' : '/places'}">${isEn ? 'Parks & Places' : '常駐好去處'}</a>
         <a class="nav-link" href="${isEn ? '/events?lang=en' : '/events'}">${isEn ? 'All events' : '活動總覽'}</a>
         <a class="nav-link" href="${isEn ? `/event/${encodedId}` : `/event/${encodedId}?lang=en`}">${isEn ? '中文' : 'EN'}</a>
         <a class="nav-link nav-link-primary" href="${esc(appUrl)}">${isEn ? 'Open Calendar' : '打開互動月曆'}</a>
@@ -414,7 +419,7 @@ ${safeJsonLd(jsonLd)}
 
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Updated daily with Hong Kong family & kids events' : '每日更新香港親子活動、週末好去處、免費展覽及18區地圖'}</span>
-    <span class="footer-links"><a href="/">主頁月曆</a><a href="/events">全部活動目錄</a><a href="/?view=map">活動地圖</a></span>
+    <span class="footer-links"><a href="/">主頁月曆</a><a href="/places">常駐好去處</a><a href="/events">全部活動目錄</a><a href="/?view=map">活動地圖</a></span>
     <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
   </footer>
   ${renderInstallBar(isEn)}

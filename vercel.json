@@ -59,6 +59,38 @@
     {
       "source": "/area/:slug",
       "destination": "/api/hub-page?slug=:slug"
+    },
+    {
+      "source": "/district/:slug",
+      "destination": "/api/hub-page?mode=district&slug=:slug"
+    },
+    {
+      "source": "/places",
+      "destination": "/api/place-page?mode=index"
+    },
+    {
+      "source": "/place/:id",
+      "destination": "/api/place-page?mode=detail&id=:id"
+    },
+    {
+      "source": "/indoor-playrooms",
+      "destination": "/api/place-page?mode=hub&slug=indoor-playrooms"
+    },
+    {
+      "source": "/playgrounds",
+      "destination": "/api/place-page?mode=hub&slug=playgrounds"
+    },
+    {
+      "source": "/kite-spots",
+      "destination": "/api/place-page?mode=hub&slug=kite-spots"
+    },
+    {
+      "source": "/cycling",
+      "destination": "/api/place-page?mode=hub&slug=cycling"
+    },
+    {
+      "source": "/family-trails",
+      "destination": "/api/place-page?mode=hub&slug=family-trails"
     }
   ],
   "headers": [

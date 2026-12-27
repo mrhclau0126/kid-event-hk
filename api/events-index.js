@@ -116,6 +116,7 @@ ${safeJsonLd(jsonLd)}
         </div>
       </a>
       <nav class="top-links" aria-label="${isEn ? 'Navigation' : '主要導覽'}">
+        <a class="nav-link" href="${isEn ? '/places?lang=en' : '/places'}">${isEn ? 'Parks & Places' : '常駐好去處'}</a>
         <a class="nav-link" href="${isEn ? '/?view=map&lang=en' : '/?view=map'}">${isEn ? 'Map' : '活動地圖'}</a>
         <a class="nav-link" href="${isEn ? '/events' : '/events?lang=en'}">${isEn ? '中文' : 'EN'}</a>
         <a class="nav-link nav-link-primary" href="${isEn ? '/?lang=en' : '/'}">${isEn ? 'Interactive Calendar' : '打開互動月曆'}</a>
@@ -147,7 +148,7 @@ ${safeJsonLd(jsonLd)}
 
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Updated daily with Hong Kong family & kids events' : '每日更新全港最新香港親子活動、週末好去處、免費展覽及泊車資訊'}</span>
-    <span class="footer-links"><a href="/">主頁月曆</a><a href="/?view=weekends">週末精選</a><a href="/?view=map">活動地圖</a></span>
+    <span class="footer-links"><a href="/">主頁月曆</a><a href="/places">常駐好去處</a><a href="/indoor-playrooms">免費室內遊戲室</a><a href="/?view=weekends">週末精選</a><a href="/?view=map">活動地圖</a></span>
     <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
   </footer>
   ${renderInstallBar(isEn)}

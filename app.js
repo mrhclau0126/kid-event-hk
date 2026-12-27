@@ -657,6 +657,7 @@
         const items = [...box.querySelectorAll('button:not([hidden]):not(:disabled)')];
         const i = items.indexOf(document.activeElement);
         e.preventDefault();
+        e.stopPropagation();
         items[(i + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus();
       }
     });
@@ -919,9 +920,6 @@
       if (e.target === backdrop) closeTipModal();
     });
     document.getElementById('tipForm')?.addEventListener('submit', submitTip);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeTipModal();
-    });
   }
 
   // --- Install as app (home-screen PWA) ---
@@ -1406,9 +1404,6 @@
           showToast('網址：gokids-hk.com');
         }
       }
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeInstallModal();
     });
     // Arrived from the "open in Chrome" link or SEO install strip: open guide / prompt directly.
     let explicitInstallParam = false;
@@ -2289,6 +2284,23 @@
     if (district) state.district = district;
     const sharedEvent = params.get('event');
     if (sharedEvent) state.activeEventId = sharedEvent;
+    const sharedPlace = params.get('place');
+    if (sharedPlace) {
+      state.activePlaceId = sharedPlace.trim();
+      if (!view) state.view = 'places';
+    }
+    const placeCatParam = (params.get('cat') || '').trim().toLowerCase();
+    if (['park', 'mallpark', 'indoor', 'museum', 'nature', 'farm'].includes(placeCatParam)) {
+      state.placeCat = placeCatParam;
+    }
+    const placeTraitParam = (params.get('trait') || '').trim().toLowerCase();
+    const allowedPlaceTraits = new Set(['star5', 'new', 'large', 'quiet', 'wanted', 'visited', 'unvisited', 'free', 'parking', 'mtr', 'lawn', 'kite', 'cycling', 'watersand', 'slides', 'trail', 'indoor']);
+    if (placeTraitParam) {
+      for (const tr of placeTraitParam.split(/[+,\s]+/)) {
+        const clean = tr.trim();
+        if (allowedPlaceTraits.has(clean)) state.placeTraits.add(clean);
+      }
+    }
     // A post's own list (?list=th-1219-weekend4): the home page opens with exactly those events on top.
     const list = (params.get('list') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
     if (list) {
@@ -2323,6 +2335,11 @@
     if (state.district && state.district !== 'all') params.set('district', state.district);
     if (state.search.trim()) params.set('q', state.search.trim());
     if (state.activeEventId) params.set('event', state.activeEventId);
+    if (state.activePlaceId) params.set('place', state.activePlaceId);
+    if (state.view === 'places') {
+      if (state.placeCat && state.placeCat !== 'all') params.set('cat', state.placeCat);
+      if (state.placeTraits && state.placeTraits.size) params.set('trait', [...state.placeTraits].sort().join(','));
+    }
     if (state.listSlug) params.set('list', state.listSlug);
     if (state.pickCodes.length) params.set('pick', state.pickCodes.join('.'));
     const qs = params.toString();
@@ -3259,6 +3276,82 @@
     return true;
   }
 
+  // Micro-interaction motion helper (adapted from Lucide / 60fps.design / Emil Kowalski cues).
+  // Strictly action-triggered (never idle loops) and fully gated by prefers-reduced-motion.
+  function cssEsc(s) {
+    return (window.CSS && typeof CSS.escape === 'function') ? CSS.escape(String(s)) : String(s).replace(/["\\]/g, '\\$&');
+  }
+  function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function playUiMotion(el, kind) {
+    if (!el || typeof el.animate !== 'function' || prefersReducedMotion()) return;
+    const specs = {
+      heart: {
+        frames: [
+          { transform: 'scale(1)' },
+          { transform: 'scale(0.84)' },
+          { transform: 'scale(1.26)' },
+          { transform: 'scale(0.96)' },
+          { transform: 'scale(1)' }
+        ],
+        opts: { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      },
+      stamp: {
+        frames: [
+          { transform: 'scale(1.28) rotate(-11deg)' },
+          { transform: 'scale(0.92) rotate(-3deg)' },
+          { transform: 'scale(1.04) rotate(1deg)' },
+          { transform: 'scale(1) rotate(0deg)' }
+        ],
+        opts: { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      },
+      star: {
+        frames: [
+          { transform: 'scale(1.12) rotate(0deg)' },
+          { transform: 'scale(0.88) rotate(-12deg)' },
+          { transform: 'scale(1.30) rotate(22deg)' },
+          { transform: 'scale(1.12) rotate(0deg)' }
+        ],
+        opts: { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      },
+      bump: {
+        frames: [
+          { transform: 'scale(1)' },
+          { transform: 'scale(1.24)' },
+          { transform: 'scale(1)' }
+        ],
+        opts: { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      },
+      tab: {
+        frames: [
+          { transform: 'translateY(0) scale(1)' },
+          { transform: 'translateY(-4px) scale(1.1)' },
+          { transform: 'translateY(0) scale(1)' }
+        ],
+        opts: { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      },
+      mascot: {
+        frames: [
+          { transform: 'none' },
+          { transform: 'translateY(-6px) rotate(-7deg) scale(1.06)' },
+          { transform: 'translateY(-2px) rotate(6deg) scale(1.02)' },
+          { transform: 'none' }
+        ],
+        opts: { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      }
+    };
+    const spec = specs[kind];
+    if (!spec) return;
+    try {
+      el.animate(spec.frames, spec.opts);
+    } catch (_) {}
+  }
+  function triggerNavBadgeBump(viewName) {
+    if (prefersReducedMotion()) return;
+    document.querySelectorAll(`[data-view="${viewName}"] .nav-count, [data-view="${viewName}"] .bottom-nav-badge`).forEach((b) => playUiMotion(b, 'bump'));
+  }
+
   async function toggleSaved(eventId) {
     // A second tap while the first is still checking the login would cancel it out.
     if (savesInFlight.has(eventId)) return;
@@ -3281,6 +3374,10 @@
       }
       saveBookmarks();
       renderAll();
+      if (state.savedIds.has(eventId)) {
+        triggerNavBadgeBump('plan');
+        document.querySelectorAll(`[data-toggle-save="${cssEsc(eventId)}"] svg`).forEach((icon) => playUiMotion(icon, 'heart'));
+      }
       if (state.savedIds.has(eventId) && (IN_APP_NAME || isInAppBrowser())) {
         setTimeout(() => maybeShowInstallPopup('after_save'), 700);
       } else if (state.savedIds.has(eventId) && state.savedIds.size === 1) {
@@ -7480,11 +7577,17 @@
     }
 
     if (state.activePlaceId) {
-      const p = ((state.placesData && state.placesData.places) || []).find((x) => x.id === state.activePlaceId);
+      if (!state.placesData) {
+        backdrop.hidden = true;
+        drawer.hidden = true;
+        return;
+      }
+      const p = (state.placesData.places || []).find((x) => x.id === state.activePlaceId);
       if (!p) {
         state.activePlaceId = null;
         backdrop.hidden = true;
         drawer.hidden = true;
+        writeUrlState();
         return;
       }
       const meta = PLACE_CAT_META[p.category] || { label: '好去處', cls: 'place-park' };
@@ -8279,6 +8382,7 @@
     state.activePlaceId = placeId;
     if (!wasOpen) pushAppHistory('detail', { placeId });
     renderDetailDrawer();
+    writeUrlState();
   }
 
   function renderFixedPlaceList(places) {
@@ -8632,7 +8736,7 @@
     renderFixedPlaceMarkers();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(items.map((p) => [p.lat, p.lng]));
-    const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
+    const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 78], maxZoom: 12 };
     runPlacesProgrammaticMove(() => {
       if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
       else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
@@ -8652,7 +8756,7 @@
     renderFixedPlaceMarkers();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bounds = L.latLngBounds(cluster.items.map((p) => [p.lat, p.lng]));
-    const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15 };
+    const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 78], maxZoom: 15 };
     runPlacesProgrammaticMove(() => {
       if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
       else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
@@ -8671,7 +8775,7 @@
       if (placesMapView.L && placesMapView.map && items.length) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const bounds = placesMapView.L.latLngBounds(items.map((p) => [p.lat, p.lng]));
-        const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 52], maxZoom: 12 };
+        const fitOpts = { paddingTopLeft: [34, 68], paddingBottomRight: [34, 78], maxZoom: 12 };
         runPlacesProgrammaticMove(() => {
           if (reduce) placesMapView.map.fitBounds(bounds, fitOpts);
           else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.55 });
@@ -8732,7 +8836,9 @@
         revealPlacesMapBox();
         const bounds = placesMapView.L.latLngBounds([[lat, lng], ...showNear.map((r) => [r.p.lat, r.p.lng])]);
         runPlacesProgrammaticMove(() => {
-          placesMapView.map.flyToBounds(bounds, { paddingTopLeft: [36, 72], paddingBottomRight: [36, 48], maxZoom: 15, duration: 0.6 });
+          const fitOpts = { paddingTopLeft: [36, 72], paddingBottomRight: [36, 78], maxZoom: 15 };
+          if (prefersReducedMotion()) placesMapView.map.fitBounds(bounds, fitOpts);
+          else placesMapView.map.flyToBounds(bounds, { ...fitOpts, duration: 0.6 });
         });
         showToast(`已定位，附近有 ${showNear.length} 個公園／好去處`);
       },
@@ -9665,11 +9771,20 @@
         resetAllFilters({ quiet: true });
         // …and starts at the top, not at the previous page's scroll position.
         window.scrollTo({ top: 0, behavior: 'auto' });
+        const viewIdMap = { calendar: 'viewCalendar', plan: 'viewPlan', map: 'viewMap', places: 'viewPlaces' };
+        const entering = document.getElementById(viewIdMap[targetView]);
+        if (entering && !prefersReducedMotion()) {
+          entering.classList.remove('gk-view-enter');
+          void entering.offsetWidth;
+          entering.classList.add('gk-view-enter');
+          entering.addEventListener('animationend', () => entering.classList.remove('gk-view-enter'), { once: true });
+        }
+        document.querySelectorAll(`[data-view="${targetView}"] svg`).forEach((ico) => playUiMotion(ico, 'tab'));
         return;
       }
       renderAll();
       if (targetView === 'calendar') {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduce = prefersReducedMotion();
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
     }
@@ -9720,7 +9835,7 @@
         const cur = window.history.state;
         if (cur && cur.gokids && !cur.rootGuard) window.history.replaceState({ ...cur, layer: 'view', view: 'calendar' }, '');
         renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         return;
       }
 
@@ -9761,6 +9876,7 @@
         }
         if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
         renderPlacesView();
+        writeUrlState();
         return;
       }
 
@@ -9783,6 +9899,7 @@
         state.placeCat = state.placeCat === cat ? 'all' : cat;
         clearPlacesFocus();
         renderPlacesView();
+        writeUrlState();
         return;
       }
 
@@ -9791,6 +9908,7 @@
         state.placeCat = placeCatBtn.dataset.placeCat || 'all';
         clearPlacesFocus();
         renderPlacesView();
+        writeUrlState();
         return;
       }
 
@@ -9805,6 +9923,7 @@
         }
         if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
         renderPlacesView();
+        writeUrlState();
         return;
       }
 
@@ -9823,16 +9942,30 @@
         if (inp) inp.value = '';
         clearPlacesFocus();
         renderPlacesView();
+        writeUrlState();
         return;
+      }
+
+      const mascotHit = e.target.closest('.brand-logo-img, .featured-mascot, .section-mascot, .map-head-mascot, .empty-mascot');
+      if (mascotHit) {
+        playUiMotion(mascotHit, 'mascot');
       }
 
       const placeWantBtn = e.target.closest('[data-toggle-place-want]');
       if (placeWantBtn) {
         e.stopPropagation();
         const pid = placeWantBtn.dataset.togglePlaceWant;
-        togglePlaceWanted(pid);
+        const inDrawer = Boolean(placeWantBtn.closest('#detailDrawer'));
+        const added = togglePlaceWanted(pid);
         syncPlaceVisitInDrawer(pid, false);
         refreshPlaceMarks();
+        const sel = `[data-toggle-place-want="${cssEsc(pid)}"]`;
+        if (added) {
+          triggerNavBadgeBump('plan');
+          document.querySelectorAll(`${sel} svg`).forEach((icon) => playUiMotion(icon, 'heart'));
+        }
+        const scopeSel = inDrawer ? `#detailContent ${sel}` : (state.view === 'plan' ? `#viewPlan ${sel}` : `#placesMapList ${sel}`);
+        (document.querySelector(scopeSel) || document.querySelector(sel))?.focus({ preventScroll: true });
         return;
       }
 
@@ -9840,9 +9973,17 @@
       if (placeStampBtn && !e.target.closest('.leaflet-popup')) {
         e.stopPropagation();
         const pid = placeStampBtn.dataset.togglePlaceVisit;
+        const inDrawer = Boolean(placeStampBtn.closest('#detailDrawer'));
         const res = togglePlaceVisit(pid);
         syncPlaceVisitInDrawer(pid, Boolean(res));
         refreshPlaceMarks();
+        const sel = `[data-toggle-place-visit="${cssEsc(pid)}"]`;
+        if (res) {
+          document.querySelectorAll(sel).forEach((btn) => playUiMotion(btn, 'stamp'));
+          playUiMotion(document.getElementById('passportCount'), 'bump');
+        }
+        const scopeSel = inDrawer ? `#detailContent ${sel}` : (state.view === 'plan' ? `#viewPlan ${sel}` : `#placesMapList ${sel}`);
+        (document.querySelector(scopeSel) || document.querySelector(sel))?.focus({ preventScroll: true });
         return;
       }
 
@@ -9850,9 +9991,15 @@
       if (placeRateBtn && !e.target.closest('.leaflet-popup')) {
         e.stopPropagation();
         const pid = placeRateBtn.dataset.ratePlace;
-        setPlaceRating(pid, Number(placeRateBtn.dataset.rateVal));
+        const starVal = Number(placeRateBtn.dataset.rateVal);
+        const inDrawer = Boolean(placeRateBtn.closest('#detailDrawer'));
+        setPlaceRating(pid, starVal);
         syncPlaceVisitInDrawer(pid, false);
         refreshPlaceMarks();
+        const sel = `[data-rate-place="${cssEsc(pid)}"][data-rate-val="${starVal}"]`;
+        document.querySelectorAll(sel).forEach((btn) => playUiMotion(btn, 'star'));
+        const scopeSel = inDrawer ? `#detailContent ${sel}` : (state.view === 'plan' ? `#viewPlan ${sel}` : `#placesMapList ${sel}`);
+        (document.querySelector(scopeSel) || document.querySelector(sel))?.focus({ preventScroll: true });
         return;
       }
 
@@ -10791,6 +10938,7 @@
         state.activePlaceId = null;
         renderDetailDrawer();
         if (!opts.fromPop) popAppHistoryLayer('detail');
+        writeUrlState();
         return true;
       }
       const viewedMs = detailSession ? Date.now() - detailSession.openedAt : 0;
@@ -10954,18 +11102,31 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Tab' && (state.activeEventId || state.activePlaceId)) {
-        const drawer = document.getElementById('detailDrawer');
-        if (drawer && !drawer.hidden) {
-          const focusables = [...drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      if (e.key === 'Tab') {
+        const lb = document.getElementById('photoLightbox');
+        if (lb && !lb.hidden) {
+          const items = [...lb.querySelectorAll('button:not([hidden]):not(:disabled)')];
+          if (items.length) {
+            const idx = items.indexOf(document.activeElement);
+            e.preventDefault();
+            items[(idx + (e.shiftKey ? -1 : 1) + items.length) % items.length]?.focus();
+          }
+          return;
+        }
+        const openModals = [...document.querySelectorAll('.modal-backdrop:not([hidden]) .modal-panel')].filter((el) => el.offsetParent !== null);
+        const topDialog = openModals.length
+          ? openModals[openModals.length - 1]
+          : ((state.activeEventId || state.activePlaceId) ? document.getElementById('detailDrawer') : null);
+        if (topDialog && !topDialog.hidden) {
+          const focusables = [...topDialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
             .filter((el) => el.offsetParent !== null);
           if (focusables.length) {
             const first = focusables[0];
             const last = focusables[focusables.length - 1];
-            if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+            if (e.shiftKey && (document.activeElement === first || !topDialog.contains(document.activeElement))) {
               e.preventDefault();
               last.focus();
-            } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+            } else if (!e.shiftKey && (document.activeElement === last || !topDialog.contains(document.activeElement))) {
               e.preventDefault();
               first.focus();
             }
@@ -10981,13 +11142,16 @@
       if (e.key === 'Escape') {
         if (closeMiniCal()) return;
         if (closeLightbox()) return;
+        if (closeInstallModal()) return;
+        if (closeTipModal()) return;
+        if (authBackdrop && !authBackdrop.hidden) { closeAuthModal(); return; }
+        if (closeScheduleModal()) return;
+        if (addBackdrop && !addBackdrop.hidden) { closeAddEventModal(); return; }
         if (state.activeEventId || state.activePlaceId) {
           closeDetail();
           return;
         }
         if (closeDaySheet()) return;
-        if (authBackdrop && !authBackdrop.hidden) closeAuthModal();
-        if (addBackdrop && !addBackdrop.hidden) closeAddEventModal();
       }
     });
   }
@@ -11010,11 +11174,26 @@
       initAppHistoryGuard();
     }
     const startupTasks = [pullDatasetFromSupabase(), initAuthSession(), pullFavoriteCountsFromSupabase(), loadPostList(), loadEventGuides()];
-    if (Array.from(state.savedIds).some(isPlacePlanId) || state.plans.some((p) => isPlacePlanId(p.eventId))) {
-      startupTasks.push(loadFixedPlaces());
+    const needsPlacesEarly = state.view === 'places' || Boolean(state.activePlaceId) || Array.from(state.savedIds).some(isPlacePlanId) || state.plans.some((p) => isPlacePlanId(p.eventId));
+    if (needsPlacesEarly) {
+      startupTasks.push(
+        loadFixedPlaces().then((d) => {
+          if (d && state.activePlaceId) renderDetailDrawer();
+          return d;
+        })
+      );
     }
     await Promise.all(startupTasks);
     if (state.view === 'plan') renderPlanView();
+    if (state.view === 'places') renderPlacesView();
+    if (state.activePlaceId) {
+      const contentEl = document.getElementById('detailContent');
+      if (contentEl && contentEl.dataset.placeId === state.activePlaceId) {
+        syncPlaceVisitInDrawer(state.activePlaceId, false);
+      } else {
+        renderDetailDrawer();
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -61,6 +61,10 @@ function eventUrl(id) {
   return `${SITE}/event/${encodeURIComponent(id)}`;
 }
 
+function placeUrl(id) {
+  return `${SITE}/place/${encodeURIComponent(id)}`;
+}
+
 const HUB_PATHS = [
   '/weekend',
   '/christmas',
@@ -78,32 +82,88 @@ const HUB_PATHS = [
   '/area/nt-east'
 ];
 
-function buildSitemap(events, today) {
+const PLACE_HUB_PATHS = [
+  '/places',
+  '/indoor-playrooms',
+  '/playgrounds',
+  '/kite-spots',
+  '/cycling',
+  '/family-trails'
+];
+
+const DISTRICT_SLUGS = [
+  'central-western',
+  'wan-chai',
+  'eastern',
+  'southern',
+  'yau-tsim-mong',
+  'sham-shui-po',
+  'kowloon-city',
+  'wong-tai-sin',
+  'kwun-tong',
+  'kwai-tsing',
+  'tsuen-wan',
+  'tuen-mun',
+  'yuen-long',
+  'north',
+  'tai-po',
+  'sha-tin',
+  'sai-kung',
+  'islands'
+];
+
+function buildSitemap(events, places, today) {
   const urls = [
     { loc: `${SITE}/`, lastmod: today, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE}/events`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    ...PLACE_HUB_PATHS.map((p) => ({
+      loc: `${SITE}${p}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.9'
+    })),
     ...HUB_PATHS.map((p) => ({
       loc: `${SITE}${p}`,
       lastmod: today,
       changefreq: 'daily',
       priority: '0.9'
     })),
+    ...DISTRICT_SLUGS.map((slug) => ({
+      loc: `${SITE}/district/${slug}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: '0.85'
+    })),
     { loc: `${SITE}/?lang=en`, lastmod: today, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE}/about`, lastmod: today, changefreq: 'monthly', priority: '0.6' }
   ];
 
+  // Evergreen permanent places (parks, free indoor playrooms, farms, trails)
+  const seenPlaces = new Set();
+  for (const p of places) {
+    if (!p || !p.id || seenPlaces.has(p.id)) continue;
+    seenPlaces.add(p.id);
+    urls.push({
+      loc: placeUrl(p.id),
+      lastmod: today,
+      changefreq: 'monthly',
+      priority: p.starTier === 5 ? '0.85' : '0.8'
+    });
+  }
+
+  // Only include active/upcoming events in sitemap.xml so crawl budget focuses on live pages.
+  // Expired /event/:id URLs remain live (200 archived) for existing links but are pruned from sitemap.
   const seen = new Set();
   for (const ev of events) {
     if (!ev || !ev.id || seen.has(ev.id)) continue;
     seen.add(ev.id);
     const endIso = getEventEndIso(ev);
-    const active = endIso >= today;
-    const priority = !active ? '0.4' : ev.scheduleType === 'dated' ? '0.8' : '0.7';
-    const changefreq = !active ? 'monthly' : 'weekly';
+    if (endIso < today) continue;
+    const priority = ev.scheduleType === 'dated' ? '0.8' : '0.7';
     urls.push({
       loc: eventUrl(ev.id),
       lastmod: today,
-      changefreq,
+      changefreq: 'weekly',
       priority
     });
   }
@@ -227,12 +287,12 @@ function buildHomepageJsonLd(events, today) {
     ]
   };
 
-  // Prevent </script> injection inside JSON-LD
-  const safeJson = JSON.stringify(graph, null, 2).replace(/<\/script/gi, '<\\/script');
+  // Prevent </script> or <!-- injection inside JSON-LD
+  const safeJson = JSON.stringify(graph, null, 2).replace(/</g, '\\u003c');
   return `<script type="application/ld+json">\n${safeJson}\n  </script>`;
 }
 
-function buildNoscriptList(events, today) {
+function buildNoscriptList(events, places, today) {
   const active = events
     .filter((ev) => ev && ev.id && getEventEndIso(ev) >= today)
     .slice(0, 80);
@@ -246,12 +306,23 @@ function buildNoscriptList(events, today) {
     })
     .join('\n');
 
+  const topPlaces = (Array.isArray(places) ? places : [])
+    .filter((p) => p && p.id)
+    .slice(0, 40)
+    .map((p) => `      <li><a href="/place/${encodeURIComponent(p.id)}">${htmlEsc(p.name)}</a>${p.district ? `（${htmlEsc(p.district)}）` : ''}</li>`)
+    .join('\n');
+
   return (
     `<noscript>\n` +
     `    <section class="noscript-directory" style="max-width:860px;margin:24px auto;padding:16px;font-family:sans-serif;line-height:1.6;">\n` +
     `      <h2>GO KIDS HK｜香港親子活動目錄（最新 ${active.length} 項）</h2>\n` +
-    `      <p>每日更新香港親子活動、週末好去處、免費商場活動、工作坊、市集及展覽。<a href="/events">瀏覽完整活動目錄頁</a></p>\n` +
+    `      <p>每日更新香港親子活動、週末好去處、免費商場活動、工作坊、市集及展覽。<a href="/events">瀏覽完整活動目錄頁</a>｜<a href="/places">瀏覽全港 ${places.length} 個常駐公園及免費室內遊戲室</a></p>\n` +
     `      <ul>\n${items}\n      </ul>\n` +
+    (topPlaces
+      ? `      <h3>全港常駐公園及免費室內遊戲室精選</h3>\n` +
+        `      <p><a href="/indoor-playrooms">免費室內遊戲室</a>｜<a href="/playgrounds">大型遊樂場</a>｜<a href="/kite-spots">放風箏大草地</a>｜<a href="/cycling">親子單車徑</a>｜<a href="/family-trails">親子郊遊徑</a></p>\n` +
+        `      <ul>\n${topPlaces}\n      </ul>\n`
+      : '') +
     `    </section>\n` +
     `  </noscript>`
   );
@@ -268,10 +339,17 @@ export function runSeoBuild() {
   const dataPath = path.join(__dirname, 'events-data.json');
   const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const events = Array.isArray(data.events) ? data.events : [];
+  let places = [];
+  try {
+    const pData = JSON.parse(fs.readFileSync(path.join(__dirname, 'places-data.json'), 'utf8'));
+    places = Array.isArray(pData.places) ? pData.places : [];
+  } catch (_) {
+    places = [];
+  }
   const today = getTodayHkIso();
 
   // 1. Write sitemap.xml
-  const sitemapXml = buildSitemap(events, today);
+  const sitemapXml = buildSitemap(events, places, today);
   fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemapXml, 'utf8');
 
   // 2. Update index.html markers if present
@@ -294,7 +372,7 @@ export function runSeoBuild() {
     html,
     '<!-- SEO-NOSCRIPT-START -->',
     '<!-- SEO-NOSCRIPT-END -->',
-    buildNoscriptList(events, today)
+    buildNoscriptList(events, places, today)
   );
   if (updatedNoscript !== null) {
     html = updatedNoscript;
@@ -307,7 +385,7 @@ export function runSeoBuild() {
 
   const activeCount = events.filter((ev) => ev && ev.id && getEventEndIso(ev) >= today).length;
   const totalUrls = (sitemapXml.match(/<loc>/g) || []).length;
-  console.log(`SEO built: sitemap.xml (${totalUrls} URLs, ${activeCount} active events) + index.html structured data.`);
+  console.log(`SEO built: sitemap.xml (${totalUrls} URLs: ${activeCount} active events + ${places.length} permanent places + 18 districts + hubs) + index.html structured data.`);
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
