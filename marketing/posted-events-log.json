@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T16:40:00+08:00",
+  "updatedAt": "2026-12-27T16:30:00+08:00",
   "note": "Tracks event titles/photos already featured in GO KIDS HK daily & weekend social posts so daily auto-posting never repeats.",
   "batches": [
     {
@@ -375,6 +375,24 @@
         "official-photos/hkcmt-broadway-express-2026.jpg",
         "official-photos/noahsark-jobparty-2026.jpg",
         "official-photos/megabox-kids-kids-playhouse-2026.jpg"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "theme": "新年假期 12/28–1/3：8 個親子節目（3 個免費；獨木舟同憤怒鳥3 係 12/31，綠色力量環島行 12/31 截止報名）｜FB Reel dec28-newyear-week-new-finds 18:00；Threads 由一日 5 轉流程出，IG 已停用 Buffer",
+      "channels": [
+        "facebook"
+      ],
+      "scheduledTime": "2026-12-27T18:00:00+08:00",
+      "images": [
+        "official-photos/windsor-bucketman-xmas-2026.jpg",
+        "official-photos/hkmoa-live-hk-art-2026.jpg",
+        "official-photos/gopark-mangrove-kayak-2026.jpg",
+        "official-photos/20261201-movie-angrybirds3.jpg",
+        "official-photos/20261201-greenpower-hike.jpg",
+        "official-photos/20261130-hkbpe-60th-a.jpg",
+        "official-photos/hkfa-start-the-year-camp-2027.jpg",
+        "official-photos/st-johns-ny-thanksgiving-2027.jpg"
       ]
     }
   ]
