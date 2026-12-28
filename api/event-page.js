@@ -14,6 +14,9 @@ const {
   getEventStartIso,
   parseEventTimes,
   deriveOrganizer,
+  getOfficialEventLinks,
+  getEventAgeInfo,
+  isIndoorEvent,
   resolveImageUrl,
   localizeEvent,
   parseOfferPrice,
@@ -94,6 +97,9 @@ module.exports = (req, res) => {
 
   const offer = parseOfferPrice(rawEv.costSummary, rawEv.isFree, rawEv.isPaid);
   const { startTime, endTime } = parseEventTimes(rawEv);
+  const officialLinks = getOfficialEventLinks(rawEv, isEn);
+  const ageInfo = getEventAgeInfo(rawEv, isEn);
+  const indoor = isIndoorEvent(rawEv);
   const eventSchema = {
     '@type': 'Event',
     name: ev.title,
@@ -106,6 +112,13 @@ module.exports = (req, res) => {
     inLanguage: isEn ? 'en-HK' : 'zh-HK',
     image: [ogImage],
     isAccessibleForFree: Boolean(rawEv.isFree && !rawEv.isPaid),
+    typicalAgeRange: ageInfo.typicalAgeRange,
+    audience: {
+      '@type': 'PeopleAudience',
+      audienceType: isEn ? 'Families and children' : '親子及兒童',
+      ...(ageInfo.minAge !== undefined ? { suggestedMinAge: ageInfo.minAge } : {}),
+      ...(ageInfo.maxAge !== undefined ? { suggestedMaxAge: ageInfo.maxAge } : {})
+    },
     organizer: deriveOrganizer(rawEv),
     location: {
       '@type': 'Place',
@@ -131,7 +144,7 @@ module.exports = (req, res) => {
           offers: {
             '@type': 'Offer',
             ...offer,
-            url: (rawEv.links && rawEv.links[0] && rawEv.links[0].url) || canonicalUrl,
+            url: (officialLinks[0] && officialLinks[0].url) || canonicalUrl,
             availability: isEnded ? 'https://schema.org/Discontinued' : 'https://schema.org/InStock'
           }
         }
@@ -255,6 +268,8 @@ module.exports = (req, res) => {
   const badgesHtml = [
     `<span class="badge ${rawEv.scheduleType === 'dated' ? 'badge-limited' : 'badge-ongoing'}">${esc(kindLabel)}</span>`,
     rawEv.isFree ? `<a class="badge badge-free" href="/free${langSuffix}">${isEn ? 'Free' : '免費'}</a>` : '',
+    indoor ? `<a class="badge" href="/indoor${langSuffix}">${isEn ? 'Indoor' : '室內'}</a>` : '',
+    `<span class="badge">${esc(ageInfo.label)}</span>`,
     rawEv.district
       ? distHub
         ? `<a class="badge" href="/district/${distHub.slug}${langSuffix}">${esc(rawEv.district)}</a>`
@@ -267,8 +282,7 @@ module.exports = (req, res) => {
     .filter(Boolean)
     .join('');
 
-  const linksHtml = (rawEv.links || [])
-    .filter((l) => l && /^https?:\/\//i.test(l.url || ''))
+  const linksHtml = officialLinks
     .map(
       (l) =>
         `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label || l.url)}</a></li>`
@@ -293,7 +307,7 @@ module.exports = (req, res) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(metaDesc)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="${isEnded ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
   <link rel="canonical" href="${esc(isEn ? enUrl : canonicalUrl)}">
   <link rel="alternate" hreflang="zh-HK" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="en-HK" href="${esc(enUrl)}">
@@ -428,6 +442,9 @@ ${safeJsonLd(jsonLd)}
 
   res.status(200);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  if (isEnded) {
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
+  }
   res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
   res.send(html);
 };

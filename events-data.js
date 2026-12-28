@@ -139,7 +139,7 @@ window.__KID_EVENTS_DATA__ = {
         "count": 74
       }
     ],
-    "syncedAt": "2026-12-28T11:00:17.262Z"
+    "syncedAt": "2026-12-28T15:46:58.212Z"
   },
   "events": [
     {
@@ -1096,8 +1096,7 @@ window.__KID_EVENTS_DATA__ = {
         "2026-11-27",
         "2026-11-28",
         "2026-11-29",
-        "2026-11-30",
-        "2026-12-30"
+        "2026-11-30"
       ],
       "ongoingRange": null,
       "specialDates": [],

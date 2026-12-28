@@ -265,10 +265,14 @@
       const hasMonth = Boolean(m[2]);
       const y = m[1] ? Number(m[1]) : (hasMonth ? inferYear(Number(m[2]), baseYear, baseMonth) : lastYear);
       const mo = hasMonth ? Number(m[2]) : lastMonth;
-      if (!hasMonth && !/月/.test(remainder.slice(Math.max(0, m.index - 25), m.index + raw.length))) {
-        // Guard against stray numbers followed by 日 (e.g., "第3日" or "3日內") unless preceded by a month context
-        const prevSlice = remainder.slice(Math.max(0, m.index - 20), m.index);
-        if (!/(?:及|和|、|，|,|日|月)/.test(prevSlice)) continue;
+      if (!hasMonth) {
+        // Require an explicit month earlier in the same clause so bare day numbers after a semicolon never inherit baseMonth
+        if (!/\d{1,2}月/.test(cleaned.slice(0, m.index))) continue;
+        if (!/月/.test(remainder.slice(Math.max(0, m.index - 25), m.index + raw.length))) {
+          // Guard against stray numbers followed by 日 (e.g., "第3日" or "3日內") unless preceded by a month context
+          const prevSlice = remainder.slice(Math.max(0, m.index - 20), m.index);
+          if (!/(?:及|和|、|，|,|日|月)/.test(prevSlice)) continue;
+        }
       }
       lastYear = y;
       lastMonth = mo;

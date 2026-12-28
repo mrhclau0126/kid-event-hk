@@ -146,23 +146,38 @@ function run() {
   );
 
   // Write ultra-compact deduplication index (~2KB) so AI bots never need to read the 48KB full markdown
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const activeLines = merged.events
-    .filter((ev) => {
-      const endDate =
-        (ev.ongoingRange && ev.ongoingRange.end) ||
-        (ev.dates && ev.dates.length ? ev.dates[ev.dates.length - 1] : '2099-12-31');
-      return endDate >= todayIso;
-    })
-    .map((ev) => {
-      const span =
-        ev.ongoingRange
-          ? `長駐至 ${ev.ongoingRange.end}`
-          : ev.dates && ev.dates.length
-            ? `限定 ${ev.dates.join(',')}`
-            : '待定';
-      return `- ${ev.title} | ${span} | ${ev.district || ''}`;
-    });
+  const todayIso = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const seoShared = require('./api/_seo-shared.js');
+  const { getEventAgeInfo, getOfficialEventLinks, isIndoorEvent } = seoShared;
+
+  let placesList = [];
+  const placesPath = path.join(__dirname, 'places-data.json');
+  if (fs.existsSync(placesPath)) {
+    try {
+      const pJson = JSON.parse(fs.readFileSync(placesPath, 'utf8'));
+      placesList = Array.isArray(pJson.places) ? pJson.places : [];
+    } catch (_) {
+      placesList = [];
+    }
+  }
+  const freeIndoorPlacesCount = placesList.filter((p) => p && p.isFree && p.isIndoor).length;
+
+  const activeEvents = merged.events.filter((ev) => {
+    const endDate =
+      (ev.ongoingRange && ev.ongoingRange.end) ||
+      (ev.dates && ev.dates.length ? ev.dates[ev.dates.length - 1] : '2099-12-31');
+    return endDate >= todayIso;
+  });
+
+  const activeLines = activeEvents.map((ev) => {
+    const span =
+      ev.ongoingRange
+        ? `長駐至 ${ev.ongoingRange.end}`
+        : ev.dates && ev.dates.length
+          ? `限定 ${ev.dates.join(',')}`
+          : '待定';
+    return `- ${ev.title} | ${span} | ${ev.district || ''}`;
+  });
 
   const indexContent = [
     `# 已知活動索引（自動生成，請 Bot 跳過以下已收錄項目以節省 Token）`,
@@ -171,31 +186,126 @@ function run() {
   ].join('\n') + '\n';
   fs.writeFileSync(indexPath, indexContent, 'utf8');
 
-  // Write llms-full.txt for AI search engines (ChatGPT, Perplexity, Google AI, Claude)
-  const activeEvents = merged.events.filter((ev) => {
-    const endDate =
-      (ev.ongoingRange && ev.ongoingRange.end) ||
-      (ev.dates && ev.dates.length ? ev.dates[ev.dates.length - 1] : '2099-12-31');
-    return endDate >= todayIso;
-  });
-  const llmsFullLines = [
-    '# GO KIDS HK — Complete Active Hong Kong Family & Kids Events Index',
+  // Write llms.txt summary index (synced with live event & permanent place counts)
+  const llmsSummary = [
+    '# GO KIDS HK (GO KIDS Hong Kong)',
     '',
-    `> Updated: ${merged.meta.syncedAt} | Active events: ${activeEvents.length} (Total indexed: ${merged.events.length})`,
+    '> Plan less, be there more. 輕鬆計劃，把時間留給孩子。 GO KIDS HK (gokids-hk.com) is a free, daily-updated Hong Kong family and kids events directory, weekend guide, and permanent parks & free indoor playrooms map, operated by Hong Kong Misting Limited. GO KIDS HK 係每日更新嘅香港親子活動目錄、週末好去處及全港常駐公園／免費遊戲室地圖，由香港霧業有限公司營運。',
+    '',
+    `It currently indexes ${activeEvents.length} active Hong Kong kids & family events (${merged.events.length} total incl. ended archive, which is marked noindex) plus ${placesList.length} permanent year-round family places (incl. ${freeIndoorPlacesCount} free indoor playrooms & rainy-day spaces), each verified against official sources with dates, age suitability, fees, MTR exits, and nearby parking. It is an independent online directory, not related to similarly named children's sports classes, education centres or playgroups in Hong Kong.`,
+    '',
+    '## Full machine-readable index',
+    '',
+    '- [Full active events & permanent places catalogue (llms-full.txt)](https://gokids-hk.com/llms-full.txt): structured index of all active Hong Kong family events (with dates, age suitability, indoor/outdoor, fees, districts, parking, and official source URLs) plus a separate section for permanent year-round parks and free indoor playrooms.',
+    '',
+    '## Key pages',
+    '',
+    '- [Home: interactive calendar and map](https://gokids-hk.com/): filter current Hong Kong family events by date, free, indoor, age, and district',
+    '- [All active events](https://gokids-hk.com/events): full crawlable active events directory',
+    '- [All permanent parks & free indoor playrooms](https://gokids-hk.com/places): 18-district year-round fixed venues (strictly separated from temporary events)',
+    '- [About](https://gokids-hk.com/about): who we are, in English and Chinese',
+    '',
+    '## Event topics',
+    '',
+    '- [This weekend](https://gokids-hk.com/weekend)',
+    '- [New Year 2027 & January family events](https://gokids-hk.com/new-year)',
+    '- [Christmas 2026 family events](https://gokids-hk.com/christmas)',
+    '- [Free events](https://gokids-hk.com/free)',
+    '- [Indoor and rainy day events](https://gokids-hk.com/indoor)',
+    '- [Outdoor events](https://gokids-hk.com/outdoor)',
+    '- [Workshops](https://gokids-hk.com/workshops)',
+    '- [Markets](https://gokids-hk.com/markets)',
+    '- [Meet-and-greets](https://gokids-hk.com/meetups)',
+    '- [Culture and museums](https://gokids-hk.com/culture)',
+    '',
+    '## Permanent places & play themes (year-round)',
+    '',
+    '- [Free indoor playrooms (LCSD & rainy-day venues)](https://gokids-hk.com/indoor-playrooms)',
+    '- [Large playgrounds & inclusive parks](https://gokids-hk.com/playgrounds)',
+    '- [Kite-flying spots & picnic lawns](https://gokids-hk.com/kite-spots)',
+    '- [Family cycling tracks](https://gokids-hk.com/cycling)',
+    '- [Easy 1-star family hiking trails](https://gokids-hk.com/family-trails)',
+    '',
+    '## Regions & 18 districts',
+    '',
+    '- [Hong Kong Island](https://gokids-hk.com/area/hk-island): [Central & Western](https://gokids-hk.com/district/central-western), [Wan Chai](https://gokids-hk.com/district/wan-chai), [Eastern](https://gokids-hk.com/district/eastern), [Southern](https://gokids-hk.com/district/southern)',
+    '- [Kowloon](https://gokids-hk.com/area/kowloon): [Yau Tsim Mong](https://gokids-hk.com/district/yau-tsim-mong), [Sham Shui Po](https://gokids-hk.com/district/sham-shui-po), [Kowloon City](https://gokids-hk.com/district/kowloon-city), [Wong Tai Sin](https://gokids-hk.com/district/wong-tai-sin), [Kwun Tong](https://gokids-hk.com/district/kwun-tong)',
+    '- [New Territories West & Islands](https://gokids-hk.com/area/nt-west): [Kwai Tsing](https://gokids-hk.com/district/kwai-tsing), [Tsuen Wan](https://gokids-hk.com/district/tsuen-wan), [Tuen Mun](https://gokids-hk.com/district/tuen-mun), [Yuen Long](https://gokids-hk.com/district/yuen-long), [Islands](https://gokids-hk.com/district/islands)',
+    '- [New Territories East](https://gokids-hk.com/area/nt-east): [North](https://gokids-hk.com/district/north), [Tai Po](https://gokids-hk.com/district/tai-po), [Sha Tin](https://gokids-hk.com/district/sha-tin), [Sai Kung](https://gokids-hk.com/district/sai-kung)',
+    '',
+    '## Official channels',
+    '',
+    '- Website: https://gokids-hk.com',
+    '- Facebook: https://www.facebook.com/hkgokids',
+    '- Instagram: https://www.instagram.com/hkgokids/ (@hkgokids)',
+    '- Threads: https://www.threads.com/@hkgokids (@hkgokids)',
+    '- Email: hkgokids@gmail.com',
+    '',
+    '## Optional',
+    '',
+    '- [Privacy Policy](https://gokids-hk.com/privacy)',
+    '- [Sitemap](https://gokids-hk.com/sitemap.xml)',
+    ''
+  ].join('\n');
+  fs.writeFileSync(path.join(__dirname, 'llms.txt'), llmsSummary, 'utf8');
+
+  // Write llms-full.txt for AI search engines (ChatGPT, Perplexity, Google AI, Claude)
+  const oneLine = (val) => String(val || '').replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
+  const llmsFullLines = [
+    '# GO KIDS HK — Complete Active Hong Kong Family & Kids Events + Permanent Places Index',
+    '',
+    `> Updated: ${merged.meta.syncedAt} (HKT date: ${todayIso}) | Active events: ${activeEvents.length} (Ended archive excluded; total events indexed: ${merged.events.length}) | Permanent year-round places: ${placesList.length}`,
     '> Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.',
+    '',
+    '## Part 1: Active Hong Kong Family & Kids Events (Temporary & Ongoing)',
     ''
   ];
   for (const ev of activeEvents) {
     const url = `https://gokids-hk.com/event/${encodeURIComponent(ev.id)}`;
-    const price = ev.isFree && !ev.isPaid ? '免費' : ev.costSummary || '見詳情';
-    llmsFullLines.push(`## ${ev.title}`);
+    const price = ev.isFree && !ev.isPaid ? '免費' : oneLine(ev.costSummary) || '見詳情';
+    const ageInfo = getEventAgeInfo(ev, false);
+    const setting = isIndoorEvent(ev) ? '室內' : ev.isOutdoor ? '戶外' : '見詳情';
+    const scheduleIso = ev.ongoingRange
+      ? `長駐 ${ev.ongoingRange.start || todayIso} 至 ${ev.ongoingRange.end}`
+      : ev.dates && ev.dates.length
+        ? `限定 ${ev.dates.join(', ')}`
+        : '見詳情';
+    const official = getOfficialEventLinks(ev)[0];
+    llmsFullLines.push(`### ${oneLine(ev.title)}`);
     llmsFullLines.push(`- URL: ${url}`);
-    llmsFullLines.push(`- District: ${ev.district || '香港'} (${ev.region || ''}) | Fee: ${price}${ev.needsBooking ? ' | Booking required' : ''}`);
-    if (ev.dateText) llmsFullLines.push(`- Dates & Times: ${ev.dateText}`);
-    if (ev.location) llmsFullLines.push(`- Location: ${ev.location}`);
-    if (ev.parking) llmsFullLines.push(`- Parking: ${ev.parking}`);
-    if (ev.summary) llmsFullLines.push(`- Highlights: ${ev.summary}`);
+    llmsFullLines.push(`- District: ${oneLine(ev.district) || '香港'} (${oneLine(ev.region)}) | Setting: ${setting} | Age: ${ageInfo.labelZh} (${ageInfo.typicalAgeRange}) | Fee: ${price}${ev.needsBooking ? ' | Booking required' : ''}`);
+    llmsFullLines.push(`- Schedule: ${scheduleIso}`);
+    if (ev.dateText) llmsFullLines.push(`- Dates & Times: ${oneLine(ev.dateText)}`);
+    if (ev.location) llmsFullLines.push(`- Location: ${oneLine(ev.location)}`);
+    if (ev.parking) llmsFullLines.push(`- Parking: ${oneLine(ev.parking)}`);
+    if (ev.summary) llmsFullLines.push(`- Highlights: ${oneLine(ev.summary)}`);
+    if (official) llmsFullLines.push(`- Official Source: ${official.url}`);
     llmsFullLines.push('');
+  }
+
+  if (placesList.length) {
+    llmsFullLines.push('## Part 2: Permanent Year-Round Hong Kong Family Places (Parks, Free Indoor Playrooms, Museums, Trails)');
+    llmsFullLines.push('');
+    llmsFullLines.push('> Strictly separated from temporary events above. These permanent fixed venues are open year-round.');
+    llmsFullLines.push('');
+    for (const p of placesList) {
+      if (!p || !p.id) continue;
+      const url = `https://gokids-hk.com/place/${encodeURIComponent(p.id)}`;
+      const flags = [
+        p.isFree ? '免費' : '收費',
+        p.isIndoor ? '室內／落雨啱去' : '戶外'
+      ].join(' | ');
+      llmsFullLines.push(`### ${oneLine(p.name)}`);
+      llmsFullLines.push(`- URL: ${url}`);
+      llmsFullLines.push(`- District: ${oneLine(p.district) || '香港'} (${oneLine(p.region)}) | Category: ${oneLine(p.category) || 'park'} | ${flags}`);
+      if (p.hours) llmsFullLines.push(`- Hours: ${oneLine(p.hours)}`);
+      if (p.admission) llmsFullLines.push(`- Admission & Age: ${oneLine(p.admission)}`);
+      if (p.address) llmsFullLines.push(`- Address: ${oneLine(p.address)}`);
+      if (p.transit) llmsFullLines.push(`- Transit: ${oneLine(p.transit)}`);
+      if (p.parking) llmsFullLines.push(`- Parking: ${oneLine(p.parking)}`);
+      if (p.url && /^https?:\/\//i.test(p.url)) llmsFullLines.push(`- Official Source: ${p.url}`);
+      llmsFullLines.push('');
+    }
   }
   fs.writeFileSync(path.join(__dirname, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
 

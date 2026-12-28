@@ -11,6 +11,8 @@ const {
   getUpcomingWeekendIsos,
   getEventEndIso,
   getEventStartIso,
+  getEventAgeInfo,
+  isIndoorEvent,
   resolveImageUrl,
   localizeEvent,
   trimDesc,
@@ -139,8 +141,9 @@ function renderDistrictHubPage(req, res, slug, isEn) {
     return list
       .map((raw) => {
         const ev = localizeEvent(raw, isEn);
+        const ageInfo = getEventAgeInfo(raw, isEn);
         const href = `/event/${encodeURIComponent(raw.id)}${isEn ? '?lang=en' : ''}`;
-        const meta = [raw.district, ev.costSummary].filter(Boolean).join('，');
+        const meta = [raw.district, ev.costSummary, ageInfo.label].filter(Boolean).join(isEn ? ' · ' : '，');
         const dateShort = String(ev.dateText || ev.summary || '').split(/[。；]/)[0];
         const thumb = raw.imageUrl
           ? `<img class="event-card-thumb" src="${esc(resolveImageUrl(raw.imageUrl))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer">`
@@ -150,9 +153,10 @@ function renderDistrictHubPage(req, res, slug, isEn) {
           <div class="badges">
             <span class="badge ${raw.scheduleType === 'dated' ? 'badge-limited' : 'badge-ongoing'}">${raw.scheduleType === 'dated' ? (isEn ? 'Limited' : '限定') : isEn ? 'Ongoing' : '長駐展覽'}</span>
             ${raw.isFree ? `<span class="badge badge-free">${isEn ? 'Free' : '免費'}</span>` : ''}
+            ${isIndoorEvent(raw) ? `<span class="badge">${isEn ? 'Indoor' : '室內'}</span>` : ''}
           </div>
           <span class="event-card-title">${copyEsc(ev.title)}</span>
-          <span class="event-card-meta">${copyEsc(meta)}</span>
+          <span class="event-card-meta">${isEn ? esc(meta) : copyEsc(meta)}</span>
           <p class="event-card-summary">${copyEsc(trimDesc(dateShort, 68))}</p>
         </a>`;
       })
@@ -408,8 +412,9 @@ module.exports = (req, res) => {
     return list
       .map((raw) => {
         const ev = localizeEvent(raw, isEn);
+        const ageInfo = getEventAgeInfo(raw, isEn);
         const href = `/event/${encodeURIComponent(raw.id)}${isEn ? '?lang=en' : ''}`;
-        const meta = [raw.district, ev.costSummary].filter(Boolean).join('，');
+        const meta = [raw.district, ev.costSummary, ageInfo.label].filter(Boolean).join(isEn ? ' · ' : '，');
         const dateShort = String(ev.dateText || ev.summary || '').split(/[。；]/)[0];
         const thumb = raw.imageUrl
           ? `<img class="event-card-thumb" src="${esc(resolveImageUrl(raw.imageUrl))}" alt="${esc(ev.title)}" loading="lazy" referrerpolicy="no-referrer">`
@@ -419,9 +424,10 @@ module.exports = (req, res) => {
           <div class="badges">
             <span class="badge ${raw.scheduleType === 'dated' ? 'badge-limited' : 'badge-ongoing'}">${raw.scheduleType === 'dated' ? (isEn ? 'Limited' : '限定') : isEn ? 'Ongoing' : '長駐'}</span>
             ${raw.isFree ? `<span class="badge badge-free">${isEn ? 'Free' : '免費'}</span>` : ''}
+            ${isIndoorEvent(raw) ? `<span class="badge">${isEn ? 'Indoor' : '室內'}</span>` : ''}
           </div>
           <span class="event-card-title">${copyEsc(ev.title)}</span>
-          <span class="event-card-meta">${copyEsc(meta)}</span>
+          <span class="event-card-meta">${isEn ? esc(meta) : copyEsc(meta)}</span>
           <p class="event-card-summary">${copyEsc(trimDesc(dateShort, 68))}</p>
         </a>`;
       })

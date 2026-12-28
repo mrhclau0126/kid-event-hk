@@ -93,8 +93,66 @@ function parseEventTimes(ev) {
   };
 }
 
+function getOfficialEventLinks(ev, isEn = false) {
+  const links = Array.isArray(ev && ev.links)
+    ? ev.links.filter((l) => l && /^https?:\/\//i.test(l.url || ''))
+    : [];
+  if (links.length) return links;
+  if (ev && ev.imageKind === 'official' && /^https?:\/\//i.test(ev.imageSourceUrl || '')) {
+    return [{ label: ev.sourceLabel || (isEn ? 'Official event page' : '官方活動頁'), url: ev.imageSourceUrl }];
+  }
+  return [];
+}
+
+function getEventAgeInfo(ev, isEn = false) {
+  const tags = Array.isArray(ev && ev.tags) ? ev.tags : [];
+  if (tags.includes('不限')) {
+    return {
+      typicalAgeRange: '0-',
+      minAge: 0,
+      maxAge: undefined,
+      labelZh: '不限年齡',
+      labelEn: 'All ages',
+      label: isEn ? 'All ages' : '不限年齡'
+    };
+  }
+  const ca = String((ev && ev.costAge) || '');
+  const m = ca.match(/(?:適合(?:親子家庭及|一家大小及)?|建議|年滿|對象[為：:]?|年齡[：:]?)\s*(\d+(?:\.\d+)?)\s*(?:歲?\s*[-–—至到~]\s*(\d+(?:\.\d+)?)\s*歲|歲\s*(?:或以上|以上))/);
+  if (m) {
+    const lo = Number(m[1]);
+    const hi = m[2] ? Number(m[2]) : null;
+    if (hi !== null && lo >= 0 && hi > lo && hi <= 18) {
+      const labelZh = `適合 ${lo}–${hi} 歲`;
+      const labelEn = `Ages ${lo}-${hi}`;
+      return { typicalAgeRange: `${lo}-${hi}`, minAge: lo, maxAge: hi, labelZh, labelEn, label: isEn ? labelEn : labelZh };
+    }
+    if (hi === null && lo > 0 && lo <= 15) {
+      const labelZh = `適合 ${lo} 歲或以上`;
+      const labelEn = `Ages ${lo}+`;
+      return { typicalAgeRange: `${lo}-`, minAge: lo, maxAge: undefined, labelZh, labelEn, label: isEn ? labelEn : labelZh };
+    }
+  }
+  if (tags.includes('學前')) {
+    return { typicalAgeRange: '0-2', minAge: 0, maxAge: 2, labelZh: '適合 0–2 歲', labelEn: 'Ages 0-2', label: isEn ? 'Ages 0-2' : '適合 0–2 歲' };
+  }
+  if (tags.includes('幼稚園')) {
+    return { typicalAgeRange: '3-5', minAge: 3, maxAge: 5, labelZh: '適合 3–5 歲', labelEn: 'Ages 3-5', label: isEn ? 'Ages 3-5' : '適合 3–5 歲' };
+  }
+  if (tags.includes('小學')) {
+    return { typicalAgeRange: '6-12', minAge: 6, maxAge: 12, labelZh: '適合 6–12 歲', labelEn: 'Ages 6-12', label: isEn ? 'Ages 6-12' : '適合 6–12 歲' };
+  }
+  return {
+    typicalAgeRange: '0-',
+    minAge: 0,
+    maxAge: undefined,
+    labelZh: '不限年齡',
+    labelEn: 'All ages',
+    label: isEn ? 'All ages' : '不限年齡'
+  };
+}
+
 function deriveOrganizer(ev) {
-  const link = Array.isArray(ev.links) && ev.links.find((l) => l && /^https?:\/\//i.test(l.url || ''));
+  const link = getOfficialEventLinks(ev)[0] || null;
   const name =
     (ev.sourceLabel && String(ev.sourceLabel).trim()) ||
     (link && link.label && String(link.label).replace(/（官方）|\(官方\)|官網/g, '').trim()) ||
@@ -990,6 +1048,9 @@ module.exports = {
   getEventStartIso,
   parseEventTimes,
   deriveOrganizer,
+  getOfficialEventLinks,
+  getEventAgeInfo,
+  isIndoorEvent,
   resolveImageUrl,
   localizeEvent,
   parseOfferPrice,
