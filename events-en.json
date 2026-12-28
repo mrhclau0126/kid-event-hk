@@ -724,6 +724,21 @@
       "AFCD Long Valley Nature Park (event page)"
     ]
   },
+  "上水-塱原自然生態公園-訪客區精華遊-聖誕特別版稻草環工作坊-2027-年-1-月-3-日場": {
+    "hash": "bdb1de208be1",
+    "title": "Long Valley Nature Park, Sheung Shui: Visitor Zone Highlights Tour + Christmas Special Straw Wreath Workshop (3 Jan 2027 sessions)",
+    "summary": "A free AFCD wetland eco tour plus a craft workshop. First walk the visitor zone to learn about the paddy field habitat and wetland birds, then head to the nature centre to make your own Christmas special straw wreath from straw grown in the park and take it home. Outdoor tour, so wear light long sleeves and trainers.",
+    "location": "Long Valley Nature Park, Sheung Shui, North District (from MTR Sheung Shui Station Exit A4, take green minibus 51B to Ho Sheung Heung Road, then walk about 5 min)",
+    "dateText": "3 Jan 2027 10:30–11:50; 3 Jan 2027 14:30–15:50 (each session about 80 min; online ballot registration from 24 Dec 2026 to 12:00 noon on 29 Dec 2026)",
+    "costAge": "Free (register online for the ballot by 12:00 noon on 29 Dec; results emailed on 30 Dec). Suitable for the whole family and kids of all ages.",
+    "costSummary": "Free",
+    "parking": "The park has no public parking. Drivers can park at nearby Landmark North or Sheung Shui Centre car parks, then take a minibus or taxi.",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "AFCD Long Valley Nature Park official online registration form"
+    ]
+  },
   "上水-塱原自然生態公園-訪客區精華遊-聖誕特別版稻草環工作坊-免費抽籤": {
     "hash": "e8a070be7146",
     "title": "Long Valley Nature Park, Sheung Shui: Visitor Zone Highlights Tour + Christmas Straw Wreath Workshop (Free, by Ballot)",
@@ -1187,6 +1202,29 @@
       "Cecilian Singers official website"
     ]
   },
+  "中環街市-冰藍牛仔聖誕-冬日夢幻溜冰場-5-5-米升級再造-聖誕喵遊記": {
+    "hash": "c99025b743f6",
+    "title": "Central Market: Icy Blue Denim Christmas Winter Dream Ice Rink & 5.5 m Upcycled \"Christmas Meow Adventure\"",
+    "summary": "The G/F atrium of Central Market becomes a dreamy ice rink with a 7 m giant Christmas tree. Also here: a 5.5 m upcycled \"Christmas Meow Adventure\" art installation for photos and a creative denim market (the atrium installation and market are free to visit), plus a pet-only skating session every day.",
+    "location": "OASIS, G/F, Central Market, 93 Queen's Road Central, Central (about 5 min walk via footbridge from MTR Central Station Exit C or Hong Kong Station Exit E)",
+    "dateText": "Now until 3 Jan 2027 (28–30 Dec and 3 Jan 2027: 12:00–20:00; 31 Dec to 2 Jan 2027: 12:00–22:00)",
+    "costAge": "Paid event. Each skating session is 30 min (skates and protective gear included): with-pet ticket $38 weekdays / $48 holidays; single ticket $68 weekdays / $78 holidays; two-person package $118 weekdays / $138 holidays. Skaters must be 4 or above and at least 100 cm tall; kids aged 4–12 must be with an adult. Bring your own long socks or buy them on site.",
+    "costSummary": "$38–$138",
+    "parking": "Central Market has no car park. Drivers can use nearby hourly car parks at The Center, Nan Fung Place or ifc mall (MTR is easiest).",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [
+      "Central Market: Icy Blue Denim Christmas Winter Dream Ice Rink & 5.5…",
+      "Central Market: Icy Blue Denim Christmas Winter Dream Ice Rink & 5.5…",
+      "Central Market: Icy Blue Denim Christmas Winter Dream Ice Rink & 5.5…",
+      "to 2 Jan 2027 12:00–22:00)",
+      "to 2 Jan 2027 12:00–22:00)",
+      "to 2 Jan 2027 12:00–22:00)",
+      "Now until 3 Jan 2027…"
+    ],
+    "linkLabels": [
+      "POPTICKET Central Market Winter Dream Ice Skating Experience official ticketing page"
+    ]
+  },
   "中環香港海事博物館-週末模擬駕駛船橋體驗-維港海洋科學互動展廳": {
     "hash": "3ef85624f27e",
     "title": "HK Maritime Museum (Central Pier 8): Saturday Ship Bridge Simulator & Marine Science",
@@ -1232,6 +1270,21 @@
     ],
     "linkLabels": [
       "etnet (Kowloon Public Library Workshop)"
+    ]
+  },
+  "九龍城-香港聖公會聖三一座堂-主愛-樂無疆-聖樂籌款音樂會": {
+    "hash": "acb8e5e16ca1",
+    "title": "Kowloon City – Holy Trinity Cathedral (Sheng Kung Hui): \"Boundless Love in Music\" Sacred Music Fundraising Concert",
+    "summary": "A fundraising concert by the Holy Trinity Cathedral Music Department, featuring students from the cathedral's schools, alumni of partner schools and several musicians singing and performing together. Funds go towards replacing the church's electric organ and nurturing the next generation of sacred musicians. Enjoy a warm musical afternoon in the heritage cathedral. Indoor venue, suitable rain or shine.",
+    "location": "Holy Trinity Cathedral, 135 Ma Tau Chung Road, Kowloon City, near Kai Tak (about 5 min walk from Exit B1, Sung Wong Toi Station, MTR Tuen Ma Line)",
+    "dateText": "30 Jan 2027 15:00–17:00",
+    "costAge": "Paid event. Minimum donation $250 per ticket (complete donation confirmation within 3 days of online reservation; physical tickets handed out on-site on the afternoon of the concert; suitable for the whole family and families who enjoy sacred music)",
+    "costSummary": "$250",
+    "parking": "No public parking at the church. Drivers can use hourly car parks at nearby Kowloon City Plaza, Kai Tak or The Grand Waterfront, To Kwa Wan (MTR to Sung Wong Toi Station is easiest)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Holy Trinity Cathedral official concert reservation page"
     ]
   },
   "九龍塘基督堂-christ-church-kowloon-tong-christmas-at-christ-church-2026-兒童聖誕劇及平安夜-christingle-家庭燭光崇拜": {
@@ -1375,6 +1428,21 @@
       "Official Threads Post"
     ]
   },
+  "何文田-九龍公共圖書館-2027-年-1-月免費-兒童故事時間-粵語-及親子小手工": {
+    "hash": "2a40efdc923b",
+    "title": "Ho Man Tin – Kowloon Public Library: Free Jan 2027 Children's Story Time (Cantonese) & Family Mini Craft",
+    "summary": "Free Cantonese story time plus a mini craft session every Saturday morning in Jan 2027 at Kowloon Public Library. The library provides coloured paper, light clay, pipe cleaners and more so kids can create on the spot after the story. Air-conditioned indoor venue, great rain or shine.",
+    "location": "Kowloon Public Library, 80 Pui Ching Road, Mong Kok/Ho Man Tin (about 10 min walk from Mong Kok East MTR Station / about 12 min walk from Ho Man Tin Station)",
+    "dateText": "2 Jan 2027 10:30–11:30; 9 Jan 2027 10:30–11:30; 16 Jan 2027 10:30–11:30; 23 Jan 2027 10:30–11:30; 30 Jan 2027 10:30–11:30 (every Sat)",
+    "costAge": "Free (first come, first served, while places last; for kids aged 4–12 with parents)",
+    "costSummary": "Free",
+    "parking": "No visitor car park at the library. Drivers can use hourly car parks around Pui Ching Road or at MOKO, Mong Kok",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Public Libraries – Kowloon Public Library official Jan 2027 Children's Story Time page"
+    ]
+  },
   "元朗-wwf-世界自然基金會-米埔自然保護區-冬季觀鳥公眾導賞團-黑臉琵鷺季": {
     "hash": "f9c5a1390040",
     "title": "WWF Mai Po Nature Reserve Winter Birdwatching Public Tour, Yuen Long (Black-faced Spoonbill Season)",
@@ -1464,6 +1532,21 @@
     "notes": [],
     "linkLabels": [
       "Kam Tin Country Club official site"
+    ]
+  },
+  "元朗-香港濕地保育協會-魚塘樂遊悠-魚塘節嘉年華-2027-拋網捕魚示範-茶粿工作坊-生態導賞": {
+    "hash": "e852a5f8217e",
+    "title": "Yuen Long – Hong Kong Wetlands Conservation Association: Fishpond Fun Day – Fishpond Festival Carnival 2027 (Cast-Net Fishing Demo + Cha Kwo Workshop + Eco Tour)",
+    "summary": "The Hong Kong Wetlands Conservation Association's big yearly nature carnival. Visit the fishponds at Tai Sang Wai and Lut Chau in Yuen Long to watch cast-net fishing up close, learn to make traditional cha kwo and Ching Ming snacks from fish farmers, and join bird eco tours and a farmers' market. Mostly outdoors, so check the weather and bring sun and cold protection.",
+    "location": "Tai Sang Wai and Lut Chau, Yuen Long (ticket includes an all-day shuttle bus to and from MTR Yuen Long Station [09:00–17:30, every 15 min] and a special 08:30 departure from Kowloon Tong Station)",
+    "dateText": "24 Jan 2027 10:00–17:00",
+    "costAge": "Paid event. Basic entry $40 (same price for adults and kids; includes return shuttle bus, fishpond eco guidebook, the on-site cast-net demo, eco tour, eco hand painting and game booths). Add-ons: Ching Ming cake or cha kwo workshop ($50), fishpond operation demo and tasting tour ($80). For ages 6 and above; under 15s must be with an adult.",
+    "costSummary": "$40–$80",
+    "parking": "Tai Sang Wai and Lut Chau are a rural fishpond conservation area with no public parking. Taking the organiser's shuttle bus included with the ticket is strongly recommended.",
+    "parkingShort": "Depends on venue arrangements",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Wetlands Conservation Association Fishpond Fun Day – Fishpond Festival Carnival 2027 official registration page on art-mate"
     ]
   },
   "元朗八鄉-冬日親子農莊-齊來與皮皮化身小小探險家-speakable-hk-生命勵進基金會": {
@@ -1777,6 +1860,21 @@
     "notes": [],
     "linkLabels": [
       "Oi! official exhibition page"
+    ]
+  },
+  "南豐紗廠-chat-六廠-百家-拼布-農曆新年餐墊工作坊-2027-年-1-月場": {
+    "hash": "59bd49a36250",
+    "title": "The Mills CHAT: Hundred Families Patchwork – Lunar New Year Placemat Workshop (Jan 2027)",
+    "summary": "A 4-hour patchwork workshop held alongside the Hong Kong childhood textiles exhibition. A craftsperson teaches geometric layout, machine sewing and quilting so you can make a red-and-gold festive placemat. You may also bring old cotton fabric from home to use. Fully indoors, rain or shine.",
+    "location": "CHAT (CHAT Lab), The Mills, 45 Pak Tin Par Street, Tsuen Wan (MTR Tsuen Wan Station Exit A3, about 8 min walk, or free shuttle bus)",
+    "dateText": "9 Jan 2027 14:00–18:00",
+    "costAge": "Paid event. $480 per person (all tools and red-and-gold Lunar New Year fabric included; 10% off for CHAT members; for children aged 10+ who can use a sewing machine on their own, with parents)",
+    "costSummary": "$480",
+    "parking": "The Mills car park: $25/hr (Octopus only); on weekends and public holidays, spend $300 for 1 hr or $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($25/hr)",
+    "notes": [],
+    "linkLabels": [
+      "CHAT Hundred Families Patchwork: Placemat Workshop official registration page"
     ]
   },
   "南豐紗廠-sou-sou-暖意聖誕-及-chat-六廠毛氈工作坊": {
@@ -2170,6 +2268,21 @@
       "Fung Yuen Butterfly Reserve monthly Butterfly Festival official website"
     ]
   },
+  "大水坑-hk-forest-adventures-森林幼兒角-forest-kiddie-corner-2027-年-1-月-2-6-歲": {
+    "hash": "f2c41cfd0d62",
+    "title": "Tai Shui Hang HK Forest Adventures: Forest Kiddie Corner (Jan 2027, Ages 2–6)",
+    "summary": "A Sunday forest exploration class for young children and parents at a real woodland base in Tai Shui Hang, with a mud kitchen, nature crafts, stream exploring and free play. Runs rain or shine so kids can burn off energy outdoors. Outdoor forest venue; bring a change of clothes, a towel and water shoes.",
+    "location": "HK Forest Adventures forest base, 12D Tai Shui Hang North Road, Ma On Shan (a few minutes' walk from MTR Tuen Ma Line Tai Shui Hang Station Exit B)",
+    "dateText": "10 Jan 2027 10:00–12:30; 24 Jan 2027 10:00–12:30 (selected Sundays)",
+    "costAge": "Paid event. $560 per family (parent must join; for children aged 2–6 and kindergarten kids; conducted in English and Cantonese)",
+    "costSummary": "$560",
+    "parking": "Metered spaces near the Tai Shui Hang village entrance, or hourly car parks at nearby Kam Tai Court or Yan On Estate, Ma On Shan (MTR to Tai Shui Hang Station is easiest)",
+    "parkingShort": "Mall / venue car park",
+    "notes": [],
+    "linkLabels": [
+      "HK Forest Adventures January 2027 official class page"
+    ]
+  },
   "大角咀-super-sports-park-室內運動遊樂場-from-klook": {
     "hash": "4132b6539bf6",
     "title": "Super Sports Park Indoor Sports Playground, Tai Kok Tsui (from Klook)",
@@ -2462,6 +2575,21 @@
       "Antiquities and Monuments Office (Development Bureau) official event page"
     ]
   },
+  "尖沙咀-香港歷史博物館-僑批印記-版畫信封工作坊-2027-年-1-月及-2-月免費場": {
+    "hash": "af6691bd715b",
+    "title": "Tsim Sha Tsui Hong Kong Museum of History: Qiaopi Imprints – Printmaking Envelope Workshop (Free Sessions, Jan & Feb 2027)",
+    "summary": "A printmaking workshop held with the free qiaopi exhibition on letters between Nanyang, Hong Kong and Chaoshan. Kids print their own vintage-style qiaopi envelopes, and you can also visit the exhibition for free to see historic family letters inscribed on UNESCO's Memory of the World Register. Indoors, rain or shine.",
+    "location": "Activity Room, G/F, Hong Kong Museum of History, 100 Chatham Road South, Tsim Sha Tsui East (MTR East Tsim Sha Tsui Station Exit P2 or Hung Hom Station Exit D1, about 10 min walk)",
+    "dateText": "16 Jan 2027 14:30–16:30; 12 Feb 2027 14:30–16:30 (30 min per session; collect tickets from 10:00 on the day at the 1/F lobby guided tour counter)",
+    "costAge": "Free (tickets given out on the day, 20 places per session, first come first served; conducted in Cantonese; suitable for families and children)",
+    "costSummary": "Free",
+    "parking": "No public car park at the museum; drivers can use nearby hourly car parks at Chinachem Golden Plaza, New East Ocean Centre or around Science Museum Road",
+    "parkingShort": "Mall / venue car park",
+    "notes": [],
+    "linkLabels": [
+      "Hong Kong Museum of History Qiaopi Imprints: Printmaking Envelope Workshop official page"
+    ]
+  },
   "尖沙咀-香港科學館-地球科學工作坊-2027-年-1-月海洋危機-深海-床-寶-岩石先生-空氣發射器": {
     "hash": "34c3a28ab055",
     "title": "Hong Kong Science Museum, Tsim Sha Tsui: Earth Science Workshops (Jan 2027: Ocean Crisis / Seabed Treasures / Mr Rock / Air Launcher)",
@@ -2478,19 +2606,19 @@
     ]
   },
   "尖沙咀-香港科學館-遇見海洋-流動科學天地-全息水世界-元旦-2-月-3-月限定互動科普": {
-    "hash": "b2f418151ebd",
-    "title": "Hong Kong Science Museum, Tsim Sha Tsui: Meet the Ocean Mobile Science Corner – Holographic Water World (New Year's Day / Feb / Mar only)",
-    "summary": "A limited-run mobile science corner tied to Meet the Ocean, the Hong Kong Science Museum's first immersive light-and-art science exhibition. Kids explore a Holographic Water World through fun crafts and interactive holograms. Visitors can also catch Ocean of Life on the 180° giant screen and swim with whales. A great indoor pick for the New Year's Day public holiday.",
-    "location": "Special Exhibition Hall, G/F, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (about 10 min walk from MTR East Tsim Sha Tsui Station Exit P2 or Hung Hom Station Exit D1)",
+    "hash": "e03a37706ce6",
+    "title": "Hong Kong Science Museum, Tsim Sha Tsui: Encountering the Ocean Mobile Science Corner – \"Holographic Water World\" (New Year's Day / Feb / Mar only, interactive science)",
+    "summary": "A limited-time mobile science corner that goes with the Hong Kong Science Museum's first immersive light-and-art science exhibition, Encountering the Ocean. Kids explore \"Holographic Water World\" through fun crafts and interactive hologram projections, then step into the 180-degree giant-screen show Sea of Life to swim alongside giant whales. A top indoor pick for burning off energy on the New Year's Day public holiday.",
+    "location": "Special Exhibition Hall, G/F, Hong Kong Science Museum, 2 Science Museum Road, Tsim Sha Tsui East (about 10 min walk from MTR East Tsim Sha Tsui Station Exit P2 / Hung Hom Station Exit D1)",
     "dateText": "1 Jan 2027 11:30–13:00; 10 Feb 2027 11:30–13:00; 24 Mar 2027 11:30–13:00",
-    "costAge": "A valid same-day Meet the Ocean special exhibition ticket is required (full-time students $15; concession for people with disabilities and ages 60+ $25; standard ticket on Wednesdays $30; standard ticket $50; free for Museum Pass holders and children under 4 accompanied by a ticketed adult); for families with kids aged 0–12, no booking needed",
+    "costAge": "You need a valid same-day ticket for the Encountering the Ocean special exhibition (full-time students $15; people with disabilities and seniors 60+ concessionary $25; Wednesday standard ticket $30; standard ticket $50). Museum Pass holders, and children under 4 with a ticketed adult, get in free. Suitable for families with kids aged 0–12. Walk in, no booking needed.",
     "costSummary": "$15–$50",
-    "parking": "The museum has no public car park; drivers can use hourly car parks near Chinachem Golden Plaza, New East Ocean Centre or Centenary Garden in Tsim Sha Tsui East",
-    "parkingShort": "Mall/venue car park",
+    "parking": "The Science Museum has no public car park. Drivers can use nearby hourly car parks at Chinachem Golden Plaza, New East Ocean Centre or near Centenary Garden in Tsim Sha Tsui East.",
+    "parkingShort": "Mall / venue car park available",
     "notes": [],
     "linkLabels": [
-      "Hong Kong Science Museum Meet the Ocean official page",
-      "SundayKiss event round-up"
+      "Hong Kong Science Museum Encountering the Ocean extension & education activities official page",
+      "Hong Kong Science Museum Encountering the Ocean special exhibition official page"
     ]
   },
   "尖沙咀-香港科學館-香港海事博物館-遇見海洋-免費繪本故事劇場-米亞與摩樂的太平洋奇遇": {
@@ -3475,18 +3603,18 @@
     ]
   },
   "沙田香港科學園-國際獅子會-香港傷健共融網絡-獅子會愛心慈善跑-2027-暨傷健共融嘉年華": {
-    "hash": "74c46617571f",
-    "title": "Hong Kong Science Park — Lions Clubs International D303 × HK PHAB Inclusion Network: Lions Run 2027 & Inclusion Carnival",
-    "summary": "Large New Year weekend inclusive waterfront carnival and charity run organised by Lions Clubs International District 303, featuring family game booths, inclusive experiences, and celebrity ambassadors along the Tolo Harbour promenade.",
-    "location": "Hong Kong Science Park & Tolo Harbour Promenade, Pak Shek Kok, Sha Tin (Bus 272K from MTR University Station)",
-    "dateText": "3 Jan 2027, 07:00–14:30",
-    "costAge": "Inclusion Carnival: free public admission. Charity Run: 1K / 3K / 10K & 3K Parent-Child (Group I ages 6–11 + adult, Group II ages 12–15 + adult, $760/team; Individual $380). Carnival all ages; run ages 6+.",
-    "costSummary": "Free carnival / Run $380–$760",
+    "hash": "17d8ae3dce89",
+    "title": "Hong Kong Science Park, Sha Tin – Lions Clubs International × Hong Kong Inclusion Network: Lions Charity Run 2027 & Inclusion Carnival",
+    "summary": "Lions Clubs International District 303 Hong Kong & Macao hosts its yearly charity run and inclusion carnival. There are 1 km, 3 km and 10 km races plus parent-child categories, along with an inclusion carnival and stage shows. Families can enjoy sport and inclusion together at Hong Kong Science Park and along the Tolo Harbour waterfront promenade.",
+    "location": "Hong Kong Science Park & waterfront promenade, Pak Shek Kok, Sha Tin / Tai Po (MTR University Station, then bus 272K direct)",
+    "dateText": "3 Jan 2027 07:00–14:30",
+    "costAge": "Individual charity run $380/person; 3 km parent-child pair race $760/team (Parent-Child Group I: age 6–11 + adult; Group II: age 12–15 + adult; 1 km and 10 km categories also available). An inclusion carnival runs at the same time (the official website does not say how the public gets in; follow the organiser's announcements). Runners must be 6 or above.",
+    "costSummary": "$380–$760",
     "parking": "Large public hourly car parks at Hong Kong Science Park Phases 1–3",
-    "parkingShort": "Hong Kong Science Park hourly parking",
+    "parkingShort": "Mall / venue car park available",
     "notes": [],
     "linkLabels": [
-      "Lions Run 2027 Official Website"
+      "Lions Charity Run 2027 official website"
     ]
   },
   "沙田馬場-2026-浪琴香港國際賽事賽前嘉年華-親親雪特蘭小馬-充氣彈床及-8-大工作坊": {
@@ -3533,6 +3661,24 @@
     "notes": [],
     "linkLabels": [
       "New Life Church Hong Kong Official Website"
+    ]
+  },
+  "油麻地-基督教香港信義會海外宣教部-預苦期親子行動-愛-奉獻-祈禱奉獻箱立約-喜樂呈獻禮": {
+    "hash": "43b21febb13c",
+    "title": "Yau Ma Tei – ELCHK Overseas Mission Department: Lent Family Action \"Love · Giving\" (Prayer Offering Box Pledge + Joyful Offering Service)",
+    "summary": "A four-step parent-child programme: families design their own prayer offering box and sign a pledge card, draw a prayer card each week to pray for others, and turn saved pocket money into blessings for people far away. It ends with the \"Joyful Offering Service\" finale together on 11 Apr.",
+    "location": "Overseas Mission Department, 2/F, Lutheran Building, 50A Waterloo Road, Mong Kok/Yau Ma Tei (material pick-up point; about 5 min walk from Exit A2, Yau Ma Tei MTR Station)",
+    "dateText": "22 Jan 2027 – 3 Feb 2027 10:00–16:00 (material pack pick-up; registration closes 10 Jan 2027); 11 Apr 2027 15:00–16:00 (\"Joyful Offering Service\" finale)",
+    "costAge": "Paid event. $20 per material pack (includes prayer offering box, stickers, prayer cards and pledge card; for families with kids from kindergarten to P6; registration closes 10 Jan)",
+    "costSummary": "$20",
+    "parking": "No public car park at the Lutheran Building. Drivers can use hourly car parks near Nathan Road, Waterloo Road or Ka Lok Fong, Mong Kok",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [
+      "registration closes)",
+      "15:00–16:00 (\"Joyful Offering Service\" finale)"
+    ],
+    "linkLabels": [
+      "ELCHK Overseas Mission Department official \"Love · Giving\" event page"
     ]
   },
   "油麻地-奧運-屋宇署-樓宇安全周-2026-屋宇署開放日-無人機操作體驗-13-大遊戲攤位": {
@@ -4179,6 +4325,21 @@
       "Kowloon Pentecostal Church Fanling official event page"
     ]
   },
+  "粉嶺-鶴藪水塘-trail-pulse-羊咩同行越野賽-2027-大年初三-5-公里親子越野跑組": {
+    "hash": "88b6b846426e",
+    "title": "Fanling Hok Tau Reservoir – Trail Pulse: Goat Together Trail Race 2027 (3rd Day of CNY, 5km Family Trail Run)",
+    "summary": "Organised by Trail Pulse, founded by a Hong Kong trail-running coach. There are no individual categories: families team up on the third day of Chinese New Year for a 5km natural trail around Hok Tau Reservoir (242m elevation gain, generous 8-hour cut-off). The race also promotes Leave No Trace. Outdoor event; registration closes 4 Jan.",
+    "location": "Hok Tau Reservoir, Pat Sin Leng Country Park, Fanling, North District (start and finish: Hok Tau BBQ Site; MTR Fanling Station Exit C, then green minibus 52B to Hok Tau Wai and walk)",
+    "dateText": "8 Feb 2027 09:30–17:00 (3rd day of Lunar New Year; family category starts 09:30; registration closes 4 Jan 2027)",
+    "costAge": "Paid event. 5.07km family category (teams of 2–3): $580 per team; each team must include at least one child aged 6–12 and one parent/guardian",
+    "costSummary": "$580",
+    "parking": "Very limited public parking around Hok Tau BBQ Site; take MTR to Fanling then green minibus 52B or a taxi",
+    "parkingShort": "Depends on venue",
+    "notes": [],
+    "linkLabels": [
+      "Trail Pulse Goat Together Trail Race 2027 official race page"
+    ]
+  },
   "粉嶺鶴藪-綠田園基金-綠遊蹓躂-免費有機農場導賞-2027-年-1-月及-2-月場": {
     "hash": "736a8f436788",
     "title": "Hok Tau, Fanling – Produce Green Foundation: \"Green Stroll\" Free Organic Farm Tour (Jan & Feb 2027 sessions)",
@@ -4195,20 +4356,20 @@
     ]
   },
   "紅磡新海濱-尖沙咀海濱-2-000-架維港聖誕無人機光影展演-damoda": {
-    "hash": "8b328d0313ab",
-    "title": "Hung Hom Harbourfront / Tsim Sha Tsui Waterfront: 2,000-Drone Christmas Light Show over Victoria Harbour (DAMODA)",
-    "summary": "Up to 2,000 drones light up the Victoria Harbour night sky above the new Hung Hom Harbourfront! The two Christmas-themed shows on 17 and 23 Dec will form Santa Claus, gift boxes, snowflakes, gingerbread men and a giant Christmas tree. Both waterfronts have open views and are easy to reach with a pram. This outdoor show depends on the weather and airspace control, so check the organiser's latest updates on the day before you go.",
-    "location": "Hung Hom Harbourfront Promenade, Hung Luen Road, Hung Hom (launch and viewing area) and Tsim Sha Tsui Waterfront Garden (viewing area). About 10–12 min walk from Hung Hom MTR Station Exit C2/D1, about 8 min walk from Whampoa Station Exit C2, or go straight to the Tsim Sha Tsui waterfront from East Tsim Sha Tsui Station Exit P1/J.",
-    "dateText": "17 Dec 2026 20:00–20:15 (Christmas special); 23 Dec 2026 20:00–20:15 (Christmas special); 30 Dec 2026 20:00–20:15; 1 Jan 2027 20:00–20:15 (about 15 min per show)",
-    "costAge": "Free public viewing along the promenade. No ticket or booking needed. Suitable for kids aged 0–12 and the whole family.",
+    "hash": "289e326e7141",
+    "title": "Hung Hom New Waterfront / Tsim Sha Tsui Waterfront: 2,000-Drone Victoria Harbour Christmas Light Show (DAMODA)",
+    "summary": "A big Victoria Harbour drone light show at the new Hung Hom waterfront. On 30 Dec (Treasures of Chinese Culture) and New Year's Day, 1 Jan 2027 (Purple Clouds from the East: Welcoming the New Year), the show grows to 5,000 drones, with two shows a night at 20:00 and 21:00. The 20:00 show on New Year's Day adds 200 firework-effect drones. Both waterfronts have open views and are easy with a pram. No shows on 26–27 Dec or on New Year's Eve (31 Dec). This outdoor show depends on the weather and airspace control, so check the organiser's latest updates on the day before you go.",
+    "location": "Hung Hom New Waterfront Promenade, Hung Luen Road (launch and viewing area) and Tsim Sha Tsui Waterfront Garden (viewing area). About 10–12 min walk from MTR Hung Hom Station Exit C2/D1, about 8 min from Whampoa Station Exit C2, or go straight to the Tsim Sha Tsui waterfront from East Tsim Sha Tsui Station Exit P1/J.",
+    "dateText": "17 Dec 2026 20:00–20:15 (Christmas special); 23 Dec 2026 20:00–20:15 (Christmas special); 30 Dec 2026 20:00–21:15 (extra show with 5,000 drones, two shows at 20:00 and 21:00); 1 Jan 2027 20:00–21:15 (extra show with 5,000 drones; the 20:00 show adds 200 firework-effect drones, second show at 21:00)",
+    "costAge": "Free to watch from the public waterfront promenade, no ticket or booking needed. Suitable for kids aged 0–12 and the whole family.",
     "costSummary": "Free",
-    "parking": "Near the Hung Hom waterfront: hourly car parks at Whampoa Garden, Fortune Metropolis or Kerry Hotel Hong Kong. Near the Tsim Sha Tsui waterfront: K11 MUSEA or Star House car parks. Waterfront parking is tight during the show, so taking the MTR is recommended.",
-    "parkingShort": "Mall / venue car parks nearby",
+    "parking": "Hung Hom waterfront: hourly car parks at Whampoa Garden, Fortune Metropolis or Kerry Hotel Hong Kong. Tsim Sha Tsui waterfront: K11 MUSEA or Star House car parks. Harbourfront parking is tight during shows, so MTR is recommended.",
+    "parkingShort": "Mall / venue car park available",
     "notes": [],
     "linkLabels": [
-      "Hung Hom Harbourfront Dec drone show official calendar",
+      "Hung Hom New Waterfront December drone show official calendar",
       "Hong Kong drone show schedule (Victoria Waters)",
-      "DAMODA Hong Kong official site"
+      "DAMODA Hong Kong official website"
     ]
   },
   "統一派位選校講座暨親子-steam-體驗": {
@@ -4289,6 +4450,21 @@
       "Toys\"R\"Us Citywalk 2 opening"
     ]
   },
+  "荃灣-chat-六廠-童-遊展覽-策展人導賞團-香港童年布藝特展": {
+    "hash": "868312904777",
+    "title": "Tsuen Wan CHAT: Childhood Exhibition Curator's Tour (Hong Kong Childhood Textiles Exhibition)",
+    "summary": "The exhibition's curator leads a tour of Hong Kong children's clothing, vintage toys and handmade fabric dolls from the 1930s to the 2020s, with interactive activities and the stories behind the pieces. Great for three generations to share memories of growing up in Hong Kong. Indoors, rain or shine.",
+    "location": "The D. H. Chen Foundation Gallery, CHAT, The Mills, 45 Pak Tin Par Street, Tsuen Wan (MTR Tsuen Wan Station Exit A3, about 8 min walk, or free shuttle bus)",
+    "dateText": "30 Jan 2027 16:30–17:30",
+    "costAge": "Paid event. $50 per person (online registration required; conducted in Cantonese; suitable for all ages)",
+    "costSummary": "$50",
+    "parking": "The Mills car park: $25/hr (Octopus only); on weekends and public holidays, spend $300 for 1 hr or $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($25/hr)",
+    "notes": [],
+    "linkLabels": [
+      "CHAT Childhood Exhibition Curator's Tour official registration page"
+    ]
+  },
   "荃灣-d-park-愉景新城-childlike-童心樂園-8-000-呎-18-大主題室內遊樂場-mr-互動體驗-水上漂流": {
     "hash": "6e83fb9c38c1",
     "title": "D·PARK, Tsuen Wan: CHILDLIKE – 8,000 sq ft Indoor Playground with 18 Themed Zones (MR Interactive Experience + Water Boat Ride)",
@@ -4363,6 +4539,21 @@
     "notes": [],
     "linkLabels": [
       "Yoasis Studio Official Threads Post"
+    ]
+  },
+  "荃灣南豐紗廠-chat-六廠-手作半個鐘-週末即場熱縮織嘜-蠟染布袋-點點珠": {
+    "hash": "dff51dd43d3a",
+    "title": "The Mills CHAT, Tsuen Wan: Half-Hour Crafts (Weekend Walk-in Shrink-Plastic Labels / Batik Bags / Dot Beads)",
+    "summary": "A 30-minute family craft you can join on the spot at The Mills on weekends. With help from textile culture ambassadors, make shrink-plastic label keyrings, batik tote bags, dot-bead keyrings and photo frames, or a heat-transfer tote bag, and take home a one-of-a-kind piece. Fully indoors and air-conditioned.",
+    "location": "CHAT (CHAT Living Room), The Mills, 45 Pak Tin Par Street, Tsuen Wan (MTR Tsuen Wan Station Exit A3, about 8 min walk, or free shuttle bus)",
+    "dateText": "Now until 28 Mar 2027 (Sat, Sun and public holidays 13:00–19:00, walk-in)",
+    "costAge": "Paid event. $40–$200 per material kit (depending on the craft chosen; walk-ins welcome, no booking or experience needed; suitable for all ages)",
+    "costSummary": "$40–$200",
+    "parking": "The Mills car park: $25/hr (Octopus only); on weekends and public holidays, spend $300 for 1 hr or $500 for 2 hrs free parking",
+    "parkingShort": "Car park ($25/hr)",
+    "notes": [],
+    "linkLabels": [
+      "CHAT Half-Hour Crafts official page"
     ]
   },
   "荃灣南豐紗廠-chat-六廠-櫻桃-併條機操作示範-退休紗廠女工親演香港紡紗工藝": {
@@ -4849,6 +5040,36 @@
       "Official Ticket Link"
     ],
     "notes": []
+  },
+  "西沙-go-park-aqua-元旦-直立板日落身心靈之旅-日落-sup-親子水上體驗": {
+    "hash": "ec8d424f6582",
+    "title": "Sai Sha GO PARK Aqua: New Year's Day Sunset SUP Wellness Trip (Family Sunset Paddleboarding)",
+    "summary": "On the evening of New Year's Day, professional coaches teach basic stand-up paddleboarding (SUP) on calm water before paddling out to watch the Sai Sha sunset. A short, easy route for families and beginners. Bring closed-toe, closed-heel water shoes and swimwear; outdoor water activity, weather dependent.",
+    "location": "GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po (from MTR University or Wu Kai Sha Station, take a bus/green minibus to GO PARK Sai Sha, then walk about 6 min)",
+    "dateText": "1 Jan 2027 16:00–19:00 (about 3 hrs; registration closes 29 Dec 2026)",
+    "costAge": "Paid event. $690 per person (includes professional coaching, SUP board and safety gear; suitable for children aged 6+ with parents; minimum 4 participants)",
+    "costSummary": "$690",
+    "parking": "GO PARK Sai Sha car park: $20/hr weekdays, $24/hr weekends and public holidays; The Point members get 1 hr free parking with $200 spend or 2 hrs with $400 spend on weekends",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports Sunset SUP Wellness Trip official registration page"
+    ]
+  },
+  "西沙-go-park-aqua-元旦週末-深涌非遺客家文化滋味行-快艇接送-客家茶粿-客家午宴": {
+    "hash": "9f63853bf993",
+    "title": "Sai Sha GO PARK Aqua: New Year Weekend Sham Chung Hakka Heritage Food Trip (Speedboat Transfer + Hakka Tea Cakes + Hakka Lunch)",
+    "summary": "New session added for the 2027 New Year weekend! Take a speedboat straight to the Sham Chung meadow, visit the Grade III historic Epiphany Chapel, make traditional Hakka tea cakes with your kids under an instructor's guidance, then enjoy an authentic Hakka lunch and a relaxed New Year on the grass. Outdoor trip; weather dependent.",
+    "location": "Meet at GO PARK Aqua, 9 Hoi Ying Road, Sai Sha, Tai Po for the return speedboat to Sham Chung meadow (from MTR University or Wu Kai Sha Station, take a bus/green minibus to GO PARK Sai Sha, then walk about 6 min)",
+    "dateText": "2 Jan 2027 10:00–13:30 (about 3.5 hrs; registration closes 30 Dec 2026)",
+    "costAge": "Paid event. $500 per person (includes return speedboat, intangible heritage Hakka tea cake workshop, Hakka braised pork and stuffed tofu lunch, and Epiphany Chapel guided tour; suitable for children aged 3+ with parents; pets welcome for an extra boat fare)",
+    "costSummary": "$500",
+    "parking": "GO PARK Sai Sha car park: $20/hr weekdays, $24/hr weekends and public holidays; The Point members get 1 hr free parking with $200 spend or 2 hrs with $400 spend on weekends",
+    "parkingShort": "Car park ($20/hr)",
+    "notes": [],
+    "linkLabels": [
+      "GO PARK Sports Sham Chung Hakka Heritage Food Trip official registration page"
+    ]
   },
   "西沙-go-park-aqua-深涌大埔漁村生態發現之旅-快艇探秘-三門仔魚排手絲釣魚-海鮮午餐": {
     "hash": "3e21d7015a55",
@@ -6095,6 +6316,21 @@
       "Hong Kong Palace Museum official event page"
     ]
   },
+  "香港文物探知館-尖沙咀-見龍在田-赤洲與中國內地恐龍化石展-免費特展": {
+    "hash": "ccaa8ec60a2e",
+    "title": "Hong Kong Heritage Discovery Centre (Tsim Sha Tsui): Dragons in the Field – Dinosaur Fossils from Port Island and Mainland China (free special exhibition)",
+    "summary": "For the first time, Hong Kong is showing the titanosauriform dinosaur bone fossils found on its own Port Island. The exhibition also has 66 sets of rare fossils, including an Asiatyrannus xui skull and dinosaur eggs with embryos, plus an AR interactive game. Indoor and air-conditioned, good in any weather.",
+    "location": "Thematic Exhibition Gallery, G/F, Hong Kong Heritage Discovery Centre, Kowloon Park, Haiphong Road, Tsim Sha Tsui (about 5 min walk from MTR Tsim Sha Tsui Station Exit A1)",
+    "dateText": "Now until 12 May 2027 (Mon–Wed & Fri 10:00–18:00; Sat, Sun & public holidays 10:00–19:00; Lunar New Year's Eve 10:00–17:00; closed Thursdays [except public holidays] and the 1st–2nd days of Lunar New Year)",
+    "costAge": "Free entry, no booking needed. Suitable for the whole family and kids of all ages.",
+    "costSummary": "Free",
+    "parking": "The Hong Kong Heritage Discovery Centre has no public car park. Drivers can use nearby hourly car parks at Harbour City, China Hong Kong City or Sun Plaza.",
+    "parkingShort": "Mall / venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "Antiquities and Monuments Office Dragons in the Field – Dinosaur Fossils from Port Island and Mainland China official page"
+    ]
+  },
   "香港旅遊發展局-中銀香港-2027-香港跨年倒數-維港煙花音樂匯演-歷來最大規模-15-分鐘": {
     "hash": "daf8533f28b0",
     "title": "Hong Kong Tourism Board: BOCHK 2027 Hong Kong New Year Countdown Celebrations, Victoria Harbour Pyro-musical (Biggest Ever, 15 Minutes)",
@@ -6696,6 +6932,21 @@
     "notes": [],
     "linkLabels": [
       "HK Forest Adventures official website"
+    ]
+  },
+  "馬鞍山大水坑-hk-forest-adventures-wild-forest-森林星期日-2027-年-1-月-4-8-歲": {
+    "hash": "6565a1ee422c",
+    "title": "Tai Shui Hang, Ma On Shan – HK Forest Adventures: Wild Forest Sunday (Jan 2027, ages 4–8)",
+    "summary": "A 2.5-hour, child-led, screen-free forest adventure. Kids climb, hunt for bugs, play in the mud and toast marshmallows over a campfire under instructor supervision, building independence and a connection with nature. Runs rain or shine. Bring a change of clothes and rain boots.",
+    "location": "HK Forest Adventures Forest Base, 12D Tai Shui Hang North Road, Ma On Shan (a few minutes' walk from Exit B, Tai Shui Hang Station, MTR Tuen Ma Line)",
+    "dateText": "17 Jan 2027 13:30–16:00; 31 Jan 2027 10:00–12:30",
+    "costAge": "Paid event. $560 per child (drop-off independent exploration class, no parent needed; for ages 4–8, small groups at about 1:6 instructor-to-child ratio)",
+    "costSummary": "$560",
+    "parking": "Metered spaces near the Tai Shui Hang Village entrance, or use hourly car parks at nearby Kam Tai Court or Yan On Estate, Ma On Shan (MTR to Tai Shui Hang Station is easiest)",
+    "parkingShort": "Mall/venue car park available",
+    "notes": [],
+    "linkLabels": [
+      "HK Forest Adventures official Jan 2027 programme page"
     ]
   },
   "馬鞍山大水坑-hk-forest-adventures-聖誕一日森林歷險營-兩日木工玩具營-4-8-歲": {
