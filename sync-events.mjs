@@ -32,10 +32,11 @@ function isPhotoUrl(value) {
 
 function run() {
   const entries = fs.readdirSync(__dirname, { withFileTypes: true });
-  const IGNORE_MD = /^(readme\.md|待查新變動\.md|親子活動bot省token提示詞\.md)$/i;
+  // Only event lists are parsed. Every other note in this folder (待查Threads新線索.md, 待查新變動.md,
+  // AGENTS.md, 搵相方法.md, prompt notes…) holds unchecked leads or instructions, never events.
+  const EVENT_MD = /^(活動清單(-.+)?|新增-\d{4}-\d{2}-\d{2}(-.+)?)\.md$/;
   const mdFiles = entries
-    .filter((e) => e.isFile() && e.name.toLowerCase().endsWith('.md'))
-    .filter((e) => !IGNORE_MD.test(e.name))
+    .filter((e) => e.isFile() && EVENT_MD.test(e.name))
     .map((e) => {
       const fullPath = path.join(__dirname, e.name);
       const stat = fs.statSync(fullPath);
