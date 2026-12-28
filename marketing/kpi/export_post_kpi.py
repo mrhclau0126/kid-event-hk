@@ -159,6 +159,7 @@ def main() -> int:
           to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day
         FROM public.kid_page_views
         WHERE created_at >= '{start_utc_iso}'
+          AND view = 'open'
           AND (
             referrer_host ILIKE 'threads｜%'
             OR referrer_host ILIKE '%th-%'
@@ -204,40 +205,86 @@ def main() -> int:
         FROM public.kid_page_views p
         JOIN social_vis s ON s.visitor_id = p.visitor_id
         WHERE p.created_at >= '{start_utc_iso}'
-          AND p.view IN ('f_list_land', 'event', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
+          AND p.view IN ('f_list_land', 'event', 'places', 'f_place_open', 'map', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
         """
     )
 
-    # 3. Daily sitewide KPIs
+    # 3. Daily sitewide KPIs (both raw and bot-filtered human opens)
+    # A visitor is treated as a pure one-shot direct bot if their entire history in kid_page_views
+    # is a single unverified 'open' row (event_id IS DISTINCT FROM 'human') with no external referrer
+    # and zero subsequent actions. Known internal QA browsers are excluded sitewide.
+    internal_sql_list = ", ".join(f"'{vid}'" for vid in sorted(KNOWN_INTERNAL_VISITOR_IDS)) or "'__none__'"
     daily_site_rows = run_supabase_sql(
         f"""
+        WITH day_vis AS (
+          SELECT
+            to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
+            visitor_id,
+            BOOL_OR(view = 'open' AND is_mobile) AS has_mob_open,
+            BOOL_OR(view = 'open' AND event_id = 'human') AS has_verified_human_open,
+            BOOL_OR(view <> 'open') AS day_non_open,
+            BOOL_OR(view NOT IN ('open', 'f_list_land', 'f_install_bar_show', 'f_install_popup_show', 'f_install_entry', 'f_inapp_hint_show', 'f_filter_zero', 'f_sync_nudge')) AS day_engaged,
+            BOOL_OR(COALESCE(NULLIF(referrer_host, ''), '') <> '') AS has_ref
+          FROM public.kid_page_views
+          WHERE created_at >= '{start_utc_iso}'
+          GROUP BY 1, 2
+        ),
+        lifetime AS (
+          SELECT
+            visitor_id,
+            COUNT(*) AS lifetime_rows
+          FROM public.kid_page_views
+          WHERE visitor_id IN (SELECT DISTINCT visitor_id FROM day_vis)
+          GROUP BY 1
+        ),
+        day_clean AS (
+          SELECT
+            d.hkt_day,
+            COUNT(DISTINCT CASE WHEN d.visitor_id NOT IN ({internal_sql_list}) AND NOT (NOT d.has_verified_human_open AND NOT d.day_non_open AND NOT d.has_ref AND l.lifetime_rows = 1) THEN d.visitor_id END) AS clean_all_uv,
+            COUNT(DISTINCT CASE WHEN d.visitor_id NOT IN ({internal_sql_list}) AND d.has_mob_open AND NOT (NOT d.has_verified_human_open AND NOT d.day_non_open AND NOT d.has_ref AND l.lifetime_rows = 1) THEN d.visitor_id END) AS clean_mobile_open_uv,
+            COUNT(DISTINCT CASE WHEN d.visitor_id NOT IN ({internal_sql_list}) AND d.has_mob_open AND d.day_engaged THEN d.visitor_id END) AS engaged_mobile_open_uv
+          FROM day_vis d
+          JOIN lifetime l USING (visitor_id)
+          GROUP BY 1
+        ),
+        day_raw AS (
+          SELECT
+            to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
+            COUNT(DISTINCT visitor_id) AS all_uv,
+            COUNT(DISTINCT CASE WHEN view = 'open' AND is_mobile THEN visitor_id END) AS mobile_open_uv,
+            COUNT(DISTINCT CASE WHEN view = 'event' THEN visitor_id END) AS detail_uv,
+            COUNT(DISTINCT CASE WHEN view = 'places' THEN visitor_id END) AS places_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_place_open' THEN visitor_id END) AS place_open_uv,
+            COUNT(DISTINCT CASE WHEN view = 'install' THEN visitor_id END) AS install_uv,
+            COUNT(DISTINCT CASE WHEN view = 'pwa_launch' THEN visitor_id END) AS pwa_launch_uv,
+            COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'ios' THEN visitor_id END) AS pwa_launch_ios_uv,
+            COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'android' THEN visitor_id END) AS pwa_launch_android_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_bar_show' THEN visitor_id END) AS install_bar_show_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_bar_click' THEN visitor_id END) AS install_bar_click_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_bar_dismiss' THEN visitor_id END) AS install_bar_dismiss_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_popup_show' THEN visitor_id END) AS install_popup_show_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_popup_dismiss' THEN visitor_id END) AS install_popup_dismiss_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_install_modal' THEN visitor_id END) AS install_modal_uv,
+            COUNT(DISTINCT CASE WHEN view IN ('f_install_bar_show', 'f_install_popup_show') THEN visitor_id END) AS install_prompt_show_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_oauth_click' THEN visitor_id END) AS oauth_click_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_inapp_hint_show' THEN visitor_id END) AS inapp_hint_show_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_inapp_open_browser' THEN visitor_id END) AS inapp_open_browser_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_save_guest' THEN visitor_id END) AS save_guest_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_save_member' THEN visitor_id END) AS save_member_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_auth_done' THEN visitor_id END) AS auth_done_uv,
+            COUNT(DISTINCT CASE WHEN referrer_host ILIKE '%google%' THEN visitor_id END) AS google_spa_uv
+          FROM public.kid_page_views
+          WHERE created_at >= '{start_utc_iso}'
+          GROUP BY 1
+        )
         SELECT
-          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
-          COUNT(DISTINCT visitor_id) AS all_uv,
-          COUNT(DISTINCT CASE WHEN view = 'open' AND is_mobile THEN visitor_id END) AS mobile_open_uv,
-          COUNT(DISTINCT CASE WHEN view = 'event' THEN visitor_id END) AS detail_uv,
-          COUNT(DISTINCT CASE WHEN view = 'install' THEN visitor_id END) AS install_uv,
-          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' THEN visitor_id END) AS pwa_launch_uv,
-          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'ios' THEN visitor_id END) AS pwa_launch_ios_uv,
-          COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'android' THEN visitor_id END) AS pwa_launch_android_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_show' THEN visitor_id END) AS install_bar_show_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_click' THEN visitor_id END) AS install_bar_click_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_bar_dismiss' THEN visitor_id END) AS install_bar_dismiss_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_popup_show' THEN visitor_id END) AS install_popup_show_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_popup_dismiss' THEN visitor_id END) AS install_popup_dismiss_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_install_modal' THEN visitor_id END) AS install_modal_uv,
-          COUNT(DISTINCT CASE WHEN view IN ('f_install_bar_show', 'f_install_popup_show') THEN visitor_id END) AS install_prompt_show_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_oauth_click' THEN visitor_id END) AS oauth_click_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_inapp_hint_show' THEN visitor_id END) AS inapp_hint_show_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_inapp_open_browser' THEN visitor_id END) AS inapp_open_browser_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_save_guest' THEN visitor_id END) AS save_guest_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_save_member' THEN visitor_id END) AS save_member_uv,
-          COUNT(DISTINCT CASE WHEN view = 'f_auth_done' THEN visitor_id END) AS auth_done_uv,
-          COUNT(DISTINCT CASE WHEN referrer_host ILIKE '%google%' THEN visitor_id END) AS google_spa_uv
-        FROM public.kid_page_views
-        WHERE created_at >= '{start_utc_iso}'
-        GROUP BY 1
-        ORDER BY 1 ASC;
+          r.*,
+          COALESCE(c.clean_all_uv, 0) AS clean_all_uv,
+          COALESCE(c.clean_mobile_open_uv, 0) AS clean_mobile_open_uv,
+          COALESCE(c.engaged_mobile_open_uv, 0) AS engaged_mobile_open_uv
+        FROM day_raw r
+        LEFT JOIN day_clean c USING (hkt_day)
+        ORDER BY r.hkt_day ASC;
         """
     )
 
@@ -277,7 +324,7 @@ def main() -> int:
         visitor_actions_all[vid].add(v)
         visitor_actions_day[(vid, d)].add(v)
 
-    REAL_HUMAN_ACTIONS = {"event", "f_decide", "f_save_guest", "f_save_member", "f_auth_done", "install", "pwa_launch"}
+    REAL_HUMAN_ACTIONS = {"event", "places", "f_place_open", "map", "f_decide", "f_save_guest", "f_save_member", "f_auth_done", "install", "pwa_launch"}
 
     # Group social rows by referrer_host to detect initial publish-burst crawlers per key
     rows_by_key: dict[str, list[dict]] = defaultdict(list)
@@ -296,28 +343,29 @@ def main() -> int:
         first_dt = krows[0]["_dt"]
         key_first_ts[key] = first_dt
         if not is_campaign_key(key):
-            # Exclude known internal browsers on non-campaign keys
+            # Exclude known internal browsers on non-campaign keys (sitewide SQL already excludes KNOWN_INTERNAL_VISITOR_IDS)
             for r in krows:
                 if r["visitor_id"] in KNOWN_INTERNAL_VISITOR_IDS:
                     key_excluded_visitors[key].add(r["visitor_id"])
-                    daily_excluded_visitors[r["hkt_day"]].add(r["visitor_id"])
             # Detect Meta link-preview crawler bursts on m.facebook.com / www.facebook.com
             # (>=3 distinct zero-action visitors arriving within a tight 20s window)
             if "facebook.com" in key.lower():
                 zero_action_rows = [
                     r for r in krows
-                    if not (visitor_actions_all.get(r["visitor_id"], set()) & REAL_HUMAN_ACTIONS)
+                    if r["visitor_id"] not in KNOWN_INTERNAL_VISITOR_IDS
+                    and not (visitor_actions_all.get(r["visitor_id"], set()) & REAL_HUMAN_ACTIONS)
                 ]
                 for idx, anchor in enumerate(zero_action_rows):
-                    win_vids = {
-                        r["visitor_id"]
+                    win_rows = [
+                        r
                         for r in zero_action_rows
                         if 0 <= (r["_dt"] - anchor["_dt"]).total_seconds() <= FB_BURST_SECONDS
-                    }
+                    ]
+                    win_vids = {r["visitor_id"] for r in win_rows}
                     if len(win_vids) >= FB_BURST_MIN_COUNT:
-                        for v in win_vids:
-                            key_excluded_visitors[key].add(v)
-                            daily_excluded_visitors[anchor["hkt_day"]].add(v)
+                        for mr in win_rows:
+                            key_excluded_visitors[key].add(mr["visitor_id"])
+                            daily_excluded_visitors[mr["hkt_day"]].add(mr["visitor_id"])
             continue
 
         # Identify visitors who hit within initial 120s publish burst
@@ -327,7 +375,6 @@ def main() -> int:
             vid = r["visitor_id"]
             if vid in KNOWN_INTERNAL_VISITOR_IDS:
                 key_excluded_visitors[key].add(vid)
-                daily_excluded_visitors[r["hkt_day"]].add(vid)
                 continue
             delta = (r["_dt"] - first_dt).total_seconds()
             if delta <= CRAWLER_BURST_SECONDS:
@@ -419,14 +466,33 @@ def main() -> int:
                 "inapp_open_browser_uv": sum(1 for v in h_vids if "f_inapp_open_browser" in visitor_actions_day[(v, d_str)]),
             }
         excl_day = daily_excluded_visitors.get(d_str, set())
-        excl_inapp_hint = sum(1 for v in excl_day if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)])
+        excl_inapp_hint = sum(1 for v in (excl_day | KNOWN_INTERNAL_VISITOR_IDS) if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)])
+        # Subtract mobile social preview crawlers (disjoint from direct one-shot bots and internal SQL exclusion)
+        excl_social_mob = len(
+            {
+                r["visitor_id"]
+                for r in social_rows
+                if r["hkt_day"] == d_str and r.get("is_mobile") and r["visitor_id"] in excl_day
+            }
+        )
+        raw_all_uv = int(sr.get("all_uv", 0))
+        clean_all_uv = max(0, int(sr.get("clean_all_uv", raw_all_uv)) - len(excl_day))
+        raw_mob_uv = int(sr.get("mobile_open_uv", 0))
+        clean_mob_uv = max(0, int(sr.get("clean_mobile_open_uv", raw_mob_uv)) - excl_social_mob)
+        engaged_mob_uv = min(clean_mob_uv, int(sr.get("engaged_mobile_open_uv", 0)))
         daily_list.append(
             {
                 "date_hkt": d_str,
                 "site": {
-                    "all_uv": int(sr.get("all_uv", 0)),
-                    "mobile_open_uv": int(sr.get("mobile_open_uv", 0)),
+                    "all_uv": clean_all_uv,
+                    "raw_all_uv": raw_all_uv,
+                    "mobile_open_uv": clean_mob_uv,
+                    "raw_mobile_open_uv": raw_mob_uv,
+                    "excluded_bot_mobile_open_uv": max(0, raw_mob_uv - clean_mob_uv),
+                    "engaged_mobile_open_uv": engaged_mob_uv,
                     "detail_uv": int(sr.get("detail_uv", 0)),
+                    "places_uv": int(sr.get("places_uv", 0)),
+                    "place_open_uv": int(sr.get("place_open_uv", 0)),
                     "new_members": members_by_day.get(d_str, 0),
                     "install_uv": int(sr.get("install_uv", 0)),
                     "pwa_launch_uv": int(sr.get("pwa_launch_uv", 0)),
@@ -558,6 +624,7 @@ def main() -> int:
         "filters_applied": {
             "crawler_burst_seconds": CRAWLER_BURST_SECONDS,
             "crawler_rule": "Visitors whose only hit on a campaign key occurred within 120s of the key's first appearance and with no real interactive action (event/f_decide/save/auth/install) are excluded as link-preview crawlers.",
+            "sitewide_bot_rule": "Sitewide mobile_open_uv and all_uv exclude pure one-shot direct 'open'-only visitors (lifetime_rows=1, no external referrer, zero subsequent actions) plus social preview burst crawlers and known internal browsers; raw_mobile_open_uv is preserved alongside for audit.",
             "internal_browsers_excluded_count": len(KNOWN_INTERNAL_VISITOR_IDS),
         },
         "cumulative": {
@@ -569,6 +636,7 @@ def main() -> int:
             "last_7d": {
                 "threads_human_uv_sum": sum_site(last_7, "threads_human_uv"),
                 "mobile_open_uv_sum": sum_site(last_7, "mobile_open_uv"),
+                "raw_mobile_open_uv_sum": sum_site(last_7, "raw_mobile_open_uv"),
                 "new_members": sum_site(last_7, "new_members"),
                 "install_uv": sum_site(last_7, "install_uv"),
                 "pwa_launch_uv": sum_site(last_7, "pwa_launch_uv"),
@@ -582,6 +650,7 @@ def main() -> int:
             "prev_7d": {
                 "threads_human_uv_sum": sum_site(prev_7, "threads_human_uv"),
                 "mobile_open_uv_sum": sum_site(prev_7, "mobile_open_uv"),
+                "raw_mobile_open_uv_sum": sum_site(prev_7, "raw_mobile_open_uv"),
                 "new_members": sum_site(prev_7, "new_members"),
                 "install_uv": sum_site(prev_7, "install_uv"),
                 "pwa_launch_uv": sum_site(prev_7, "pwa_launch_uv"),

@@ -91,8 +91,109 @@
       }
     }, 650);
   }
+  // Guard telemetry against search crawlers, link-preview fetchers, and headless/automated browsers.
+  // Never blocks SEO rendering — only prevents non-human clients from polluting Supabase analytics.
+  const BOT_UA_RE = /(googlebot|google-inspectiontool|adsbot|storebot-google|bingbot|bingpreview|applebot|duckduckbot|yandexbot|baiduspider|sogou[\w\s-]*spider|petalbot|bytespider|gptbot|chatgpt-user|oai-searchbot|claudebot|anthropic-ai|perplexitybot|perplexity-user|exabot|exasearchbot|crawler\.exa\.ai|hatchfeed|facebookexternalhit|facebot|meta-external|meta-webindexer|twitterbot|linkedinbot|^whatsapp\/|telegrambot|slackbot|discordbot|semrushbot|ahrefsbot|dotbot|mj12bot|blexbot|dataforseobot|keenable|mp_aigc|headlesschrome|phantomjs|slimerjs|playwright|puppeteer|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|office-check|scrapy|httrack|python-requests|go-http-client|libwww-perl|curl\/|wget|\bbot\b|\bcrawler\b|\bspider\b|\bscraper\b)/i;
+  const NO_TRACK_SESSION = (() => {
+    try {
+      return new URLSearchParams(location.search).get('notrack') === '1';
+    } catch (_) {
+      return false;
+    }
+  })();
+  function isBotClient() {
+    if (NO_TRACK_SESSION) return true;
+    try {
+      if (localStorage.getItem('gokids_notrack') === '1') return true;
+    } catch (_) {}
+    try {
+      if (navigator.webdriver) return true;
+      const ua = navigator.userAgent || '';
+      if (!ua || BOT_UA_RE.test(ua)) return true;
+      if (window._phantom || window.__nightmare || window.callPhantom || window.__playwright || window.__pw_manual) return true;
+    } catch (_) {}
+    return false;
+  }
+  function isTransientNonVisibleOrHeadless() {
+    try {
+      if (document.prerendering || document.visibilityState === 'prerender') return true;
+      const ua = navigator.userAgent || '';
+      const isTouch = (navigator.maxTouchPoints || 0) > 1 || /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+      if (document.visibilityState === 'visible' && window.outerWidth === 0 && window.outerHeight === 0 && !isTouch) return true;
+    } catch (_) {}
+    return false;
+  }
+  function isAutomatedClient() {
+    return isBotClient() || isTransientNonVisibleOrHeadless();
+  }
+
+  let humanOpenSent = false;
+  let humanOpenCleanup = null;
+  function fireHumanOpenOnce() {
+    if (humanOpenSent) return;
+    if (isAutomatedClient()) return;
+    humanOpenSent = true;
+    if (humanOpenCleanup) {
+      humanOpenCleanup();
+      humanOpenCleanup = null;
+    }
+    trackView('open', 'human');
+  }
+  function scheduleHumanOpenTrack() {
+    if (humanOpenSent || isBotClient()) return;
+    let timer = null;
+    const clearTimer = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+    const startTimerIfVisible = () => {
+      clearTimer();
+      if (!document.prerendering && document.visibilityState === 'visible' && !humanOpenSent) {
+        timer = setTimeout(fireHumanOpenOnce, 2500);
+      }
+    };
+    const onInteract = () => fireHumanOpenOnce();
+    const onScroll = () => {
+      if ((window.scrollY || 0) > 20) fireHumanOpenOnce();
+    };
+    const onVisChange = () => {
+      if (!document.prerendering && document.visibilityState === 'visible') startTimerIfVisible();
+      else clearTimer();
+    };
+    humanOpenCleanup = () => {
+      clearTimer();
+      window.removeEventListener('pointerdown', onInteract, true);
+      window.removeEventListener('touchstart', onInteract, true);
+      window.removeEventListener('keydown', onInteract, true);
+      window.removeEventListener('scroll', onScroll, true);
+      document.removeEventListener('visibilitychange', onVisChange);
+      document.removeEventListener('prerenderingchange', onVisChange);
+    };
+    window.addEventListener('pointerdown', onInteract, { capture: true, passive: true });
+    window.addEventListener('touchstart', onInteract, { capture: true, passive: true });
+    window.addEventListener('keydown', onInteract, { capture: true, passive: true });
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', onVisChange);
+    if (document.prerendering) document.addEventListener('prerenderingchange', onVisChange);
+    startTimerIfVisible();
+  }
+
+  const PASSIVE_TRACK_VIEWS = new Set(['open', 'f_list_land', 'f_install_bar_show', 'f_install_popup_show', 'f_install_entry', 'f_inapp_hint_show', 'f_filter_zero', 'f_sync_nudge']);
+
   function trackView(view, eventId) {
     if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+    if (isAutomatedClient()) return;
+    if (view !== 'open' && PASSIVE_TRACK_VIEWS.has(view) && !humanOpenSent) return;
+    if (!PASSIVE_TRACK_VIEWS.has(view) && !humanOpenSent) {
+      humanOpenSent = true;
+      if (humanOpenCleanup) {
+        humanOpenCleanup();
+        humanOpenCleanup = null;
+      }
+      trackView('open', 'human');
+    }
     const key = `${view}|${eventId || ''}`;
     const now = Date.now();
     if (lastTracked.key === key && now - lastTracked.at < 3000) return;
@@ -1280,7 +1381,9 @@
     hideInstallBanner();
     const b = document.getElementById('installBackdrop');
     if (b) b.hidden = false;
-    trackFunnel('install_modal', `${source || 'topbar'}:${getInstallPlatformTag()}`);
+    if (!(opts && opts.isAutoPopup) || humanOpenSent) {
+      trackFunnel('install_modal', `${source || 'topbar'}:${getInstallPlatformTag()}`);
+    }
     if (IN_APP_NAME || isInAppBrowser()) {
       trackInAppHintOnce(source || 'install_modal');
     }
@@ -1416,13 +1519,17 @@
         url.searchParams.delete('from');
         history.replaceState(history.state, '', url.pathname + url.search + url.hash);
         trackFunnel('install_entry', `${fromSrc}:${getInstallPlatformTag()}`);
-        setTimeout(() => openInstallModal(fromSrc), 900);
+        setTimeout(() => {
+          if (document.visibilityState === 'visible') openInstallModal(fromSrc, { isAutoPopup: true });
+        }, 900);
       }
     } catch (_) {}
     // Option 1 (SEO-safe post-interaction popup): keep initial screen clean; pop once after 8s if no overlay is open,
     // or right after closing the first event detail / saving first event (7-day cooldown).
     if (!explicitInstallParam && !isRunningAsApp() && !isInstallBannerDismissed() && (IS_IOS || IS_ANDROID || IN_APP_NAME)) {
-      initInstallApp._barTimer = setTimeout(() => maybeShowInstallPopup('after_8s'), 8000);
+      initInstallApp._barTimer = setTimeout(() => {
+        if (document.visibilityState === 'visible') maybeShowInstallPopup('after_8s');
+      }, 8000);
     }
   }
 
@@ -8381,6 +8488,7 @@
     state.activeEventId = null;
     state.activePlaceId = placeId;
     if (!wasOpen) pushAppHistory('detail', { placeId });
+    trackFunnel('place_open', placeId);
     renderDetailDrawer();
     writeUrlState();
   }
@@ -11168,7 +11276,7 @@
     initPlanCalendar();
     loadOAuthAvailability();
     loadHkWeather();
-    trackView('open');
+    scheduleHumanOpenTrack();
     renderAll();
     if (!hasPendingAuthCallbackInUrl()) {
       initAppHistoryGuard();

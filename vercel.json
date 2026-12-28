@@ -140,6 +140,15 @@
       ]
     },
     {
+      "source": "/(events-data|places-data|events-en|events-guides|lists)\\.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/(llms.txt|llms-full.txt)",
       "headers": [
         {
