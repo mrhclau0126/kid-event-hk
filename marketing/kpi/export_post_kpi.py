@@ -205,7 +205,7 @@ def main() -> int:
         FROM public.kid_page_views p
         JOIN social_vis s ON s.visitor_id = p.visitor_id
         WHERE p.created_at >= '{start_utc_iso}'
-          AND p.view IN ('f_list_land', 'event', 'places', 'f_place_open', 'map', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
+          AND p.view IN ('f_list_land', 'f_share_list', 'event', 'places', 'f_place_open', 'map', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
         """
     )
 
@@ -271,6 +271,8 @@ def main() -> int:
             COUNT(DISTINCT CASE WHEN view = 'f_inapp_open_browser' THEN visitor_id END) AS inapp_open_browser_uv,
             COUNT(DISTINCT CASE WHEN view = 'f_save_guest' THEN visitor_id END) AS save_guest_uv,
             COUNT(DISTINCT CASE WHEN view = 'f_save_member' THEN visitor_id END) AS save_member_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_share_list' THEN visitor_id END) AS share_list_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_list_land' AND event_id = 'pick' THEN visitor_id END) AS pick_land_uv,
             COUNT(DISTINCT CASE WHEN view = 'f_auth_done' THEN visitor_id END) AS auth_done_uv,
             COUNT(DISTINCT CASE WHEN referrer_host ILIKE '%google%' THEN visitor_id END) AS google_spa_uv
           FROM public.kid_page_views
@@ -324,7 +326,7 @@ def main() -> int:
         visitor_actions_all[vid].add(v)
         visitor_actions_day[(vid, d)].add(v)
 
-    REAL_HUMAN_ACTIONS = {"event", "places", "f_place_open", "map", "f_decide", "f_save_guest", "f_save_member", "f_auth_done", "install", "pwa_launch"}
+    REAL_HUMAN_ACTIONS = {"event", "places", "f_place_open", "map", "f_decide", "f_save_guest", "f_save_member", "f_share_list", "f_auth_done", "install", "pwa_launch"}
 
     # Group social rows by referrer_host to detect initial publish-burst crawlers per key
     rows_by_key: dict[str, list[dict]] = defaultdict(list)
@@ -432,6 +434,7 @@ def main() -> int:
             "f_list_land_uv": sum(1 for v in human_vids if "f_list_land" in visitor_actions_all[v]),
             "detail_uv": sum(1 for v in human_vids if "event" in visitor_actions_all[v]),
             "f_save_guest_uv": sum(1 for v in human_vids if "f_save_guest" in visitor_actions_all[v]),
+            "f_share_list_uv": sum(1 for v in human_vids if "f_share_list" in visitor_actions_all[v]),
             "f_auth_done_uv": sum(1 for v in human_vids if "f_auth_done" in visitor_actions_all[v]),
             "install_uv": sum(1 for v in human_vids if "install" in visitor_actions_all[v]),
             "inapp_hint_show_uv": sum(1 for v in human_vids if "f_inapp_hint_show" in visitor_actions_all[v]),
@@ -461,6 +464,7 @@ def main() -> int:
                 "f_list_land_uv": sum(1 for v in h_vids if "f_list_land" in visitor_actions_day[(v, d_str)]),
                 "detail_uv": sum(1 for v in h_vids if "event" in visitor_actions_day[(v, d_str)]),
                 "f_save_guest_uv": sum(1 for v in h_vids if "f_save_guest" in visitor_actions_day[(v, d_str)]),
+                "f_share_list_uv": sum(1 for v in h_vids if "f_share_list" in visitor_actions_day[(v, d_str)]),
                 "f_auth_done_uv": sum(1 for v in h_vids if "f_auth_done" in visitor_actions_day[(v, d_str)]),
                 "inapp_hint_show_uv": sum(1 for v in h_vids if "f_inapp_hint_show" in visitor_actions_day[(v, d_str)]),
                 "inapp_open_browser_uv": sum(1 for v in h_vids if "f_inapp_open_browser" in visitor_actions_day[(v, d_str)]),
@@ -510,6 +514,8 @@ def main() -> int:
                     "inapp_open_browser_uv": int(sr.get("inapp_open_browser_uv", 0)),
                     "save_guest_uv": int(sr.get("save_guest_uv", 0)),
                     "save_member_uv": int(sr.get("save_member_uv", 0)),
+                    "share_list_uv": int(sr.get("share_list_uv", 0)),
+                    "pick_land_uv": int(sr.get("pick_land_uv", 0)),
                     "auth_done_uv": int(sr.get("auth_done_uv", 0)),
                     "google_spa_uv": int(sr.get("google_spa_uv", 0)),
                     "threads_human_uv": len(daily_threads_human_uv.get(d_str, set())),
