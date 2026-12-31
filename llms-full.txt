@@ -1,6 +1,6 @@
 # GO KIDS HK — Complete Active Hong Kong Family & Kids Events + Permanent Places Index
 
-> Updated: 2026-12-30T11:00:17.415Z (HKT date: 2026-12-30) | Active events: 290 (Ended archive excluded; total events indexed: 460) | Permanent year-round places: 121
+> Updated: 2026-12-31T11:00:41.132Z (HKT date: 2026-12-31) | Active events: 280 (Ended archive excluded; total events indexed: 460) | Permanent year-round places: 121
 > Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.
 
 ## Part 1: Active Hong Kong Family & Kids Events (Temporary & Ongoing)
@@ -665,16 +665,6 @@
 - Highlights: 佔地 20 萬呎人氣戶外親子農莊，12 月起正值日本及韓國品種士多啤梨當造期，即摘即磅兼可親親小動物。戶外農莊，天氣敏感。
 - Official Source: https://www.yl.hk/lpsb/
 
-### 銅鑼灣希慎廣場「Flower Miffy 10 週年慶典期間限定店」
-- URL: https://gokids-hk.com/event/%E9%8A%85%E9%91%BC%E7%81%A3%E5%B8%8C%E6%85%8E%E5%BB%A3%E5%A0%B4-flower-miffy-10-%E9%80%B1%E5%B9%B4%E6%85%B6%E5%85%B8%E6%9C%9F%E9%96%93%E9%99%90%E5%AE%9A%E5%BA%97
-- District: 灣仔／銅鑼灣 (港島) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 長駐 2026-11-27 至 2026-12-30
-- Dates & Times: 2026年11月27日至2026年12月30日，11:00–21:00
-- Location: 銅鑼灣軒尼詩道 500 號希慎廣場 B1 層（港鐵銅鑼灣站 F2 出口直達）
-- Parking: 利園區／希慎廣場停車場（設時租及電子消費免費泊車優惠）
-- Highlights: 荷蘭繪本《Miffy》官方花店品牌 10 週年快閃店，設可愛 Miffy 花藝打卡位及限定紀念商品，可順道行銅鑼灣利園區冬日小鎮。
-- Official Source: https://www.leegardens.com.hk/happenings?lang=zh-HK
-
 ### 香港科學館專題展覽「遇見海洋」
 - URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8%E5%B0%88%E9%A1%8C%E5%B1%95%E8%A6%BD-%E9%81%87%E8%A6%8B%E6%B5%B7%E6%B4%8B
 - District: 尖沙咀／佐敦 (九龍西) | Setting: 戶外 | Age: 不限年齡 (0-) | Fee: $15–$50 | Booking required
@@ -1095,16 +1085,6 @@
 - Highlights: 迪士尼全新原創奇幻動畫長片，講述反叛少女比莉意外闖入隱藏魔法國度的冒險旅程，香港粵語配音版邀得人氣女團成員王家晴（Candy@COLLAR）聲演主角，適合一家大小週末或雨天入場欣賞。
 - Official Source: https://wmoov.com/movie/details/72370
 
-### 香港科學館「創科實驗室」科學日營（10–12 歲・12 月 8 日截止抽籤）
-- URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8-%E5%89%B5%E7%A7%91%E5%AF%A6%E9%A9%97%E5%AE%A4-%E7%A7%91%E5%AD%B8%E6%97%A5%E7%87%9F-10-12-%E6%AD%B2-12-%E6%9C%88-8-%E6%97%A5%E6%88%AA%E6%AD%A2%E6%8A%BD%E7%B1%A4
-- District: 尖沙咀／佐敦 (九龍西) | Setting: 室內 | Age: 適合 10–12 歲 (10-12) | Fee: $182 | Booking required
-- Schedule: 限定 2026-12-29, 2026-12-30
-- Dates & Times: 2026年12月29日 10:30–17:30；2026年12月30日 10:30–17:30
-- Location: 尖沙咀東部科學館道 2 號香港科學館地下實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）
-- Parking: 鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）
-- Highlights: 全日制聖誕創科科學日營，帶領高小學生探索形狀記憶金屬與防水塗層等現代應用材料科學，並親身操作機械臂、認識液壓原理及動手製作齒輪風扇與水迷宮（午膳時段 12:45–14:00 須自備或外出用膳）。
-- Official Source: https://hk.science.museum/tc/web/scm/event/cp/sdck.html
-
 ### 香港藝術館（HKMoA）免費大型特展《物色對話》（康文署 × 梵克雅寶）
 - URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E8%97%9D%E8%A1%93%E9%A4%A8-hkmoa-%E5%85%8D%E8%B2%BB%E5%A4%A7%E5%9E%8B%E7%89%B9%E5%B1%95-%E7%89%A9%E8%89%B2%E5%B0%8D%E8%A9%B1-%E5%BA%B7%E6%96%87%E7%BD%B2-%E6%A2%B5%E5%85%8B%E9%9B%85%E5%AF%B6
 - District: 尖沙咀／佐敦 (九龍西) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費
@@ -1124,26 +1104,6 @@
 - Parking: 農莊設有專用大型停車場，$60/全日（毋須預約）
 - Highlights: 佔地逾 50 萬平方呎的童話風有機農莊，冬日晴天最適合帶小朋友近距離餵飼澳洲羊駝（草泥馬）與紐西蘭黑鼻羊、乘坐天鵝湖觀光船、打卡天空之鏡與紫風車花海，並暢玩充氣彈床、沙池及多款 DIY 手作坊。
 - Official Source: https://butterfly-valley.com/
-
-### 香港歷史博物館免費親子工作坊《神奇鑄幣作坊》（含拆禮物日場）
-- URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E6%AD%B7%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%85%8D%E8%B2%BB%E8%A6%AA%E5%AD%90%E5%B7%A5%E4%BD%9C%E5%9D%8A-%E7%A5%9E%E5%A5%87%E9%91%84%E5%B9%A3%E4%BD%9C%E5%9D%8A-%E5%90%AB%E6%8B%86%E7%A6%AE%E7%89%A9%E6%97%A5%E5%A0%B4
-- District: 尖沙咀／佐敦 (九龍西) | Setting: 室內 | Age: 適合 3–5 歲 (3-5) | Fee: 免費
-- Schedule: 限定 2026-12-05, 2026-12-09, 2026-12-12, 2026-12-16, 2026-12-19, 2026-12-23, 2026-12-26, 2026-12-30
-- Dates & Times: 2026年12月5日 10:45–12:15、2026年12月9日 15:15–16:45、2026年12月12日 10:45–12:15、2026年12月16日 15:15–16:45、2026年12月19日 10:45–12:15、2026年12月23日 15:15–16:45、2026年12月26日 10:45–12:15、2026年12月30日 15:15–16:45（逢星期六 10:45–11:30／11:30–12:15；逢星期三 15:15–16:00／16:00–16:45）
-- Location: 尖沙咀漆咸道南 100 號香港歷史博物館一樓大堂（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）
-- Parking: 博物館不設公眾停車場，駕車可泊鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（乘港鐵最方便）
-- Highlights: 拆禮物日及整個 12 月逢星期三、六免費舉行！帶小朋友認識香港貨幣演變歷史並親手體驗傳統壓幣工藝，壓出印有經典老香港電話亭、藥材舖、餅家等圖案的專屬紀念幣，室內場地全天候適合放電兼長知識。
-- Official Source: https://hk.history.museum/tc/web/mh/activities/public-programme-Hong-Kong-Story-workshop.html
-
-### 香港科學館「生物多樣性工作坊」（12 月蝸牛／蝴蝶／海龜／微生物自然實驗室）
-- URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E7%A7%91%E5%AD%B8%E9%A4%A8-%E7%94%9F%E7%89%A9%E5%A4%9A%E6%A8%A3%E6%80%A7%E5%B7%A5%E4%BD%9C%E5%9D%8A-12-%E6%9C%88%E8%9D%B8%E7%89%9B-%E8%9D%B4%E8%9D%B6-%E6%B5%B7%E9%BE%9C-%E5%BE%AE%E7%94%9F%E7%89%A9%E8%87%AA%E7%84%B6%E5%AF%A6%E9%A9%97%E5%AE%A4
-- District: 尖沙咀／佐敦 (九龍西) | Setting: 戶外 | Age: 適合 3–5 歲 (3-5) | Fee: $10–$20
-- Schedule: 限定 2026-12-05, 2026-12-06, 2026-12-09, 2026-12-12, 2026-12-13, 2026-12-30
-- Dates & Times: 2026年12月5日 14:00–15:30、2026年12月6日 14:00–15:30、2026年12月9日 14:00–15:30、2026年12月12日 14:00–15:30、2026年12月13日 14:00–15:30、2026年12月30日 14:00–15:30（每日設兩節：14:00–14:30 及 15:00–15:30）
-- Location: 尖沙咀東部科學館道 2 號香港科學館地下生物多樣性展廳自然實驗室（港鐵尖東站 P2 出口／紅磡站 D1 出口步行約 10 分鐘）
-- Parking: 鄰近尖東華懋廣場、新東海商業中心或市政局百週年紀念花園附近時租停車場（假日車位緊張，建議乘港鐵）
-- Highlights: 科學館自然實驗室 12 月精選主題涵蓋「微觀微生物」（12/5）、「一目『鳥』然」（12/6）、「『蜂』狂建築家」（12/9）、「蝴蝶生命揭祕」（12/12）、「海龜的健康檢查」（12/13，城大合辦）及「萌趣『蝸』居觀察蝸牛＋手工」（12/30）；註：逢星期三常設展覽免費入場，4 歲以下小童亦免入場費！
-- Official Source: https://hk.science.museum/tc/web/scm/event/bg_workshop.html
 
 ### 中環香港海事博物館「週末模擬駕駛船橋體驗」＆維港海洋科學互動展廳
 - URL: https://gokids-hk.com/event/%E4%B8%AD%E7%92%B0%E9%A6%99%E6%B8%AF%E6%B5%B7%E4%BA%8B%E5%8D%9A%E7%89%A9%E9%A4%A8-%E9%80%B1%E6%9C%AB%E6%A8%A1%E6%93%AC%E9%A7%95%E9%A7%9B%E8%88%B9%E6%A9%8B%E9%AB%94%E9%A9%97-%E7%B6%AD%E6%B8%AF%E6%B5%B7%E6%B4%8B%E7%A7%91%E5%AD%B8%E4%BA%92%E5%8B%95%E5%B1%95%E5%BB%B3
@@ -1225,16 +1185,6 @@
 - Highlights: 馬鞍峰香港教會（Saddleback Church Hong Kong）每週日長駐免費兒童主日學！於充滿活力與喜樂的雙語（英語／粵語，九龍塘設普通話組）環境中，讓 0–12 歲（至小六 P6）小朋友透過唱遊敬拜、互動遊戲及品格故事快樂成長，家長亦可同步安心參與主日崇拜。
 - Official Source: https://www.saddlebackhk.info/our-communities/saddleback-kids-(sk
 
-### 長沙灣 YMCA 港青耀信 The Beacon：《Christmas: The Season of Fruitful Hearts》全英語兒童聖誕營（小一至小六）
-- URL: https://gokids-hk.com/event/%E9%95%B7%E6%B2%99%E7%81%A3-ymca-%E6%B8%AF%E9%9D%92%E8%80%80%E4%BF%A1-the-beacon-christmas-the-season-of-fruitful-hearts-%E5%85%A8%E8%8B%B1%E8%AA%9E%E5%85%92%E7%AB%A5%E8%81%96%E8%AA%95%E7%87%9F-%E5%B0%8F%E4%B8%80%E8%87%B3%E5%B0%8F%E5%85%AD
-- District: 九龍塘／長沙灣 (九龍西) | Setting: 見詳情 | Age: 適合 6–12 歲 (6-12) | Fee: $1,710–$1,920 | Booking required
-- Schedule: 限定 2026-12-28, 2026-12-29, 2026-12-30
-- Dates & Times: 2026年12月28日、2026年12月29日、2026年12月30日（初小組 09:30–12:00；高小組 14:00–16:30，每節 2.5 小時共 7.5 小時）
-- Location: 九龍長沙灣順寧道 338 號寶輪閣地下 YMCAHK The Beacon（港鐵長沙灣站 C2 出口步行約 7 分鐘）
-- Parking: 鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）
-- Highlights: 100% 全英語沉浸式聖誕品格日營！小朋友化身「學徒小精靈」參與英語故事劇場、角色扮演、烘焙與手作，每日親手帶走發光聖誕燈籠、皇室糖霜薑餅及手作聖誕花環（12月6日前早鳥碼 26EBWITT9P，12月14日截止報名）。
-- Official Source: https://thebeacon.ymcahk.org.hk/activity/christmas-the-season-of-fruitful-hearts/
-
 ### 長沙灣 YMCA 港青耀信 The Beacon：《航空 X 模擬飛行訓練半日營》（7–14 歲）
 - URL: https://gokids-hk.com/event/%E9%95%B7%E6%B2%99%E7%81%A3-ymca-%E6%B8%AF%E9%9D%92%E8%80%80%E4%BF%A1-the-beacon-%E8%88%AA%E7%A9%BA-x-%E6%A8%A1%E6%93%AC%E9%A3%9B%E8%A1%8C%E8%A8%93%E7%B7%B4%E5%8D%8A%E6%97%A5%E7%87%9F-7-14-%E6%AD%B2
 - District: 九龍塘／長沙灣 (九龍西) | Setting: 見詳情 | Age: 適合 7–14 歲 (7-14) | Fee: $480 | Booking required
@@ -1244,16 +1194,6 @@
 - Parking: 鄰近元州商場／長沙灣廣場時租停車場（港鐵長沙灣站步行約 7 分鐘）
 - Highlights: 由香港航天數字合辦的沉浸式模擬飛行半日營！於特大螢幕飛行模擬器下親身練習滑行、起飛、巡航與降落，配合航空 STEM 實作及未來機師小測試（12月31日截止報名，編號 27EBNAMA010001）。
 - Official Source: https://thebeacon.ymcahk.org.hk/activity/aviation-flight-sim-training-half-day-camp/
-
-### 中環 YWCA 女青活學中心 CLLE：《聖誕花式跳繩體驗》（4–5 歲）
-- URL: https://gokids-hk.com/event/%E4%B8%AD%E7%92%B0-ywca-%E5%A5%B3%E9%9D%92%E6%B4%BB%E5%AD%B8%E4%B8%AD%E5%BF%83-clle-%E8%81%96%E8%AA%95%E8%8A%B1%E5%BC%8F%E8%B7%B3%E7%B9%A9%E9%AB%94%E9%A9%97-4-5-%E6%AD%B2
-- District: 中環／金鐘 (港島) | Setting: 見詳情 | Age: 適合 4–5 歲 (4-5) | Fee: $340–$380 | Booking required
-- Schedule: 限定 2026-12-28, 2026-12-30
-- Dates & Times: 2026年12月28日 13:00–14:00、2026年12月30日 13:00–14:00
-- Location: 中環麥當勞道 1 號 3 樓（香港基督教女青年會總部女青活學中心 CLLE，近中環／金鐘站轉乘 12A 巴士或步行）
-- Parking: 附近可泊麥當勞道／香港公園一帶停車場（亦設多條巴士及小巴直達）
-- Highlights: 由「跳繩精英訓練社」專業教練執教的 2 堂聖誕花式跳繩體驗班，透過手足腦並用的節奏訓練，增強 K2–K3 幼兒靈敏度、手腳協調與心肺體能。
-- Official Source: https://clle.ywca.org.hk/Common/Reader/Products/ShowProduct.jsp?Pid=101&Version=0&Cid=2090&Charset=big5_hkscs&page=0&idx=250
 
 ### 中環 YWCA 女青活學中心 CLLE：《聖誕小小太空人航天證書之旅》（4–6 歲）
 - URL: https://gokids-hk.com/event/%E4%B8%AD%E7%92%B0-ywca-%E5%A5%B3%E9%9D%92%E6%B4%BB%E5%AD%B8%E4%B8%AD%E5%BF%83-clle-%E8%81%96%E8%AA%95%E5%B0%8F%E5%B0%8F%E5%A4%AA%E7%A9%BA%E4%BA%BA%E8%88%AA%E5%A4%A9%E8%AD%89%E6%9B%B8%E4%B9%8B%E6%97%85-4-6-%E6%AD%B2
@@ -1675,16 +1615,6 @@
 - Highlights: 由前日校視藝老師創立的北歐風藝術空間推出四大 75 分鐘節日工作坊——《閃爍聖誕老人／雪人奇幻雪球》、《閃耀小聖誕樹燈畫》、《姆明聖誕冬日小屋》及《Fika 肉桂卷咖啡杯》，渡過暖心北歐冬日 Fika 時光；WhatsApp 7023 3111 查詢及預約
 - Official Source: https://www.threads.com/@smartland.hk/post/DgsoJDCE2sb
 
-### 新蒲崗 YAYA KIDS DANCE（THE YARD）：《聖誕幼兒限定 Pop Up!》反斗奇兵／超級英雄／動物派對街舞體驗（2.5–6 歲）
-- URL: https://gokids-hk.com/event/%E6%96%B0%E8%92%B2%E5%B4%97-yaya-kids-dance-the-yard-%E8%81%96%E8%AA%95%E5%B9%BC%E5%85%92%E9%99%90%E5%AE%9A-pop-up-%E5%8F%8D%E6%96%97%E5%A5%87%E5%85%B5-%E8%B6%85%E7%B4%9A%E8%8B%B1%E9%9B%84-%E5%8B%95%E7%89%A9%E6%B4%BE%E5%B0%8D%E8%A1%97%E8%88%9E%E9%AB%94%E9%A9%97-2-5-6-%E6%AD%B2
-- District: 啟德／鑽石山 (九龍東) | Setting: 室內 | Age: 適合 2.5–6 歲 (2.5-6) | Fee: 詳見活動頁 | Booking required
-- Schedule: 限定 2026-12-28, 2026-12-29, 2026-12-30
-- Dates & Times: 2026年12月28日、2026年12月29日、2026年12月30日（12/28 反斗奇兵、12/29 超級英雄、12/30 動物派對；2.5–3.5 歲親子街舞 10:00–11:00；4–6 歲幼兒主題街舞 11:30–13:00）
-- Location: 新蒲崗六合街 21 號 Trium Lab 7 樓全層 THE YARD（港鐵鑽石山站 A2 出口步行約 6 分鐘）
-- Parking: 鄰近 Mikiki 商場、越秀廣場或六合街一帶商廈公眾時租停車場
-- Highlights: 新蒲崗 8,200 呎星級兒童街舞學校 YAYA KIDS 聖誕假期限定 Pop Up 主題街舞班！一連三日大玩反斗奇兵、超級英雄及動物派對三大主題，透過節奏感訓練與遊戲讓幼兒盡情放電
-- Official Source: https://www.threads.com/@yayakidshk/post/Dgrh-lgmtr6
-
 ### 佐敦／油麻地 Starry Learning Centre：《聖誕 AI 創作工作坊》（AI 賀卡送 3D 打印 NFC 鎖匙扣／AI 遊戲創作・3–14 歲）
 - URL: https://gokids-hk.com/event/%E4%BD%90%E6%95%A6-%E6%B2%B9%E9%BA%BB%E5%9C%B0-starry-learning-centre-%E8%81%96%E8%AA%95-ai-%E5%89%B5%E4%BD%9C%E5%B7%A5%E4%BD%9C%E5%9D%8A-ai-%E8%B3%80%E5%8D%A1%E9%80%81-3d-%E6%89%93%E5%8D%B0-nfc-%E9%8E%96%E5%8C%99%E6%89%A3-ai-%E9%81%8A%E6%88%B2%E5%89%B5%E4%BD%9C-3-14-%E6%AD%B2
 - District: 尖沙咀／佐敦 (九龍西) | Setting: 室內 | Age: 適合 3–14 歲 (3-14) | Fee: $280–$580 | Booking required
@@ -2005,16 +1935,6 @@
 - Highlights: 康文署香港公園霍士傑溫室展出約 300 株不同形態的秋海棠，包括四季秋海棠、玫瑰海棠、蛤蟆秋海棠及香港原生品種「香港秋海棠」，配合趣味植物展板介紹生長與繁殖特性，室內溫室晴雨皆宜。
 - Official Source: https://hkp.lcsd.gov.hk/tc/activities/hkp-begonia-exhibition
 
-### 北角 基督教宣道會北角堂（城市中心商場）：《聖誕輕鬆玩》免費親子遊戲日（陀螺對戰＋Switch 2＋桌遊）
-- URL: https://gokids-hk.com/event/%E5%8C%97%E8%A7%92-%E5%9F%BA%E7%9D%A3%E6%95%99%E5%AE%A3%E9%81%93%E6%9C%83%E5%8C%97%E8%A7%92%E5%A0%82-%E5%9F%8E%E5%B8%82%E4%B8%AD%E5%BF%83%E5%95%86%E5%A0%B4-%E8%81%96%E8%AA%95%E8%BC%95%E9%AC%86%E7%8E%A9-%E5%85%8D%E8%B2%BB%E8%A6%AA%E5%AD%90%E9%81%8A%E6%88%B2%E6%97%A5-%E9%99%80%E8%9E%BA%E5%B0%8D%E6%88%B0-switch-2-%E6%A1%8C%E9%81%8A
-- District: 港島東 (港島) | Setting: 室內 | Age: 適合 3–12 歲 (3-12) | Fee: 免費
-- Schedule: 限定 2026-12-23, 2026-12-30
-- Dates & Times: 2026年12月23日 14:30–17:00；2026年12月30日 14:30–17:00
-- Location: 港島東／北角電氣道 233 號城市中心商場二樓 7a8 室（港鐵炮台山站 B 出口步行約 5 分鐘）
-- Parking: 鄰近城市花園商場停車場、友邦廣場（AIA Tower）或電氣道 148 號時租停車場
-- Highlights: 由北宣社區見證部舉辦，聖誕學校假期室內好去處！場內免費提供陀螺借用對戰、Nintendo Switch 2 遊戲、各類桌遊、繪本及小玩具區，同場設小食款待、詩歌分享及派發祝福禮物。
-- Official Source: https://www.npac.org.hk/article/christmas2026
-
 ### 銅鑼灣／大坑 PAPABUBBLE 西班牙手工糖果／棒棒糖親子工作坊（聖誕限定造型）
 - URL: https://gokids-hk.com/event/%E9%8A%85%E9%91%BC%E7%81%A3-%E5%A4%A7%E5%9D%91-papabubble-%E8%A5%BF%E7%8F%AD%E7%89%99%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C-%E6%A3%92%E6%A3%92%E7%B3%96%E8%A6%AA%E5%AD%90%E5%B7%A5%E4%BD%9C%E5%9D%8A-%E8%81%96%E8%AA%95%E9%99%90%E5%AE%9A%E9%80%A0%E5%9E%8B
 - District: 灣仔／銅鑼灣 (港島) | Setting: 見詳情 | Age: 適合 3 歲或以上 (3-) | Fee: $162–$780 | Booking required
@@ -2225,16 +2145,6 @@
 - Highlights: 年度農曆大年初二維多利亞港賀歲煙花匯演！政府已公布 2027 年 2 月 7 日舉行，具體發放時間、主題及交通安排待官方進一步公布後更新。
 - Official Source: https://www.info.gov.hk/gia/general/202609/07/P2026090700276.htm
 
-### 西沙 GO PARK Sports：《Asia Adventure Sport 2026 聖誕多元運動營》（戶外球類、森林學校及體能挑戰）
-- URL: https://gokids-hk.com/event/%E8%A5%BF%E6%B2%99-go-park-sports-asia-adventure-sport-2026-%E8%81%96%E8%AA%95%E5%A4%9A%E5%85%83%E9%81%8B%E5%8B%95%E7%87%9F-%E6%88%B6%E5%A4%96%E7%90%83%E9%A1%9E-%E6%A3%AE%E6%9E%97%E5%AD%B8%E6%A0%A1%E5%8F%8A%E9%AB%94%E8%83%BD%E6%8C%91%E6%88%B0
-- District: 大埔 (新界東) | Setting: 戶外 | Age: 適合 3–12 歲 (3-12) | Fee: $500–$1,350 | Booking required
-- Schedule: 限定 2026-12-28, 2026-12-29, 2026-12-30
-- Dates & Times: 2026年12月28日 08:30–11:30；2026年12月29日 08:30–11:30；2026年12月30日 08:30–11:30
-- Location: 大埔西沙海映路 9 號 GO PARK Sports（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴直達）
-- Parking: 西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車
-- Highlights: 把握聖誕假期走出課室，於西沙 GO PARK Sports 戶外場地進行曲棍球、籃球、森林學校探索、欖球、樂樂棒球、躲避盤及創意手作等多元運動挑戰，每日 3 小時盡情放電兼建立團隊合作精神。
-- Official Source: https://goparksports.hk/event-booking/EVT-01M957NTYN5Y56067QS21RVW5X9907
-
 ### 北角油街實現 Oi!：《感知譯站 Sensing Interchange》免費數碼互動藝術展
 - URL: https://gokids-hk.com/event/%E5%8C%97%E8%A7%92%E6%B2%B9%E8%A1%97%E5%AF%A6%E7%8F%BE-oi-%E6%84%9F%E7%9F%A5%E8%AD%AF%E7%AB%99-sensing-interchange-%E5%85%8D%E8%B2%BB%E6%95%B8%E7%A2%BC%E4%BA%92%E5%8B%95%E8%97%9D%E8%A1%93%E5%B1%95
 - District: 港島東 (港島) | Setting: 見詳情 | Age: 不限年齡 (0-) | Fee: 免費
@@ -2414,16 +2324,6 @@
 - Parking: The Millennity 地庫威信停車場（近 400 個車位，巧明街入口；即日電子消費滿 $100 享 1 小時、滿 $200 享 2 小時、滿 $300 享 3 小時免費泊車；12 月 25 及 26 日封街期間請經勵業街及偉業街駛入）
 - Highlights: 觀塘全新商場 The ANGLE 聯乘 TOMICA、PLARAIL、ANIA 及 BEYBLADE X 四大日本經典玩具品牌，設近 6 米高玩具聖誕樹、全港首展巨型 TOMICA NISSAN SILVIA 車盒、PLARAIL 創意鐵道城市、爆旋陀螺自由對戰區及 ANIA 森林合唱團；12 月 25 至 26 日更加映巧明街 26 檔聖誕美饌封街派對。
 - Official Source: https://www.theangle.com.hk/tc/offers/the-angle-christmas-toy-carnival
-
-### 西沙 GO PARK Aqua：《深涌日營套餐｜原野 BBQ》（快艇往返大草地＋營地燒烤＋DIY 雞蛋仔＋三王來朝小堂導賞）
-- URL: https://gokids-hk.com/event/%E8%A5%BF%E6%B2%99-go-park-aqua-%E6%B7%B1%E6%B6%8C%E6%97%A5%E7%87%9F%E5%A5%97%E9%A4%90-%E5%8E%9F%E9%87%8E-bbq-%E5%BF%AB%E8%89%87%E5%BE%80%E8%BF%94%E5%A4%A7%E8%8D%89%E5%9C%B0-%E7%87%9F%E5%9C%B0%E7%87%92%E7%83%A4-diy-%E9%9B%9E%E8%9B%8B%E4%BB%94-%E4%B8%89%E7%8E%8B%E4%BE%86%E6%9C%9D%E5%B0%8F%E5%A0%82%E5%B0%8E%E8%B3%9E
-- District: 大埔 (新界東) | Setting: 戶外 | Age: 適合 3 歲或以上 (3-) | Fee: $520 | Booking required
-- Schedule: 限定 2026-12-30
-- Dates & Times: 2026年12月30日 11:00–16:00
-- Location: 大埔西沙海映路 9 號 GO PARK Aqua 集合出發往深涌大草地（港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）
-- Parking: 西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員電子消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車
-- Highlights: 5 小時深涌隱世草原半日輕旅行！由 GO PARK Aqua 乘船直達深涌大草地，參觀百年歷史三王來朝小堂及參與村落導賞，於草地帳幕歎露營風原野 BBQ 及親手 DIY 雞蛋仔，輕鬆零裝備帶小朋友親近山海自然（歡迎帶毛孩同行，寵物來回船費另計每隻 $60）。戶外場地，請穿著輕便長袖衫褲及運動鞋。
-- Official Source: https://goparksports.hk/event-booking/EVT-01M9SNAZ1X2JK92K3T9G6G4MTB63DD
 
 ### 西沙 GO PARK Aqua：《紅樹林獨木舟生態導賞》（深涌／榕樹澳／烏洲 4 小時獨木舟親子探索）
 - URL: https://gokids-hk.com/event/%E8%A5%BF%E6%B2%99-go-park-aqua-%E7%B4%85%E6%A8%B9%E6%9E%97%E7%8D%A8%E6%9C%A8%E8%88%9F%E7%94%9F%E6%85%8B%E5%B0%8E%E8%B3%9E-%E6%B7%B1%E6%B6%8C-%E6%A6%95%E6%A8%B9%E6%BE%B3-%E7%83%8F%E6%B4%B2-4-%E5%B0%8F%E6%99%82%E7%8D%A8%E6%9C%A8%E8%88%9F%E8%A6%AA%E5%AD%90%E6%8E%A2%E7%B4%A2
