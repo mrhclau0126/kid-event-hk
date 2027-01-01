@@ -8642,6 +8642,14 @@ body.has-lightbox {
   text-align: center;
 }
 
+.auth-oauth-note {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
 /* Footer tagline (moved from the box under the calendar) */
 .footer-tagline {
   flex-basis: 100%;

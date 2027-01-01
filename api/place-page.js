@@ -19,6 +19,7 @@ const {
   SHARED_CSS
 } = require('./_seo-shared');
 const {
+  placesData,
   PLACE_CAT_META,
   CROWD_META,
   PLAY_FUNCTION_HUBS,
@@ -78,7 +79,7 @@ function renderFooter(isEn) {
       <a href="/playgrounds">大型遊樂場</a>
       <a href="/events">最新活動目錄</a>
     </span>
-    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
+    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a>・<a href="/llms.txt">LLMs.txt</a></span>
   </footer>`;
 }
 
@@ -93,6 +94,7 @@ function renderPageHead({ title, desc, canonicalUrl, canonicalZh, canonicalEn, o
   <link rel="alternate" hreflang="zh-HK" href="${esc(canonicalZh)}">
   <link rel="alternate" hreflang="en-HK" href="${esc(canonicalEn)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalZh)}">
+  <link rel="alternate" type="text/markdown" title="GO KIDS HK LLMs Index" href="${SITE}/llms.txt">
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:site_name" content="GO KIDS HK">
   <meta property="og:locale" content="${isEn ? 'en_HK' : 'zh_HK'}">
@@ -161,6 +163,8 @@ function renderIndexPage(req, res, isEn) {
         description: metaDesc,
         url: canonicalUrl,
         inLanguage: isEn ? 'en-HK' : 'zh-HK',
+        ...(placesData && placesData.updatedAt ? { dateModified: placesData.updatedAt } : {}),
+        publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GO KIDS HK', url: `${SITE}/` },
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: all.length,
@@ -290,6 +294,8 @@ function renderFunctionHubPage(req, res, slug, isEn) {
       description: metaDesc,
       url: canonicalUrl,
       inLanguage: isEn ? 'en-HK' : 'zh-HK',
+      ...(placesData && placesData.updatedAt ? { dateModified: placesData.updatedAt } : {}),
+      publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GO KIDS HK', url: `${SITE}/` },
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: matched.length,

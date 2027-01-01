@@ -312,6 +312,7 @@ module.exports = (req, res) => {
   <link rel="alternate" hreflang="zh-HK" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="en-HK" href="${esc(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}">
+  <link rel="alternate" type="text/markdown" title="GO KIDS HK LLMs Index" href="${SITE}/llms.txt">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="GO KIDS HK">
   <meta property="og:locale" content="${isEn ? 'en_HK' : 'zh_HK'}">
@@ -434,7 +435,7 @@ ${safeJsonLd(jsonLd)}
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Updated daily with Hong Kong family & kids events' : '每日更新香港親子活動、週末好去處、免費展覽及18區地圖'}</span>
     <span class="footer-links"><a href="/">主頁月曆</a><a href="/places">常駐好去處</a><a href="/events">全部活動目錄</a><a href="/?view=map">活動地圖</a></span>
-    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
+    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a>・<a href="/llms.txt">LLMs.txt</a></span>
   </footer>
   ${renderInstallBar(isEn)}
 </body>

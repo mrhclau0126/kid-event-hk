@@ -95,6 +95,8 @@ function renderDistrictHubPage(req, res, slug, isEn) {
         description: metaDesc,
         url: canonicalUrl,
         inLanguage: isEn ? 'en-HK' : 'zh-HK',
+        ...(data && data.meta && data.meta.syncedAt ? { dateModified: data.meta.syncedAt } : {}),
+        publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GO KIDS HK', url: `${SITE}/` },
         mainEntity: {
           '@type': 'ItemList',
           numberOfItems: matchedPlaces.length + matchedEvents.length,
@@ -179,6 +181,7 @@ function renderDistrictHubPage(req, res, slug, isEn) {
   <link rel="alternate" hreflang="zh-HK" href="${esc(canonicalZh)}">
   <link rel="alternate" hreflang="en-HK" href="${esc(canonicalEn)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalZh)}">
+  <link rel="alternate" type="text/markdown" title="GO KIDS HK LLMs Index" href="${SITE}/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GO KIDS HK">
   <meta property="og:locale" content="${isEn ? 'en_HK' : 'zh_HK'}">
@@ -293,7 +296,7 @@ ${safeJsonLd(jsonLd)}
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Hong Kong 18-District Parks & Family Events Guide' : '香港 18 區常駐公園、免費遊戲室及每日更新親子活動'}</span>
     <span class="footer-links"><a href="/">主頁月曆</a><a href="/places">常駐好去處</a><a href="/indoor-playrooms">免費室內遊戲室</a><a href="/weekend">今個週末</a><a href="/events">全部活動</a></span>
-    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
+    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a>・<a href="/llms.txt">LLMs.txt</a></span>
   </footer>
   ${renderInstallBar(isEn)}
 </body>
@@ -370,6 +373,8 @@ module.exports = (req, res) => {
       description: metaDesc,
       url: canonicalUrl,
       inLanguage: isEn ? 'en-HK' : 'zh-HK',
+      ...(data && data.meta && data.meta.syncedAt ? { dateModified: data.meta.syncedAt } : {}),
+      publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GO KIDS HK', url: `${SITE}/` },
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: matched.length,
@@ -491,6 +496,7 @@ module.exports = (req, res) => {
   <link rel="alternate" hreflang="zh-HK" href="${esc(canonicalZh)}">
   <link rel="alternate" hreflang="en-HK" href="${esc(canonicalEn)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalZh)}">
+  <link rel="alternate" type="text/markdown" title="GO KIDS HK LLMs Index" href="${SITE}/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GO KIDS HK">
   <meta property="og:locale" content="${isEn ? 'en_HK' : 'zh_HK'}">
@@ -559,7 +565,7 @@ ${safeJsonLd(jsonLd)}
   <footer class="site-footer">
     <span>GO KIDS HK｜${isEn ? 'Updated daily with Hong Kong family & kids events' : '每日更新香港親子活動、週末好去處、免費展覽及泊車資訊'}</span>
     <span class="footer-links"><a href="/">主頁月曆</a><a href="/places">常駐好去處</a><a href="/indoor-playrooms">免費室內遊戲室</a><a href="/weekend">今個週末</a><a href="/free">免費活動</a><a href="/events">全部活動目錄</a></span>
-    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a></span>
+    <span class="footer-operator">© Go Kids HK · Operated by Hong Kong Misting Limited・<a href="/about">About 關於我們</a>・<a href="/privacy">Privacy</a>・<a href="/llms.txt">LLMs.txt</a></span>
   </footer>
   ${renderInstallBar(isEn)}
 </body>

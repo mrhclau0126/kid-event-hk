@@ -3871,6 +3871,7 @@
             ? renderInAppHintBox('auth')
             : ''
         }
+        <p class="auth-oauth-note">Google 登入頁顯示 supabase.co 屬本站官方安全驗證，絕不讀取電郵內容。</p>
       </div>
 
       <div class="auth-divider"><span>或用 Google / Apple / Outlook 電郵</span></div>
@@ -10005,6 +10006,7 @@
       if (legendCatBtn) {
         const cat = legendCatBtn.dataset.placeCatToggle;
         state.placeCat = state.placeCat === cat ? 'all' : cat;
+        if (state.placeCat !== 'all') trackFunnel('place_filter', `cat:${state.placeCat}`);
         clearPlacesFocus();
         renderPlacesView();
         writeUrlState();
@@ -10014,6 +10016,7 @@
       const placeCatBtn = e.target.closest('[data-place-cat]');
       if (placeCatBtn) {
         state.placeCat = placeCatBtn.dataset.placeCat || 'all';
+        if (state.placeCat !== 'all') trackFunnel('place_filter', `cat:${state.placeCat}`);
         clearPlacesFocus();
         renderPlacesView();
         writeUrlState();
@@ -10028,6 +10031,7 @@
           if (tr === 'visited') state.placeTraits.delete('unvisited');
           if (tr === 'unvisited') state.placeTraits.delete('visited');
           state.placeTraits.add(tr);
+          trackFunnel('place_filter', `trait:${tr}`);
         }
         if (placesMapView.userZoomed) clearPlacesFocus(); else placesMapView.fitKey = '';
         renderPlacesView();
