@@ -239,13 +239,197 @@
   }
 
   // Sign-in providers switched on in Supabase (Google etc. are hidden until enabled there).
+  const GOOGLE_OAUTH_CLIENT_ID = '977082186871-ucttc3eou2oro562on4gnnmb8tp5mobr.apps.googleusercontent.com';
   let enabledOAuth = null;
   let oauthSettingsPromise = null;
+  let googleGisLoadPromise = null;
+  let gisDisabledForSession = false;
+  let gisSignInInFlight = false;
+  let activeGisRawNonce = '';
+  const gisNoncesByHash = new Map();
+  let gisRenderSeq = 0;
+
+  function rememberGisNonce(hashedNonce, rawNonce) {
+    if (!hashedNonce || !rawNonce) return;
+    gisNoncesByHash.set(hashedNonce, rawNonce);
+    while (gisNoncesByHash.size > 5) {
+      gisNoncesByHash.delete(gisNoncesByHash.keys().next().value);
+    }
+  }
+
+  function readJwtNonceClaim(jwt) {
+    try {
+      const part = String(jwt || '').split('.')[1];
+      if (!part) return '';
+      const b64 = part.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      return JSON.parse(atob(b64 + pad)).nonce || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function canUseGoogleGis() {
+    return (
+      !gisDisabledForSession &&
+      !isInAppBrowser() &&
+      !IN_APP_NAME &&
+      location.origin === 'https://gokids-hk.com' &&
+      Boolean(window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function')
+    );
+  }
+
+  async function generateGoogleNonce() {
+    const arr = new Uint8Array(32);
+    crypto.getRandomValues(arr);
+    const rawNonce = Array.from(arr, (b) => b.toString(16).padStart(2, '0')).join('');
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rawNonce));
+    const hashedNonce = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+    return { rawNonce, hashedNonce };
+  }
+
+  function loadGoogleGisScript() {
+    if (window.google && window.google.accounts && window.google.accounts.id) {
+      return Promise.resolve(true);
+    }
+    if (googleGisLoadPromise) return googleGisLoadPromise;
+    googleGisLoadPromise = new Promise((resolve) => {
+      let settled = false;
+      const finish = (ok, scriptEl) => {
+        if (settled) return;
+        settled = true;
+        if (!ok) {
+          googleGisLoadPromise = null;
+          if (scriptEl && scriptEl.parentNode) scriptEl.remove();
+        }
+        resolve(ok);
+      };
+      const existing = document.querySelector('script[data-google-gis]');
+      if (existing) {
+        existing.addEventListener('load', () => finish(Boolean(window.google?.accounts?.id), existing), { once: true });
+        existing.addEventListener('error', () => finish(false, existing), { once: true });
+        setTimeout(() => finish(Boolean(window.google?.accounts?.id), existing), 4000);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client';
+      s.async = true;
+      s.defer = true;
+      s.dataset.googleGis = '1';
+      s.onload = () => finish(Boolean(window.google?.accounts?.id), s);
+      s.onerror = () => finish(false, s);
+      document.head.appendChild(s);
+      setTimeout(() => finish(Boolean(window.google?.accounts?.id), s), 5000);
+    });
+    return googleGisLoadPromise;
+  }
+
+  async function handleGoogleCredentialResponse(response) {
+    if (!response || !response.credential || !sbClient || state.user || gisSignInInFlight) return;
+    gisSignInInFlight = true;
+    trackFunnel('oauth_click', 'google_gis');
+    const tokenNonceHash = readJwtNonceClaim(response.credential);
+    const rawNonce = (tokenNonceHash && gisNoncesByHash.get(tokenNonceHash)) || activeGisRawNonce;
+    if (tokenNonceHash) gisNoncesByHash.delete(tokenNonceHash);
+    activeGisRawNonce = '';
+    state.authNotice = { kind: 'info', text: '正在安全登入 Google 帳號…' };
+    const statusEl = document.getElementById('authStatusMsg');
+    if (statusEl) {
+      statusEl.className = 'auth-status-msg is-info';
+      statusEl.textContent = state.authNotice.text;
+      statusEl.hidden = false;
+    }
+    try {
+      const { error } = await sbClient.auth.signInWithIdToken({
+        provider: 'google',
+        token: response.credential,
+        nonce: rawNonce || undefined
+      });
+      if (error) {
+        gisDisabledForSession = true;
+        state.authNotice = {
+          kind: 'error',
+          text: `Google 快速登入未完成（${error.message}），請改按上方「使用 Google 繼續」或用下方電郵登入。`
+        };
+        renderAuthModalBody();
+      }
+    } catch (_) {
+      gisDisabledForSession = true;
+      state.authNotice = { kind: 'error', text: '未能連接 Google 登入，請稍後再試或用下方電郵。' };
+      renderAuthModalBody();
+    } finally {
+      gisSignInInFlight = false;
+    }
+  }
+
+  async function mountGoogleGisButton() {
+    if (!canUseGoogleGis() || state.user) return;
+    const seq = ++gisRenderSeq;
+    if (!enabledOAuth) {
+      await loadOAuthAvailability();
+    }
+    const enabled = enabledOAuth || (typeof state !== 'undefined' && state.authProviders) || {};
+    if (!enabled.google || seq !== gisRenderSeq || state.user || !canUseGoogleGis()) return;
+    const ok = await loadGoogleGisScript();
+    if (!ok || seq !== gisRenderSeq || state.user || !canUseGoogleGis()) return;
+    const mount = document.getElementById('googleGisMount');
+    if (!mount || !document.body.contains(mount)) return;
+    try {
+      const { rawNonce, hashedNonce } = await generateGoogleNonce();
+      if (seq !== gisRenderSeq || !document.body.contains(mount) || state.user) return;
+      activeGisRawNonce = rawNonce;
+      rememberGisNonce(hashedNonce, rawNonce);
+      window.google.accounts.id.initialize({
+        client_id: GOOGLE_OAUTH_CLIENT_ID,
+        callback: handleGoogleCredentialResponse,
+        nonce: hashedNonce,
+        ux_mode: 'popup',
+        context: 'signin',
+        auto_select: false,
+        use_fedcm_for_prompt: true
+      });
+      mount.innerHTML = '';
+      const parentW = mount.parentElement ? mount.parentElement.clientWidth : 0;
+      const width = Math.min(400, Math.max(220, Math.floor(parentW || 320)));
+      const isEnLang = document.documentElement.lang && document.documentElement.lang.toLowerCase().startsWith('en');
+      window.google.accounts.id.renderButton(mount, {
+        type: 'standard',
+        theme: 'outline',
+        size: 'large',
+        text: 'continue_with',
+        shape: 'rectangular',
+        logo_alignment: 'left',
+        locale: isEnLang ? 'en' : 'zh_HK',
+        width
+      });
+      mount.hidden = false;
+      mount.dataset.gisMounted = '1';
+      const fallbackBtn = document.querySelector('[data-oauth-provider="google"]');
+      if (fallbackBtn) fallbackBtn.hidden = true;
+      const noteEl = document.getElementById('authOAuthNote');
+      if (noteEl) noteEl.textContent = '直接於 gokids-hk.com 安全登入，絕不讀取電郵內容。';
+    } catch (_) {
+      // Keep standard fallback button visible if GIS fails for any reason.
+    }
+  }
+
   function applyOAuthAvailability() {
     const enabled = enabledOAuth || (typeof state !== 'undefined' && state.authProviders) || {};
+    const gisMount = document.getElementById('googleGisMount');
+    const gisMounted = Boolean(gisMount && gisMount.dataset.gisMounted === '1' && enabled.google && canUseGoogleGis());
+    if (gisMount && !gisMounted) {
+      gisMount.hidden = true;
+      delete gisMount.dataset.gisMounted;
+    }
     let any = false;
     document.querySelectorAll('[data-oauth-provider]').forEach((btn) => {
-      const on = Boolean(enabled[btn.dataset.oauthProvider]);
+      const provider = btn.dataset.oauthProvider;
+      const on = Boolean(enabled[provider]);
+      if (provider === 'google' && on && gisMounted) {
+        btn.hidden = true;
+        any = true;
+        return;
+      }
       btn.hidden = !on;
       if (on) any = true;
     });
@@ -1097,6 +1281,10 @@
       </div>`;
   }
 
+  function isDesktopBrowser() {
+    return !IS_IOS && !IS_ANDROID && !IN_APP_NAME && !isInAppBrowser();
+  }
+
   function isRunningAsApp() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
@@ -1122,6 +1310,9 @@
   }
 
   function dismissInstallBanner() {
+    clearTimeout(initInstallApp._desktopBarTimer);
+    clearTimeout(initInstallApp._afterAuthTimer);
+    pendingAfterAuthBanner = false;
     hideInstallBanner();
     try {
       localStorage.setItem(INSTALL_BANNER_DISMISS_KEY, String(Date.now()));
@@ -1130,20 +1321,42 @@
   }
 
   function updateInstallBannerCopy(reason) {
+    const bar = document.getElementById('installBanner');
     const titleEl = document.getElementById('installBannerTitle');
     const subEl = document.getElementById('installBannerSub');
     const btnEl = document.getElementById('installBannerBtn');
     if (!titleEl || !subEl || !btnEl) return;
+    if (bar) {
+      bar.setAttribute('aria-label', isDesktopBrowser() ? '下載 GO KIDS HK 電腦 App' : '安裝 GO KIDS HK 到手機主畫面');
+    }
     if (IN_APP_NAME) {
-      titleEl.textContent = '用 Safari／Chrome 開先可以裝落主畫面同登入';
+      titleEl.textContent = '轉用 Safari／Chrome 開啟';
       subEl.textContent = reason === 'after_save'
-        ? `已暫存喺 ${IN_APP_NAME}；轉去 ${IS_IOS ? 'Safari' : 'Chrome'} 開先留得住收藏同裝 App`
+        ? `已暫存喺 ${IN_APP_NAME}；轉去 ${IS_IOS ? 'Safari' : 'Chrome'} 先留得住收藏同裝 App`
         : `${IN_APP_NAME} 內置瀏覽器裝唔到 App 亦登入唔到`;
       btnEl.textContent = '用瀏覽器開';
       return;
     }
+    if (isDesktopBrowser()) {
+      if (reason === 'after_auth') {
+        titleEl.textContent = '安裝電腦 App';
+        subEl.textContent = '已登入會員・獨立桌面視窗同步手機行程';
+        btnEl.textContent = installPromptEvent ? '立即下載' : '睇下載方法';
+        return;
+      }
+      titleEl.textContent = '下載電腦 App';
+      subEl.textContent = '免費獨立視窗・登入會員即可同手機同步行程';
+      btnEl.textContent = installPromptEvent ? '立即下載' : '睇下載方法';
+      return;
+    }
+    if (reason === 'after_auth') {
+      titleEl.textContent = '加到主畫面';
+      subEl.textContent = '已登入會員・隨時一撳睇你嘅同步行程';
+      btnEl.textContent = installPromptEvent ? '立即安裝' : '教學安裝';
+      return;
+    }
     if (reason === 'after_save') {
-      titleEl.textContent = '裝落手機主畫面，隨時睇收藏';
+      titleEl.textContent = '加到主畫面';
       subEl.textContent = installPromptEvent
         ? '一撳即裝・免 App Store 隨時打開行程'
         : '加到主畫面，下次一撳即睇收藏活動';
@@ -1151,15 +1364,15 @@
       return;
     }
     if (installPromptEvent) {
-      titleEl.textContent = '裝落手機主畫面，一撳即開';
+      titleEl.textContent = '加到主畫面';
       subEl.textContent = '免費免 App Store・每日更新親子活動';
       btnEl.textContent = '立即安裝';
     } else if (IS_IOS) {
-      titleEl.textContent = '加 GO KIDS HK 到主畫面';
+      titleEl.textContent = '加到主畫面';
       subEl.textContent = '免費 Web App・全螢幕隨時睇週末活動';
       btnEl.textContent = '教學安裝';
     } else {
-      titleEl.textContent = '裝落手機主畫面，一撳即開';
+      titleEl.textContent = '加到主畫面';
       subEl.textContent = '免費免 App Store・每日更新親子活動';
       btnEl.textContent = '立即安裝';
     }
@@ -1169,7 +1382,19 @@
   let installPopupShownThisSession = false;
   let installPopupDeferred = false;
   let installModalAutoOpened = false;
+  let lastInstallBannerReason = '';
+  let pendingAfterAuthBanner = false;
   let inappHintTrackedReasons = new Set();
+
+  function flushPendingAfterAuthBanner() {
+    if (!pendingAfterAuthBanner || !state.user || isRunningAsApp() || installTrackedThisSession) {
+      pendingAfterAuthBanner = false;
+      return;
+    }
+    if (hasBlockingOverlayOpen()) return;
+    pendingAfterAuthBanner = false;
+    maybeShowInstallBanner('after_auth');
+  }
   function trackInAppHintOnce(trigger) {
     if (!IN_APP_NAME && !isInAppBrowser()) return;
     const key = trigger || 'bar';
@@ -1205,14 +1430,17 @@
   }
   function maybeShowInstallBanner(reason) {
     const bar = document.getElementById('installBanner');
-    if (!bar || isRunningAsApp() || isInstallBannerDismissed()) return;
+    if (!bar || isRunningAsApp() || installTrackedThisSession || isInstallBannerDismissed()) return;
+    if (reason === 'desktop_ready' && !bar.hidden) return;
     // Do not overlap with syncNudge or open modals.
     const syncNudge = document.getElementById('syncNudge');
     if (syncNudge && !syncNudge.hidden) return;
     const installModal = document.getElementById('installBackdrop');
     if (installModal && !installModal.hidden) return;
     const isMobileDevice = IS_IOS || IS_ANDROID || Boolean(IN_APP_NAME);
-    if (!isMobileDevice && !installPromptEvent) return;
+    if (!isMobileDevice && !installPromptEvent && reason !== 'after_auth') return;
+    clearTimeout(initInstallApp._desktopBarTimer);
+    lastInstallBannerReason = reason || 'landing';
     updateInstallBannerCopy(reason);
     const wasHidden = bar.hidden;
     bar.hidden = false;
@@ -1228,7 +1456,19 @@
   function updateInstallButton() {
     const btn = document.getElementById('installAppBtn');
     const running = isRunningAsApp();
-    if (btn) btn.hidden = running;
+    if (btn) {
+      btn.hidden = running;
+      const labelEl = btn.querySelector('span');
+      if (isDesktopBrowser()) {
+        if (labelEl) labelEl.textContent = '下載電腦 App';
+        btn.setAttribute('aria-label', '下載 GO KIDS HK 電腦 App');
+        btn.setAttribute('title', '安裝電腦版桌面 App');
+      } else {
+        if (labelEl) labelEl.textContent = '加到主畫面';
+        btn.setAttribute('aria-label', '加 GO KIDS HK 到手機主畫面');
+        btn.setAttribute('title', '加到主畫面');
+      }
+    }
     if (running) hideInstallBanner();
   }
 
@@ -1302,25 +1542,40 @@
   function renderInstallModalBody(opts = {}) {
     const body = document.getElementById('installModalBody');
     if (!body) return;
-    const site = 'https://gokids-hk.com/';
+    const desktop = isDesktopBrowser();
     const copyBtn = '<button type="button" class="btn btn-outline" data-install-copy>複製網址</button>';
-    const heroHtml = opts.isAutoPopup
+    const heroHtml = desktop
       ? `<div class="install-popup-hero">
-           <img src="./icon-192.png" alt="GO KIDS HK" width="52" height="52" class="install-popup-icon">
+           <img src="./icon-192.png?v=3" alt="GO KIDS HK" width="52" height="52" class="install-popup-icon">
            <div class="install-popup-copy">
-             <strong>裝落手機主畫面，週末一撳即搵活動</strong>
-             <span>免費免 App Store・每日更新全港親子好去處</span>
+             <strong>下載 GO KIDS HK 電腦 App</strong>
+             <span>獨立桌面視窗打開・免費免註冊試用・登入會員即同步手機行程</span>
            </div>
          </div>`
-      : '';
+      : opts.isAutoPopup
+        ? `<div class="install-popup-hero">
+             <img src="./icon-192.png?v=3" alt="GO KIDS HK" width="52" height="52" class="install-popup-icon">
+             <div class="install-popup-copy">
+               <strong>裝落手機主畫面，週末一撳即搵活動</strong>
+               <span>免費免 App Store・每日更新全港親子好去處</span>
+             </div>
+           </div>`
+        : '';
     const dismissBtn = opts.isAutoPopup
       ? '<button type="button" class="text-btn install-popup-later" data-install-dismiss>遲啲先（7 日內唔再提示）</button>'
+      : '';
+    const memberBridgeHtml = !state.user
+      ? `<div class="install-member-bridge">
+           <span>想電腦同手機同步收藏同「我的行程」？</span>
+           <button type="button" class="text-btn" data-install-open-auth>免費登入會員</button>
+         </div>`
       : '';
     let html = '';
     if (installPromptEvent) {
       html = `
         ${heroHtml || '<p class="modal-desc">裝落手機主畫面，一撳就開，全螢幕用，唔使再搵網址。</p>'}
-        <button type="button" class="btn btn-primary install-popup-cta" data-install-now>立即加到主畫面</button>
+        <button type="button" class="btn btn-primary install-popup-cta" data-install-now>${desktop ? '立即下載電腦 App（免費）' : '立即加到主畫面'}</button>
+        ${memberBridgeHtml}
         ${dismissBtn}`;
     } else if (IN_APP_NAME && IS_ANDROID) {
       const { intentUrl } = buildExternalBrowserHref({ install: '1' });
@@ -1352,12 +1607,14 @@
         ${installSteps([`撳網址列右邊嘅 ${shareKey} 掣（喺頂部或者底部）`, `向上碌，揀 ${addKey}（見唔到就撳「查看更多」或「編輯動作」）`, '撳右上角「新增」，主畫面就有 GO KIDS HK'])}
         <p class="field-hint">搵唔到嘅話，用 Safari 開 gokids-hk.com 再撳「加到主畫面」。</p>
         ${copyBtn}
+        ${memberBridgeHtml}
         ${dismissBtn}`
         : `
         ${heroHtml}
         <p class="modal-desc">iPhone Safari 四步裝好，跟住圖撳：</p>
         ${iosGuideSteps()}
         <p class="field-hint">底部條工具列唔見咗？輕輕向下碌一下或者撳一下網址，工具列就會出返嚟。</p>
+        ${memberBridgeHtml}
         ${dismissBtn}`;
     } else if (IS_ANDROID) {
       html = `
@@ -1365,22 +1622,43 @@
         <p class="modal-desc">用 Chrome 裝：</p>
         ${installSteps(['撳右上角「⋮」選單', '揀「安裝應用程式」或「加到主畫面」', '撳「安裝」，主畫面就有 GO KIDS HK'])}
         ${copyBtn}
+        ${memberBridgeHtml}
         ${dismissBtn}`;
     } else {
       html = `
         ${heroHtml}
-        <p class="modal-desc">電腦用 Chrome 或 Edge：撳網址列右邊嘅「安裝」圖示，或者喺選單揀「安裝 GO KIDS HK」。手機開 gokids-hk.com 再撳「加到主畫面」都得。</p>
+        <p class="modal-desc">按瀏覽器裝成桌面獨立 App（建議用 Chrome／Edge／Mac Safari）：</p>
+        ${installSteps([
+          '<strong>Chrome／Edge：</strong>撳瀏覽器網址列最右邊嘅「安裝」圖示，或者右上角選單揀「安裝 GO KIDS HK」',
+          '<strong>Mac Safari：</strong>頂部選單撳「檔案」→「加入 Dock」'
+        ])}
+        <p class="field-hint">裝好之後喺桌面／工作列一撳就開，登入會員即同步手機收藏同「我的行程」。</p>
         ${copyBtn}
+        ${memberBridgeHtml}
         ${dismissBtn}`;
     }
     body.innerHTML = html;
   }
 
+  let lastFocusedBeforeInstall = null;
   function openInstallModal(source, opts = {}) {
+    clearTimeout(initInstallApp._desktopBarTimer);
+    if (!lastFocusedBeforeInstall && document.activeElement instanceof HTMLElement) {
+      lastFocusedBeforeInstall = document.activeElement;
+    }
+    const titleEl = document.getElementById('installModalTitle');
+    if (titleEl) {
+      titleEl.textContent = isDesktopBrowser() ? '下載 GO KIDS HK 電腦 App' : '加 GO KIDS HK 到手機主畫面';
+    }
     renderInstallModalBody(opts);
     hideInstallBanner();
     const b = document.getElementById('installBackdrop');
-    if (b) b.hidden = false;
+    if (b) {
+      b.hidden = false;
+      setTimeout(() => {
+        (b.querySelector('[data-install-now], #closeInstallBtn'))?.focus({ preventScroll: true });
+      }, 0);
+    }
     if (!(opts && opts.isAutoPopup) || humanOpenSent) {
       trackFunnel('install_modal', `${source || 'topbar'}:${getInstallPlatformTag()}`);
     }
@@ -1393,19 +1671,26 @@
     const b = document.getElementById('installBackdrop');
     if (!b || b.hidden) return false;
     b.hidden = true;
-    if (installModalAutoOpened && !opts.installed) {
+    if (installModalAutoOpened && !opts.installed && !opts.skipDismissRecord) {
       installModalAutoOpened = false;
       try {
         localStorage.setItem(INSTALL_BANNER_DISMISS_KEY, String(Date.now()));
       } catch (_) {}
       trackFunnel('install_popup_dismiss', getInstallPlatformTag());
+    } else if (opts.skipDismissRecord) {
+      installModalAutoOpened = false;
     }
+    if (!opts.skipFocusRestore && lastFocusedBeforeInstall && document.body.contains(lastFocusedBeforeInstall)) {
+      lastFocusedBeforeInstall.focus({ preventScroll: true });
+    }
+    lastFocusedBeforeInstall = null;
     return true;
   }
 
   async function runInstallPrompt(source) {
     const ev = installPromptEvent;
     if (!ev) return;
+    clearTimeout(initInstallApp._desktopBarTimer);
     installPromptEvent = null;
     ev.prompt();
     try {
@@ -1413,7 +1698,7 @@
       if (choice && choice.outcome === 'accepted') {
         closeInstallModal({ installed: true });
         hideInstallBanner();
-        showToast('裝好喇，喺主畫面搵 GO KIDS HK');
+        showToast(isDesktopBrowser() ? '已安裝 GO KIDS HK 電腦 App，可喺桌面直接打開' : '裝好喇，喺主畫面搵 GO KIDS HK');
         recordInstallConversion(source || 'prompt');
       } else {
         renderInstallModalBody({ isAutoPopup: installModalAutoOpened });
@@ -1434,14 +1719,25 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       installPromptEvent = e;
+      updateInstallButton();
       const b = document.getElementById('installBackdrop');
       if (b && !b.hidden) renderInstallModalBody({ isAutoPopup: installModalAutoOpened });
       const bar = document.getElementById('installBanner');
       if (bar && !bar.hidden) {
-        updateInstallBannerCopy('native_ready');
+        updateInstallBannerCopy(lastInstallBannerReason || 'native_ready');
+      } else if (isDesktopBrowser() && !isRunningAsApp() && !installTrackedThisSession && !isInstallBannerDismissed()) {
+        clearTimeout(initInstallApp._desktopBarTimer);
+        initInstallApp._desktopBarTimer = setTimeout(() => {
+          if (document.visibilityState === 'visible' && !hasBlockingOverlayOpen()) {
+            maybeShowInstallBanner('desktop_ready');
+          }
+        }, 6000);
       }
     });
     window.addEventListener('appinstalled', () => {
+      clearTimeout(initInstallApp._desktopBarTimer);
+      clearTimeout(initInstallApp._afterAuthTimer);
+      pendingAfterAuthBanner = false;
       installPromptEvent = null;
       updateInstallButton();
       hideInstallBanner();
@@ -1497,6 +1793,11 @@
       if (e.target.closest('[data-install-now]')) {
         trackFunnel('install_popup_click', getInstallPlatformTag());
         runInstallPrompt('modal');
+        return;
+      }
+      if (e.target.closest('[data-install-open-auth]')) {
+        closeInstallModal({ skipDismissRecord: true, skipFocusRestore: true });
+        openAuthModal('menu');
         return;
       }
       if (e.target.closest('[data-install-copy]')) {
@@ -1758,7 +2059,8 @@
         savePlansLocal();
 
         // Union saved IDs, then re-apply taps the cloud has not received yet.
-        const mergedSaved = new Set([...(data.saved_ids || []), ...Array.from(state.savedIds)]);
+        const cloudSaved = new Set(Array.isArray(data.saved_ids) ? data.saved_ids : []);
+        const mergedSaved = new Set([...cloudSaved, ...Array.from(state.savedIds)]);
         for (const [id, added] of pendingSaveEdits) {
           if (added) mergedSaved.add(id);
           else mergedSaved.delete(id);
@@ -1772,7 +2074,8 @@
         }
         state.hiddenIds = mergedHidden;
         saveHiddenLocal();
-        if (pendingSaveEdits.size || pendingHideEdits.size) scheduleCloudSave();
+        const hasLocalOnlySaves = Array.from(mergedSaved).some((id) => !cloudSaved.has(id));
+        if (hasLocalOnlySaves || pendingSaveEdits.size || pendingHideEdits.size) scheduleCloudSave();
 
         // Merge custom events by id
         const customMap = new Map();
@@ -1991,7 +2294,14 @@
     await loadOAuthAvailability();
   }
 
+  let lastFocusedBeforeAuth = null;
+
   function openAuthModal(reason = '') {
+    clearTimeout(maybeShowSyncNudge._t);
+    hideSyncNudge();
+    if (!lastFocusedBeforeAuth && document.activeElement instanceof HTMLElement) {
+      lastFocusedBeforeAuth = document.activeElement;
+    }
     state.authReason = reason;
     state.authNotice = null;
     if (!state.user) {
@@ -2011,6 +2321,9 @@
       const wasHidden = b.hidden;
       b.hidden = false;
       if (wasHidden) pushAppHistory('auth');
+      setTimeout(() => {
+        (b.querySelector('#closeAuthBtn'))?.focus({ preventScroll: true });
+      }, 0);
     }
   }
 
@@ -2019,7 +2332,14 @@
     if (!b || b.hidden) return false;
     b.hidden = true;
     state.authNotice = null;
+    if (opts.userDismiss && !state.user) {
+      setPendingAuthAction(null);
+    }
     if (!opts.fromPop) popAppHistoryLayer('auth');
+    if (!opts.skipFocusRestore && lastFocusedBeforeAuth && document.body.contains(lastFocusedBeforeAuth)) {
+      lastFocusedBeforeAuth.focus({ preventScroll: true });
+    }
+    lastFocusedBeforeAuth = null;
     return true;
   }
 
@@ -2080,10 +2400,27 @@
       if (!state.savedIds.has(action.eventId)) {
         state.savedIds.add(action.eventId);
         pendingSaveEdits.set(action.eventId, true);
-        state.favCounts[action.eventId] = getEventFavCount(action.eventId) + 1;
+        if (!isPlacePlanId(action.eventId)) {
+          state.favCounts[action.eventId] = getEventFavCount(action.eventId) + 1;
+        }
         saveBookmarks();
         renderAll();
         showToast('已登入並收藏活動');
+      } else {
+        showToast('已登入，此項目已在你嘅清單內');
+      }
+    } else if (action.type === 'placeWant' && action.placeId) {
+      const key = placePlanId(action.placeId);
+      if (!state.savedIds.has(key)) {
+        state.savedIds.add(key);
+        pendingSaveEdits.set(key, true);
+        trackFunnel('place_want', action.placeId);
+        saveBookmarks();
+        refreshPlaceMarks();
+        renderAll();
+        showToast('已登入並加入「想去」清單');
+      } else {
+        showToast('已登入，此項目已在你嘅清單內');
       }
     } else if (action.type === 'filterSaved') {
       state.filter = 'saved';
@@ -2172,8 +2509,21 @@
             if (!wasSignedIn || event === 'SIGNED_IN') {
               replayPendingAuthAction();
             }
+            if (!wasSignedIn && event === 'SIGNED_IN' && !isRunningAsApp() && !installTrackedThisSession) {
+              clearTimeout(initInstallApp._afterAuthTimer);
+              initInstallApp._afterAuthTimer = setTimeout(() => {
+                if (!state.user || isRunningAsApp() || installTrackedThisSession) return;
+                if (document.visibilityState !== 'visible' || hasBlockingOverlayOpen()) {
+                  pendingAfterAuthBanner = true;
+                  return;
+                }
+                maybeShowInstallBanner('after_auth');
+              }, 1800);
+            }
           }, 0);
         } else if (event === 'SIGNED_OUT') {
+          clearTimeout(initInstallApp._afterAuthTimer);
+          pendingAfterAuthBanner = false;
           state.syncState = 'idle';
           state.savedIds = new Set();
           state.hiddenIds = new Set();
@@ -3350,9 +3700,9 @@
     // Wait for the "saved" toast to clear; both sit in the same spot.
     clearTimeout(maybeShowSyncNudge._t);
     maybeShowSyncNudge._t = setTimeout(() => {
-      if (state.user || state.savedIds.size < 2) return;
+      if (state.user || getActiveGuestSavedCount() < 2 || hasBlockingOverlayOpen()) return;
       hideInstallBanner();
-      trackFunnel('sync_nudge', String(state.savedIds.size));
+      trackFunnel('sync_nudge', String(getActiveGuestSavedCount()));
       bar.hidden = false;
     }, 3000);
   }
@@ -3459,6 +3809,15 @@
     document.querySelectorAll(`[data-view="${viewName}"] .nav-count, [data-view="${viewName}"] .bottom-nav-badge`).forEach((b) => playUiMotion(b, 'bump'));
   }
 
+  function getActiveGuestSavedCount() {
+    const validEvents = new Set(getAllEventsIncludingArchived().map((e) => e.id));
+    let n = 0;
+    for (const id of state.savedIds) {
+      if (isPlacePlanId(id) || validEvents.has(id)) n += 1;
+    }
+    return n;
+  }
+
   async function toggleSaved(eventId) {
     // A second tap while the first is still checking the login would cancel it out.
     if (savesInFlight.has(eventId)) return;
@@ -3473,10 +3832,15 @@
         if (user) state.favCounts[eventId] = Math.max(0, getEventFavCount(eventId) - 1);
         showToast('已取消收藏');
       } else {
+        if (!user && getActiveGuestSavedCount() >= 2) {
+          setPendingAuthAction({ type: 'save', eventId });
+          openAuthModal('saveLimit');
+          return;
+        }
         state.savedIds.add(eventId);
         pendingSaveEdits.set(eventId, true);
         if (user) state.favCounts[eventId] = getEventFavCount(eventId) + 1;
-        showToast(user ? '已加入收藏（喺底部「收藏」睇返）' : '已收藏喺呢部手機（喺底部「收藏」睇返）');
+        showToast(user ? '已加入收藏（喺底部「收藏」睇返）' : '已暫存於呢部裝置（免登入可先存 2 項）');
         trackFunnel(user ? 'save_member' : 'save_guest', eventId);
       }
       saveBookmarks();
@@ -3769,12 +4133,22 @@
               ? 'Outlook / Microsoft 帳號'
               : '電郵帳號';
 
+      const appInstallCardHtml = !isRunningAsApp()
+        ? `<div class="auth-app-card">
+             <div class="auth-app-card-copy">
+               <strong>${isDesktopBrowser() ? '下載 GO KIDS HK 電腦 App' : '裝落手機主畫面當 App 用'}</strong>
+               <span>${isDesktopBrowser() ? '獨立桌面視窗一撳即開，隨時同手機同步行程' : '免 App Store，一撳即睇你嘅同步收藏同行程'}</span>
+             </div>
+             <button type="button" class="btn btn-sm btn-outline" data-auth-open-install>${isDesktopBrowser() ? '下載電腦 App' : '立即安裝'}</button>
+           </div>`
+        : '';
+
       body.innerHTML = `
         <p class="modal-desc">已以 <strong>${esc(state.user.email || '')}</strong>（${esc(providerLabel)}）登入。你嘅收藏活動、自家新增活動同家庭行程已自動綁定至帳號。</p>
         <div class="auth-stats-row">
           <div class="auth-stat-cell">
             <span class="auth-stat-num">${state.savedIds.size}</span>
-            <span class="auth-stat-label">已收藏活動</span>
+            <span class="auth-stat-label">已收藏／想去</span>
           </div>
           <div class="auth-stat-cell">
             <span class="auth-stat-num">${state.customEvents.length}</span>
@@ -3784,7 +4158,7 @@
             <span class="auth-stat-num">${state.plans.length}</span>
             <span class="auth-stat-label">已排家庭行程</span>
           </div>
-        </div>${mailPrefsHtml()}
+        </div>${appInstallCardHtml}${mailPrefsHtml()}
         <div class="modal-footer">
           <button type="button" class="text-btn" id="signOutBtn">登出帳號</button>
           <div class="modal-btn-group">
@@ -3796,64 +4170,54 @@
       return;
     }
 
-    const guestSaved = state.savedIds.size;
+    const guestSaved = getActiveGuestSavedCount();
     if (titleEl) {
       titleEl.textContent = state.authMode === 'magic'
         ? '用電郵連結登入'
-        : state.authReason === 'save' && guestSaved > 0
-          ? `同步 ${guestSaved} 個收藏活動`
-          : '登入／免費註冊';
+        : state.authReason === 'saveLimit'
+          ? `同步並繼續收藏（已暫存 ${guestSaved} 項）`
+          : state.authReason === 'save' && guestSaved > 0
+            ? `同步 ${guestSaved} 個收藏活動`
+            : state.authReason === 'plan'
+              ? '免費登入・排入「我的行程」'
+              : '登入／免費註冊';
     }
 
     const reasonText =
-      state.authReason === 'save'
-        ? guestSaved > 0
-          ? '免費登入之後，你收藏咗嘅活動手機同電腦都睇到，仲可以幫活動排時間入「我的行程」。'
-          : '收藏唔使登入。免費登入係為咗手機同電腦同步，同埋幫活動排時間入「我的行程」。'
-        : state.authReason === 'savedFilter'
-          ? '請先登入帳號，即可查看及篩選你收藏嘅親子活動。'
-          : state.authReason === 'addEvent'
-            ? '請先註冊或登入帳號，即可新增並管理自家親子活動。'
-            : state.authReason === 'hide'
-              ? '「我不感興趣」係會員功能。登入後，唔啱嘅活動會由橫幅同清單收起。'
-              : state.authReason === 'plan'
-                ? '「我的行程」日曆係會員功能。登入後可以加入自己嘅活動、幫收藏活動排時間。'
-                : state.authReason === 'mail'
-                  ? '登入之後，喺會員帳號可以開或者熄電郵提醒。'
-                  : '';
+      state.authReason === 'saveLimit'
+        ? `已免費暫存 ${guestSaved} 項。登入後會自動加入第 3 項，並同步去手機及電腦 App。`
+        : state.authReason === 'save'
+          ? guestSaved > 0
+            ? '免費登入之後，你收藏咗嘅活動手機同電腦 App 都同步睇到，仲可以排時間入「我的行程」。'
+            : '免費登入即可無限收藏活動同「想去」好去處，手機同電腦 App 自動同步。'
+          : state.authReason === 'savedFilter'
+            ? '請先登入帳號，即可查看及篩選你收藏嘅親子活動。'
+            : state.authReason === 'addEvent'
+              ? '請先註冊或登入帳號，即可新增並管理自家親子活動。'
+              : state.authReason === 'hide'
+                ? '「我不感興趣」係會員功能。登入後，唔啱嘅活動會由橫幅同清單收起。'
+                : state.authReason === 'plan'
+                  ? '免費登入即可將活動／好去處排入「我的行程」並一鍵匯出手機日曆，電腦同手機 App 自動同步。'
+                  : state.authReason === 'mail'
+                    ? '登入之後，喺會員帳號可以開或者熄電郵提醒。'
+                    : '';
 
     // One form for both: an existing email signs in, a new email gets an account on the spot (no confirmation email).
     const isMagic = state.authMode === 'magic';
     const submitLabel = isMagic ? '寄出登入連結' : '繼續';
 
-    // Guest escape hatch: when a parent taps 加入日曆 on an event card, let them add straight to Apple/Google Calendar without forcing sign-up.
-    let guestCalHtml = '';
-    if (state.authReason === 'plan') {
-      const pending = loadPendingAuthAction();
-      const pendingEv = pending && pending.type === 'schedule' && pending.eventId
-        ? getAllEventsIncludingArchived().find((x) => x.id === pending.eventId)
-        : null;
-      if (pendingEv) {
-        const todayIso = getTodayIso();
-        const calDate = pending.date ||
-          (pendingEv.dates && pendingEv.dates.find((d) => d >= todayIso)) ||
-          (pendingEv.specialDates && pendingEv.specialDates.find((s) => s.date && s.date >= todayIso)?.date) ||
-          todayIso;
-        const directHref = calendarUrl(pendingEv, calDate);
-        const directExternal = !isAppleMobile() || !directHref.startsWith('/api/');
-        guestCalHtml = `
-          <div class="auth-guest-cal-box">
-            <span class="auth-guest-cal-hint">只想記低呢個活動？</span>
-            <a class="btn btn-secondary auth-guest-cal-btn" href="${esc(directHref)}"${directExternal ? ' target="_blank" rel="noopener"' : ''} data-guest-cal-direct="${esc(pendingEv.id)}">直接加落手機日曆（唔使登入）</a>
-          </div>
-        `;
-      }
-    }
+    const perksHtml = `
+      <ul class="auth-perks-list">
+        <li>排入「我的行程」＋一鍵匯出 Google／Apple 手機日曆</li>
+        <li>手機 App・電腦 App 雲端同步無限收藏同「想去」好去處</li>
+        <li>可選每週四晚「今個週末精選」電郵提醒（隨時取消）</li>
+      </ul>
+    `;
 
     body.innerHTML = `
-      ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費會員可以將收藏同步去所有裝置、幫活動排時間入「我的行程」、收起唔啱嘅活動同加入自家活動。瀏覽同收藏都唔使登入。</p>'}
-      ${guestCalHtml}
+      ${reasonText ? `<div class="auth-gate-note">${esc(reasonText)}</div>` : '<p class="modal-desc">免費建立 GO KIDS HK 會員，瀏覽活動同公園全部免費，登入後即解鎖以下功能：</p>'}
       <div class="auth-provider-stack">
+        <div id="googleGisMount" class="google-gis-mount" hidden></div>
         <button type="button" class="auth-provider-btn" data-oauth-provider="google">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#glyph-google"></use></svg>
           <span>使用 Google 繼續</span>
@@ -3871,8 +4235,9 @@
             ? renderInAppHintBox('auth')
             : ''
         }
-        <p class="auth-oauth-note">Google 登入頁顯示 supabase.co 屬本站官方安全驗證，絕不讀取電郵內容。</p>
+        <p class="auth-oauth-note" id="authOAuthNote">Google 登入頁顯示 supabase.co 屬本站官方安全驗證，絕不讀取電郵內容。</p>
       </div>
+      ${perksHtml}
 
       <div class="auth-divider"><span>或用 Google / Apple / Outlook 電郵</span></div>
 
@@ -3893,7 +4258,7 @@
                 <button type="button" class="text-btn auth-forgot-btn" data-auth-mode="reset">忘記密碼？</button>
               </div>`
         }
-        ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" hidden></div>'}
+        ${state.authNotice ? `<div class="auth-status-msg is-${esc(state.authNotice.kind)}" id="authStatusMsg" role="status" aria-live="polite">${esc(state.authNotice.text)}</div>` : '<div class="auth-status-msg" id="authStatusMsg" role="status" aria-live="polite" hidden></div>'}
         <div class="modal-footer">
           <span class="info-text">${isMagic ? '點擊收件箱連結即完成登入' : '新電郵會即刻開好帳號，唔使收驗證信'}</span>
           <button type="submit" class="btn btn-primary" id="authSubmitBtn">${submitLabel}</button>
@@ -3904,6 +4269,7 @@
     `;
     restoreTyped();
     applyOAuthAvailability();
+    mountGoogleGisButton();
   }
 
   function renderKindFilter() {
@@ -6537,6 +6903,7 @@
     b.hidden = true;
     scheduleCtx = null;
     if (!opts.fromPop) popAppHistoryLayer('schedule');
+    setTimeout(flushPendingAfterAuthBanner, 300);
     return true;
   }
 
@@ -6885,9 +7252,12 @@
       container.innerHTML = `
         <div class="empty-state">
           <img class="empty-mascot" src="./mascot-favorite.png?v=2" alt="" width="88" height="88" aria-hidden="true">
-          <p class="empty-title">撳心心／想去就收藏到，唔使登入</p>
-          <p>想去嘅活動同公園會留喺呢部手機；想手機同電腦同步、排入「我的行程」，先至免費登入。</p>
-          <button type="button" class="btn btn-primary" data-jump-view="weekends">瀏覽週末精選</button>
+          <p class="empty-title">免費登入・同步你嘅親子行程</p>
+          <p>免登入可先試存 2 個心水活動或好去處；免費登入即可無限收藏、排入「我的行程」並於手機同電腦 App 同步。</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-open-auth-plan>免費登入</button>
+            <button type="button" class="btn btn-outline" data-jump-view="weekends">先瀏覽週末精選</button>
+          </div>
         </div>
       `;
       return;
@@ -8102,8 +8472,9 @@
   function isPlaceWanted(placeId) {
     return Boolean(placeId) && state.savedIds.has(placePlanId(placeId));
   }
-  function togglePlaceWanted(placeId) {
-    if (!placeId) return false;
+  async function togglePlaceWanted(placeId) {
+    if (!placeId) return 'noop';
+    const user = state.user || (await ensureSignedInUser());
     const key = placePlanId(placeId);
     const wasWanted = state.savedIds.has(key);
     if (wasWanted) {
@@ -8111,13 +8482,19 @@
       pendingSaveEdits.set(key, false);
       showToast('已移出「想去」');
     } else {
+      if (!user && getActiveGuestSavedCount() >= 2) {
+        setPendingAuthAction({ type: 'placeWant', placeId });
+        openAuthModal('saveLimit');
+        return 'gated';
+      }
       state.savedIds.add(key);
       pendingSaveEdits.set(key, true);
       trackFunnel('place_want', placeId);
-      showToast('已加入「想去」，可喺「收藏／我的行程」排日子');
+      showToast(user ? '已加入「想去」，可喺「收藏／我的行程」排日子' : '已暫存「想去」（免登入可先存 2 項）');
     }
     saveBookmarks();
-    return !wasWanted;
+    if (!user && !wasWanted) maybeShowSyncNudge();
+    return wasWanted ? 'removed' : 'added';
   }
 
   const PLACE_VISITS_KEY = 'gokids_place_visits_v1';
@@ -9920,19 +10297,6 @@
         }
       }
 
-      const guestCalDirect = e.target.closest('[data-guest-cal-direct]');
-      if (guestCalDirect) {
-        const evId = guestCalDirect.dataset.guestCalDirect;
-        trackFunnel('guest_cal_direct', evId);
-        if (evId && !state.savedIds.has(evId)) {
-          state.savedIds.add(evId);
-          saveBookmarks();
-          renderAll();
-        }
-        closeAuthModal();
-        return;
-      }
-
       const backHome = e.target.closest('[data-back-home]');
       if (backHome) {
         e.preventDefault();
@@ -10068,16 +10432,18 @@
         e.stopPropagation();
         const pid = placeWantBtn.dataset.togglePlaceWant;
         const inDrawer = Boolean(placeWantBtn.closest('#detailDrawer'));
-        const added = togglePlaceWanted(pid);
-        syncPlaceVisitInDrawer(pid, false);
-        refreshPlaceMarks();
-        const sel = `[data-toggle-place-want="${cssEsc(pid)}"]`;
-        if (added) {
-          triggerNavBadgeBump('plan');
-          document.querySelectorAll(`${sel} svg`).forEach((icon) => playUiMotion(icon, 'heart'));
-        }
-        const scopeSel = inDrawer ? `#detailContent ${sel}` : (state.view === 'plan' ? `#viewPlan ${sel}` : `#placesMapList ${sel}`);
-        (document.querySelector(scopeSel) || document.querySelector(sel))?.focus({ preventScroll: true });
+        togglePlaceWanted(pid).then((status) => {
+          if (status === 'gated' || status === 'noop') return;
+          syncPlaceVisitInDrawer(pid, false);
+          refreshPlaceMarks();
+          const sel = `[data-toggle-place-want="${cssEsc(pid)}"]`;
+          if (status === 'added') {
+            triggerNavBadgeBump('plan');
+            document.querySelectorAll(`${sel} svg`).forEach((icon) => playUiMotion(icon, 'heart'));
+          }
+          const scopeSel = inDrawer ? `#detailContent ${sel}` : (state.view === 'plan' ? `#viewPlan ${sel}` : `#placesMapList ${sel}`);
+          (document.querySelector(scopeSel) || document.querySelector(sel))?.focus({ preventScroll: true });
+        });
         return;
       }
 
@@ -10507,6 +10873,9 @@
       }
       if (e.target.closest('#signOutBtn')) {
         // Sign out on this device even if Supabase is slow to answer.
+        clearTimeout(initInstallApp._afterAuthTimer);
+        pendingAfterAuthBanner = false;
+        window.google?.accounts?.id?.disableAutoSelect?.();
         if (sbClient) {
           await Promise.race([sbClient.auth.signOut({ scope: 'local' }).catch(() => {}), new Promise((r) => setTimeout(r, 3000))]);
         }
@@ -10535,6 +10904,13 @@
         renderSyncUi();
         renderAll();
         showToast('已登出帳號');
+        return;
+      }
+
+      if (e.target.closest('[data-auth-open-install]')) {
+        closeAuthModal({ skipFocusRestore: true });
+        if (installPromptEvent) runInstallPrompt('auth_card');
+        else openInstallModal('auth_card');
         return;
       }
 
@@ -11051,6 +11427,7 @@
         renderDetailDrawer();
         if (!opts.fromPop) popAppHistoryLayer('detail');
         writeUrlState();
+        setTimeout(flushPendingAfterAuthBanner, 300);
         return true;
       }
       const viewedMs = detailSession ? Date.now() - detailSession.openedAt : 0;
@@ -11059,7 +11436,9 @@
       renderDetailDrawer();
       if (!opts.fromPop) popAppHistoryLayer('detail');
       writeUrlState();
-      if (!installPopupShownThisSession && (installPopupDeferred || viewedMs >= 1200)) {
+      if (pendingAfterAuthBanner) {
+        setTimeout(flushPendingAfterAuthBanner, 300);
+      } else if (!installPopupShownThisSession && (installPopupDeferred || viewedMs >= 1200)) {
         setTimeout(() => maybeShowInstallPopup(installPopupDeferred ? 'after_8s' : 'after_detail'), 350);
       }
       return true;
@@ -11076,7 +11455,7 @@
       if (st) histIdx = st.idx || 0;
       if (ignorePopCount > 0) { ignorePopCount -= 1; writeUrlState(); return; }
       if (!st || !st.gokids) return;
-      const closed = closeLightbox({ fromPop: true }) || closeAuthModal({ fromPop: true }) || closeAddEventModal({ fromPop: true })
+      const closed = closeLightbox({ fromPop: true }) || closeAuthModal({ fromPop: true, userDismiss: true }) || closeAddEventModal({ fromPop: true })
         || closeScheduleModal({ fromPop: true }) || closeDetail({ fromPop: true }) || closeDaySheet({ fromPop: true })
         || (state.view === 'map' && exitMapFocus({ fromPop: true })) || (state.view === 'places' && exitPlacesFocus({ fromPop: true }));
       if (closed) {
@@ -11113,9 +11492,9 @@
     // Auth modal open/close
     const authBackdrop = document.getElementById('authBackdrop');
     document.getElementById('openAuthBtn')?.addEventListener('click', () => openAuthModal(''));
-    document.getElementById('closeAuthBtn')?.addEventListener('click', closeAuthModal);
+    document.getElementById('closeAuthBtn')?.addEventListener('click', () => closeAuthModal({ userDismiss: true }));
     authBackdrop?.addEventListener('click', (e) => {
-      if (e.target === authBackdrop) closeAuthModal();
+      if (e.target === authBackdrop) closeAuthModal({ userDismiss: true });
     });
 
     // Add Custom Event modal (requires signed-in account)
@@ -11256,7 +11635,7 @@
         if (closeLightbox()) return;
         if (closeInstallModal()) return;
         if (closeTipModal()) return;
-        if (authBackdrop && !authBackdrop.hidden) { closeAuthModal(); return; }
+        if (authBackdrop && !authBackdrop.hidden) { closeAuthModal({ userDismiss: true }); return; }
         if (closeScheduleModal()) return;
         if (addBackdrop && !addBackdrop.hidden) { closeAddEventModal(); return; }
         if (state.activeEventId || state.activePlaceId) {

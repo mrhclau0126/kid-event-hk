@@ -3907,29 +3907,6 @@ a:hover {
   line-height: 1.5;
 }
 
-.auth-guest-cal-box {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 14px;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-subtle, #fbf7f0);
-}
-
-.auth-guest-cal-hint {
-  font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.auth-guest-cal-btn {
-  width: 100%;
-  min-height: var(--touch-target);
-  justify-content: center;
-  text-decoration: none;
-  font-weight: 600;
-}
-
 .install-popup-hero {
   display: flex;
   align-items: center;
@@ -4444,14 +4421,15 @@ a:hover {
 }
 
 .install-banner-text span {
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .install-banner-cta {
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: 12px;
   font-size: 13px;
   white-space: nowrap;
@@ -4459,7 +4437,8 @@ a:hover {
 
 .install-banner-close {
   flex-shrink: 0;
-  width: 34px;
+  min-width: 40px;
+  min-height: 40px;
   height: 34px;
   min-width: 34px;
   min-height: 34px;
@@ -8648,6 +8627,104 @@ body.has-lightbox {
   font-size: 12px;
   line-height: 1.45;
   text-align: center;
+}
+
+.google-gis-mount {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+}
+
+.google-gis-mount[hidden] {
+  display: none !important;
+}
+
+.auth-perks-list {
+  margin: 0;
+  padding: 10px 14px 10px 28px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-weekend, #fbf7f0);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-perks-list li::marker {
+  color: var(--accent-ink);
+}
+
+.auth-app-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-weekend, #fbf7f0);
+  border: 1px solid var(--border-strong);
+}
+
+.auth-app-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.auth-app-card-copy strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.auth-app-card-copy span {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.auth-app-card .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 44px;
+}
+
+.install-member-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.install-member-bridge .text-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 360px) {
+  .auth-modal-panel .modal-body {
+    padding-inline: 14px;
+  }
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
 }
 
 /* Footer tagline (moved from the box under the calendar) */

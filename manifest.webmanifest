@@ -1,23 +1,47 @@
 {
-  "name": "GO KIDS HK",
+  "id": "/",
+  "name": "GO KIDS HK｜香港親子活動月曆",
   "short_name": "GO KIDS HK",
-  "description": "GO KIDS HK 育兒活動集匯：上網資料散而多，等 GO KIDS 幫你掃一轉擺靚靚，隨時查閱、bookmark、加入日曆。",
+  "description": "香港親子活動月曆與全港逾 120 個常駐公園・免費遊戲室地圖：每日更新週末好去處、泊車交通、一鍵收藏及家庭行程同步。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f8f4ea",
   "theme_color": "#9d3c26",
   "lang": "zh-HK",
+  "categories": ["lifestyle", "kids", "travel"],
   "icons": [
     {
       "src": "icon-192.png?v=3",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png?v=3",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "今個週末活動",
+      "short_name": "週末活動",
+      "url": "/?view=calendar",
+      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "全港公園・好去處",
+      "short_name": "好去處",
+      "url": "/?view=places",
+      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "收藏及我的行程",
+      "short_name": "我的行程",
+      "url": "/?view=plan",
+      "icons": [{ "src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
