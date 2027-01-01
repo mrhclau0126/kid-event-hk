@@ -38,5 +38,15 @@
     "discoveredFrom": "@hk.familyfun",
     "discoveredPost": "https://www.threads.com/@hk.familyfun/post/Dhd2eLxn5lP",
     "discoveredAt": "2026-12-28T02:00:59.505Z"
+  },
+  {
+    "id": "auto_hklivearcade_com_hk_jmtd",
+    "tier": "official",
+    "kind": "html",
+    "name": "HKLive Arcade（Threads 自動加入｜@calldcalltaxi）",
+    "url": "https://www.hklivearcade.com.hk/pages/calld/calld_home",
+    "discoveredFrom": "@calldcalltaxi",
+    "discoveredPost": "https://www.threads.com/@calldcalltaxi/post/DhorgtwES7r",
+    "discoveredAt": "2027-01-01T02:01:15.073Z"
   }
 ]
