@@ -2,7 +2,7 @@
 
 > Plan less, be there more. 輕鬆計劃，把時間留給孩子。 GO KIDS HK (gokids-hk.com) is a free, daily-updated Hong Kong family and kids events directory, weekend guide, and permanent parks & free indoor playrooms map, operated by Hong Kong Misting Limited. GO KIDS HK 係每日更新嘅香港親子活動目錄、週末好去處及全港常駐公園／免費遊戲室地圖，由香港霧業有限公司營運。
 
-It currently indexes 280 active Hong Kong kids & family events (460 total incl. ended archive, which is marked noindex) plus 121 permanent year-round family places (incl. 25 free indoor playrooms & rainy-day spaces), each verified against official sources with dates, age suitability, fees, MTR exits, and nearby parking. It is an independent online directory, not related to similarly named children's sports classes, education centres or playgroups in Hong Kong.
+It currently indexes 262 active Hong Kong kids & family events (460 total incl. ended archive, which is marked noindex) plus 121 permanent year-round family places (incl. 25 free indoor playrooms & rainy-day spaces), each verified against official sources with dates, age suitability, fees, MTR exits, and nearby parking. It is an independent online directory, not related to similarly named children's sports classes, education centres or playgroups in Hong Kong.
 
 ## Full machine-readable index
 
