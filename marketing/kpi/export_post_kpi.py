@@ -205,7 +205,7 @@ def main() -> int:
         FROM public.kid_page_views p
         JOIN social_vis s ON s.visitor_id = p.visitor_id
         WHERE p.created_at >= '{start_utc_iso}'
-          AND p.view IN ('f_list_land', 'f_share_list', 'event', 'places', 'f_place_open', 'map', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
+          AND p.view IN ('f_list_land', 'f_share_list', 'event', 'places', 'f_place_open', 'f_place_filter', 'map', 'f_decide', 'f_save_guest', 'f_save_member', 'f_auth_done', 'install', 'pwa_launch', 'f_inapp_hint_show', 'f_inapp_open_browser');
         """
     )
 
@@ -255,6 +255,7 @@ def main() -> int:
             COUNT(DISTINCT CASE WHEN view = 'event' THEN visitor_id END) AS detail_uv,
             COUNT(DISTINCT CASE WHEN view = 'places' THEN visitor_id END) AS places_uv,
             COUNT(DISTINCT CASE WHEN view = 'f_place_open' THEN visitor_id END) AS place_open_uv,
+            COUNT(DISTINCT CASE WHEN view = 'f_place_filter' THEN visitor_id END) AS place_filter_uv,
             COUNT(DISTINCT CASE WHEN view = 'install' THEN visitor_id END) AS install_uv,
             COUNT(DISTINCT CASE WHEN view = 'pwa_launch' THEN visitor_id END) AS pwa_launch_uv,
             COUNT(DISTINCT CASE WHEN view = 'pwa_launch' AND event_id = 'ios' THEN visitor_id END) AS pwa_launch_ios_uv,
@@ -315,6 +316,27 @@ def main() -> int:
         FROM auth.users;
         """
     )
+    place_filter_rows = run_supabase_sql(
+        f"""
+        SELECT
+          to_char(created_at AT TIME ZONE 'Asia/Hong_Kong', 'YYYY-MM-DD') AS hkt_day,
+          COALESCE(NULLIF(event_id, ''), 'unknown') AS filter_key,
+          COUNT(DISTINCT visitor_id) AS uv,
+          COUNT(*) AS clicks
+        FROM public.kid_page_views
+        WHERE created_at >= '{start_utc_iso}'
+          AND view = 'f_place_filter'
+          AND visitor_id NOT IN ({internal_sql_list})
+        GROUP BY 1, 2
+        ORDER BY 1 ASC, 3 DESC, 2 ASC;
+        """
+    )
+    place_filter_by_day: dict[str, dict[str, dict[str, int]]] = defaultdict(dict)
+    for pf in place_filter_rows:
+        place_filter_by_day[pf["hkt_day"]][pf["filter_key"]] = {
+            "uv": int(pf["uv"]),
+            "clicks": int(pf["clicks"]),
+        }
 
     # Map visitor -> set of interactive actions (overall and by day)
     visitor_actions_all: dict[str, set[str]] = defaultdict(set)
@@ -326,7 +348,7 @@ def main() -> int:
         visitor_actions_all[vid].add(v)
         visitor_actions_day[(vid, d)].add(v)
 
-    REAL_HUMAN_ACTIONS = {"event", "places", "f_place_open", "map", "f_decide", "f_save_guest", "f_save_member", "f_share_list", "f_auth_done", "install", "pwa_launch"}
+    REAL_HUMAN_ACTIONS = {"event", "places", "f_place_open", "f_place_filter", "map", "f_decide", "f_save_guest", "f_save_member", "f_share_list", "f_auth_done", "install", "pwa_launch"}
 
     # Group social rows by referrer_host to detect initial publish-burst crawlers per key
     rows_by_key: dict[str, list[dict]] = defaultdict(list)
@@ -497,6 +519,8 @@ def main() -> int:
                     "detail_uv": int(sr.get("detail_uv", 0)),
                     "places_uv": int(sr.get("places_uv", 0)),
                     "place_open_uv": int(sr.get("place_open_uv", 0)),
+                    "place_filter_uv": int(sr.get("place_filter_uv", 0)),
+                    "place_filter_by_key": place_filter_by_day.get(d_str, {}),
                     "new_members": members_by_day.get(d_str, 0),
                     "install_uv": int(sr.get("install_uv", 0)),
                     "pwa_launch_uv": int(sr.get("pwa_launch_uv", 0)),
