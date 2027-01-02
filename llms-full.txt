@@ -1,6 +1,6 @@
 # GO KIDS HK — Complete Active Hong Kong Family & Kids Events + Permanent Places Index
 
-> Updated: 2027-01-01T11:00:12.462Z (HKT date: 2027-01-01) | Active events: 280 (Ended archive excluded; total events indexed: 478) | Permanent year-round places: 121
+> Updated: 2027-01-02T11:00:14.554Z (HKT date: 2027-01-02) | Active events: 270 (Ended archive excluded; total events indexed: 478) | Permanent year-round places: 121
 > Website: https://gokids-hk.com | Calendar, 18-district map, free & rainy-day filters, MTR & parking.
 
 ## Part 1: Active Hong Kong Family & Kids Events (Temporary & Ongoing)
@@ -94,36 +94,6 @@
 - Parking: 官方活動頁無寫停車場
 - Highlights: 鐵路展覽。免費場次必須預約。
 - Official Source: https://stationrailvoyage.mtr.com.hk
-
-### 大館 Simple Gifts of Joy 聖誕樹亮燈
-- URL: https://gokids-hk.com/event/%E5%A4%A7%E9%A4%A8-simple-gifts-of-joy-%E8%81%96%E8%AA%95%E6%A8%B9%E4%BA%AE%E7%87%88
-- District: 中環／金鐘 (港島) | Setting: 戶外 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 限定 2026-12-01, 2026-12-11, 2027-01-01
-- Dates & Times: 2026年12月1日 18:30–19:30 亮燈。1 月 1 日起 8:00–23:00（開幕日由 18:30 起）有 12 米聖誕樹及節目；馬戲由 12 月 11 日起
-- Location: 大館閱兵場
-- Parking: 大館官方頁未列停車場；中環週末難泊，若要開車可考慮過海前查運輸署天星碼頭／愛丁堡廣場政府停車場，但不是活動專用車場
-- Highlights: 聖誕樹亮燈及後續節日節目。
-- Official Source: https://www.instagram.com/taikwun.hk/reel/DfzF0uhHTHz/
-
-### ifc mall Santa Central Terminal
-- URL: https://gokids-hk.com/event/ifc-mall-santa-central-terminal
-- District: 中環／金鐘 (港島) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費 | Booking required
-- Schedule: 長駐 2026-11-20 至 2027-01-01
-- Dates & Times: 裝置 2026年11月20日至 2027 年 1 月 1 日，10:30–22:00。音樂表演：12 月 4 及 12 日 18:30–19:00（1 樓橢圓中庭）。聖誕老人見面會須經 Klook 捐 $200 予慈善預約，預約已於 11 月 26 日開始
-- Location: ifc mall
-- Parking: ifc mall / 四季酒店一帶停車場；今次未打開泊車收費官方頁，中環週末較難泊
-- Highlights: 聖誕機場主題裝置及音樂表演。
-- Official Source: https://ifc.com.hk/xmas2026/tc
-
-### +WOO 嘉湖 TETEUM「熊」心壯志聖誕挑戰站
-- URL: https://gokids-hk.com/event/woo-%E5%98%89%E6%B9%96-teteum-%E7%86%8A-%E5%BF%83%E5%A3%AF%E5%BF%97%E8%81%96%E8%AA%95%E6%8C%91%E6%88%B0%E7%AB%99
-- District: 天水圍 (新界西) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 長駐 2026-10-31 至 2027-01-01
-- Dates & Times: 暖萌聖誕裝置 2026年10月31日至 2027 年 1 月 1 日。挑戰站：12 月 12–13 日（置富 Malls 官方活動列表確認）
-- Location: 天水圍 +WOO 嘉湖（與 WOO 西九龍不是同一個商場）
-- Parking: +WOO 嘉湖停車場（官方有免費泊車優惠頁）
-- Highlights: TETEUM 聖誕裝置及挑戰站。由青衣經大欖隧道往天水圍，程度中等。
-- Official Source: https://www.fortunemalls.com.hk/tc/events/18/1
 
 ### 如心廣場「搶鏡聖誕首映禮」
 - URL: https://gokids-hk.com/event/%E5%A6%82%E5%BF%83%E5%BB%A3%E5%A0%B4-%E6%90%B6%E9%8F%A1%E8%81%96%E8%AA%95%E9%A6%96%E6%98%A0%E7%A6%AE
@@ -334,16 +304,6 @@
 - Parking: 荃灣千色匯 I 停車場（眾安街 68 號）平日首小時約 $24、週末 $28，電子消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車；沙田中心停車場平日 $22/小時、週末 $28/小時；元朗千色匯設商場停車場
 - Highlights: 恒基旗下商場聯手打造百老匯舞台、復古音樂廳及魔術表演三大主題打卡區，設磁鐵自拍鏡變裝及智能感應音樂燈箱，指定週末更有薯蛋頭先生親臨派糖合照。
 - Official Source: https://www.kolourmalls.com.hk/
-
-### 民坊 × 恆香「冬日港味．聖誕傳情」
-- URL: https://gokids-hk.com/event/%E6%B0%91%E5%9D%8A-%E6%81%86%E9%A6%99-%E5%86%AC%E6%97%A5%E6%B8%AF%E5%91%B3-%E8%81%96%E8%AA%95%E5%82%B3%E6%83%85
-- District: 葵涌 (葵青) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 長駐 2026-11-03 至 2027-01-01
-- Dates & Times: 2026年11月3日至2027年1月1日，10:00–22:00（週末設 12:25 聖誕計時大挑戰）
-- Location: 主場為屯門愛定商場 H.A.N.D.S 地下 A 區中庭及葵涌石籬商場 2 期 2 樓中庭；全港 23 個民坊商場同步舉行
-- Parking: 愛定商場及各主要民坊商場均設有屋苑／商場時租停車場（詳情以現場為準）
-- Highlights: 民坊聯乘百年老字號恆香打造港味聖誕裝置，有巨型經典餅罐聖誕樹、霓虹燈打卡牆、「老婆仔」與「蛋卷哥」立體公仔及限定店。
-- Official Source: https://www.peoplesplace.com.hk/
 
 ### Facesss X Sonny Angel「Cat Christmas」
 - URL: https://gokids-hk.com/event/facesss-x-sonny-angel-cat-christmas
@@ -1525,16 +1485,6 @@
 - Highlights: M+ 首個橫跨二百年亞洲奇幻視覺文化大型特展，展出逾 400 件涵蓋《哥斯拉》、《小飛俠阿童木》、浮世繪、皮影戲及 10 米高《恐懼捕手》壁畫等作品，同場設「奇幻星球」數碼互動裝置讓小朋友親手創作奇幻生物。
 - Official Source: https://www.mplus.org.hk/tc/exhibitions/myths-and-monsters-the-art-of-fantasy-in-asia/
 
-### 長洲 明愛賽馬會明暉營：《從日落到日出》長洲跨年親子家庭營（2 日 1 夜非遺平安包＋倒數迎日出）
-- URL: https://gokids-hk.com/event/%E9%95%B7%E6%B4%B2-%E6%98%8E%E6%84%9B%E8%B3%BD%E9%A6%AC%E6%9C%83%E6%98%8E%E6%9A%89%E7%87%9F-%E5%BE%9E%E6%97%A5%E8%90%BD%E5%88%B0%E6%97%A5%E5%87%BA-%E9%95%B7%E6%B4%B2%E8%B7%A8%E5%B9%B4%E8%A6%AA%E5%AD%90%E5%AE%B6%E5%BA%AD%E7%87%9F-2-%E6%97%A5-1-%E5%A4%9C%E9%9D%9E%E9%81%BA%E5%B9%B3%E5%AE%89%E5%8C%85-%E5%80%92%E6%95%B8%E8%BF%8E%E6%97%A5%E5%87%BA
-- District: 東涌／大嶼山 (大嶼山) | Setting: 戶外 | Age: 適合 7–12 歲 (7-12) | Fee: $1,860 | Booking required
-- Schedule: 長駐 2026-12-14 至 2027-01-01
-- Dates & Times: 2026年12月31日–2027年1月1日（12月31日 14:15 碼頭集合入營至 1月1日 12:45 營地解散）
-- Location: 離島長洲明暉路 5 號明愛賽馬會明暉營（大嶼山／長洲渡輪前往）
-- Parking: 長洲屬無私家車離島社區，參加家庭於 12 月 31 日 14:15 在市區 5 號碼頭集合乘渡輪入營（船費自備）
-- Highlights: 兩日一夜長洲跨年親子宿營，集齊黃昏營地定向解謎、親子 LED 星空願望瓶手作、長洲非遺平安包揉麵蓋印工作坊、營地倒數迎接 2027 及元旦清晨日出同行（名額 60 人先到先得；第 4–6 人每位另加五百七十五元）。
-- Official Source: https://camp.caritas.org.hk/camp-programs/
-
 ### 長洲西園：《帶著爸媽去求生》親子戶外求生 STEM 工作坊（野外生火＋DIY 爆谷 S'more）
 - URL: https://gokids-hk.com/event/%E9%95%B7%E6%B4%B2%E8%A5%BF%E5%9C%92-%E5%B8%B6%E8%91%97%E7%88%B8%E5%AA%BD%E5%8E%BB%E6%B1%82%E7%94%9F-%E8%A6%AA%E5%AD%90%E6%88%B6%E5%A4%96%E6%B1%82%E7%94%9F-stem-%E5%B7%A5%E4%BD%9C%E5%9D%8A-%E9%87%8E%E5%A4%96%E7%94%9F%E7%81%AB-diy-%E7%88%86%E8%B0%B7-s-more
 - District: 東涌／大嶼山 (大嶼山) | Setting: 戶外 | Age: 適合 4 歲或以上 (4-) | Fee: $560–$780 | Booking required
@@ -1715,16 +1665,6 @@
 - Highlights: 荃灣 D·PARK 佔地 8,000 呎的人氣室內親子放電王國，設 18 大主題遊樂區，包括全港獨有 MR 混合實境互動專區、小朋友最愛鴨仔水上小船漂流、大型波波池、沙池、跳彈床、迷宮及角色扮演舞台，全室內歎冷氣唔怕落雨。
 - Official Source: https://www.childlikekid.com.hk/tc/%E5%83%B9%E7%9B%AE%E8%A1%A8
 
-### 紅磡新海濱／尖沙咀海濱：2,000 架維港聖誕無人機光影展演（DAMODA）
-- URL: https://gokids-hk.com/event/%E7%B4%85%E7%A3%A1%E6%96%B0%E6%B5%B7%E6%BF%B1-%E5%B0%96%E6%B2%99%E5%92%80%E6%B5%B7%E6%BF%B1-2-000-%E6%9E%B6%E7%B6%AD%E6%B8%AF%E8%81%96%E8%AA%95%E7%84%A1%E4%BA%BA%E6%A9%9F%E5%85%89%E5%BD%B1%E5%B1%95%E6%BC%94-damoda
-- District: 尖沙咀／佐敦 (九龍西) | Setting: 戶外 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 限定 2026-12-17, 2026-12-23, 2026-12-30, 2027-01-01
-- Dates & Times: 2026年12月17日 20:00–20:15（聖誕特別主題）；2026年12月23日 20:00–20:15（聖誕特別主題）；2026年12月30日 20:00–21:15（加碼 5,000 架無人機，20:00 及 21:00 共兩場）；2027年1月1日 20:00–21:15（加碼 5,000 架無人機，20:00 首場另加 200 架煙火特效無人機、21:00 第二場）
-- Location: 紅磡紅鸞道紅磡新海濱長廊（起飛及觀賞區）及尖沙咀海濱花園（觀賞區）（港鐵紅磡站 C2／D1 出口步行約 10–12 分鐘、黃埔站 C2 出口步行約 8 分鐘，或尖東站 P1／J 出口直達尖沙咀海濱）
-- Parking: 紅磡海濱鄰近黃埔天地、置富都會或香港嘉里酒店時租停車場；尖沙咀海濱可泊 K11 MUSEA 或星光行停車場（演出時段海旁車位緊張，建議乘港鐵前往）
-- Highlights: 紅磡新海濱大型維港無人機光影展演！12 月 30 日（中華文化瑰寶）及 2027 年 1 月 1 日元旦（紫氣東來・盛世迎新）更重磅加碼至 5,000 架無人機，每晚 20:00 及 21:00 連演兩場（元旦 20:00 首場特別加入 200 架煙火特效無人機），兩岸海濱視野開揚推 BB 車亦方便。12 月 26–27 日及 31 日除夕夜不設演出；戶外表演受天氣及空域管控影響，出發前請留意主辦方當日最新公佈。
-- Official Source: https://bau.com.hk/web/article/1578345370493575168/web/content_1578345370493575168.html
-
 ### 九龍灣 建造業零碳天地（發展局 × 建造業議會）：《聖誕精靈村》10 大建造業職業體驗工作坊
 - URL: https://gokids-hk.com/event/%E4%B9%9D%E9%BE%8D%E7%81%A3-%E5%BB%BA%E9%80%A0%E6%A5%AD%E9%9B%B6%E7%A2%B3%E5%A4%A9%E5%9C%B0-%E7%99%BC%E5%B1%95%E5%B1%80-%E5%BB%BA%E9%80%A0%E6%A5%AD%E8%AD%B0%E6%9C%83-%E8%81%96%E8%AA%95%E7%B2%BE%E9%9D%88%E6%9D%91-10-%E5%A4%A7%E5%BB%BA%E9%80%A0%E6%A5%AD%E8%81%B7%E6%A5%AD%E9%AB%94%E9%A9%97%E5%B7%A5%E4%BD%9C%E5%9D%8A
 - District: 觀塘／九龍灣 (九龍東) | Setting: 戶外 | Age: 適合 3 歲或以上 (3-) | Fee: 免費 | Booking required
@@ -1804,26 +1744,6 @@
 - Parking: 店舖不設停車場，駕車可泊鄰近天后柏景臺、維多利亞公園周邊或皇室堡時租停車場
 - Highlights: 來自巴塞隆納的西班牙手工糖果專門店，由導師帶領親子以全天然食材親手拉糖、塑形製作聖誕樹、雪人或字母主題手工糖果及棒棒糖並帶回家分享，室內工作坊好玩又好味。
 - Official Source: https://space.hk01.com/event/66cd900bfb6db781f5068a2b/papabubble-%E8%A5%BF%E7%8F%AD%E7%89%99%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C%E5%B7%A5%E4%BD%9C%E5%9D%8A01%E7%8D%A8%E5%AE%B6%E5%8D%8A%E5%83%B9-%E4%BA%BA%E5%9D%87162%E8%B5%B7-%E9%99%90%E5%AE%9A%E8%81%96%E8%AA%95%E7%AF%80%E9%80%A0%E5%9E%8B%E4%B8%BB%E9%A1%8C%E8%8B%B1%E6%96%87%E5%AD%97%E6%AF%8D%E6%89%8B%E5%B7%A5%E7%B3%96%E6%9E%9C-%E5%85%A8%E5%A4%A9%E7%84%B6%E9%A3%9F%E6%9D%903%E6%AD%B2%E8%B5%B7%E6%8E%A8%E5%BB%A3%E7%A2%BC%E4%BA%AB88%E6%8A%98
-
-### 香港旅遊發展局：《中銀香港 2027 香港跨年倒數》維港煙花音樂匯演（歷來最大規模・15 分鐘）
-- URL: https://gokids-hk.com/event/%E9%A6%99%E6%B8%AF%E6%97%85%E9%81%8A%E7%99%BC%E5%B1%95%E5%B1%80-%E4%B8%AD%E9%8A%80%E9%A6%99%E6%B8%AF-2027-%E9%A6%99%E6%B8%AF%E8%B7%A8%E5%B9%B4%E5%80%92%E6%95%B8-%E7%B6%AD%E6%B8%AF%E7%85%99%E8%8A%B1%E9%9F%B3%E6%A8%82%E5%8C%AF%E6%BC%94-%E6%AD%B7%E4%BE%86%E6%9C%80%E5%A4%A7%E8%A6%8F%E6%A8%A1-15-%E5%88%86%E9%90%98
-- District: 尖沙咀／佐敦 (九龍西) | Setting: 戶外 | Age: 不限年齡 (0-) | Fee: 免費
-- Schedule: 限定 2026-12-31, 2027-01-01
-- Dates & Times: 2026年12月31日 23:00–23:59；2027年1月1日 00:00–00:15
-- Location: 尖沙咀香港文化中心海濱及維多利亞港兩岸（港鐵尖東站 L6 出口／尖沙咀站 E 出口步行約 5 分鐘）
-- Parking: 除夕夜維港兩岸多處實施封路及特別交通安排，強烈建議乘港鐵前往
-- Highlights: 旅發局歷來最大規模跨年倒數煙花匯演，首次延長至 15 分鐘，出動 23 艘躉船橫跨 1.3 公里海面發放逾 5 萬枚煙花，首度呈獻藍綠色「孔雀開屏」、紫荊花、水母及蝴蝶造型煙花，並於皇后像廣場、文化中心及會展外牆上演倒數光影及巨型時鐘。8 大官方推薦觀賞點設同步音響（港島：中環海濱、金紫荊廣場、灣仔臨時海濱花園、東岸公園主題區；九龍：西九文化區、香港文化中心露天廣場、星光大道、尖沙咀海濱花園）；戶外活動請注意保暖及提早到場。
-- Official Source: https://www.discoverhongkong.com/tc/events/new-year-countdown.html
-
-### 馬灣公園挪亞方舟 × 星河科研社：《跨年觀星體驗營》（32 吋望遠鏡觀星＋海景晚餐＋紮營迎曙光）
-- URL: https://gokids-hk.com/event/%E9%A6%AC%E7%81%A3%E5%85%AC%E5%9C%92%E6%8C%AA%E4%BA%9E%E6%96%B9%E8%88%9F-%E6%98%9F%E6%B2%B3%E7%A7%91%E7%A0%94%E7%A4%BE-%E8%B7%A8%E5%B9%B4%E8%A7%80%E6%98%9F%E9%AB%94%E9%A9%97%E7%87%9F-32-%E5%90%8B%E6%9C%9B%E9%81%A0%E9%8F%A1%E8%A7%80%E6%98%9F-%E6%B5%B7%E6%99%AF%E6%99%9A%E9%A4%90-%E7%B4%AE%E7%87%9F%E8%BF%8E%E6%9B%99%E5%85%89
-- District: 荃灣 (青衣／荃灣) | Setting: 戶外 | Age: 適合 3 歲或以上 (3-) | Fee: $1,600–$4,200 | Booking required
-- Schedule: 限定 2026-12-31, 2027-01-01
-- Dates & Times: 2026年12月31日 18:00–23:59；2027年1月1日 06:50–09:30
-- Location: 荃灣馬灣珀欣路 33 號香港馬灣公園挪亞方舟及馬灣太陽館（港鐵荃灣站／葵芳站轉乘珀麗灣巴士，或旺角新世紀廣場乘方舟專線直達）
-- Parking: 馬灣屬管制區，一般私家車不可駛入；駕車家庭可泊青衣城或荃灣西商場停車場轉乘珀麗灣巴士 NR330／NR331／NR332 或渡輪（亦可於中環 2 號碼頭乘渡輪往珀麗灣）
-- Highlights: 遠離市區人潮的除夕過夜親子天文營！行程包括於豐盛閣享用青馬大橋海景晚餐、親親小動物及馬灣生態導賞、立體星象館探索、於馬灣太陽館透過全港最大 32 吋光學望遠鏡及智能望遠鏡觀賞行星與深空天體、紮營倒數拍星流跡並迎接 2027 第一道晨光。名額有限，額滿即止。
-- Official Source: https://www.noahsark.com.hk/tra/promotion_565_poster.jsp
 
 ### 元朗 YOHO MALL I：《獅家樂園 Zoofari Park》2 萬呎非洲草原主題戶外遊樂場（全新開幕）
 - URL: https://gokids-hk.com/event/%E5%85%83%E6%9C%97-yoho-mall-i-%E7%8D%85%E5%AE%B6%E6%A8%82%E5%9C%92-zoofari-park-2-%E8%90%AC%E5%91%8E%E9%9D%9E%E6%B4%B2%E8%8D%89%E5%8E%9F%E4%B8%BB%E9%A1%8C%E6%88%B6%E5%A4%96%E9%81%8A%E6%A8%82%E5%A0%B4-%E5%85%A8%E6%96%B0%E9%96%8B%E5%B9%95
@@ -2014,16 +1934,6 @@
 - Parking: 南豐紗廠停車場，$25/小時（只收八達通）；週末及公眾假期消費滿 $300 換 1 小時、$500 換 2 小時免費泊車
 - Highlights: 以「寵愛生活」為主題嘅室內元旦及一月週末手作市集，匯聚寵物好物、原創布藝花藝、烘焙糕點及生活雜貨，冷暖氣室內走廊不怕寒風下雨，亦可帶埋毛孩同小朋友一齊尋寶。
 - Official Source: https://ugo-hk.com/event/21522/SOHO-MARKET-New-Year-Market-@%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-The-Mills
-
-### 荃灣 荃新天地 1 期：《Joy From The Stars 除夕倒數‧迎接 2027》跨年音樂派對
-- URL: https://gokids-hk.com/event/%E8%8D%83%E7%81%A3-%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0-1-%E6%9C%9F-joy-from-the-stars-%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8-%E8%BF%8E%E6%8E%A5-2027-%E8%B7%A8%E5%B9%B4%E9%9F%B3%E6%A8%82%E6%B4%BE%E5%B0%8D
-- District: 荃灣 (青衣／荃灣) | Setting: 室內 | Age: 不限年齡 (0-) | Fee: 免費 | Booking required
-- Schedule: 限定 2026-12-31, 2027-01-01
-- Dates & Times: 2026年12月31日 21:30–2027年1月1日 00:15
-- Location: 荃灣楊屋道 1 號荃新天地 1 期中庭（港鐵荃灣西站 D 出口或荃灣站步行約 8 分鐘）
-- Parking: 荃新天地停車場，設時租及 S⁺ REWARDS 會員消費免費泊車優惠
-- Highlights: 由樂隊晚安莉莉、歌手曾傲棐 ARVIN、樂隊 TELLER 及 DJ SimonGirl 輪番現場演出，喺室內商場舒適氣氛下與全場熱鬧倒數迎接 2027 新一年。
-- Official Source: https://ugo-hk.com/event/21760/%E8%8D%83%E6%96%B0%E5%A4%A9%E5%9C%B0%E3%80%8AJoy-From-The-Stars%E9%99%A4%E5%A4%95%E5%80%92%E6%95%B8%E2%80%A7%E8%BF%8E%E6%8E%A52027
 
 ### 西九文化區 自由空間大盒：鄧樹榮戲劇工作室《那一年，打轉教室》無對白合家歡動作喜劇
 - URL: https://gokids-hk.com/event/%E8%A5%BF%E4%B9%9D%E6%96%87%E5%8C%96%E5%8D%80-%E8%87%AA%E7%94%B1%E7%A9%BA%E9%96%93%E5%A4%A7%E7%9B%92-%E9%84%A7%E6%A8%B9%E6%A6%AE%E6%88%B2%E5%8A%87%E5%B7%A5%E4%BD%9C%E5%AE%A4-%E9%82%A3%E4%B8%80%E5%B9%B4-%E6%89%93%E8%BD%89%E6%95%99%E5%AE%A4-%E7%84%A1%E5%B0%8D%E7%99%BD%E5%90%88%E5%AE%B6%E6%AD%A1%E5%8B%95%E4%BD%9C%E5%96%9C%E5%8A%87
@@ -2334,16 +2244,6 @@
 - Parking: 西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車
 - Highlights: 2027 年元旦週末新開班次！乘快艇直抵深涌大草原，遊覽三級歷史建築三王來朝小堂，由導師帶領親子親手搓製傳統客家茶粿並品嚐地道客家午宴，於大自然草地悠閒過新年。戶外行程，天氣敏感。
 - Official Source: https://goparksports.hk/event-booking/EVT-01M9CEN5FRH2X32KKBBZE342256D83
-
-### 西沙 GO PARK Aqua：元旦《直立板日落身心靈之旅》（日落 SUP 親子水上體驗）
-- URL: https://gokids-hk.com/event/%E8%A5%BF%E6%B2%99-go-park-aqua-%E5%85%83%E6%97%A6-%E7%9B%B4%E7%AB%8B%E6%9D%BF%E6%97%A5%E8%90%BD%E8%BA%AB%E5%BF%83%E9%9D%88%E4%B9%8B%E6%97%85-%E6%97%A5%E8%90%BD-sup-%E8%A6%AA%E5%AD%90%E6%B0%B4%E4%B8%8A%E9%AB%94%E9%A9%97
-- District: 大埔 (新界東) | Setting: 戶外 | Age: 適合 6 歲或以上 (6-) | Fee: $690 | Booking required
-- Schedule: 限定 2026-12-29, 2027-01-01
-- Dates & Times: 2027年1月1日 16:00–19:00（約 3 小時；2026年12月29日截止報名）
-- Location: 大埔西沙海映路 9 號 GO PARK Aqua（由港鐵大學站或烏溪沙站轉乘巴士／專線小巴至西沙 GO PARK 步行約 6 分鐘）
-- Parking: 西沙 GO PARK 停車場，平日 $20/小時、週末及公眾假期 $24/小時；The Point 會員週末消費滿 $200 換 1 小時、滿 $400 換 2 小時免費泊車
-- Highlights: 元旦日黃昏由專業教練帶領於平靜水域進行基礎直立板（SUP）教學並划出海中心欣賞西沙日落晚霞，短程輕鬆路線適合親子及初學者同樂。須自備包趾包跟涉水鞋及泳衣，戶外水上活動受天氣影響。
-- Official Source: https://goparksports.hk/event-booking/EVT-01M9W73KGE90BBQ2AETS9GX74CF0D3
 
 ### 南豐紗廠 CHAT 六廠：《「百家」拼布：農曆新年餐墊工作坊》（2027 年 1 月場）
 - URL: https://gokids-hk.com/event/%E5%8D%97%E8%B1%90%E7%B4%97%E5%BB%A0-chat-%E5%85%AD%E5%BB%A0-%E7%99%BE%E5%AE%B6-%E6%8B%BC%E5%B8%83-%E8%BE%B2%E6%9B%86%E6%96%B0%E5%B9%B4%E9%A4%90%E5%A2%8A%E5%B7%A5%E4%BD%9C%E5%9D%8A-2027-%E5%B9%B4-1-%E6%9C%88%E5%A0%B4
